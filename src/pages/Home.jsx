@@ -8,6 +8,7 @@ import Solutions from "../components/vidmk/Solutions";
 import Cases from "../components/vidmk/Cases";
 import Program from "../components/vidmk/Program";
 import Networking from "../components/vidmk/Networking";
+import InvestHall from "../components/vidmk/InvestHall";
 import Speakers from "../components/vidmk/Speakers";
 import Tickets from "../components/vidmk/Tickets";
 import Stats from "../components/vidmk/Stats";
@@ -27,6 +28,7 @@ export default function Home() {
       <Cases />
       <Program />
       <Networking />
+      <InvestHall />
       <Speakers />
       <Tickets />
       <Stats />
