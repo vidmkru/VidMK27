@@ -29,11 +29,11 @@ export default function Partners() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-0">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10">
           {[col1, col2, col3].map((col, ci) => (
             <ul key={ci} className="flex flex-col border-t border-white/10">
               {col.map((name) => (
-                <li key={name} className="py-3.5 border-b border-white/10 text-[15px] font-text text-white/75 hover:text-primary transition-colors cursor-default">
+                <li key={name} className="py-1.5 border-b border-white/10 text-[15px] font-text text-white/75 hover:text-primary transition-colors cursor-default">
                   {name}
                 </li>
               ))}
