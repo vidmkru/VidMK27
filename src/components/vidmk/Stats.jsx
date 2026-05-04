@@ -27,7 +27,7 @@ export default function Stats() {
         <div className="grid grid-cols-3 md:grid-cols-6 gap-6 mt-12">
           {STATS.map((s) => (
             <div key={s.n} className="flex flex-col gap-1.5">
-              <span className="font-display text-[clamp(32px,4.5vw,64px)] leading-none tracking-tight font-black">{s.n}</span>
+              <span className="font-display text-[clamp(32px,4.5vw,64px)] leading-none tracking-tight font-black tabular-nums">{s.n}</span>
               <span className="text-[13px] font-semibold uppercase tracking-wider opacity-70 whitespace-pre-line leading-snug">{s.l}</span>
             </div>
           ))}
