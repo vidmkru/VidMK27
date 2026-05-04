@@ -70,8 +70,7 @@ export default function BusinessClubs() {
               <button
                 key={club.name}
                 onClick={() => handleClick(club.name)}
-                onMouseEnter={() => setActive(club.name)}
-                onMouseLeave={() => setActive(null)}
+  
                 className={`flex-shrink-0 flex flex-col items-center gap-4 p-6 rounded-2xl border transition-all duration-200 w-[180px] md:w-[210px] cursor-pointer
                   ${isActive
                     ? "bg-[#111] border-primary"
