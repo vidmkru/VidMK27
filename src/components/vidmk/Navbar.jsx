@@ -24,7 +24,7 @@ export default function Navbar() {
           VidMK<span className="text-primary">26</span>
         </button>
         <div className="hidden lg:flex items-center gap-7 text-sm text-white/55 font-medium">
-          {[["pains","Боли"],["solutions","Что получите"],["cases","Кейсы"],["program","Программа"],["speakers","Спикеры"],["price","Тарифы"]].map(([id, label]) => (
+          {[["pains","Для кого"],["pains2","Вызовы"],["program","Что будет"],["partners","Участники"],["networking","Тренды"],["invest","Инвестзал"],["speakers","Спикеры"],["price","Цена"]].map(([id, label]) => (
             <button key={id} onClick={() => scrollTo(id)} className="hover:text-primary transition-colors">{label}</button>
           ))}
         </div>
