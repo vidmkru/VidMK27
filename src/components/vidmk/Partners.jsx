@@ -1,21 +1,18 @@
-import React from "react";
-
-const COMPANIES = [
-  "Сбер", "Газпром", "Яндекс", "VK", "Тинькофф",
-  "Ростелеком", "МТС", "Билайн", "Мегафон", "Авито",
-  "Wildberries", "Ozon", "Lamoda", "Самокат", "Додо Пицца",
-  "Лента", "X5 Group", "Магнит", "Аэрофлот", "РЖД",
-  "Норильский никель", "Лукойл", "Роснефть", "Сибур", "Росатом",
-  "Альфа-Банк", "ВТБ", "Открытие", "Совкомбанк", "Россельхозбанк",
-  "1С", "Касперский", "HeadHunter", "2ГИС", "Ivi",
-  "Кинопоиск", "START", "More.tv", "СТС Медиа", "НТВ",
-  "Первый канал", "Россия 1", "ТНТ", "ТВ-3", "Пятница!",
-];
+import React, { useEffect, useState } from "react";
+import { base44 } from "@/api/base44Client";
 
 export default function Partners() {
-  const col1 = COMPANIES.slice(0, 15);
-  const col2 = COMPANIES.slice(15, 30);
-  const col3 = COMPANIES.slice(30);
+  const [companies, setCompanies] = useState([]);
+
+  useEffect(() => {
+    base44.entities.Partner.filter({ is_active: true }, "order", 200).then(setCompanies);
+  }, []);
+
+  const col1 = companies.slice(0, Math.ceil(companies.length / 3));
+  const col2 = companies.slice(Math.ceil(companies.length / 3), Math.ceil(companies.length / 3) * 2);
+  const col3 = companies.slice(Math.ceil(companies.length / 3) * 2);
+
+  if (!companies.length) return null;
 
   return (
     <section id="partners" className="py-20 md:py-28 bg-black border-t border-white/10">
@@ -32,9 +29,9 @@ export default function Partners() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10">
           {[col1, col2, col3].map((col, ci) => (
             <ul key={ci} className="flex flex-col border-t border-white/10">
-              {col.map((name) => (
-                <li key={name} className="py-1.5 border-b border-white/10 text-[15px] font-text text-white/75 hover:text-primary transition-colors cursor-default">
-                  {name}
+              {col.map((c) => (
+                <li key={c.id} className="py-1.5 border-b border-white/10 text-[15px] font-text text-white/75 hover:text-primary transition-colors cursor-default">
+                  {c.name}
                 </li>
               ))}
             </ul>
