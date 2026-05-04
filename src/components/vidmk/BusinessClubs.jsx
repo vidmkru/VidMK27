@@ -42,7 +42,8 @@ export default function BusinessClubs() {
     setActive(prev => prev === name ? null : name);
   };
 
-  const activeClub = CLUBS.find(c => c.name === active);
+  const activeClub = active === "__add__" ? null : CLUBS.find(c => c.name === active);
+  const showAddPanel = active === "__add__";
 
   return (
     <section id="business-clubs" className="py-20 md:py-28 bg-black border-t border-white/10">
@@ -106,31 +107,40 @@ export default function BusinessClubs() {
           })}
 
           {/* Add your club card */}
-          <a
-            href="https://t.me/vidmk26"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-shrink-0 flex flex-col items-center justify-center gap-3 p-6 rounded-2xl border border-dashed border-primary/40 bg-primary/5 hover:bg-primary/10 hover:border-primary transition-all duration-200 w-[180px] md:w-[210px] cursor-pointer text-center"
+          <button
+            onClick={() => setActive(prev => prev === "__add__" ? null : "__add__")}
+            className={`flex-shrink-0 flex flex-col items-center justify-center gap-3 p-6 rounded-2xl border border-dashed transition-all duration-200 w-[180px] md:w-[210px] cursor-pointer text-center
+              ${active === "__add__" ? "border-primary bg-primary/10" : "border-primary/40 bg-primary/5 hover:bg-primary/10 hover:border-primary"}`}
           >
             <div className="w-14 h-14 rounded-xl border border-primary/40 flex items-center justify-center text-primary">
               <Plus className="w-7 h-7" />
             </div>
             <span className="font-display text-sm uppercase font-black tracking-tight text-primary leading-tight">
-              Добавьте ваш клуб
+              Добавить бизнес клуб
             </span>
-            <span className="text-[11px] text-white/40 leading-snug">Напишите нам в Telegram</span>
-          </a>
+          </button>
         </div>
         </div>
 
         {/* Description panel */}
         <div
-          className={`mt-4 overflow-hidden transition-all duration-300 ${activeClub ? "max-h-32 opacity-100" : "max-h-0 opacity-0"}`}
+          className={`mt-4 overflow-hidden transition-all duration-300 ${(activeClub || showAddPanel) ? "max-h-40 opacity-100" : "max-h-0 opacity-0"}`}
         >
           {activeClub && (
             <div className="border border-primary/30 bg-primary/5 rounded-2xl px-7 py-5">
               <p className="font-display text-sm uppercase font-bold text-primary mb-1">{activeClub.name}</p>
               <p className="text-[15px] text-white/70 leading-relaxed">{activeClub.desc}</p>
+            </div>
+          )}
+          {showAddPanel && (
+            <div className="border border-primary/30 bg-primary/5 rounded-2xl px-7 py-5">
+              <p className="font-display text-sm uppercase font-bold text-primary mb-1">Добавить бизнес клуб</p>
+              <p className="text-[15px] text-white/70 leading-relaxed">
+                Мы приглашаем бизнес-клубы к сотрудничеству. Напишите нам в Telegram:{" "}
+                <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  @annya_yana
+                </a>
+              </p>
             </div>
           )}
         </div>
