@@ -15,6 +15,7 @@ import Tickets from "../components/vidmk/Tickets";
 import Stats from "../components/vidmk/Stats";
 import FAQ from "../components/vidmk/FAQ";
 import FinalCTA from "../components/vidmk/FinalCTA";
+import Venue from "../components/vidmk/Venue";
 import Footer from "../components/vidmk/Footer";
 
 export default function Home() {
@@ -35,6 +36,7 @@ export default function Home() {
       <Tickets />
       <Stats />
       <FAQ />
+      <Venue />
       <FinalCTA />
       <Footer />
     </div>
