@@ -1,0 +1,38 @@
+import React from "react";
+import Navbar from "../components/vidmk/Navbar";
+import Hero from "../components/vidmk/Hero";
+import Ticker from "../components/vidmk/Ticker";
+import Pains from "../components/vidmk/Pains";
+import Pains2 from "../components/vidmk/Pains2";
+import Solutions from "../components/vidmk/Solutions";
+import Cases from "../components/vidmk/Cases";
+import Program from "../components/vidmk/Program";
+import Networking from "../components/vidmk/Networking";
+import Speakers from "../components/vidmk/Speakers";
+import Tickets from "../components/vidmk/Tickets";
+import Stats from "../components/vidmk/Stats";
+import FAQ from "../components/vidmk/FAQ";
+import FinalCTA from "../components/vidmk/FinalCTA";
+import Footer from "../components/vidmk/Footer";
+
+export default function Home() {
+  return (
+    <div className="font-text bg-background text-foreground overflow-x-hidden">
+      <Navbar />
+      <Hero />
+      <Ticker />
+      <Pains />
+      <Pains2 />
+      <Solutions />
+      <Cases />
+      <Program />
+      <Networking />
+      <Speakers />
+      <Tickets />
+      <Stats />
+      <FAQ />
+      <FinalCTA />
+      <Footer />
+    </div>
+  );
+}

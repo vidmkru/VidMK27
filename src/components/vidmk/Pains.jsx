@@ -1,0 +1,82 @@
+import React from "react";
+import { motion } from "framer-motion";
+
+const STATS = [
+  { n: "82%", b: "всего интернет-трафика — видео", t: "Cisco прогнозирует: к 2026 году видео занимает подавляющую долю всего потребляемого контента в сети." },
+  { n: "×3", b: "больше времени на странице бренда", t: "Страницы с видео удерживают пользователей втрое дольше, чем страницы только с текстом и фото." },
+  { n: "−60%", b: "стоимость AI-продакшена vs традиционного", t: "Нейросети сократили стоимость производства видеоролика в 2–5 раз." },
+  { n: "88%", b: "маркетологов получают положительный ROI от видео", t: "Видео — единственный формат контента, где большинство брендов видят прямую связь с продажами." },
+];
+
+const NICHES = [
+  { ico: "RE", h: "Недвижимость", p: "YouTube-туры, видеопрезентации ЖК, интеграции с блогерами о стиле жизни." },
+  { ico: "HR", h: "HoReCa", p: "Shorts и Reels с кухней, атмосферой и шеф-поваром." },
+  { ico: "BF", h: "Beauty / Fashion", p: "UGC, распаковки, мини-сериалы о бренде." },
+  { ico: "IT", h: "IT / SaaS", p: "Explainer-видео, демонстрации продукта, AI-пайплайны." },
+  { ico: "FT", h: "Финтех / Банки", p: "VK Видео и YouTube как перформанс-канал." },
+  { ico: "MD", h: "Медицина", p: "Видео-отзывы, экспертные форматы, доктора-блогеры." },
+  { ico: "FM", h: "FMCG", p: "Shorts-кампании с массовым охватом." },
+  { ico: "TR", h: "Туризм / Отели", p: "Видео-туры по объектам, влоги от тревел-блогеров." },
+  { ico: "EV", h: "Ивент-индустрия", p: "Промо-ролики мероприятий, reels с атмосферой." },
+  { ico: "B2", h: "B2B / Консалтинг", p: "Подкасты, экспертные интервью, кейс-видео." },
+  { ico: "GV", h: "Госструктуры", p: "Информирование граждан через доступные видеоформаты." },
+  { ico: "BP", h: "Блогер как продакшн", p: "Когда блогер — это полноценная съёмочная команда." },
+  { ico: "ED", h: "EdTech", p: "Блогеры-преподаватели, YouTube-каналы курсов." },
+  { ico: "AU", h: "Авто", p: "Тест-драйвы с авторами, обзоры, lifestyle." },
+  { ico: "RT", h: "Retail / E-com", p: "Live-трансляции продаж, видеокаталоги, UGC." },
+  { ico: "SP", h: "Спорт / Игры", p: "Стримеры, киберспорт, спортивные блогеры." },
+];
+
+export default function Pains() {
+  return (
+    <section id="pains" className="py-20 md:py-28 bg-gradient-to-b from-black via-[#060606] to-black">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 mb-16">
+          <div>
+            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+              <span className="w-8 h-px bg-primary" />01 / Для кого
+            </span>
+            <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
+              Видео — уже не опция. <span className="text-primary">Это новый стандарт</span> для любого бизнеса.
+            </h2>
+            <p className="text-lg text-white/55 leading-relaxed max-w-[720px]">
+              Бренды, которые не говорят на языке видео в 2026 году, просто не слышны. Алгоритмы всех платформ отдают приоритет видеоконтенту.
+            </p>
+          </div>
+          <div className="flex flex-col">
+            {STATS.map((s) => (
+              <div key={s.n} className="grid grid-cols-[90px_1fr] items-start gap-5 py-5 border-b border-white/10">
+                <span className="font-display text-4xl text-primary font-black">{s.n}</span>
+                <span className="text-sm text-white/55 leading-relaxed"><b className="text-white block text-[15px] mb-1">{s.b}</b>{s.t}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-14">
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+            <span className="w-8 h-px bg-primary" />Ниши
+          </span>
+          <h2 className="font-display text-[clamp(26px,3.5vw,42px)] leading-[1.05] tracking-tight uppercase font-black mb-7 max-w-[700px]">
+            Мы знаем задачи <span className="text-primary">вашей отрасли</span>.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 mt-8">
+          {NICHES.map((n) => (
+            <motion.div key={n.ico} whileHover={{ borderColor: "hsl(47,100%,57%)" }}
+              className="bg-[#0a0a0a] border border-white/10 rounded-[18px] p-5 flex flex-col gap-3 transition-colors group">
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-[10px] bg-primary/10 border border-primary/30 flex items-center justify-center text-primary font-display text-lg font-black shrink-0 group-hover:bg-primary group-hover:text-black transition-all">
+                  {n.ico}
+                </div>
+                <h4 className="font-display text-sm uppercase font-bold leading-tight tracking-tight">{n.h}</h4>
+              </div>
+              <p className="text-xs text-white/55 leading-relaxed">{n.p}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
