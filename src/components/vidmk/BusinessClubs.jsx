@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useRef } from "react";
 
 const CLUBS = [
   {
@@ -34,6 +34,15 @@ const CLUBS = [
 ];
 
 export default function BusinessClubs() {
+  const [active, setActive] = useState(null);
+  const scrollRef = useRef(null);
+
+  const handleClick = (name) => {
+    setActive(prev => prev === name ? null : name);
+  };
+
+  const activeClub = CLUBS.find(c => c.name === active);
+
   return (
     <section id="business-clubs" className="py-20 md:py-28 bg-black border-t border-white/10">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
@@ -49,29 +58,51 @@ export default function BusinessClubs() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 border border-white/10 rounded-2xl overflow-hidden">
-          {CLUBS.map((club) => (
-            <div
-              key={club.name}
-              className="group bg-black hover:bg-[#0d0d0d] transition-colors p-8 flex flex-col gap-5"
-            >
-              <div className="w-16 h-16 rounded-xl overflow-hidden bg-white/5 border border-white/10 shrink-0 flex items-center justify-center">
-                <img
-                  src={club.logo}
-                  alt={club.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="flex flex-col gap-2">
-                <h3 className="font-display text-lg uppercase font-black tracking-tight group-hover:text-primary transition-colors">
+        {/* Horizontal scroll row */}
+        <div
+          ref={scrollRef}
+          className="flex gap-4 overflow-x-auto pb-4 scrollbar-none"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {CLUBS.map((club) => {
+            const isActive = active === club.name;
+            return (
+              <button
+                key={club.name}
+                onClick={() => handleClick(club.name)}
+                onMouseEnter={() => setActive(club.name)}
+                onMouseLeave={() => setActive(null)}
+                className={`flex-shrink-0 flex flex-col items-center gap-4 p-6 rounded-2xl border transition-all duration-200 w-[180px] md:w-[210px] cursor-pointer
+                  ${isActive
+                    ? "bg-[#111] border-primary"
+                    : "bg-[#0a0a0a] border-white/10 hover:border-primary/50 hover:bg-[#0f0f0f]"
+                  }`}
+              >
+                <div className="w-24 h-24 md:w-28 md:h-28 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0">
+                  <img
+                    src={club.logo}
+                    alt={club.name}
+                    className="w-full h-full object-contain p-2"
+                  />
+                </div>
+                <span className={`font-display text-sm uppercase font-black tracking-tight text-center leading-tight transition-colors ${isActive ? "text-primary" : "text-white"}`}>
                   {club.name}
-                </h3>
-                <p className="text-[14px] text-white/55 leading-relaxed">
-                  {club.desc}
-                </p>
-              </div>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Description panel */}
+        <div
+          className={`mt-4 overflow-hidden transition-all duration-300 ${activeClub ? "max-h-32 opacity-100" : "max-h-0 opacity-0"}`}
+        >
+          {activeClub && (
+            <div className="border border-primary/30 bg-primary/5 rounded-2xl px-7 py-5">
+              <p className="font-display text-sm uppercase font-bold text-primary mb-1">{activeClub.name}</p>
+              <p className="text-[15px] text-white/70 leading-relaxed">{activeClub.desc}</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </section>
