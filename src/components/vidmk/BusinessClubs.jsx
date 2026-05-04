@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { Plus } from "lucide-react";
 
 const CLUBS = [
   {
@@ -90,6 +91,22 @@ export default function BusinessClubs() {
               </button>
             );
           })}
+
+          {/* Add your club card */}
+          <a
+            href="https://t.me/vidmk26"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-shrink-0 flex flex-col items-center justify-center gap-3 p-6 rounded-2xl border border-dashed border-primary/40 bg-primary/5 hover:bg-primary/10 hover:border-primary transition-all duration-200 w-[180px] md:w-[210px] cursor-pointer text-center"
+          >
+            <div className="w-14 h-14 rounded-xl border border-primary/40 flex items-center justify-center text-primary">
+              <Plus className="w-7 h-7" />
+            </div>
+            <span className="font-display text-sm uppercase font-black tracking-tight text-primary leading-tight">
+              Добавьте ваш клуб
+            </span>
+            <span className="text-[11px] text-white/40 leading-snug">Напишите нам в Telegram</span>
+          </a>
         </div>
 
         {/* Description panel */}
