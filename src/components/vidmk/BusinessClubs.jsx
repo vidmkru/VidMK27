@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { Plus } from "lucide-react";
+import { Plus, ChevronRight, ChevronLeft } from "lucide-react";
 
 const CLUBS = [
   {
@@ -60,6 +60,19 @@ export default function BusinessClubs() {
         </div>
 
         {/* Horizontal scroll row */}
+        <div className="relative">
+          <button
+            onClick={() => scrollRef.current?.scrollBy({ left: -240, behavior: "smooth" })}
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-white hover:border-primary hover:text-primary transition-colors hidden md:flex"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => scrollRef.current?.scrollBy({ left: 240, behavior: "smooth" })}
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-white hover:border-primary hover:text-primary transition-colors hidden md:flex"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         <div
           ref={scrollRef}
           className="flex gap-4 overflow-x-auto pb-4 scrollbar-none"
@@ -107,6 +120,7 @@ export default function BusinessClubs() {
             </span>
             <span className="text-[11px] text-white/40 leading-snug">Напишите нам в Telegram</span>
           </a>
+        </div>
         </div>
 
         {/* Description panel */}
