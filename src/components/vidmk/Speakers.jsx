@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { Upload, User } from "lucide-react";
 
-function SpeakerCard({ speaker, onPhotoUpload }) {
+function SpeakerCard({ speaker, onPhotoUpload, isAdmin }) {
   const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
 
@@ -37,19 +37,23 @@ function SpeakerCard({ speaker, onPhotoUpload }) {
       {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
-      {/* Upload button */}
-      <button
-        onClick={() => inputRef.current?.click()}
-        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary hover:text-black text-white z-20"
-        title="Загрузить фото"
-      >
-        {uploading ? (
-          <span className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
-        ) : (
-          <Upload className="w-3.5 h-3.5" />
-        )}
-      </button>
-      <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
+      {/* Upload button — only for admins */}
+      {isAdmin && (
+        <>
+          <button
+            onClick={() => inputRef.current?.click()}
+            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary hover:text-black text-white z-20"
+            title="Загрузить фото"
+          >
+            {uploading ? (
+              <span className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+            ) : (
+              <Upload className="w-3.5 h-3.5" />
+            )}
+          </button>
+          <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
+        </>
+      )}
 
       {/* Name & role */}
       <div className="relative z-10 p-4">
@@ -62,9 +66,13 @@ function SpeakerCard({ speaker, onPhotoUpload }) {
 
 export default function Speakers() {
   const [speakers, setSpeakers] = useState([]);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     base44.entities.Speaker.filter({ is_active: true }, "order", 50).then(setSpeakers);
+    base44.auth.me().then(user => {
+      if (user?.role === "admin") setIsAdmin(true);
+    }).catch(() => {});
   }, []);
 
   const handlePhotoUpload = (id, url) => {
@@ -90,7 +98,7 @@ export default function Speakers() {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mt-12">
             {speakers.map((s) => (
-              <SpeakerCard key={s.id} speaker={s} onPhotoUpload={handlePhotoUpload} />
+              <SpeakerCard key={s.id} speaker={s} onPhotoUpload={handlePhotoUpload} isAdmin={isAdmin} />
             ))}
             <div className="aspect-[3/4] rounded-[14px] bg-primary border border-primary flex items-center justify-center text-black p-5 text-center">
               <div>
