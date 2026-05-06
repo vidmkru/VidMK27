@@ -62,14 +62,6 @@ export default function Hero() {
             </button>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-5 mt-14 pt-8 border-t border-white/10">
-            {META.map((m) => (
-              <div key={m.lbl} className="flex flex-col gap-1">
-                <span className="text-[11px] tracking-widest uppercase text-white/35 truncate">{m.lbl}</span>
-                <span className="font-display text-2xl text-white font-black whitespace-nowrap">{m.val}</span>
-              </div>
-            ))}
-          </div>
         </motion.div>
 
         <motion.div
@@ -88,6 +80,20 @@ export default function Hero() {
             <small className="block font-medium text-[11px] opacity-75 mt-1">встречи с инфлюенсерами 1-на-1</small>
           </div>
         </motion.div>
+      </div>
+
+      {/* Stats row — full width */}
+      <div className="absolute bottom-0 left-0 right-0 z-10">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-5 py-8 border-t border-white/10">
+            {META.map((m) => (
+              <div key={m.lbl} className="flex flex-col gap-1">
+                <span className="text-[11px] tracking-widest uppercase text-white/35 truncate">{m.lbl}</span>
+                <span className="font-display text-2xl text-white font-black whitespace-nowrap">{m.val}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </header>
   );
