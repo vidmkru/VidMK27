@@ -6,7 +6,6 @@ import Pains from "../components/vidmk/Pains";
 import Pains2 from "../components/vidmk/Pains2";
 import Solutions from "../components/vidmk/Solutions";
 import Partners from "../components/vidmk/Partners";
-import BusinessClubs from "../components/vidmk/BusinessClubs";
 import Program from "../components/vidmk/Program";
 import Networking from "../components/vidmk/Networking";
 import InvestHall from "../components/vidmk/InvestHall";
@@ -28,7 +27,6 @@ export default function Home() {
       <Pains2 />
       <Solutions />
       <Partners />
-      <BusinessClubs />
       <Program />
       <Networking />
       <InvestHall />
