@@ -1,8 +1,45 @@
 import React, { useEffect, useState, useRef } from "react";
 import { base44 } from "@/api/base44Client";
-import { Upload, User } from "lucide-react";
+import { Upload, User, Plus, Trash2 } from "lucide-react";
 
-function SpeakerCard({ speaker, onPhotoUpload, isAdmin }) {
+function InlineEdit({ value, onChange, className, placeholder }) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(value);
+  const inputRef = useRef(null);
+
+  useEffect(() => { if (editing) inputRef.current?.focus(); }, [editing]);
+
+  const commit = () => {
+    setEditing(false);
+    if (draft !== value) onChange(draft);
+  };
+
+  if (editing) {
+    return (
+      <input
+        ref={inputRef}
+        value={draft}
+        onChange={e => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={e => { if (e.key === "Enter") commit(); if (e.key === "Escape") { setDraft(value); setEditing(false); } }}
+        className={`bg-black/70 border border-primary rounded px-1 outline-none w-full ${className}`}
+        placeholder={placeholder}
+      />
+    );
+  }
+
+  return (
+    <span
+      onClick={() => { setDraft(value); setEditing(true); }}
+      className={`cursor-text hover:underline decoration-primary underline-offset-2 ${className}`}
+      title="Нажмите для редактирования"
+    >
+      {value || <span className="opacity-40">{placeholder}</span>}
+    </span>
+  );
+}
+
+function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin }) {
   const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
 
@@ -19,25 +56,23 @@ function SpeakerCard({ speaker, onPhotoUpload, isAdmin }) {
     }
   };
 
+  const handleField = async (field, val) => {
+    await base44.entities.Speaker.update(speaker.id, { [field]: val });
+    onUpdate(speaker.id, { [field]: val });
+  };
+
   return (
     <div className="aspect-[3/4] rounded-[14px] bg-gradient-to-b from-[#161616] to-[#080808] border border-white/10 relative overflow-hidden flex flex-col justify-end hover:border-primary hover:-translate-y-1 transition-all group cursor-pointer">
-      {/* Photo */}
       {speaker.photo_url ? (
-        <img
-          src={speaker.photo_url}
-          alt={speaker.name}
-          className="absolute inset-0 w-full h-full object-cover object-top"
-        />
+        <img src={speaker.photo_url} alt={speaker.name} className="absolute inset-0 w-full h-full object-cover object-top" />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
           <User className="w-12 h-12 text-white/15" />
         </div>
       )}
 
-      {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
-      {/* Upload button — only for admins */}
       {isAdmin && (
         <>
           <button
@@ -51,14 +86,39 @@ function SpeakerCard({ speaker, onPhotoUpload, isAdmin }) {
               <Upload className="w-3.5 h-3.5" />
             )}
           </button>
+          <button
+            onClick={() => onDelete(speaker.id)}
+            className="absolute top-3 left-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 hover:border-red-600 text-white z-20"
+            title="Удалить спикера"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
           <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
         </>
       )}
 
-      {/* Name & role */}
       <div className="relative z-10 p-4">
-        <div className="font-display text-[13px] text-white font-bold uppercase leading-tight tracking-tight">{speaker.name}</div>
-        {speaker.role && <div className="text-[11px] text-white/55 mt-1.5 tracking-wider">{speaker.role}</div>}
+        {isAdmin ? (
+          <>
+            <InlineEdit
+              value={speaker.name}
+              onChange={v => handleField("name", v)}
+              className="font-display text-[13px] text-white font-bold uppercase leading-tight tracking-tight block"
+              placeholder="Имя спикера"
+            />
+            <InlineEdit
+              value={speaker.role || ""}
+              onChange={v => handleField("role", v)}
+              className="text-[11px] text-white/55 mt-1.5 tracking-wider block"
+              placeholder="Должность / описание"
+            />
+          </>
+        ) : (
+          <>
+            <div className="font-display text-[13px] text-white font-bold uppercase leading-tight tracking-tight">{speaker.name}</div>
+            {speaker.role && <div className="text-[11px] text-white/55 mt-1.5 tracking-wider">{speaker.role}</div>}
+          </>
+        )}
       </div>
     </div>
   );
@@ -67,6 +127,7 @@ function SpeakerCard({ speaker, onPhotoUpload, isAdmin }) {
 export default function Speakers() {
   const [speakers, setSpeakers] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [adding, setAdding] = useState(false);
 
   useEffect(() => {
     base44.entities.Speaker.filter({ is_active: true }, "order", 50).then(setSpeakers);
@@ -79,26 +140,65 @@ export default function Speakers() {
     setSpeakers(prev => prev.map(s => s.id === id ? { ...s, photo_url: url } : s));
   };
 
+  const handleUpdate = (id, fields) => {
+    setSpeakers(prev => prev.map(s => s.id === id ? { ...s, ...fields } : s));
+  };
+
+  const handleDelete = async (id) => {
+    await base44.entities.Speaker.delete(id);
+    setSpeakers(prev => prev.filter(s => s.id !== id));
+  };
+
+  const handleAdd = async () => {
+    setAdding(true);
+    const newSpeaker = await base44.entities.Speaker.create({
+      name: "Новый спикер",
+      role: "",
+      is_active: true,
+      order: speakers.length + 1,
+    });
+    setSpeakers(prev => [...prev, newSpeaker]);
+    setAdding(false);
+  };
+
   return (
     <section id="speakers" className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <div className="max-w-[900px]">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />09 / Спикеры и блогеры
-          </span>
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
-            <span className="text-primary">200+</span> спикеров,<br /> с каждым — можно поговорить.
-          </h2>
+        <div className="flex items-end justify-between mb-7 flex-wrap gap-4">
+          <div className="max-w-[900px]">
+            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+              <span className="w-8 h-px bg-primary" />09 / Спикеры и блогеры
+            </span>
+            <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black">
+              <span className="text-primary">200+</span> спикеров,<br /> с каждым — можно поговорить.
+            </h2>
+          </div>
+          {isAdmin && (
+            <button
+              onClick={handleAdd}
+              disabled={adding}
+              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-5 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors disabled:opacity-50"
+            >
+              <Plus className="w-4 h-4" /> Добавить спикера
+            </button>
+          )}
         </div>
 
         {speakers.length === 0 ? (
           <div className="mt-12 text-center py-16 border border-dashed border-white/15 rounded-2xl text-white/30 text-sm">
-            Спикеры пока не добавлены. Добавьте их через панель управления.
+            Спикеры пока не добавлены. {isAdmin ? "Нажмите «Добавить спикера» выше." : "Добавьте их через панель управления."}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mt-12">
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mt-4">
             {speakers.map((s) => (
-              <SpeakerCard key={s.id} speaker={s} onPhotoUpload={handlePhotoUpload} isAdmin={isAdmin} />
+              <SpeakerCard
+                key={s.id}
+                speaker={s}
+                onPhotoUpload={handlePhotoUpload}
+                onUpdate={handleUpdate}
+                onDelete={handleDelete}
+                isAdmin={isAdmin}
+              />
             ))}
             <div className="aspect-[3/4] rounded-[14px] bg-primary border border-primary flex items-center justify-center text-black p-5 text-center">
               <div>
