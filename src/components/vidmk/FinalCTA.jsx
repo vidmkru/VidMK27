@@ -71,42 +71,26 @@ export default function FinalCTA() {
           <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8">
             Свяжитесь с нами
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <a
-              href="tel:+79226777878"
-              className="flex items-start gap-4 hover:text-black/70 transition-colors"
-            >
-              <Phone className="w-5 h-5 text-black shrink-0 mt-1" />
-              <div>
-                <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Телефон</p>
-                <p className="font-bold text-black">+7 922 677-78-78</p>
-                <p className="text-sm text-black/70">Анна Соколова</p>
-                <p className="text-xs text-black/50">работа с партнерами</p>
-              </div>
-            </a>
-
-            <a
-              href="https://t.me/annya_yana"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-start gap-4 hover:text-black/70 transition-colors"
-            >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="flex items-start gap-4">
               <MessageCircle className="w-5 h-5 text-black shrink-0 mt-1" />
               <div>
                 <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Telegram</p>
-                <p className="font-bold text-black">@annya_yana</p>
-                <p className="text-xs text-black/50 mt-2">Анна Соколова</p>
+                <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="font-bold text-black hover:underline">@annya_yana</a>
+                <p className="text-sm text-black/70 mt-0.5">Анна Соколова</p>
+                <p className="text-xs text-black/50">работа с партнерами</p>
+                <a href="tel:+79226777878" className="text-sm font-bold text-black hover:underline block mt-1">+7 922 677-78-78</a>
               </div>
-            </a>
+            </div>
 
             <a
-              href="mailto:brands@vidmk.ru"
+              href="mailto:info@vidmk.ru"
               className="flex items-start gap-4 hover:text-black/70 transition-colors"
             >
               <Mail className="w-5 h-5 text-black shrink-0 mt-1" />
               <div>
                 <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Email</p>
-                <p className="font-bold text-black">brands@vidmk.ru</p>
+                <p className="font-bold text-black">info@vidmk.ru</p>
                 <p className="text-xs text-black/50 mt-2">для всех вопросов</p>
               </div>
             </a>
