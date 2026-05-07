@@ -18,17 +18,17 @@ export default function Footer() {
           </div>
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Форум</h5>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Программа</a>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Спикеры</a>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Боли</a>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Что получите</a>
+            <button onClick={() => scrollTo("pains")} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Боли</button>
+            <button onClick={() => scrollTo("solutions")} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Что получите</button>
+            <button onClick={() => scrollTo("program")} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Программа</button>
+            <button onClick={() => scrollTo("speakers")} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Спикеры</button>
           </div>
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Брендам</h5>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Тарифы</a>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Кейсы</a>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Оставить заявку</a>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">FAQ</a>
+            <button onClick={() => scrollTo("price")} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Тарифы</button>
+            <button onClick={() => scrollTo("cases")} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Кейсы</button>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Основной сайт</a>
+            <button onClick={() => scrollTo("faq")} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">FAQ</button>
           </div>
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Контакты</h5>
