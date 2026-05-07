@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { Upload, User, Plus, Trash2 } from "lucide-react";
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 
 function InlineEdit({ value, onChange, className, placeholder }) {
   const [editing, setEditing] = useState(false);
@@ -39,7 +40,7 @@ function InlineEdit({ value, onChange, className, placeholder }) {
   );
 }
 
-function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin }) {
+function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin, dragHandleProps }) {
   const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
 
@@ -62,7 +63,7 @@ function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin }) {
   };
 
   return (
-    <div className="aspect-[3/4] rounded-[14px] bg-gradient-to-b from-[#161616] to-[#080808] border border-white/10 relative overflow-hidden flex flex-col justify-end hover:border-primary hover:-translate-y-1 transition-all group cursor-pointer">
+    <div className="aspect-[3/4] rounded-[14px] bg-gradient-to-b from-[#161616] to-[#080808] border border-white/10 relative overflow-hidden flex flex-col justify-end hover:border-primary transition-all group cursor-pointer">
       {speaker.photo_url ? (
         <img src={speaker.photo_url} alt={speaker.name} className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none" />
       ) : (
@@ -75,6 +76,19 @@ function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin }) {
 
       {isAdmin && (
         <>
+          {/* Drag handle */}
+          <div
+            {...dragHandleProps}
+            className="absolute inset-x-0 top-0 h-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-grab active:cursor-grabbing z-20"
+            title="Перетащить"
+          >
+            <div className="flex gap-0.5">
+              {[0,1,2,3,4,5].map(i => (
+                <div key={i} className="w-0.5 h-3 bg-white/50 rounded-full" />
+              ))}
+            </div>
+          </div>
+
           <button
             onClick={() => inputRef.current?.click()}
             className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary hover:text-black text-white z-20"
@@ -161,6 +175,23 @@ export default function Speakers() {
     setAdding(false);
   };
 
+  const handleDragEnd = async (result) => {
+    if (!result.destination) return;
+    const from = result.source.index;
+    const to = result.destination.index;
+    if (from === to) return;
+
+    const reordered = [...speakers];
+    const [moved] = reordered.splice(from, 1);
+    reordered.splice(to, 0, moved);
+    setSpeakers(reordered);
+
+    // Persist new order
+    await Promise.all(
+      reordered.map((s, i) => base44.entities.Speaker.update(s.id, { order: i + 1 }))
+    );
+  };
+
   return (
     <section id="speakers" className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
@@ -189,24 +220,48 @@ export default function Speakers() {
             Спикеры пока не добавлены. {isAdmin ? "Нажмите «Добавить спикера» выше." : "Добавьте их через панель управления."}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mt-4">
-            {speakers.map((s) => (
-              <SpeakerCard
-                key={s.id}
-                speaker={s}
-                onPhotoUpload={handlePhotoUpload}
-                onUpdate={handleUpdate}
-                onDelete={handleDelete}
-                isAdmin={isAdmin}
-              />
-            ))}
-            <div className="aspect-[3/4] rounded-[14px] bg-primary border border-primary flex items-center justify-center text-black p-5 text-center">
-              <div>
-                <div className="font-display text-4xl font-black leading-none">200+</div>
-                <div className="text-xs font-bold tracking-wider uppercase mt-2">полный список на форуме</div>
-              </div>
-            </div>
-          </div>
+          <DragDropContext onDragEnd={handleDragEnd}>
+            <Droppable droppableId="speakers" direction="horizontal">
+              {(provided) => (
+                <div
+                  ref={provided.innerRef}
+                  {...provided.droppableProps}
+                  className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mt-4"
+                >
+                  {speakers.map((s, index) => (
+                    <Draggable key={s.id} draggableId={s.id} index={index} isDragDisabled={!isAdmin}>
+                      {(provided, snapshot) => (
+                        <div
+                          ref={provided.innerRef}
+                          {...provided.draggableProps}
+                          style={{
+                            ...provided.draggableProps.style,
+                            opacity: snapshot.isDragging ? 0.85 : 1,
+                          }}
+                        >
+                          <SpeakerCard
+                            speaker={s}
+                            onPhotoUpload={handlePhotoUpload}
+                            onUpdate={handleUpdate}
+                            onDelete={handleDelete}
+                            isAdmin={isAdmin}
+                            dragHandleProps={provided.dragHandleProps}
+                          />
+                        </div>
+                      )}
+                    </Draggable>
+                  ))}
+                  {provided.placeholder}
+                  <div className="aspect-[3/4] rounded-[14px] bg-primary border border-primary flex items-center justify-center text-black p-5 text-center">
+                    <div>
+                      <div className="font-display text-4xl font-black leading-none">200+</div>
+                      <div className="text-xs font-bold tracking-wider uppercase mt-2">полный список на форуме</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </Droppable>
+          </DragDropContext>
         )}
       </div>
     </section>
