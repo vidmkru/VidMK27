@@ -36,19 +36,12 @@ export default function Networking() {
               </div>
             ))}
           </div>
-          <div className="rounded-3xl bg-[#0a0a0a] border border-white/10 p-8 flex flex-col gap-6">
-            {["AI-видео за минуты", "Охват без бюджета через UGC", "Прямые продажи в ролике", "Персонализация на лету"].map((t, i) => (
-              <div key={i} className="flex items-center gap-5 border-b border-white/10 pb-6 last:border-0 last:pb-0">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary font-display font-black text-sm shrink-0">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <span className="font-display text-base uppercase font-bold tracking-tight">{t}</span>
-              </div>
-            ))}
-            <div className="mt-2 pt-4 border-t border-white/10 flex items-center justify-between">
-              <span className="text-xs text-white/35 uppercase tracking-widest">Разбор на форуме</span>
-              <span className="text-primary font-display font-black text-sm">29–30 мая 2026</span>
-            </div>
+          <div className="rounded-3xl overflow-hidden border border-white/10 aspect-[3/4] relative">
+            <img
+              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b498be198_VidMK25_1_MPH_3001.jpg"
+              alt="VidMK нетворкинг"
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </div>
