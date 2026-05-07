@@ -23,7 +23,7 @@ export default function Hero() {
   };
 
   return (
-    <header id="top" className="relative min-h-screen flex items-center overflow-hidden pt-[72px] pb-32">
+    <header id="top" className="relative min-h-screen flex items-center overflow-hidden pt-[72px] pb-20">
       {/* Glows */}
       <div className="absolute -top-[10%] -left-[10%] w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(255,204,36,0.35),transparent_60%)] blur-[40px] z-0" />
       <div className="absolute -bottom-[20%] -right-[10%] w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(255,204,36,0.2),transparent_60%)] blur-[40px] z-0" />
@@ -85,7 +85,7 @@ export default function Hero() {
       {/* Stats row — full width */}
       <div className="absolute bottom-0 left-0 right-0 z-10">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-5 py-8 border-t border-white/10">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-5 py-5 border-t border-white/10">
             {META.map((m) => (
               <div key={m.lbl} className="flex flex-col gap-1">
                 <span className="text-[11px] tracking-widest uppercase text-white/35 truncate">{m.lbl}</span>
