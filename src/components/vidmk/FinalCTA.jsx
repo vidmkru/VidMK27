@@ -20,7 +20,7 @@ export default function FinalCTA() {
         "Логo на бейдже и ланъярде",
         "Стенд большего размера",
         "Включение в пресс-релиз",
-        "Закрытый ланч из партнеров под ваш запрос",
+        "Закрытая встреча с лидерами рынка",
       ],
     },
     {
@@ -39,27 +39,26 @@ export default function FinalCTA() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#050505]">
+    <section className="py-20 md:py-28 bg-primary text-black">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="mb-14">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />Варианты участия
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-black font-semibold mb-5">
+            <span className="w-8 h-px bg-black" />Варианты участия
           </span>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-2">
-            Бренду нужно <span className="text-primary">место на форуме.</span>
+            Бренду нужно <span className="text-black">место на форуме.</span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {PARTNERSHIP_OPTIONS.map((option, idx) => (
-            <div key={idx} className="bg-white/[0.03] border border-white/10 rounded-2xl p-8">
-              <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-2">{option.title}</h3>
-              <div className="text-primary font-bold text-lg mb-4">{option.price}</div>
-              {option.note && <p className="text-xs text-white/50 mb-4">{option.note}</p>}
-              <ul className="space-y-2 text-sm text-white/70">
+            <div key={idx} className="bg-black/10 border border-black/20 rounded-2xl p-8">
+              <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-4">{option.title}</h3>
+              {option.note && <p className="text-xs text-black/60 mb-4">{option.note}</p>}
+              <ul className="space-y-2 text-sm text-black/80">
                 {option.features.map((f, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-primary font-bold mt-0.5">•</span>
+                    <span className="font-bold mt-0.5">•</span>
                     <span>{f}</span>
                   </li>
                 ))}
@@ -68,21 +67,21 @@ export default function FinalCTA() {
           ))}
         </div>
 
-        <div className="bg-gradient-to-r from-[#1a1a1a] to-[#0a0a0a] border border-white/10 rounded-2xl p-8 md:p-12">
+        <div className="bg-black/10 border border-black/20 rounded-2xl p-8 md:p-12">
           <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8">
             Свяжитесь с нами
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <a
               href="tel:+79226777878"
-              className="flex items-start gap-4 hover:text-primary transition-colors"
+              className="flex items-start gap-4 hover:text-black/70 transition-colors"
             >
-              <Phone className="w-5 h-5 text-primary shrink-0 mt-1" />
+              <Phone className="w-5 h-5 text-black shrink-0 mt-1" />
               <div>
-                <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Телефон</p>
-                <p className="font-bold text-white">+7 922 677-78-78</p>
-                <p className="text-sm text-white/55">Анна Соколова</p>
-                <p className="text-xs text-white/40">работа с партнерами</p>
+                <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Телефон</p>
+                <p className="font-bold text-black">+7 922 677-78-78</p>
+                <p className="text-sm text-black/70">Анна Соколова</p>
+                <p className="text-xs text-black/50">работа с партнерами</p>
               </div>
             </a>
 
@@ -90,25 +89,25 @@ export default function FinalCTA() {
               href="https://t.me/annya_yana"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-4 hover:text-primary transition-colors"
+              className="flex items-start gap-4 hover:text-black/70 transition-colors"
             >
-              <MessageCircle className="w-5 h-5 text-primary shrink-0 mt-1" />
+              <MessageCircle className="w-5 h-5 text-black shrink-0 mt-1" />
               <div>
-                <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Telegram</p>
-                <p className="font-bold text-white">@annya_yana</p>
-                <p className="text-xs text-white/40 mt-2">Анна Соколова</p>
+                <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Telegram</p>
+                <p className="font-bold text-black">@annya_yana</p>
+                <p className="text-xs text-black/50 mt-2">Анна Соколова</p>
               </div>
             </a>
 
             <a
               href="mailto:brands@vidmk.ru"
-              className="flex items-start gap-4 hover:text-primary transition-colors"
+              className="flex items-start gap-4 hover:text-black/70 transition-colors"
             >
-              <Mail className="w-5 h-5 text-primary shrink-0 mt-1" />
+              <Mail className="w-5 h-5 text-black shrink-0 mt-1" />
               <div>
-                <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Email</p>
-                <p className="font-bold text-white">brands@vidmk.ru</p>
-                <p className="text-xs text-white/40 mt-2">для всех вопросов</p>
+                <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Email</p>
+                <p className="font-bold text-black">brands@vidmk.ru</p>
+                <p className="text-xs text-black/50 mt-2">для всех вопросов</p>
               </div>
             </a>
           </div>
