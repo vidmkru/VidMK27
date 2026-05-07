@@ -32,8 +32,8 @@ export default function Footer() {
           </div>
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Контакты</h5>
-            <a href="tel:+74950000000" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">+7 (495) 000-00-00</a>
-            <a href="mailto:brands@vidmk.ru" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">brands@vidmk.ru</a>
+            <a href="tel:+74950000000" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">+7 922 677-78-78</a>
+            <a href="mailto:brands@vidmk.ru" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">in@vidmk.ruf</a>
             <span className="block text-sm text-white/55 py-1.5">Telegram для брендов</span>
           </div>
         </div>
@@ -42,6 +42,6 @@ export default function Footer() {
           <span>Форум проводится в Soluxe Hotel Moscow, 29–30 мая 2026</span>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 }
