@@ -46,7 +46,7 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent" />
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 w-full max-w-[700px] mx-auto flex flex-col items-center gap-5">
+      <div className="relative z-10 text-center px-6 w-full max-w-[1000px] mx-auto flex flex-col items-center gap-5">
         <span className="font-display text-primary text-[72px] leading-none opacity-25 -mb-4 select-none">"</span>
         <p className="font-display text-[clamp(18px,2.6vw,36px)] font-black uppercase leading-[1.12] tracking-tight text-white">
           {quote}
