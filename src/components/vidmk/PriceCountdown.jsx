@@ -3,11 +3,15 @@ import { X, ArrowUp } from "lucide-react";
 
 export default function PriceCountdown({ priceDeadline, onDismiss }) {
   const [visible, setVisible] = useState(false);
+  const [show, setShow] = useState(false);
   const [time, setTime] = useState(null);
 
   useEffect(() => {
     // Show after 15 seconds
-    const timer = setTimeout(() => setVisible(true), 15000);
+    const timer = setTimeout(() => {
+      setVisible(true);
+      setTimeout(() => setShow(true), 50);
+    }, 15000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -38,8 +42,11 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
   }, [visible, priceDeadline]);
 
   const handleClose = () => {
-    setVisible(false);
-    onDismiss?.();
+    setShow(false);
+    setTimeout(() => {
+      setVisible(false);
+      onDismiss?.();
+    }, 300);
   };
 
   if (!visible || !time) return null;
@@ -53,7 +60,11 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 px-5 py-4 shadow-2xl">
+    <div
+      className={`fixed bottom-0 left-0 right-0 z-40 bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 px-5 py-4 shadow-2xl transition-opacity duration-300 ${
+        show ? "opacity-100" : "opacity-0"
+      }`}
+    >
       <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-4">
         <div className="flex items-center gap-4 flex-1 min-w-0">
           <span className="text-white font-semibold text-sm sm:text-base whitespace-nowrap">До повышения цен осталось:</span>
