@@ -1,28 +1,117 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 
 export default function FinalCTA() {
+  const PARTNERSHIP_OPTIONS = [
+    {
+      title: "Участник выставки",
+      price: "от 350тыс рублей",
+      features: ["Размещение стенда", "Размещение логo", "Рассылки", "Выступление в эфире студии", "Анонсы в соцсетях"],
+    },
+    {
+      title: "Специальный партнер",
+      price: "от 1.8м рублей",
+      note: "точное название и набор опций обсуждается",
+      features: [
+        "Все выше +",
+        "Нейминг зала",
+        "Интеграция в вечеринку",
+        "Интеграция в программу",
+        "Логo на бейдже и ланъярде",
+        "Стенд большего размера",
+        "Включение в пресс-релиз",
+        "Закрытый ланч из партнеров под ваш запрос",
+      ],
+    },
+    {
+      title: "Генеральный партнер",
+      price: "от 5.5м рублей",
+      features: [
+        "Все выше +",
+        "Брендинг на всех материалах и главной странице",
+        "Прямой доступ к аудитории",
+        "Специальные зоны на площадке",
+        "Отдельные мероприятия в рамках подготовки",
+        "Много брендинга на площадке",
+        "Логo в плеере трансляции",
+      ],
+    },
+  ];
+
   return (
-    <section id="apply" className="bg-primary text-black py-24 md:py-28 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-60" style={{
-        backgroundImage: "linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px)",
-        backgroundSize: "60px 60px",
-      }} />
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10 text-center flex flex-col items-center gap-7">
-        <span className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-black text-white border-black rounded-full text-xs tracking-widest uppercase font-semibold">
-          Осталось 22 места для брендов
-        </span>
-        <h2 className="font-display text-[clamp(32px,5.5vw,80px)] leading-none uppercase font-black tracking-tight max-w-[1000px]">
-          Ваш бренд <br />должен быть <br /><span className="bg-black text-primary px-1">здесь</span>.
-        </h2>
-        <p className="text-lg max-w-[620px] text-black/75 leading-relaxed">
-          Пока вы читаете этот лендинг, 14 брендов уже забронировали стенды. Оставьте заявку — менеджер свяжется в течение 2 часов.
-        </p>
-        <button className="inline-flex items-center gap-3 bg-black text-primary font-bold text-base px-11 py-[22px] rounded-full tracking-wider uppercase hover:bg-white hover:text-black transition-all">
-          Забронировать место <ArrowRight className="w-4 h-4" />
-        </button>
-        <div className="flex gap-5 text-[13px] font-semibold text-black/70 tracking-wider uppercase flex-wrap justify-center mt-2.5">
-          <span>29–30 мая 2026</span><span>·</span><span>Soluxe Hotel Moscow</span><span>·</span><span>+7 (495) 000-00-00</span>
+    <section className="py-20 md:py-28 bg-[#050505]">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+        <div className="mb-14">
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+            <span className="w-8 h-px bg-primary" />Варианты участия
+          </span>
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-2">
+            Бренду нужно <span className="text-primary">место на форуме.</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          {PARTNERSHIP_OPTIONS.map((option, idx) => (
+            <div key={idx} className="bg-white/[0.03] border border-white/10 rounded-2xl p-8">
+              <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-2">{option.title}</h3>
+              <div className="text-primary font-bold text-lg mb-4">{option.price}</div>
+              {option.note && <p className="text-xs text-white/50 mb-4">{option.note}</p>}
+              <ul className="space-y-2 text-sm text-white/70">
+                {option.features.map((f, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="text-primary font-bold mt-0.5">•</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-gradient-to-r from-[#1a1a1a] to-[#0a0a0a] border border-white/10 rounded-2xl p-8 md:p-12">
+          <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8">
+            Свяжитесь с нами
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <a
+              href="tel:+79226777878"
+              className="flex items-start gap-4 hover:text-primary transition-colors"
+            >
+              <Phone className="w-5 h-5 text-primary shrink-0 mt-1" />
+              <div>
+                <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Телефон</p>
+                <p className="font-bold text-white">+7 922 677-78-78</p>
+                <p className="text-sm text-white/55">Анна Соколова</p>
+                <p className="text-xs text-white/40">работа с партнерами</p>
+              </div>
+            </a>
+
+            <a
+              href="https://t.me/annya_yana"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-4 hover:text-primary transition-colors"
+            >
+              <MessageCircle className="w-5 h-5 text-primary shrink-0 mt-1" />
+              <div>
+                <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Telegram</p>
+                <p className="font-bold text-white">@annya_yana</p>
+                <p className="text-xs text-white/40 mt-2">Анна Соколова</p>
+              </div>
+            </a>
+
+            <a
+              href="mailto:brands@vidmk.ru"
+              className="flex items-start gap-4 hover:text-primary transition-colors"
+            >
+              <Mail className="w-5 h-5 text-primary shrink-0 mt-1" />
+              <div>
+                <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Email</p>
+                <p className="font-bold text-white">brands@vidmk.ru</p>
+                <p className="text-xs text-white/40 mt-2">для всех вопросов</p>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </section>
