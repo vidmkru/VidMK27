@@ -83,7 +83,7 @@ export default function Hero() {
       </div>
 
       {/* Stats row — full width, below both columns */}
-      <div className="relative z-10 w-full mt-8 pb-10">
+      <div className="relative z-10 w-full mt-4 pb-8">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-5 py-5 border-t border-white/10">
             {META.map((m) => (
