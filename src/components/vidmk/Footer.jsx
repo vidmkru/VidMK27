@@ -18,15 +18,17 @@ export default function Footer() {
           </div>
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Форум</h5>
-            {[["pains","Боли"],["solutions","Что получите"],["program","Программа"],["speakers","Спикеры"]].map(([id,l]) => (
-              <button key={id} onClick={() => scrollTo(id)} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">{l}</button>
-            ))}
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Программа</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Спикеры</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Боли</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Что получите</a>
           </div>
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Брендам</h5>
-            {[["price","Тарифы"],["cases","Кейсы"],["apply","Оставить заявку"],["faq","FAQ"]].map(([id,l]) => (
-              <button key={id} onClick={() => scrollTo(id)} className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">{l}</button>
-            ))}
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Тарифы</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Кейсы</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Оставить заявку</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">FAQ</a>
           </div>
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Контакты</h5>
