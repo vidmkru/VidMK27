@@ -1,19 +1,65 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
 
 export default function Tickets() {
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [deadline, setDeadline] = useState("2026-05-15T23:59:59");
+  const [showAdmin, setShowAdmin] = useState(false);
+
+  useEffect(() => {
+    base44.auth.me().then(user => {
+      if (user?.role === "admin") setIsAdmin(true);
+    }).catch(() => {});
+    
+    const stored = localStorage.getItem("vidmk_price_deadline");
+    if (stored) setDeadline(stored);
+  }, []);
+
+  const handleSaveDeadline = () => {
+    localStorage.setItem("vidmk_price_deadline", deadline);
+    window.location.reload();
+  };
   return (
     <section id="price" className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <div className="max-w-[900px]">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />11 / Билеты
-          </span>
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
-            Выберите <span className="text-primary">свой формат</span> участия.
-          </h2>
-          <div className="inline-block bg-primary/10 border border-dashed border-primary rounded-[10px] px-3.5 py-2.5 text-xs text-primary font-semibold tracking-wider mt-2">
-            ⚡ Текущие цены действуют до 15 мая 2026.
+        <div className="max-w-[900px] flex items-start justify-between gap-4 flex-wrap">
+          <div>
+            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+              <span className="w-8 h-px bg-primary" />11 / Билеты
+            </span>
+            <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
+              Выберите <span className="text-primary">свой формат</span> участия.
+            </h2>
+            <div className="inline-block bg-primary/10 border border-dashed border-primary rounded-[10px] px-3.5 py-2.5 text-xs text-primary font-semibold tracking-wider mt-2">
+              ⚡ Текущие цены действуют до 15 мая 2026.
+            </div>
           </div>
+          {isAdmin && (
+            <div className="bg-primary/10 border border-primary/30 rounded-xl p-4 text-sm">
+              <button onClick={() => setShowAdmin(!showAdmin)} className="font-bold text-primary hover:text-white transition-colors">
+                ⚙️ Админка билетов
+              </button>
+              {showAdmin && (
+                <div className="mt-3 flex flex-col gap-3">
+                  <div>
+                    <label className="text-xs text-white/55 block mb-1">Дедлайн подорожания:</label>
+                    <input
+                      type="datetime-local"
+                      value={deadline}
+                      onChange={(e) => setDeadline(e.target.value)}
+                      className="bg-black/50 border border-primary/30 rounded px-2 py-1 text-xs text-white w-full"
+                    />
+                  </div>
+                  <button
+                    onClick={handleSaveDeadline}
+                    className="bg-primary text-black font-bold text-xs px-3 py-1 rounded hover:bg-white transition-colors"
+                  >
+                    Сохранить
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-14 max-w-[560px] lg:max-w-none mx-auto">

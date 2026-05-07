@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "../components/vidmk/Navbar";
 import Hero from "../components/vidmk/Hero";
 import Ticker from "../components/vidmk/Ticker";
@@ -17,6 +17,7 @@ import FAQ from "../components/vidmk/FAQ";
 import FinalCTA from "../components/vidmk/FinalCTA";
 import Venue from "../components/vidmk/Venue";
 import Footer from "../components/vidmk/Footer";
+import PriceCountdown from "../components/vidmk/PriceCountdown";
 
 const BANNERS = [
   {
@@ -64,6 +65,9 @@ const BANNERS = [
 ];
 
 export default function Home() {
+  const [countdownDismissed, setCountdownDismissed] = useState(false);
+  const priceDeadline = localStorage.getItem("vidmk_price_deadline") || "2026-05-15T23:59:59";
+
   return (
     <div className="font-text bg-background text-foreground overflow-x-hidden">
       <Navbar />
@@ -88,6 +92,7 @@ export default function Home() {
       <Venue />
       <FinalCTA />
       <Footer />
+      {!countdownDismissed && <PriceCountdown priceDeadline={priceDeadline} onDismiss={() => setCountdownDismissed(true)} />}
     </div>
   );
 }

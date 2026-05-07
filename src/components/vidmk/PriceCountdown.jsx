@@ -1,0 +1,98 @@
+import React, { useState, useEffect } from "react";
+import { X, ArrowUp } from "lucide-react";
+
+export default function PriceCountdown({ priceDeadline, onDismiss }) {
+  const [visible, setVisible] = useState(false);
+  const [time, setTime] = useState(null);
+
+  useEffect(() => {
+    // Show after 15 seconds
+    const timer = setTimeout(() => setVisible(true), 15000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!visible || !priceDeadline) return;
+
+    const tick = () => {
+      const now = new Date().getTime();
+      const deadline = new Date(priceDeadline).getTime();
+      const diff = deadline - now;
+
+      if (diff <= 0) {
+        setTime(null);
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      setTime({ days, hours, minutes, seconds });
+    };
+
+    tick();
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
+  }, [visible, priceDeadline]);
+
+  const handleClose = () => {
+    setVisible(false);
+    onDismiss?.();
+  };
+
+  if (!visible || !time) return null;
+
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 px-5 py-4 shadow-2xl">
+      <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-4">
+        <div className="flex items-center gap-4 flex-1 min-w-0">
+          <span className="text-white font-semibold text-sm sm:text-base whitespace-nowrap">До повышения цен осталось:</span>
+          <div className="flex gap-2 sm:gap-3 font-display font-black text-2xl sm:text-3xl text-white">
+            <div className="text-center">
+              <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
+              <div className="text-[10px] sm:text-xs text-white/70 font-text font-semibold uppercase mt-1">дней</div>
+            </div>
+            <div className="text-center">
+              <div className="leading-none">{String(time.hours).padStart(2, '0')}</div>
+              <div className="text-[10px] sm:text-xs text-white/70 font-text font-semibold uppercase mt-1">часов</div>
+            </div>
+            <div className="text-center">
+              <div className="leading-none">{String(time.minutes).padStart(2, '0')}</div>
+              <div className="text-[10px] sm:text-xs text-white/70 font-text font-semibold uppercase mt-1">минут</div>
+            </div>
+            <div className="text-center">
+              <div className="leading-none">{String(time.seconds).padStart(2, '0')}</div>
+              <div className="text-[10px] sm:text-xs text-white/70 font-text font-semibold uppercase mt-1">секунд</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            onClick={() => scrollTo("price")}
+            className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-sm px-4 sm:px-6 py-2 rounded-full transition-colors whitespace-nowrap"
+          >
+            К билетам
+          </button>
+          <button
+            onClick={handleClose}
+            className="w-8 h-8 flex items-center justify-center text-white hover:text-yellow-400 transition-colors flex-shrink-0"
+            title="Закрыть"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
