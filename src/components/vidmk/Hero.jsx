@@ -23,7 +23,7 @@ export default function Hero() {
   };
 
   return (
-    <header id="top" className="relative min-h-screen flex items-center overflow-hidden pt-20 pb-32">
+    <header id="top" className="relative min-h-screen flex items-center overflow-hidden pt-[72px] pb-32">
       {/* Glows */}
       <div className="absolute -top-[10%] -left-[10%] w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(255,204,36,0.35),transparent_60%)] blur-[40px] z-0" />
       <div className="absolute -bottom-[20%] -right-[10%] w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(255,204,36,0.2),transparent_60%)] blur-[40px] z-0" />
@@ -35,7 +35,7 @@ export default function Hero() {
         WebkitMaskImage: "radial-gradient(ellipse at center, #000 30%, transparent 80%)",
       }} />
 
-      <div className="w-full px-5 md:px-10 lg:px-16 relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-12 items-center">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-12 items-center">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <span className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-white/20 rounded-full text-xs tracking-widest uppercase text-white backdrop-blur-md bg-white/5">
             <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_12px_hsl(47,100%,57%)]" style={{ animation: "pulse-dot 2s infinite" }} />
@@ -84,7 +84,7 @@ export default function Hero() {
 
       {/* Stats row — full width */}
       <div className="absolute bottom-0 left-0 right-0 z-10">
-        <div className="w-full px-5 md:px-10 lg:px-16">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-5 py-8 border-t border-white/10">
             {META.map((m) => (
               <div key={m.lbl} className="flex flex-col gap-1">
