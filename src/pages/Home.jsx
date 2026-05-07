@@ -18,6 +18,7 @@ import FinalCTA from "../components/vidmk/FinalCTA";
 import Venue from "../components/vidmk/Venue";
 import Footer from "../components/vidmk/Footer";
 import PriceCountdown from "../components/vidmk/PriceCountdown";
+import CorporateBlock from "../components/vidmk/CorporateBlock";
 
 const BANNERS = [
   {
@@ -85,6 +86,7 @@ export default function Home() {
       <InvestHall />
       <QuoteBanner {...BANNERS[3]} />
       <Speakers />
+      <CorporateBlock />
       <QuoteBanner {...BANNERS[4]} />
       <Tickets />
       <Stats />
