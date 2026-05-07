@@ -64,14 +64,14 @@ function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin }) {
   return (
     <div className="aspect-[3/4] rounded-[14px] bg-gradient-to-b from-[#161616] to-[#080808] border border-white/10 relative overflow-hidden flex flex-col justify-end hover:border-primary hover:-translate-y-1 transition-all group cursor-pointer">
       {speaker.photo_url ? (
-        <img src={speaker.photo_url} alt={speaker.name} className="absolute inset-0 w-full h-full object-cover object-top" />
+        <img src={speaker.photo_url} alt={speaker.name} className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none" />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <User className="w-12 h-12 text-white/15" />
         </div>
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
 
       {isAdmin && (
         <>
