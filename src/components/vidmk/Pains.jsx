@@ -57,7 +57,7 @@ export default function Pains() {
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
             <span className="w-8 h-px bg-primary" />Ниши
           </span>
-          <h2 className="font-display text-[clamp(26px,3.5vw,42px)] leading-[1.05] tracking-tight uppercase font-black mb-7 max-w-[1000px]">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7 max-w-[1000px]">
             Мы знаем задачи <span className="text-primary">вашей отрасли</span>.
           </h2>
         </div>
