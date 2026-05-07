@@ -62,17 +62,7 @@ export default function InvestHall() {
           ))}
         </div>
 
-        {/* Contact */}
-        <div className="mt-8 rounded-2xl bg-primary/[0.06] border border-primary/20 px-7 py-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="font-display font-bold uppercase tracking-tight text-base mb-1">Хотите выступить или представить проект?</p>
-            <p className="text-sm text-white/55">Напишите Анне Соколовой или позвоните: <span className="text-white font-semibold">+7 (922) 677-78-78</span></p>
-          </div>
-          <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer"
-            className="bg-primary text-black font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors shrink-0">
-            Написать в Telegram →
-          </a>
-        </div>
+
       </div>
     </section>
   );
