@@ -23,7 +23,7 @@ export default function Hero() {
   };
 
   return (
-    <header id="top" className="relative min-h-screen flex items-start overflow-hidden pt-[90px] pb-20">
+    <header id="top" className="relative min-h-screen flex items-start overflow-hidden pt-[90px] pb-0">
       {/* Glows */}
       <div className="absolute -top-[10%] -left-[10%] w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(255,204,36,0.35),transparent_60%)] blur-[40px] z-0" />
       <div className="absolute -bottom-[20%] -right-[10%] w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(255,204,36,0.2),transparent_60%)] blur-[40px] z-0" />
