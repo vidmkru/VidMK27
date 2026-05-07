@@ -12,7 +12,7 @@ export default function Venue() {
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80')" }}
+        style={{ backgroundImage: "url('https://s0.rbk.ru/v6_top_pics/resized/1200xH/media/img/0/32/756645292435320.png')" }}
       />
       <div className="absolute inset-0 bg-black/75" />
 
@@ -27,8 +27,8 @@ export default function Venue() {
               <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
                 <span className="w-8 h-px bg-primary" />Место проведения
               </span>
-              <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black text-white">
-                Где и<br /><span className="text-primary">когда.</span>
+              <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black text-white whitespace-nowrap">
+                Где и <span className="text-primary">когда.</span>
               </h2>
             </div>
 
@@ -65,12 +65,14 @@ export default function Venue() {
               >
                 Купить билет <ArrowRight className="w-4 h-4" />
               </button>
-              <button
-                onClick={() => scrollTo("program")}
+              <a
+                href="https://rasp.vidmk.ru/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/20 text-white font-bold text-[15px] px-8 py-[18px] rounded-full tracking-wider uppercase hover:border-primary hover:text-primary transition-colors"
               >
                 Программа 2026
-              </button>
+              </a>
             </div>
           </div>
 
