@@ -66,7 +66,7 @@ export default function Venue() {
                 Купить билет <ArrowRight className="w-4 h-4" />
               </button>
               <a
-                href="https://rasp.vidmk.ru/"
+                href="https://vidmk.ru/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/20 text-white font-bold text-[15px] px-8 py-[18px] rounded-full tracking-wider uppercase hover:border-primary hover:text-primary transition-colors"

@@ -30,7 +30,7 @@ export default function Tickets() {
               <span className="text-[10px] text-white/40 uppercase tracking-wider">Цена с 15 мая:</span>
               <span className="text-sm font-bold text-white/55">9 900 ₽</span>
             </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto">Купить билет</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto">Купить билет</a>
           </div>
 
           {/* PRO */}
@@ -46,7 +46,7 @@ export default function Tickets() {
               <span className="text-[10px] opacity-60 uppercase tracking-wider">Цена с 15 мая:</span>
               <span className="text-sm font-bold opacity-55">18 900 ₽</span>
             </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-black text-primary font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-black text-primary font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
           </div>
 
           {/* VIP */}
@@ -63,7 +63,7 @@ export default function Tickets() {
               <span className="text-[10px] text-white/40 uppercase tracking-wider">Цена с 15 мая:</span>
               <span className="text-sm font-bold text-white/55">61 900 ₽</span>
             </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
+            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
           </div>
         </div>
       </div>
