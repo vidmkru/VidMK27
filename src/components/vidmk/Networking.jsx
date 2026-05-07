@@ -1,15 +1,15 @@
 import React from "react";
 
 const ITEMS = [
-  { no: "01", name: "AI-генерация видео", desc: "Нейросети создают готовые ролики за минуты — новый стандарт продакшена" },
-  { no: "02", name: "Вертикальный формат", desc: "Shorts, Reels и TikTok обогнали горизонтальное видео по охватам" },
-  { no: "03", name: "Микросериалы", desc: "Бренды переходят от студийных съёмок к пользовательскому контенту" },
-  { no: "04", name: "Shoppable Video", desc: "Прямые продажи прямо внутри видео — без перехода на сайт" },
-  { no: "05", name: "Live-коммерция", desc: "Трансляции с покупкой в один клик — +280% к конверсии vs. статики" },
-  { no: "06", name: "Гиперперсонализация", desc: "AI адаптирует видео под сегмент, регион и поведение пользователя" },
-  { no: "07", name: "Интерактивный контент", desc: "Квизы, опросы и интерактивное видео — вовлечённость в разы выше пассивного просмотра" },
-  { no: "08", name: "Performance Video", desc: "Видео как перформанс-инструмент с прозрачным CPA и атрибуцией" },
-];
+{ no: "01", name: "AI-генерация видео", desc: "Нейросети создают готовые ролики за минуты — новый стандарт продакшена" },
+{ no: "02", name: "Вертикальный формат", desc: "Shorts, Reels и TikTok обогнали горизонтальное видео по охватам" },
+{ no: "03", name: "UGC-\u043A\u043E\u043D\u0442\u0435\u043D\u0442", desc: "Бренды переходят от студийных съёмок к пользовательскому контенту" },
+{ no: "04", name: "Shoppable Video", desc: "Прямые продажи прямо внутри видео — без перехода на сайт" },
+{ no: "05", name: "Live-коммерция", desc: "Трансляции с покупкой в один клик — +280% к конверсии vs. статики" },
+{ no: "06", name: "Гиперперсонализация", desc: "AI адаптирует видео под сегмент, регион и поведение пользователя" },
+{ no: "07", name: "Интерактивный контент", desc: "Квизы, опросы и интерактивное видео — вовлечённость в разы выше пассивного просмотра" },
+{ no: "08", name: "Performance Video", desc: "Видео как перформанс-инструмент с прозрачным CPA и атрибуцией" }];
+
 
 export default function Networking() {
   return (
@@ -28,23 +28,23 @@ export default function Networking() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 mt-12">
           <div className="flex flex-col border-t border-white/10">
-            {ITEMS.map((item) => (
-              <div key={item.no} className="flex items-center gap-6 py-6 border-b border-white/10 hover:pl-3 transition-all group">
+            {ITEMS.map((item) =>
+            <div key={item.no} className="flex items-center gap-6 py-6 border-b border-white/10 hover:pl-3 transition-all group">
                 <span className="font-display text-xl text-white/35 w-10 shrink-0">{item.no}</span>
                 <span className="font-display text-lg uppercase font-bold tracking-tight flex-1 group-hover:text-primary transition-colors">{item.name}</span>
                 <span className="text-[13px] text-white/55 max-w-[240px] text-right leading-snug hidden sm:block">{item.desc}</span>
               </div>
-            ))}
+            )}
           </div>
           <div className="rounded-3xl overflow-hidden border border-white/10 aspect-[3/4] relative">
             <img
               src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b498be198_VidMK25_1_MPH_3001.jpg"
               alt="VidMK нетворкинг"
-              className="w-full h-full object-cover"
-            />
+              className="w-full h-full object-cover" />
+            
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
