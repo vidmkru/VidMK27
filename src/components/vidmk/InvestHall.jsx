@@ -62,32 +62,6 @@ export default function InvestHall() {
           ))}
         </div>
 
-        {/* For whom */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {[
-            {
-              label: "Если вы инвестор",
-              items: ["Понять рынок кино изнутри — без витрин и фасадов", "Найти новые направления в креативных индустриях", "Встретиться с кинокомпаниями и продюсерами напрямую", "Усилить портфель проектами с культурной ценностью"],
-            },
-            {
-              label: "Если вы продюсер",
-              items: ["Понять, что реально интересно инвесторам", "Получить честную профессиональную обратную связь", "Найти партнёров и улучшить упаковку проекта", "Найти возможности финансирования своих проектов"],
-            },
-          ].map((col) => (
-            <div key={col.label} className="bg-white/[0.03] border border-white/10 rounded-2xl p-7">
-              <h4 className="font-display text-sm uppercase font-bold tracking-widest text-primary mb-5">{col.label}</h4>
-              <ul className="flex flex-col gap-3">
-                {col.items.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-[14px] text-white/65 leading-snug">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
         {/* Contact */}
         <div className="mt-8 rounded-2xl bg-primary/[0.06] border border-primary/20 px-7 py-6 flex flex-wrap items-center justify-between gap-4">
           <div>
