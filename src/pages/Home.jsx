@@ -27,11 +27,11 @@ const BANNERS = [
     objectPosition: "center 30%",
   },
   {
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/0453d41a8_VidMK25_1_IMG_0100.jpg",
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/175bb19ec_IMG_0431.jpg",
     quote: "Место, где рождаются",
     highlight: "партнёрства на миллионы.",
     sub: "Нетворкинг нового уровня",
-    objectPosition: "center 40%",
+    objectPosition: "center 60%",
   },
   {
     photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/1bd5d4aea_VidMK25_1_OA6_0132.jpg",
@@ -41,11 +41,11 @@ const BANNERS = [
     objectPosition: "center 35%",
   },
   {
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/175bb19ec_IMG_0431.jpg",
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/0453d41a8_VidMK25_1_IMG_0100.jpg",
     quote: "Soluxe Hotel Moscow —",
     highlight: "площадка, достойная амбиций.",
     sub: "Москва · 29–30 мая 2026",
-    objectPosition: "center 60%",
+    objectPosition: "center 40%",
   },
   {
     photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/5e565a4b1_MPH_4143.jpg",
