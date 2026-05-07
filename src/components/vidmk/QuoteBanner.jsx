@@ -61,12 +61,14 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
             <span className="w-10 h-px bg-primary/50" />
           </div>
         )}
-        <button
-          onClick={() => scrollTo("price")}
+        <a
+          href="https://events.nethouse.ru/buy_tickets/135311"
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-2 inline-flex items-center gap-2.5 bg-primary text-black font-bold text-[13px] px-7 py-[14px] rounded-full tracking-wider uppercase hover:bg-white hover:-translate-y-0.5 transition-all"
         >
           Купить билет <ArrowRight className="w-4 h-4" />
-        </button>
+        </a>
       </div>
     </div>
   );
