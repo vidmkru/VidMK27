@@ -51,7 +51,7 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
         <p className="font-display text-[clamp(18px,2.6vw,36px)] font-black uppercase leading-[1.12] tracking-tight text-white">
           {quote}
           {highlight && (
-            <><br /><span className="text-primary">{highlight}</span></>
+            <><span className="text-primary"> {highlight}</span></>
           )}
         </p>
         {sub && (
