@@ -18,6 +18,51 @@ import FinalCTA from "../components/vidmk/FinalCTA";
 import Venue from "../components/vidmk/Venue";
 import Footer from "../components/vidmk/Footer";
 
+const BANNERS = [
+  {
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/04933388f_VidMK25_1_DSC00504.jpg",
+    quote: "Здесь бизнес встречает контент,",
+    highlight: "а контент — становится деньгами.",
+    sub: "VidMK26 · 29–30 мая 2026",
+    objectPosition: "center 30%",
+  },
+  {
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/0453d41a8_VidMK25_1_IMG_0100.jpg",
+    quote: "Место, где рождаются",
+    highlight: "партнёрства на миллионы.",
+    sub: "Нетворкинг нового уровня",
+    objectPosition: "center 40%",
+  },
+  {
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/1bd5d4aea_VidMK25_1_OA6_0132.jpg",
+    quote: "Живые вопросы — живые ответы.",
+    highlight: "Без скриптов и шаблонов.",
+    sub: "200+ спикеров на одной площадке",
+    objectPosition: "center 35%",
+  },
+  {
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/175bb19ec_IMG_0431.jpg",
+    quote: "Soluxe Hotel Moscow —",
+    highlight: "площадка, достойная амбиций.",
+    sub: "Москва · 29–30 мая 2026",
+    objectPosition: "center 60%",
+  },
+  {
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/5e565a4b1_MPH_4143.jpg",
+    quote: "8 залов. 2 дня.",
+    highlight: "Бесконечный поток инсайтов.",
+    sub: "Программа VidMK26",
+    objectPosition: "center 25%",
+  },
+  {
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/bb22b9163_MPH_4270.jpg",
+    quote: "Не смотри как другие делают видео.",
+    highlight: "Приди и сделай сам.",
+    sub: "VidMK26 — форум создателей",
+    objectPosition: "center 30%",
+  },
+];
+
 export default function Home() {
   return (
     <div className="font-text bg-background text-foreground overflow-x-hidden">
@@ -25,17 +70,22 @@ export default function Home() {
       <Hero />
       <Ticker />
       <Pains />
-      <QuoteBanner />
+      <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
       <Solutions />
+      <QuoteBanner {...BANNERS[1]} />
       <Partners />
       <Program />
+      <QuoteBanner {...BANNERS[2]} />
       <Networking />
       <InvestHall />
+      <QuoteBanner {...BANNERS[3]} />
       <Speakers />
+      <QuoteBanner {...BANNERS[4]} />
       <Tickets />
       <Stats />
       <FAQ />
+      <QuoteBanner {...BANNERS[5]} />
       <Venue />
       <FinalCTA />
       <Footer />
