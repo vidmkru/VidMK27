@@ -4,6 +4,7 @@ import Hero from "../components/vidmk/Hero";
 import Ticker from "../components/vidmk/Ticker";
 import Pains from "../components/vidmk/Pains";
 import Pains2 from "../components/vidmk/Pains2";
+import QuoteBanner from "../components/vidmk/QuoteBanner";
 import Solutions from "../components/vidmk/Solutions";
 import Partners from "../components/vidmk/Partners";
 import Program from "../components/vidmk/Program";
@@ -24,6 +25,7 @@ export default function Home() {
       <Hero />
       <Ticker />
       <Pains />
+      <QuoteBanner />
       <Pains2 />
       <Solutions />
       <Partners />
