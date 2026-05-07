@@ -33,7 +33,7 @@ export default function Footer() {
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Контакты</h5>
             <a href="tel:+74950000000" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">+7 922 677-78-78</a>
-            <a href="mailto:brands@vidmk.ru" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">in@vidmk.ruf</a>
+            <a href="mailto:brands@vidmk.ru" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">info@vidmk.ru</a>
             <span className="block text-sm text-white/55 py-1.5">Telegram для брендов</span>
           </div>
         </div>
