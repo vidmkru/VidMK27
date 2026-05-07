@@ -85,7 +85,6 @@ export default function Home() {
       <Tickets />
       <Stats />
       <FAQ />
-      <QuoteBanner {...BANNERS[5]} />
       <Venue />
       <FinalCTA />
       <Footer />

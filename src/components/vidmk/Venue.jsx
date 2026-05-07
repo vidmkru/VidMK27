@@ -20,7 +20,7 @@ export default function Venue() {
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+        <div className="grid grid-cols-1 gap-14 items-center">
           {/* Left */}
           <div className="flex flex-col gap-8">
             <div>
@@ -76,20 +76,7 @@ export default function Venue() {
             </div>
           </div>
 
-          {/* Right — pin visual */}
-          <div className="hidden lg:flex items-center justify-center">
-            <div className="relative w-64 h-64">
-              {/* Outer ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-primary/30 animate-ping" style={{ animationDuration: "3s" }} />
-              <div className="absolute inset-4 rounded-full border border-primary/50" />
-              {/* Center pin */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/60 flex items-center justify-center">
-                  <MapPin className="w-7 h-7 text-primary" />
-                </div>
-              </div>
-            </div>
-          </div>
+
         </div>
       </div>
     </section>
