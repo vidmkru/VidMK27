@@ -7,14 +7,14 @@ const ASPECTS = ["aspect-[4/3]", "aspect-[16/9]", "aspect-[3/4]", "aspect-[1/1]"
 const ASPECT_LABELS = { "aspect-[4/3]": "4:3", "aspect-[16/9]": "16:9", "aspect-[3/4]": "3:4 (portrait)", "aspect-[1/1]": "1:1" };
 const COLS = 3;
 
-function buildCols(photos, layout) {
-  const cols = [[], [], []];
+function buildCols(photos, layout, cols = COLS) {
+  const columns = Array.from({ length: cols }, () => []);
   photos.forEach((photo, i) => {
-    const col = layout[i]?.col ?? i % COLS;
+    const col = layout[i]?.col ?? i % cols;
     const aspect = layout[i]?.aspect ?? "aspect-[4/3]";
-    cols[col].push({ photo, i, aspect });
+    columns[col].push({ photo, i, aspect });
   });
-  return cols;
+  return columns;
 }
 
 export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }) {
@@ -99,7 +99,8 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }
     }
   };
 
-  const cols = buildCols(photos, layout);
+  const cols = buildCols(photos, layout, 2); // 2 cols for mobile, 3 for desktop via grid
+  const colsDesktop = buildCols(photos, layout, COLS);
 
   return (
     <section className="py-5 md:py-8 bg-[#050505] overflow-hidden">
@@ -124,11 +125,11 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }
           </div>
         )}
 
-        {/* Admin photo editor panel */}
+        {/* Admin photo editor panel — mobile and desktop */}
         {isAdmin && adminSelected !== null && (
-          <div className="mb-4 p-4 bg-white/5 border border-white/15 rounded-2xl flex flex-wrap items-center gap-4">
-            <img src={photos[adminSelected]} alt="" className="w-20 h-14 object-cover rounded-lg border border-white/20" />
-            <div>
+          <div className="mb-4 p-3 md:p-4 bg-white/5 border border-white/15 rounded-2xl flex flex-col md:flex-row md:items-center md:gap-4 gap-3">
+            <img src={photos[adminSelected]} alt="" className="w-16 h-12 md:w-20 md:h-14 object-cover rounded-lg border border-white/20 shrink-0" />
+            <div className="flex-1">
               <p className="text-xs text-white/50 mb-2 flex items-center gap-1"><LayoutGrid className="w-3 h-3" /> Пропорции</p>
               <div className="flex gap-2 flex-wrap">
                 {ASPECTS.map((a) => (
@@ -146,24 +147,27 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }
                 ))}
               </div>
             </div>
-            <button
-              onClick={() => handleDelete(adminSelected)}
-              className="ml-auto inline-flex items-center gap-1.5 text-xs bg-red-600/80 text-white px-3 py-1.5 rounded-full font-bold hover:bg-red-600 transition-colors"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              Удалить
-            </button>
-            <button
-              onClick={() => setAdminSelected(null)}
-              className="text-xs text-white/40 hover:text-white transition-colors"
-            >
-              Закрыть
-            </button>
+            <div className="flex gap-2 md:gap-1">
+              <button
+                onClick={() => handleDelete(adminSelected)}
+                className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 text-xs bg-red-600/80 text-white px-3 py-1.5 rounded-full font-bold hover:bg-red-600 transition-colors"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span className="md:hidden">Удалить</span>
+              </button>
+              <button
+                onClick={() => setAdminSelected(null)}
+                className="flex-1 md:flex-none inline-flex items-center justify-center text-xs text-white/40 hover:text-white px-3 py-1.5 rounded-full border border-white/10 hover:border-white/30 transition-colors md:px-0 md:py-0 md:border-0"
+              >
+                <X className="w-4 h-4 md:hidden" />
+                <span className="hidden md:inline">Закрыть</span>
+              </button>
+            </div>
           </div>
         )}
 
         {/* Grid */}
-        <div className="grid grid-cols-3 gap-1">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-1">
           {cols.map((col, ci) => (
             <div key={ci} className="flex flex-col gap-1">
               {col.map(({ photo, i, aspect }) => (
