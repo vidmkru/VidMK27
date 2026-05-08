@@ -3,40 +3,40 @@ import { Mail, MessageCircle, Phone } from "lucide-react";
 
 export default function FinalCTA() {
   const PARTNERSHIP_OPTIONS = [
-    {
-      title: "Участник выставки",
-      price: "от 350тыс рублей",
-      features: ["Размещение стенда", "Размещение логo", "Рассылки", "Выступление в эфире студии", "Анонсы в соцсетях"],
-    },
-    {
-      title: "Специальный партнер",
-      price: "от 1.8м рублей",
-      note: "точное название и набор опций обсуждается",
-      features: [
-        "Все выше +",
-        "Нейминг зала",
-        "Интеграция в вечеринку",
-        "Интеграция в программу",
-        "Логo на бейдже и ланъярде",
-        "Стенд большего размера",
-        "Включение в пресс-релиз",
-        "Закрытая встреча с лидерами рынка",
-      ],
-    },
-    {
-      title: "Генеральный партнер",
-      price: "от 5.5м рублей",
-      features: [
-        "Все выше +",
-        "Брендинг на всех материалах и главной странице",
-        "Прямой доступ к аудитории",
-        "Специальные зоны на площадке",
-        "Отдельные мероприятия в рамках подготовки",
-        "Много брендинга на площадке",
-        "Логo в плеере трансляции",
-      ],
-    },
-  ];
+  {
+    title: "Участник выставки",
+    price: "от 350тыс рублей",
+    features: ["Размещение стенда", "Размещение логo", "Рассылки", "Выступление в эфире студии", "Анонсы в соцсетях"]
+  },
+  {
+    title: "Специальный партнер",
+    price: "от 1.8м рублей",
+    note: "точное название и набор опций обсуждается",
+    features: [
+    "Все выше +",
+    "Нейминг зала",
+    "Интеграция в вечеринку",
+    "Интеграция в программу",
+    "Логo на бейдже и ланъярде",
+    "Стенд большего размера",
+    "Включение в пресс-релиз",
+    "Закрытая встреча с лидерами рынка"]
+
+  },
+  {
+    title: "Генеральный партнер",
+    price: "от 5.5м рублей",
+    features: [
+    "Все выше +",
+    "Брендинг на всех материалах и главной странице",
+    "Прямой доступ к аудитории",
+    "Специальные зоны на площадке",
+    "Отдельные мероприятия в рамках подготовки",
+    "Много брендинга на площадке",
+    "Логo в плеере трансляции"]
+
+  }];
+
 
   return (
     <section className="py-20 md:py-28 bg-primary text-black">
@@ -45,26 +45,26 @@ export default function FinalCTA() {
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-black font-semibold mb-5">
             <span className="w-8 h-px bg-black" />Варианты участия
           </span>
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-2">
-            Бренду нужно <span className="text-black">место на форуме.</span>
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-2">ИНТЕГРАЦИЯ В ФОРУМ V
+
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-          {PARTNERSHIP_OPTIONS.map((option, idx) => (
-            <div key={idx} className="bg-black/10 border border-black/20 rounded-2xl p-8">
+          {PARTNERSHIP_OPTIONS.map((option, idx) =>
+          <div key={idx} className="bg-black/10 border border-black/20 rounded-2xl p-8">
               <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-4">{option.title}</h3>
               {option.note && <p className="text-xs text-black/60 mb-4">{option.note}</p>}
               <ul className="space-y-2 text-sm text-black/80">
-                {option.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2">
+                {option.features.map((f, i) =>
+              <li key={i} className="flex items-start gap-2">
                     <span className="font-bold mt-0.5">•</span>
                     <span>{f}</span>
                   </li>
-                ))}
+              )}
               </ul>
             </div>
-          ))}
+          )}
         </div>
 
         <div className="bg-black/10 border border-black/20 rounded-2xl p-8 md:p-12">
@@ -95,8 +95,8 @@ export default function FinalCTA() {
 
             <a
               href="mailto:info@vidmk.ru"
-              className="flex items-start gap-4 hover:text-black/70 transition-colors"
-            >
+              className="flex items-start gap-4 hover:text-black/70 transition-colors">
+              
               <Mail className="w-5 h-5 text-black shrink-0 mt-1" />
               <div>
                 <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Email</p>
@@ -107,6 +107,6 @@ export default function FinalCTA() {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
