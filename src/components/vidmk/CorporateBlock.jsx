@@ -41,13 +41,14 @@ export default function CorporateBlock() {
             </div>
 
             <div className="w-full lg:w-auto">
+              <p className="text-sm text-white/70 mb-4">При покупке от 4 билетов действует скидка 15%.</p>
               <a
-                href="https://vidmk.ru/"
+                href="https://events.nethouse.ru/buy_tickets/135311"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block bg-primary text-black px-6 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase hover:bg-white transition-colors text-center whitespace-nowrap"
               >
-                При покупке от 4 билетов действует скидка 15%.
+                Купить билеты
               </a>
 
               <div className="mt-8 pt-8 border-t border-white/20">
@@ -55,11 +56,11 @@ export default function CorporateBlock() {
                   Для оплаты от юрлица используйте обычную процедуру покупки или напишите нам
                 </p>
                 <a
-                  href="mailto:brands@vidmk.ru"
+                  href="mailto:info@vidmk.ru"
                   className="inline-flex items-center gap-2 text-primary font-bold text-sm hover:opacity-70 transition-opacity"
                 >
                   <Mail className="w-4 h-4" />
-                  brands@vidmk.ru
+                  info@vidmk.ru
                 </a>
               </div>
             </div>
