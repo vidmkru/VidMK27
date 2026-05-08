@@ -85,7 +85,7 @@ export default function Tickets() {
           <div className="rounded-3xl p-9 flex flex-col gap-4 bg-primary text-black hover:-translate-y-1 transition-all">
             <div className="font-display text-4xl font-black uppercase tracking-tight">PRO</div>
             <ul className="flex flex-col gap-2 text-[13px] text-black">
-              {["Офлайн-участие 2 дня","Записи VidMK26 и VidMK25, 3 месяца доступа","Приоритетный доступ в зал инвестиций","Зал менторов с консультациями от спикеров","Ротация вашей визитки на экранах","1 тестовая встреча в Клубе продакшнов","Preparty"].map(f => (
+              {["Офлайн-участие 2 дня","Записи VidMK26 и VidMK25, 3 месяца доступа","Приоритетный доступ в зал инвестиций","Зал менторов с консультациями от спикеров","Ротация вашей визитки на экранах","Preparty"].map(f => (
                 <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">{f}</li>
               ))}
             </ul>
