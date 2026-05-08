@@ -10,7 +10,7 @@ const COLS = 3;
 function buildCols(photos, layout, cols = COLS) {
   const columns = Array.from({ length: cols }, () => []);
   photos.forEach((photo, i) => {
-    const col = layout[i]?.col ?? i % cols;
+    const col = (layout[i]?.col ?? i % cols) % cols;
     const aspect = layout[i]?.aspect ?? "aspect-[4/3]";
     columns[col].push({ photo, i, aspect });
   });
