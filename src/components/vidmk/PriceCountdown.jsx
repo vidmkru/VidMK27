@@ -61,43 +61,46 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-40 bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 px-5 py-4 shadow-2xl transition-opacity duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-40 bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 px-3 py-2 sm:px-5 sm:py-4 shadow-2xl transition-opacity duration-300 ${
         show ? "opacity-100" : "opacity-0"
       }`}
     >
       <div className="max-w-[1280px] mx-auto">
         {/* Mobile layout */}
         <div className="flex sm:hidden items-center justify-between gap-2">
-          <div className="flex flex-col gap-1 flex-1 min-w-0">
-            <span className="text-white/70 font-semibold text-[11px] uppercase tracking-wider">До повышения цен:</span>
-            <div className="flex gap-3 font-display font-black text-xl text-white">
+          <div className="flex items-center gap-2 flex-1 min-w-0">
+            <span className="text-white/70 font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">До подорожания:</span>
+            <div className="flex gap-1.5 font-display font-black text-base text-white">
               <div className="text-center">
                 <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
-                <div className="text-[9px] text-white/60 font-text font-semibold uppercase mt-0.5">дней</div>
+                <div className="text-[8px] text-white/50 font-text uppercase">дн</div>
               </div>
+              <span className="text-white/40 leading-none self-start mt-0.5">:</span>
               <div className="text-center">
                 <div className="leading-none">{String(time.hours).padStart(2, '0')}</div>
-                <div className="text-[9px] text-white/60 font-text font-semibold uppercase mt-0.5">часов</div>
+                <div className="text-[8px] text-white/50 font-text uppercase">ч</div>
               </div>
+              <span className="text-white/40 leading-none self-start mt-0.5">:</span>
               <div className="text-center">
                 <div className="leading-none">{String(time.minutes).padStart(2, '0')}</div>
-                <div className="text-[9px] text-white/60 font-text font-semibold uppercase mt-0.5">минут</div>
+                <div className="text-[8px] text-white/50 font-text uppercase">мин</div>
               </div>
+              <span className="text-white/40 leading-none self-start mt-0.5">:</span>
               <div className="text-center">
                 <div className="leading-none">{String(time.seconds).padStart(2, '0')}</div>
-                <div className="text-[9px] text-white/60 font-text font-semibold uppercase mt-0.5">секунд</div>
+                <div className="text-[8px] text-white/50 font-text uppercase">сек</div>
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={() => scrollTo("price")}
-              className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-xs px-3 py-2 rounded-full transition-colors whitespace-nowrap"
+              className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-[11px] px-3 py-1.5 rounded-full transition-colors whitespace-nowrap"
             >
               К билетам
             </button>
-            <button onClick={handleClose} className="w-7 h-7 flex items-center justify-center text-white hover:text-yellow-400 transition-colors">
-              <X className="w-4 h-4" />
+            <button onClick={handleClose} className="w-6 h-6 flex items-center justify-center text-white hover:text-yellow-400 transition-colors">
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
