@@ -42,7 +42,7 @@ export default function InvestHall() {
               <span className="font-display text-lg uppercase font-black tracking-tight">Soluxe Hotel Moscow</span>
               <span className="text-white/55 text-sm">11:00–19:00 · Москва</span>
             </div>
-            <a href="https://vidmk.ru/" target="_blank" rel="noopener noreferrer"
+            <a href="https://vidmk.ru/investzal" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-6 py-3.5 rounded-full tracking-wider uppercase hover:bg-white transition-colors">
               Сайт зала →
             </a>
