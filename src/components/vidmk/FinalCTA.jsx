@@ -45,9 +45,7 @@ export default function FinalCTA() {
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-black font-semibold mb-5">
             <span className="w-8 h-px bg-black" />Варианты участия
           </span>
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-2">ИНТЕГРАЦИЯ В ФОРУМ VIDMK26
-
-          </h2>
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-2">Интеграция в форум</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
