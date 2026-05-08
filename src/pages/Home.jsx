@@ -70,7 +70,7 @@ export default function Home() {
   const priceDeadline = localStorage.getItem("vidmk_price_deadline") || "2026-05-15T23:59:59";
 
   return (
-    <div className="font-text bg-background text-foreground overflow-x-hidden">
+    <div className={`font-text bg-background text-foreground overflow-x-hidden${!countdownDismissed ? " pb-12" : ""}`}>
       <Navbar />
       <Hero />
       <Ticker />
