@@ -67,7 +67,7 @@ export default function Pains() {
             <motion.div key={n.ico} whileHover={{ borderColor: "hsl(47,100%,57%)" }}
               className="bg-[#0a0a0a] border border-white/10 rounded-[18px] p-5 flex flex-col gap-3 transition-colors group">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-[10px] bg-primary/10 border border-primary/30 flex items-center justify-center text-primary font-display text-lg font-black shrink-0 group-hover:bg-primary group-hover:text-black transition-all">
+                <div className="hidden md:flex w-10 h-10 rounded-[10px] bg-primary/10 border border-primary/30 items-center justify-center text-primary font-display text-lg font-black shrink-0 group-hover:bg-primary group-hover:text-black transition-all">
                   {n.ico}
                 </div>
                 <h4 className="font-display text-sm uppercase font-bold leading-tight tracking-tight">{n.h}</h4>
