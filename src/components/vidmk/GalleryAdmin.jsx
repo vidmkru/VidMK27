@@ -5,9 +5,10 @@ import { base44 } from "@/api/base44Client";
 
 const ASPECTS = ["aspect-[4/3]", "aspect-[16/9]", "aspect-[3/4]", "aspect-[1/1]"];
 const ASPECT_LABELS = { "aspect-[4/3]": "4:3", "aspect-[16/9]": "16:9", "aspect-[3/4]": "3:4 (portrait)", "aspect-[1/1]": "1:1" };
-const COLS = 3;
+const COLS_MOBILE = 2;
+const COLS_DESKTOP = 3;
 
-function buildCols(photos, layout, cols = COLS) {
+function buildCols(photos, layout, cols = 3) {
   const columns = Array.from({ length: cols }, () => []);
   photos.forEach((photo, i) => {
     const col = (layout[i]?.col ?? i % cols) % cols;
@@ -17,15 +18,19 @@ function buildCols(photos, layout, cols = COLS) {
   return columns;
 }
 
-export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }) {
+export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId, mobileLayout, desktopLayout }) {
   const [photos, setPhotos] = useState(initialPhotos);
   const [layout, setLayout] = useState(initialLayout);
   const [isAdmin, setIsAdmin] = useState(false);
   const [lightbox, setLightbox] = useState(null);
   const [hoveredIdx, setHoveredIdx] = useState(null);
-  const [adminSelected, setAdminSelected] = useState(null); // index of selected photo in admin mode
+  const [adminSelected, setAdminSelected] = useState(null);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef();
+  
+  // Use provided configs or defaults
+  const mobileConfig = mobileLayout || { cols: COLS_MOBILE };
+  const desktopConfig = desktopLayout || { cols: COLS_DESKTOP };
 
   useEffect(() => {
     base44.auth.me().then((u) => {
@@ -63,7 +68,7 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }
     const newPhotos = photos.filter((_, idx) => idx !== i);
     const newLayout = layout.filter((_, idx) => idx !== i).map((item, idx) => ({
       ...item,
-      col: idx % COLS,
+      col: idx % desktopConfig.cols,
     }));
     setPhotos(newPhotos);
     setLayout(newLayout);
@@ -89,7 +94,7 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }
       const newPhotos = [...photos, ...urls];
       const newLayout = [
         ...layout,
-        ...urls.map((_, i) => ({ col: (photos.length + i) % COLS, aspect: "aspect-[4/3]" })),
+        ...urls.map((_, i) => ({ col: (photos.length + i) % desktopConfig.cols, aspect: "aspect-[4/3]" })),
       ];
       setPhotos(newPhotos);
       setLayout(newLayout);
@@ -99,8 +104,8 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }
     }
   };
 
-  const cols = buildCols(photos, layout, 2); // 2 cols for mobile, 3 for desktop via grid
-  const colsDesktop = buildCols(photos, layout, COLS);
+  const colsMobile = buildCols(photos, layout, mobileConfig.cols);
+  const colsDesktop = buildCols(photos, layout, desktopConfig.cols);
 
   return (
     <section className="py-5 md:py-8 bg-[#050505] overflow-hidden">
@@ -166,14 +171,60 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId }
           </div>
         )}
 
-        {/* Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-1">
-          {cols.map((col, ci) => (
+        {/* Grid — Mobile */}
+        <div className="md:hidden grid gap-1" style={{ gridTemplateColumns: `repeat(${mobileConfig.cols}, 1fr)` }}>
+          {colsMobile.map((col, ci) => (
             <div key={ci} className="flex flex-col gap-1">
               {col.map(({ photo, i, aspect }) => (
                 <motion.div
                   key={i}
-                  className={`relative ${aspect} overflow-hidden rounded-md md:rounded-lg cursor-pointer group`}
+                  className={`relative ${aspect} overflow-hidden rounded-md cursor-pointer group`}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  onHoverStart={() => setHoveredIdx(i)}
+                  onHoverEnd={() => setHoveredIdx(null)}
+                  onClick={() => handlePhotoClick(i)}
+                >
+                  <motion.img
+                    src={photo}
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-cover"
+                    animate={{
+                      scale: hoveredIdx === i ? 1.07 : 1,
+                      filter: (hoveredIdx === i || adminSelected === i) ? "brightness(0.65)" : "brightness(1)",
+                    }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                  {isAdmin && adminSelected === i && (
+                    <div className="absolute inset-0 border-2 border-primary rounded-lg pointer-events-none" />
+                  )}
+                  {isAdmin ? (
+                    <motion.div
+                      className="absolute inset-0 flex flex-col items-center justify-center gap-1 pointer-events-none"
+                      animate={{ opacity: hoveredIdx === i || adminSelected === i ? 1 : 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <span className="text-[10px] text-white/80 font-bold bg-black/60 px-2 py-0.5 rounded-full">
+                        {adminSelected === i ? "Выбрано" : "Нажать для выбора"}
+                      </span>
+                    </motion.div>
+                  ) : null}
+                </motion.div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        {/* Grid — Desktop */}
+        <div className="hidden md:grid gap-1" style={{ gridTemplateColumns: `repeat(${desktopConfig.cols}, 1fr)` }}>
+          {colsDesktop.map((col, ci) => (
+            <div key={ci} className="flex flex-col gap-1">
+              {col.map(({ photo, i, aspect }) => (
+                <motion.div
+                  key={i}
+                  className={`relative ${aspect} overflow-hidden rounded-lg cursor-pointer group`}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}

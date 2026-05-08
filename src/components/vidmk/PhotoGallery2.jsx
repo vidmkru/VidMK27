@@ -48,6 +48,8 @@ export default function PhotoGallery2() {
       initialPhotos={savedPhotos}
       initialLayout={savedLayout}
       galleryId={GALLERY_ID}
+      mobileLayout={{ cols: 2 }}
+      desktopLayout={{ cols: 3 }}
     />
   );
 }
