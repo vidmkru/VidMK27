@@ -3,6 +3,7 @@ import Navbar from "../components/vidmk/Navbar";
 import Hero from "../components/vidmk/Hero";
 import Ticker from "../components/vidmk/Ticker";
 import PhotoGallery from "../components/vidmk/PhotoGallery";
+import PhotoGallery2 from "../components/vidmk/PhotoGallery2";
 import Pains from "../components/vidmk/Pains";
 import PainsNiches from "../components/vidmk/PainsNiches";
 import Pains2 from "../components/vidmk/Pains2";
@@ -84,6 +85,7 @@ export default function Home() {
       <Solutions />
       <QuoteBanner {...BANNERS[1]} />
       <Partners />
+      <PhotoGallery2 />
       <Program />
       <QuoteBanner {...BANNERS[2]} />
       <Networking />
