@@ -1,7 +1,21 @@
 import React, { useState, useEffect } from "react";
+import { X, Menu } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+
+const NAV_LINKS = [
+  ["pains", "Для кого"],
+  ["pains2", "Вызовы"],
+  ["program", "Что будет"],
+  ["partners", "Участники"],
+  ["networking", "Тренды"],
+  ["invest", "Инвестзал"],
+  ["speakers", "Спикеры"],
+  ["price", "Цена"],
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -10,6 +24,7 @@ export default function Navbar() {
   }, []);
 
   const scrollTo = (id) => {
+    setMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
       const y = el.getBoundingClientRect().top + window.pageYOffset - 72;
@@ -18,20 +33,67 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all border-b border-white/10 ${scrolled ? "bg-black/80 backdrop-blur-xl" : "bg-black/50 backdrop-blur-md"}`}>
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between h-[72px]">
-        <button onClick={() => scrollTo("top")} className="font-display text-[22px] font-black tracking-tight text-white">
-          VidMK<span className="text-primary">26</span>
-        </button>
-        <div className="hidden lg:flex items-center gap-7 text-sm text-white/55 font-medium">
-          {[["pains","Для кого"],["pains2","Вызовы"],["program","Что будет"],["partners","Участники"],["networking","Тренды"],["invest","Инвестзал"],["speakers","Спикеры"],["price","Цена"]].map(([id, label]) => (
-            <button key={id} onClick={() => scrollTo(id)} className="hover:text-primary transition-colors">{label}</button>
-          ))}
+    <>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/10 ${
+        scrolled
+          ? "bg-black/60 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.4)]"
+          : "bg-white/5 backdrop-blur-xl"
+      }`}>
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between h-[72px]">
+          <button onClick={() => scrollTo("top")} className="font-display text-[22px] font-black tracking-tight text-white">
+            VidMK<span className="text-primary">26</span>
+          </button>
+
+          {/* Desktop links */}
+          <div className="hidden lg:flex items-center gap-7 text-sm text-white/55 font-medium">
+            {NAV_LINKS.map(([id, label]) => (
+              <button key={id} onClick={() => scrollTo(id)} className="hover:text-primary transition-colors">{label}</button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => scrollTo("price")}
+              className="bg-primary text-black font-bold text-[13px] px-5 py-3 rounded-full tracking-wider uppercase hover:bg-white transition-colors"
+            >
+              Купить билет
+            </button>
+            {/* Hamburger — mobile only */}
+            <button
+              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label="Меню"
+            >
+              {menuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
+            </button>
+          </div>
         </div>
-        <button onClick={() => scrollTo("price")} className="bg-primary text-black font-bold text-[13px] px-5 py-3 rounded-full tracking-wider uppercase hover:bg-white transition-colors">
-          Купить билет
-        </button>
-      </div>
-    </nav>
+      </nav>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed top-[72px] left-0 right-0 z-40 lg:hidden bg-black/60 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+          >
+            <div className="max-w-[1280px] mx-auto px-5 py-4 flex flex-col gap-1">
+              {NAV_LINKS.map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => scrollTo(id)}
+                  className="text-left text-base text-white/70 font-medium py-3 px-2 rounded-xl hover:bg-white/10 hover:text-primary transition-colors"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
