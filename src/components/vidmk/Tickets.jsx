@@ -71,10 +71,12 @@ export default function Tickets() {
                 <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               ))}
             </ul>
-            <div className="flex items-baseline gap-3 mt-1">
-              <span className="font-display text-xl md:text-[26px] font-black tracking-tight whitespace-nowrap">8 900 ₽</span>
-              <span className="text-[10px] text-white/40 uppercase tracking-wider">Цена с 15 мая:</span>
-              <span className="text-sm font-bold text-white/55">9 900 ₽</span>
+            <div className="mt-2">
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="font-display text-[28px] md:text-[34px] font-black tracking-tight whitespace-nowrap leading-none">8 900 ₽</span>
+                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">9 900 ₽</span>
+              </div>
+              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 15 мая 2026</p>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto">Купить билет</a>
           </div>
@@ -87,10 +89,12 @@ export default function Tickets() {
                 <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">{f}</li>
               ))}
             </ul>
-            <div className="flex items-baseline gap-3 mt-1">
-              <span className="font-display text-xl md:text-[26px] font-black tracking-tight whitespace-nowrap">16 900 ₽</span>
-              <span className="text-[10px] opacity-60 uppercase tracking-wider">Цена с 15 мая:</span>
-              <span className="text-sm font-bold opacity-55">18 900 ₽</span>
+            <div className="mt-2">
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="font-display text-[28px] md:text-[34px] font-black tracking-tight whitespace-nowrap leading-none">16 900 ₽</span>
+                <span className="text-sm font-bold opacity-40 line-through whitespace-nowrap">18 900 ₽</span>
+              </div>
+              <p className="text-[11px] opacity-50 uppercase tracking-wider mt-1">до 15 мая 2026</p>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-black text-primary font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
           </div>
@@ -104,10 +108,12 @@ export default function Tickets() {
                 <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-[#c4b5fd] before:font-bold">{f}</li>
               ))}
             </ul>
-            <div className="flex items-baseline gap-3 mt-1">
-              <span className="font-display text-xl md:text-[26px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap">59 900 ₽</span>
-              <span className="text-[10px] text-white/40 uppercase tracking-wider">Цена с 15 мая:</span>
-              <span className="text-sm font-bold text-white/55">61 900 ₽</span>
+            <div className="mt-2">
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="font-display text-[28px] md:text-[34px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap leading-none">59 900 ₽</span>
+                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">61 900 ₽</span>
+              </div>
+              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 15 мая 2026</p>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
           </div>
