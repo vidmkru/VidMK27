@@ -11,7 +11,7 @@ const COLS_DESKTOP = 3;
 function buildCols(photos, layout, cols = 3) {
   const columns = Array.from({ length: cols }, () => []);
   photos.forEach((photo, i) => {
-    const col = (layout[i]?.col ?? i % cols) % cols;
+    const col = i % cols;
     const aspect = layout[i]?.aspect ?? "aspect-[4/3]";
     columns[col].push({ photo, i, aspect });
   });
