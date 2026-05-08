@@ -65,43 +65,77 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
         show ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4 flex-1 min-w-0">
-          <span className="text-white font-semibold text-sm sm:text-base whitespace-nowrap">До повышения цен осталось:</span>
-          <div className="flex gap-2 sm:gap-3 font-display font-black text-2xl sm:text-3xl text-white">
-            <div className="text-center">
-              <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
-              <div className="text-[10px] sm:text-xs text-white/70 font-text font-semibold uppercase mt-1">дней</div>
+      <div className="max-w-[1280px] mx-auto">
+        {/* Mobile layout */}
+        <div className="flex sm:hidden items-center justify-between gap-2">
+          <div className="flex flex-col gap-1 flex-1 min-w-0">
+            <span className="text-white/70 font-semibold text-[11px] uppercase tracking-wider">До повышения цен:</span>
+            <div className="flex gap-3 font-display font-black text-xl text-white">
+              <div className="text-center">
+                <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
+                <div className="text-[9px] text-white/60 font-text font-semibold uppercase mt-0.5">дней</div>
+              </div>
+              <div className="text-center">
+                <div className="leading-none">{String(time.hours).padStart(2, '0')}</div>
+                <div className="text-[9px] text-white/60 font-text font-semibold uppercase mt-0.5">часов</div>
+              </div>
+              <div className="text-center">
+                <div className="leading-none">{String(time.minutes).padStart(2, '0')}</div>
+                <div className="text-[9px] text-white/60 font-text font-semibold uppercase mt-0.5">минут</div>
+              </div>
+              <div className="text-center">
+                <div className="leading-none">{String(time.seconds).padStart(2, '0')}</div>
+                <div className="text-[9px] text-white/60 font-text font-semibold uppercase mt-0.5">секунд</div>
+              </div>
             </div>
-            <div className="text-center">
-              <div className="leading-none">{String(time.hours).padStart(2, '0')}</div>
-              <div className="text-[10px] sm:text-xs text-white/70 font-text font-semibold uppercase mt-1">часов</div>
-            </div>
-            <div className="text-center">
-              <div className="leading-none">{String(time.minutes).padStart(2, '0')}</div>
-              <div className="text-[10px] sm:text-xs text-white/70 font-text font-semibold uppercase mt-1">минут</div>
-            </div>
-            <div className="text-center">
-              <div className="leading-none">{String(time.seconds).padStart(2, '0')}</div>
-              <div className="text-[10px] sm:text-xs text-white/70 font-text font-semibold uppercase mt-1">секунд</div>
-            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => scrollTo("price")}
+              className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-xs px-3 py-2 rounded-full transition-colors whitespace-nowrap"
+            >
+              К билетам
+            </button>
+            <button onClick={handleClose} className="w-7 h-7 flex items-center justify-center text-white hover:text-yellow-400 transition-colors">
+              <X className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            onClick={() => scrollTo("price")}
-            className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-sm px-4 sm:px-6 py-2 rounded-full transition-colors whitespace-nowrap"
-          >
-            К билетам
-          </button>
-          <button
-            onClick={handleClose}
-            className="w-8 h-8 flex items-center justify-center text-white hover:text-yellow-400 transition-colors flex-shrink-0"
-            title="Закрыть"
-          >
-            <X className="w-5 h-5" />
-          </button>
+        {/* Desktop layout */}
+        <div className="hidden sm:flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 flex-1 min-w-0">
+            <span className="text-white font-semibold text-base whitespace-nowrap">До повышения цен осталось:</span>
+            <div className="flex gap-3 font-display font-black text-3xl text-white">
+              <div className="text-center">
+                <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
+                <div className="text-xs text-white/70 font-text font-semibold uppercase mt-1">дней</div>
+              </div>
+              <div className="text-center">
+                <div className="leading-none">{String(time.hours).padStart(2, '0')}</div>
+                <div className="text-xs text-white/70 font-text font-semibold uppercase mt-1">часов</div>
+              </div>
+              <div className="text-center">
+                <div className="leading-none">{String(time.minutes).padStart(2, '0')}</div>
+                <div className="text-xs text-white/70 font-text font-semibold uppercase mt-1">минут</div>
+              </div>
+              <div className="text-center">
+                <div className="leading-none">{String(time.seconds).padStart(2, '0')}</div>
+                <div className="text-xs text-white/70 font-text font-semibold uppercase mt-1">секунд</div>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              onClick={() => scrollTo("price")}
+              className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-sm px-6 py-2 rounded-full transition-colors whitespace-nowrap"
+            >
+              К билетам
+            </button>
+            <button onClick={handleClose} className="w-8 h-8 flex items-center justify-center text-white hover:text-yellow-400 transition-colors">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
