@@ -86,9 +86,9 @@ export default function Home() {
       <InvestHall />
       <QuoteBanner {...BANNERS[3]} />
       <Speakers />
-      <CorporateBlock />
       <QuoteBanner {...BANNERS[4]} />
       <Tickets />
+      <CorporateBlock />
       <Stats />
       <FAQ />
       <Venue />
