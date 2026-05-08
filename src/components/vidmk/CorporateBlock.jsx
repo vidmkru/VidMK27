@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 
 export default function CorporateBlock() {
   return (
@@ -63,6 +63,18 @@ export default function CorporateBlock() {
                       <Mail className="w-4 h-4" />
                       info@vidmk.ru
                     </a>
+                    <div className="mt-4 pt-4 border-t border-white/10">
+                      <p className="text-xs text-white/50 mb-2">Поддержка</p>
+                      <a
+                        href="https://t.me/VidMK_suppor"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-primary font-bold text-sm hover:opacity-70 transition-opacity"
+                      >
+                        <Send className="w-4 h-4" />
+                        Диана — @VidMK_suppor
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
