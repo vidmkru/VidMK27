@@ -49,22 +49,22 @@ export default function PhotoGallery() {
   }, [lightbox]);
 
   return (
-    <section className="py-8 md:py-12 bg-[#050505] overflow-hidden">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+    <section className="py-5 md:py-8 bg-[#050505] overflow-hidden">
+      <div className="max-w-[900px] mx-auto px-5 md:px-10">
         {/* Header */}
-        <div className="mb-6">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-2">
-            <span className="w-8 h-px bg-primary" />VidMK25 — прошлый форум
+        <div className="mb-4">
+          <span className="inline-flex items-center gap-2 text-[10px] tracking-[.18em] uppercase text-primary font-semibold mb-1">
+            <span className="w-6 h-px bg-primary" />VidMK25 — прошлый форум
           </span>
-          <h2 className="font-display text-[clamp(18px,2.2vw,32px)] font-black uppercase tracking-tight leading-[1.05]">
+          <h2 className="font-display text-[clamp(14px,1.8vw,24px)] font-black uppercase tracking-tight leading-[1.05]">
             Атмосфера, которую <span className="text-primary">не передать словами.</span>
           </h2>
         </div>
 
         {/* Masonry grid */}
-        <div className="grid grid-cols-3 gap-1.5 md:gap-2">
+        <div className="grid grid-cols-3 gap-1">
           {cols.map((col, ci) => (
-            <div key={ci} className="flex flex-col gap-1.5 md:gap-2">
+            <div key={ci} className="flex flex-col gap-1">
               {col.map(({ photo, i, aspect }) => (
                 <motion.div
                   key={i}
@@ -113,7 +113,7 @@ export default function PhotoGallery() {
         </div>
 
         {/* Hint */}
-        <p className="text-center text-xs text-white/20 mt-6 tracking-wider uppercase">Нажмите на фото для просмотра</p>
+        <p className="text-center text-[10px] text-white/20 mt-3 tracking-wider uppercase">Нажмите на фото для просмотра</p>
       </div>
 
       {/* Lightbox */}
