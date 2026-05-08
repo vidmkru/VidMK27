@@ -16,15 +16,15 @@ const PHOTOS = [
 
 // Masonry layout: assign photos to columns
 const LAYOUT = [
-  { col: 0, aspect: "aspect-[3/4]" },
-  { col: 1, aspect: "aspect-[4/3]" },
-  { col: 2, aspect: "aspect-[3/4]" },
   { col: 0, aspect: "aspect-[4/3]" },
-  { col: 1, aspect: "aspect-[3/4]" },
+  { col: 1, aspect: "aspect-[16/9]" },
   { col: 2, aspect: "aspect-[4/3]" },
-  { col: 0, aspect: "aspect-[3/4]" },
-  { col: 1, aspect: "aspect-[4/5]" },
-  { col: 2, aspect: "aspect-[3/4]" },
+  { col: 0, aspect: "aspect-[16/9]" },
+  { col: 1, aspect: "aspect-[4/3]" },
+  { col: 2, aspect: "aspect-[16/9]" },
+  { col: 0, aspect: "aspect-[4/3]" },
+  { col: 1, aspect: "aspect-[16/9]" },
+  { col: 2, aspect: "aspect-[4/3]" },
 ];
 
 export default function PhotoGallery() {
@@ -50,7 +50,7 @@ export default function PhotoGallery() {
 
   return (
     <section className="py-5 md:py-8 bg-[#050505] overflow-hidden">
-      <div className="max-w-[900px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         {/* Header */}
         <div className="mb-4">
           <span className="inline-flex items-center gap-2 text-[10px] tracking-[.18em] uppercase text-primary font-semibold mb-1">
