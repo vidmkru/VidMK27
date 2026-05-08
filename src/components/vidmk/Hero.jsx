@@ -89,7 +89,7 @@ export default function Hero() {
             {META.map((m) => (
               <div key={m.lbl} className="flex flex-col gap-1">
                 <span className="text-[11px] tracking-widest uppercase text-white/35 truncate">{m.lbl}</span>
-                <span className="font-display text-2xl text-white font-black whitespace-nowrap">{m.val}</span>
+                <span className="font-display text-2xl md:text-4xl text-white font-black whitespace-nowrap">{m.val}</span>
               </div>
             ))}
           </div>
