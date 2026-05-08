@@ -48,10 +48,10 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
       {/* Content */}
       <div className="relative z-10 text-center px-6 w-full max-w-[1000px] mx-auto flex flex-col items-center gap-5">
         <span className="font-display text-primary text-[72px] leading-none opacity-25 -mb-4 select-none">"</span>
-        <p className="font-display text-[clamp(18px,2.6vw,36px)] font-black uppercase leading-[1.12] tracking-tight text-white">
-          {quote}
+        <p className="font-display text-[clamp(18px,2.6vw,36px)] font-black uppercase leading-[1.12] tracking-tight text-white text-balance">
+          <span className="block">{quote}</span>
           {highlight && (
-            <><span className="text-primary"> {highlight}</span></>
+            <span className="block text-primary">{highlight}</span>
           )}
         </p>
         {sub && (
