@@ -77,7 +77,7 @@ export default function FinalCTA() {
               <div>
                 <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Telegram</p>
                 <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="font-bold text-black hover:underline">@annya_yana</a>
-                <p className="text-sm text-black/70 mt-0.5">Анна Соколова</p>
+                <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="text-sm text-black/70 mt-0.5 hover:underline block">Анна Соколова</a>
                 <p className="text-xs text-black/50">работа с партнерами</p>
                 <a href="tel:+79226777878" className="text-sm font-bold text-black hover:underline block mt-1">+7 922 677-78-78</a>
               </div>
