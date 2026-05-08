@@ -67,42 +67,44 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
     >
       <div className="max-w-[1280px] mx-auto">
         {/* Mobile layout */}
-        <div className="flex sm:hidden items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-1 min-w-0">
-            <span className="text-white/70 font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">До подорожания:</span>
-            <div className="flex gap-1.5 font-display font-black text-base text-white">
-              <div className="text-center">
-                <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
-                <div className="text-[8px] text-white/50 font-text uppercase">дн</div>
-              </div>
-              <span className="text-white/40 leading-none self-start mt-0.5">:</span>
-              <div className="text-center">
-                <div className="leading-none">{String(time.hours).padStart(2, '0')}</div>
-                <div className="text-[8px] text-white/50 font-text uppercase">ч</div>
-              </div>
-              <span className="text-white/40 leading-none self-start mt-0.5">:</span>
-              <div className="text-center">
-                <div className="leading-none">{String(time.minutes).padStart(2, '0')}</div>
-                <div className="text-[8px] text-white/50 font-text uppercase">мин</div>
-              </div>
-              <span className="text-white/40 leading-none self-start mt-0.5">:</span>
-              <div className="text-center">
-                <div className="leading-none">{String(time.seconds).padStart(2, '0')}</div>
-                <div className="text-[8px] text-white/50 font-text uppercase">сек</div>
+        <div className="flex sm:hidden flex-col gap-2.5 py-1">
+          {/* Row 1: label + timer + close */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 flex-1 min-w-0">
+              <span className="text-white/60 font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">До подорожания:</span>
+              <div className="flex gap-2 font-display font-black text-lg text-white">
+                <div className="text-center">
+                  <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
+                  <div className="text-[8px] text-white/50 font-text uppercase">дн</div>
+                </div>
+                <span className="text-white/40 self-start mt-0.5">:</span>
+                <div className="text-center">
+                  <div className="leading-none">{String(time.hours).padStart(2, '0')}</div>
+                  <div className="text-[8px] text-white/50 font-text uppercase">ч</div>
+                </div>
+                <span className="text-white/40 self-start mt-0.5">:</span>
+                <div className="text-center">
+                  <div className="leading-none">{String(time.minutes).padStart(2, '0')}</div>
+                  <div className="text-[8px] text-white/50 font-text uppercase">мин</div>
+                </div>
+                <span className="text-white/40 self-start mt-0.5">:</span>
+                <div className="text-center">
+                  <div className="leading-none">{String(time.seconds).padStart(2, '0')}</div>
+                  <div className="text-[8px] text-white/50 font-text uppercase">сек</div>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              onClick={() => scrollTo("price")}
-              className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-[11px] px-3 py-1.5 rounded-full transition-colors whitespace-nowrap"
-            >
-              К билетам
-            </button>
-            <button onClick={handleClose} className="w-6 h-6 flex items-center justify-center text-white hover:text-yellow-400 transition-colors">
+            <button onClick={handleClose} className="w-6 h-6 flex items-center justify-center text-white hover:text-yellow-400 transition-colors shrink-0">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
+          {/* Row 2: button full width */}
+          <button
+            onClick={() => scrollTo("price")}
+            className="w-full bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-[13px] py-2 rounded-full transition-colors"
+          >
+            К билетам
+          </button>
         </div>
 
         {/* Desktop layout */}
