@@ -72,7 +72,7 @@ export default function Tickets() {
               ))}
             </ul>
             <div className="flex items-baseline gap-3 mt-1">
-              <span className="font-display text-xl md:text-[26px] font-black tracking-tight">8 900 ₽</span>
+              <span className="font-display text-[26px] font-black tracking-tight">8 900 ₽</span>
               <span className="text-[10px] text-white/40 uppercase tracking-wider">Цена с 15 мая:</span>
               <span className="text-sm font-bold text-white/55">9 900 ₽</span>
             </div>
@@ -88,7 +88,7 @@ export default function Tickets() {
               ))}
             </ul>
             <div className="flex items-baseline gap-3 mt-1">
-              <span className="font-display text-xl md:text-[26px] font-black tracking-tight">16 900 ₽</span>
+              <span className="font-display text-[26px] font-black tracking-tight">16 900 ₽</span>
               <span className="text-[10px] opacity-60 uppercase tracking-wider">Цена с 15 мая:</span>
               <span className="text-sm font-bold opacity-55">18 900 ₽</span>
             </div>
@@ -104,10 +104,10 @@ export default function Tickets() {
                 <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-[#c4b5fd] before:font-bold">{f}</li>
               ))}
             </ul>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1">
-              <span className="font-display text-xl md:text-[26px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap">59 900 ₽</span>
-              <span className="text-[10px] text-white/40 uppercase tracking-wider whitespace-nowrap">Цена с 15 мая:</span>
-              <span className="text-sm font-bold text-white/55 whitespace-nowrap">61 900 ₽</span>
+            <div className="flex items-baseline gap-3 mt-1">
+              <span className="font-display text-[26px] font-black tracking-tight text-[#c4b5fd]">59 900 ₽</span>
+              <span className="text-[10px] text-white/40 uppercase tracking-wider">Цена с 15 мая:</span>
+              <span className="text-sm font-bold text-white/55">61 900 ₽</span>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
           </div>
