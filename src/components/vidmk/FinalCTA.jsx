@@ -87,8 +87,8 @@ export default function FinalCTA() {
               <MessageCircle className="w-5 h-5 text-black shrink-0 mt-1" />
               <div>
                 <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Telegram</p>
-                <a href="https://t.me/VidMK_suppor" target="_blank" rel="noopener noreferrer" className="font-bold text-black hover:underline">@VidMK_suppor</a>
-                <a href="https://t.me/VidMK_suppor" target="_blank" rel="noopener noreferrer" className="text-sm text-black/70 mt-0.5 hover:underline block">Диана</a>
+                <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="font-bold text-black hover:underline">@VidMK_support</a>
+                <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="text-sm text-black/70 mt-0.5 hover:underline block">Диана</a>
                 <p className="text-xs text-black/50">поддержка</p>
               </div>
             </div>

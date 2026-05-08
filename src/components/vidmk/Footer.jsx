@@ -35,7 +35,7 @@ export default function Footer() {
             <a href="tel:+74950000000" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">+7 922 677-78-78</a>
             <a href="mailto:brands@vidmk.ru" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">info@vidmk.ru</a>
             <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Анна — партнёры</a>
-            <a href="https://t.me/VidMK_suppor" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Диана — поддержка</a>
+            <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/55 py-1.5 hover:text-primary transition-colors">Диана — поддержка</a>
           </div>
         </div>
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between text-white/35 text-xs gap-3">
