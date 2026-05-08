@@ -29,7 +29,7 @@ const NICHES = [
 
 export default function Pains() {
   return (
-    <section id="pains" className="py-20 md:py-28 bg-gradient-to-b from-black via-[#060606] to-black">
+    <section id="pains" className="pt-20 md:pt-28 pb-0 bg-gradient-to-b from-black via-[#060606] to-black">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 mb-16">
           <div>
@@ -53,29 +53,6 @@ export default function Pains() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-14">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />Ниши
-          </span>
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7 max-w-[1280px]">
-            Мы знаем задачи <span className="text-primary">вашей отрасли</span>.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 mt-8">
-          {NICHES.map((n) =>
-          <motion.div key={n.ico} whileHover={{ borderColor: "hsl(47,100%,57%)" }}
-          className="bg-[#0a0a0a] border border-white/10 rounded-[18px] p-5 flex flex-col gap-3 transition-colors group">
-              <div className="flex items-center gap-3.5">
-                <div className="hidden md:flex w-10 h-10 rounded-[10px] bg-primary/10 border border-primary/30 items-center justify-center text-primary font-display text-lg font-black shrink-0 group-hover:bg-primary group-hover:text-black transition-all">
-                  {n.ico}
-                </div>
-                <h4 className="font-display text-sm uppercase font-bold leading-tight tracking-tight">{n.h}</h4>
-              </div>
-              <p className="text-xs text-white/55 leading-relaxed">{n.p}</p>
-            </motion.div>
-          )}
-        </div>
       </div>
     </section>);
 
