@@ -21,9 +21,9 @@ const NICHES = [
 
 export default function PainsNiches() {
   return (
-    <section className="pb-20 md:pb-28 bg-gradient-to-b from-black via-[#060606] to-black">
+    <section className="py-20 md:py-28 bg-gradient-to-b from-black via-[#060606] to-black">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <div className="border-t border-white/10 pt-14">
+        <div>
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
             <span className="w-8 h-px bg-primary" />Ниши
           </span>
