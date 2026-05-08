@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Navbar from "../components/vidmk/Navbar";
 import Hero from "../components/vidmk/Hero";
 import Ticker from "../components/vidmk/Ticker";
+import PhotoGallery from "../components/vidmk/PhotoGallery";
 import Pains from "../components/vidmk/Pains";
 import Pains2 from "../components/vidmk/Pains2";
 import QuoteBanner from "../components/vidmk/QuoteBanner";
@@ -74,6 +75,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Ticker />
+      <PhotoGallery />
       <Pains />
       <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
