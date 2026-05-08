@@ -51,16 +51,6 @@ export default function PhotoGallery() {
   return (
     <section className="py-5 md:py-8 bg-[#050505] overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        {/* Header */}
-        <div className="mb-4">
-          <span className="inline-flex items-center gap-2 text-[10px] tracking-[.18em] uppercase text-primary font-semibold mb-1">
-            <span className="w-6 h-px bg-primary" />VidMK25 — прошлый форум
-          </span>
-          <h2 className="font-display text-[clamp(14px,1.8vw,24px)] font-black uppercase tracking-tight leading-[1.05]">
-            Атмосфера, которую <span className="text-primary">не передать словами.</span>
-          </h2>
-        </div>
-
         {/* Masonry grid */}
         <div className="grid grid-cols-3 gap-1">
           {cols.map((col, ci) => (

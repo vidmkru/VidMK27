@@ -75,8 +75,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Ticker />
-      <PhotoGallery />
       <Pains />
+      <PhotoGallery />
       <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
       <Solutions />
