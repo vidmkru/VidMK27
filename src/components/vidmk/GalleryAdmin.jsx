@@ -175,10 +175,13 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId, 
         <div className="md:hidden grid gap-1" style={{ gridTemplateColumns: `repeat(${mobileConfig.cols}, 1fr)` }}>
           {colsMobile.map((col, ci) => (
             <div key={ci} className="flex flex-col gap-1">
-              {col.map(({ photo, i, aspect }) => (
+              {col.map(({ photo, i, aspect }) => {
+                // On mobile, normalize tall/wide aspects to 4/3 for balanced columns
+                const mobileAspect = aspect === "aspect-[16/9]" ? "aspect-[4/3]" : aspect === "aspect-[3/4]" ? "aspect-[4/3]" : aspect;
+                return (
                 <motion.div
                   key={i}
-                  className={`relative ${aspect} overflow-hidden rounded-md cursor-pointer group`}
+                  className={`relative ${mobileAspect} overflow-hidden rounded-md cursor-pointer group`}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
@@ -212,7 +215,8 @@ export default function GalleryAdmin({ initialPhotos, initialLayout, galleryId, 
                     </motion.div>
                   ) : null}
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           ))}
         </div>
