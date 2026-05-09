@@ -13,8 +13,8 @@ export default function AudienceToggle() {
   };
 
   return (
-    <div className="bg-black border-y border-white/10 py-5 px-5 md:px-10">
-      <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-4">
+    <div className="bg-black border-y border-white/10 py-5">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between gap-4">
 
         {/* Left: Creator */}
         <div className="flex-1 text-left">
