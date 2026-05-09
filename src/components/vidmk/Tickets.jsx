@@ -25,7 +25,7 @@ export default function Tickets() {
         <div className="max-w-[900px] flex items-start justify-between gap-4 flex-wrap">
           <div>
             <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-              <span className="w-8 h-px bg-primary" />11 / Билеты
+              <span className="w-8 h-px bg-primary" />Билеты
             </span>
             <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
               Выберите <span className="text-primary">свой формат</span> участия.

@@ -15,7 +15,7 @@ export default function Cases() {
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="max-w-[900px]">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />06 / Кейсы брендов
+            <span className="w-8 h-px bg-primary" />Кейсы брендов
           </span>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
             Они уже <span className="text-primary">были</span>. <br />И увезли с форума вот что.

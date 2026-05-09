@@ -33,7 +33,7 @@ export default function Pains() {
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 mb-16">
           <div>
-            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">1 ДЛЯ КОГО</span>
+            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5"><span className="w-8 h-px bg-primary" />Для кого</span>
             <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
               Видео — уже не опция. <span className="text-primary">Это новый стандарт</span> для любого бизнеса.
             </h2>

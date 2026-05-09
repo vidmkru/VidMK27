@@ -17,7 +17,7 @@ export default function Networking() {
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="max-w-[900px]">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />08 / Тренды 2026
+            <span className="w-8 h-px bg-primary" />Тренды 2026
           </span>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
             Тренды, которые <span className="text-primary">изменят</span><br />стратегию контента.

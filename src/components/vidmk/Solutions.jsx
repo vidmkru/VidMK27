@@ -17,7 +17,7 @@ export default function Solutions() {
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10">
         <div className="max-w-[900px]">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />04 / Что вы получите
+            <span className="w-8 h-px bg-primary" />Что вы получите
           </span>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
             Два дня, которые <span className="text-primary">закроют</span> год работы отдела маркетинга.
