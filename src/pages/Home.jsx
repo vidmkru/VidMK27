@@ -22,6 +22,7 @@ import Venue from "../components/vidmk/Venue";
 import Footer from "../components/vidmk/Footer";
 import PriceCountdown from "../components/vidmk/PriceCountdown";
 import CorporateBlock from "../components/vidmk/CorporateBlock";
+import AudienceToggle from "../components/vidmk/AudienceToggle";
 
 const BANNERS = [
   {
@@ -77,6 +78,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Ticker />
+      <AudienceToggle />
       <Pains />
       <PhotoGallery />
       <PainsNiches />
