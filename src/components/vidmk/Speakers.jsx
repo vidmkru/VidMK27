@@ -293,12 +293,18 @@ export default function Speakers() {
                     </Draggable>
                   ))}
                   {provided.placeholder}
-                  <div className="aspect-[3/4] rounded-[14px] bg-primary border border-primary flex items-center justify-center text-black p-5 text-center">
+                  <a
+                    href="https://rasp.vidmk.ru/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="aspect-[3/4] rounded-[14px] bg-primary border border-primary flex items-center justify-center text-black p-5 text-center hover:bg-white transition-colors"
+                  >
                     <div>
                       <div className="font-display text-4xl font-black leading-none">200+</div>
                       <div className="text-xs font-bold tracking-wider uppercase mt-2">полный список на форуме</div>
+                      <div className="text-[10px] font-bold tracking-wider uppercase mt-3 underline underline-offset-2">rasp.vidmk.ru →</div>
                     </div>
-                  </div>
+                  </a>
                 </div>
               )}
             </Droppable>
