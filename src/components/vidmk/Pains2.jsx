@@ -23,7 +23,7 @@ export default function Pains2() {
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-4">
             О чём <span className="text-primary">молчат</span> бренды.
           </h2>
-          <p className="text-base text-white/55 leading-relaxed max-w-[720px]">
+          <p className="text-base text-white/55 leading-relaxed">
             Мы собрали шесть ключевых болей, которые слышим от маркетинг-директоров каждый квартал.
           </p>
         </div>
