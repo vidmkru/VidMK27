@@ -3,7 +3,6 @@ import { X, Menu, ExternalLink, Send, HeadphonesIcon } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const NAV_LINKS = [
-  ["pains", "Для кого"],
   ["pains2", "Вызовы"],
   ["program", "Что будет"],
   ["partners", "Участники"],
