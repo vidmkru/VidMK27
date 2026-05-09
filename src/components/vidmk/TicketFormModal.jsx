@@ -52,7 +52,9 @@ export default function TicketFormModal({ ticketType, onClose }) {
       // no-cors — ignore network errors, proceed to redirect
     }
 
-    window.open("https://events.nethouse.ru/buy_tickets/135311", "_blank");
+    const nethouseUrl = new URL("https://events.nethouse.ru/buy_tickets/135311");
+    Object.entries(utm).forEach(([key, val]) => { if (val) nethouseUrl.searchParams.set(key, val); });
+    window.open(nethouseUrl.toString(), "_blank");
     onClose();
   };
 
