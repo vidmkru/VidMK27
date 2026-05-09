@@ -2,6 +2,23 @@ import React, { useEffect, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { base44 } from "@/api/base44Client";
 
+const URL_REGEX = /(https?:\/\/[^\s]+)/g;
+
+function renderAnswer(text) {
+  return text.split("\n").map((line, li) => (
+    <span key={li}>
+      {li > 0 && <br />}
+      {line.split(URL_REGEX).map((part, pi) =>
+        URL_REGEX.test(part) ? (
+          <a key={pi} href={part} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity break-all">
+            {part}
+          </a>
+        ) : part
+      )}
+    </span>
+  ));
+}
+
 export default function FAQ() {
   const [items, setItems] = useState([]);
 
@@ -30,7 +47,7 @@ export default function FAQ() {
                   {item.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-[15px] text-white/55 leading-relaxed pr-10">
-                  {item.answer}
+                  {renderAnswer(item.answer)}
                 </AccordionContent>
               </AccordionItem>
             ))}
