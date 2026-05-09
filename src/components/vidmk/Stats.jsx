@@ -29,6 +29,16 @@ export default function Stats() {
             <div key={s.n} className="flex flex-col gap-1.5">
               <span className="font-display text-[clamp(22px,2.8vw,40px)] leading-none tracking-tight font-black tabular-nums">{s.n}</span>
               <span className="text-[13px] font-semibold uppercase tracking-wider opacity-70 whitespace-pre-line leading-snug">{s.l}</span>
+              {s.n === "200+" && (
+                <a
+                  href="https://rasp.vidmk.ru"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-bold underline underline-offset-2 opacity-60 hover:opacity-100 transition-opacity leading-snug mt-0.5"
+                >
+                  Полное расписание →
+                </a>
+              )}
             </div>
           ))}
         </div>
