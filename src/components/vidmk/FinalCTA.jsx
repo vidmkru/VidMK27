@@ -48,6 +48,21 @@ export default function FinalCTA() {
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-2">Интеграция в форум</h2>
         </div>
 
+        {/* Photo strip */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-14">
+          {[
+            "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/51e867bdf_VidMK25_1_VZG_3668.jpg",
+            "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4bb6781c4_VidMK25_1_VZG_3674.jpg",
+            "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/20b8a58a6_VidMK25_1_VZG_3717.jpg",
+            "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b9c4b90fb_VidMK25_1_VZG_4165.jpg",
+            "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4a3ad9054_VidMK25_1_VZG_4911.jpg",
+          ].map((src, i) => (
+            <div key={i} className="aspect-[4/3] rounded-2xl overflow-hidden border border-black/20">
+              <img src={src} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+          ))}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {PARTNERSHIP_OPTIONS.map((option, idx) =>
           <div key={idx} className="bg-black/10 border border-black/20 rounded-2xl p-8">
