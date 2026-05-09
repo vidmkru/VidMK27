@@ -22,7 +22,7 @@ export default function InvestHall() {
 
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-6 mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-end mb-10">
           <div>
             <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-4">
               <span className="w-8 h-px bg-primary" />Зал инвестиций
