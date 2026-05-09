@@ -45,14 +45,7 @@ export default function Navbar() {
             <button onClick={() => scrollTo("top")} className="font-display text-[22px] font-black tracking-tight text-white">
               VidMK<span className="text-primary">26</span>
             </button>
-            <a
-              href="https://vidmk.ru"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 text-[11px] text-white/40 hover:text-primary transition-colors border border-white/15 hover:border-primary/50 rounded-full px-3 py-1.5 tracking-wider uppercase font-semibold"
-            >
-              vidmk.ru <ExternalLink className="w-2.5 h-2.5" />
-            </a>
+
           </div>
 
           {/* Desktop links */}
@@ -64,35 +57,15 @@ export default function Navbar() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
-            {/* Telegram */}
-            <a
-              href="https://t.me/vidmkru"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-primary hover:text-black text-white/70 transition-colors"
-              title="Канал в Telegram"
-            >
-              <Send className="w-3.5 h-3.5" />
-            </a>
-            {/* Support */}
-            <a
-              href="https://t.me/vidmkru"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:flex items-center gap-2 text-[12px] text-white/50 hover:text-primary transition-colors border border-white/15 hover:border-primary/50 rounded-full px-3.5 py-2 font-semibold tracking-wide"
-              title="Поддержка"
-            >
-              <HeadphonesIcon className="w-3.5 h-3.5" /> Поддержка
-            </a>
             <button
               onClick={() => scrollTo("price")}
               className="bg-primary text-black font-bold text-[13px] px-5 py-2.5 rounded-full tracking-wider uppercase hover:bg-white transition-colors"
             >
               Купить билет
             </button>
-            {/* Hamburger — mobile only */}
+            {/* Hamburger */}
             <button
-              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+              className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Меню"
             >
@@ -110,7 +83,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed top-[72px] left-0 right-0 z-40 lg:hidden bg-black/80 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+            className="fixed top-[72px] left-0 right-0 z-40 bg-black/80 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
           >
             <div className="max-w-[1280px] mx-auto px-5 py-4 flex flex-col gap-1">
               {NAV_LINKS.map(([id, label]) => (
