@@ -42,11 +42,11 @@ export default function FAQ() {
         <div className="max-w-[900px] mx-auto mt-14">
           <Accordion type="single" collapsible defaultValue="item-0">
             {items.map((item, i) => (
-              <AccordionItem key={item.id} value={`item-${i}`} className="border-b border-white/10 py-2">
-                <AccordionTrigger className="text-left font-display text-lg uppercase font-bold tracking-tight hover:no-underline [&[data-state=open]>svg]:text-primary">
+              <AccordionItem key={item.id} value={`item-${i}`} className="border-b border-white/10">
+                <AccordionTrigger className="text-left font-text text-sm uppercase font-semibold tracking-[.08em] hover:no-underline py-4 [&[data-state=open]>svg]:text-primary">
                   {item.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-[15px] text-white/55 leading-relaxed pr-10">
+                <AccordionContent className="text-[14px] text-white/55 leading-relaxed pb-4 pr-8">
                   {renderAnswer(item.answer)}
                 </AccordionContent>
               </AccordionItem>
