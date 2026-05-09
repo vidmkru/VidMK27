@@ -142,16 +142,6 @@ export default function TicketFormModal({ ticketType, onClose }) {
               />
             </div>
 
-            <div>
-              <label className="text-sm text-white/70 mb-1.5 block">О себе</label>
-              <textarea
-                name="about" value={form.about} onChange={handleChange}
-                placeholder="Кратко о вас или вашем проекте"
-                rows={3}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 outline-none focus:border-primary transition-colors resize-none"
-              />
-            </div>
-
             <label className="flex items-start gap-3 cursor-pointer mt-1">
               <div
                 onClick={() => setAgreed((v) => !v)}

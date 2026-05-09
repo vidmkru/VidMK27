@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { Mail, Send } from "lucide-react";
+import TicketFormModal from "./TicketFormModal";
 
 export default function CorporateBlock() {
+  const [showModal, setShowModal] = useState(false);
   return (
     <section className="py-20 md:py-28 bg-[#4a4620]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
@@ -44,14 +46,12 @@ export default function CorporateBlock() {
 
                 <div className="w-full lg:w-auto">
                   <p className="text-sm text-white/70 mb-4">При покупке от 4 билетов действует скидка 15%.</p>
-                  <a
-                    href="https://events.nethouse.ru/buy_tickets/135311"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => setShowModal(true)}
                     className="block bg-primary text-black px-6 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase hover:bg-white transition-colors text-center whitespace-nowrap"
                   >
                     Купить билеты
-                  </a>
+                  </button>
                   <div className="mt-8 pt-8 border-t border-white/20">
                     <p className="text-xs text-white/50 mb-3">
                       Для оплаты от юрлица используйте обычную процедуру покупки или напишите нам
@@ -93,6 +93,7 @@ export default function CorporateBlock() {
           </div>
         </div>
       </div>
+      {showModal && <TicketFormModal ticketType="Корпоративный" onClose={() => setShowModal(false)} />}
     </section>
   );
 }
