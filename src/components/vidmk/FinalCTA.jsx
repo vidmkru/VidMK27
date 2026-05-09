@@ -81,29 +81,18 @@ export default function FinalCTA() {
         {/* Partnership cards with photo background */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {PARTNERSHIP_OPTIONS.map((option, idx) =>
-          <div key={idx} className="relative rounded-2xl overflow-hidden min-h-[420px] flex flex-col justify-end group">
-              {/* photo bg */}
-              <img
-                src={PHOTOS[idx + 2] || PHOTOS[idx]}
-                alt=""
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              {/* dark overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
-              {/* content */}
-              <div className="relative z-10 p-7 text-white">
-                <div className="text-[10px] tracking-[.2em] uppercase text-primary font-bold mb-2">{option.price}</div>
-                <h3 className="font-display text-xl font-black uppercase tracking-tight mb-4 leading-tight">{option.title}</h3>
-                {option.note && <p className="text-xs text-white/50 mb-3">{option.note}</p>}
-                <ul className="space-y-1.5 text-sm text-white/75">
-                  {option.features.map((f, i) =>
-                <li key={i} className="flex items-start gap-2">
-                      <span className="text-primary font-bold mt-0.5 shrink-0">→</span>
-                      <span>{f}</span>
-                    </li>
-                )}
-                </ul>
-              </div>
+          <div key={idx} className="bg-black/10 border border-black/20 rounded-2xl p-8">
+              <div className="text-[10px] tracking-[.2em] uppercase text-black/60 font-bold mb-2">{option.price}</div>
+              <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-4">{option.title}</h3>
+              {option.note && <p className="text-xs text-black/60 mb-4">{option.note}</p>}
+              <ul className="space-y-2 text-sm text-black/80">
+                {option.features.map((f, i) =>
+              <li key={i} className="flex items-start gap-2">
+                    <span className="font-bold mt-0.5">•</span>
+                    <span>{f}</span>
+                  </li>
+              )}
+              </ul>
             </div>
           )}
         </div>
