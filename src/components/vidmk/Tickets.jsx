@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import TicketFormModal from "./TicketFormModal";
 
 export default function Tickets() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [deadline, setDeadline] = useState("2026-05-15T23:59:59");
   const [showAdmin, setShowAdmin] = useState(false);
+  const [modalTicket, setModalTicket] = useState(null);
 
   useEffect(() => {
     base44.auth.me().then((user) => {
@@ -78,7 +80,7 @@ export default function Tickets() {
               </div>
               <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 15 мая 2026</p>
             </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto">Купить билет</a>
+            <button onClick={() => setModalTicket("Standart")} className="w-full block text-center bg-primary text-black font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto">Купить билет</button>
           </div>
 
           {/* PRO */}
@@ -96,7 +98,7 @@ export default function Tickets() {
               </div>
               <p className="text-[11px] opacity-50 uppercase tracking-wider mt-1">до 15 мая 2026</p>
             </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-black text-primary font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
+            <button onClick={() => setModalTicket("PRO")} className="w-full block text-center bg-black text-primary font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</button>
           </div>
 
           {/* VIP */}
@@ -115,10 +117,11 @@ export default function Tickets() {
               </div>
               <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 15 мая 2026</p>
             </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
+            <button onClick={() => setModalTicket("VIP")} className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[15px] py-[18px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</button>
           </div>
         </div>
       </div>
+      {modalTicket && <TicketFormModal ticketType={modalTicket} onClose={() => setModalTicket(null)} />}
     </section>);
 
 }
