@@ -23,6 +23,7 @@ import Footer from "../components/vidmk/Footer";
 import PriceCountdown from "../components/vidmk/PriceCountdown";
 import CorporateBlock from "../components/vidmk/CorporateBlock";
 import AudienceToggle from "../components/vidmk/AudienceToggle";
+import AIPersonalizer from "../components/vidmk/AIPersonalizer";
 
 const BANNERS = [
   {
@@ -80,6 +81,7 @@ export default function Home() {
       <Ticker />
       <AudienceToggle />
       <Pains />
+      <AIPersonalizer />
       <PhotoGallery />
       <PainsNiches />
       <QuoteBanner {...BANNERS[0]} />
