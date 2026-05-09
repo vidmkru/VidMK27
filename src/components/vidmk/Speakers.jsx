@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { base44 } from "@/api/base44Client";
-import { Upload, User, Plus, Trash2 } from "lucide-react";
+import { Upload, User, Plus, Trash2, Link } from "lucide-react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 
 function InlineEdit({ value, onChange, className, placeholder }) {
@@ -43,6 +43,21 @@ function InlineEdit({ value, onChange, className, placeholder }) {
 function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin, dragHandleProps }) {
   const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
+  const [urlInput, setUrlInput] = useState(false);
+  const [urlDraft, setUrlDraft] = useState("");
+  const urlInputRef = useRef(null);
+
+  useEffect(() => { if (urlInput) urlInputRef.current?.focus(); }, [urlInput]);
+
+  const handleUrlSave = async () => {
+    const url = urlDraft.trim();
+    if (url) {
+      await base44.entities.Speaker.update(speaker.id, { photo_url: url });
+      onPhotoUpload(speaker.id, url);
+    }
+    setUrlInput(false);
+    setUrlDraft("");
+  };
 
   const handleFileChange = async (e) => {
     const file = e.target.files[0];
@@ -89,6 +104,22 @@ function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin, drag
             </div>
           </div>
 
+          {/* URL input popup */}
+          {urlInput && (
+            <div className="absolute inset-x-2 top-12 z-30 flex gap-1">
+              <input
+                ref={urlInputRef}
+                value={urlDraft}
+                onChange={e => setUrlDraft(e.target.value)}
+                onKeyDown={e => { if (e.key === "Enter") handleUrlSave(); if (e.key === "Escape") { setUrlInput(false); setUrlDraft(""); } }}
+                placeholder="https://..."
+                className="flex-1 text-[11px] bg-black/90 border border-primary rounded px-2 py-1 outline-none text-white placeholder-white/30"
+              />
+              <button onClick={handleUrlSave} className="text-[10px] bg-primary text-black font-bold px-2 rounded">OK</button>
+            </div>
+          )}
+
+          {/* Upload file button */}
           <button
             onClick={() => inputRef.current?.click()}
             className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary hover:text-black text-white z-20"
@@ -100,6 +131,16 @@ function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin, drag
               <Upload className="w-3.5 h-3.5" />
             )}
           </button>
+
+          {/* URL link button */}
+          <button
+            onClick={() => { setUrlDraft(speaker.photo_url || ""); setUrlInput(v => !v); }}
+            className="absolute top-12 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary hover:text-black text-white z-20"
+            title="Вставить ссылку на фото"
+          >
+            <Link className="w-3.5 h-3.5" />
+          </button>
+
           <button
             onClick={() => onDelete(speaker.id)}
             className="absolute top-3 left-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 hover:border-red-600 text-white z-20"
