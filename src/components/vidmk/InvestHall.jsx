@@ -47,12 +47,12 @@ export default function InvestHall() {
         </div>
 
         {/* Topics accordion */}
-        <div className="border border-white/10 rounded-2xl overflow-hidden divide-y divide-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 rounded-2xl overflow-hidden">
           {TOPICS.map((t, i) => (
             <button
               key={i}
               onClick={() => setOpen(open === i ? null : i)}
-              className="w-full text-left px-6 py-4 flex items-center gap-4 hover:bg-white/5 transition-colors group"
+              className="w-full text-left px-6 py-4 flex items-center gap-4 hover:bg-white/5 transition-colors group bg-[#060606]"
             >
               <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
                 <t.icon className="w-4 h-4 text-primary" />
