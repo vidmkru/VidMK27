@@ -44,6 +44,7 @@ export default function TicketFormModal({ ticketType, onClose }) {
           city: form.city,
           about: form.about,
           formname: ticketType,
+          domain: window.location.hostname,
           ...utm,
         }),
       });
