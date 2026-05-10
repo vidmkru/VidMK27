@@ -12,7 +12,7 @@ export default function DiscountsSection() {
           Как купить <span className="text-primary">дешевле.</span>
         </h2>
         <p className="text-base text-white/50 mb-10 max-w-[550px]">
-          Мы любим, когда приходят командой и приводят друзей. И платим за это.
+          Мы любим, когда приходят командой и приглашают друзей. И платим за это.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
