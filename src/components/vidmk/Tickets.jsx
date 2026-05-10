@@ -201,27 +201,27 @@ export default function Tickets() {
 
         {/* ДОПОЛНИТЕЛЬНЫЕ ОПЦИИ */}
         <div className="mt-14">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-start gap-6 mb-6">
+            <button
+              onClick={() => setShowOptions(!showOptions)}
+              className="bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap border-draw-button"
+            >
+              {showOptions ? "Скрыть опции" : "Показать опции"}
+            </button>
             <div>
               <h3 className="font-display text-xl uppercase font-black tracking-tight mb-1 text-white/80">Дополнительные опции</h3>
               <p className="text-sm text-white/40">Можно докупить к любому билету сразу или отдельно позже.</p>
             </div>
-            <button
-              onClick={() => setShowOptions(!showOptions)}
-              className="bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap"
-            >
-              {showOptions ? "Скрыть опции" : "Показать опции"}
-            </button>
           </div>
           {showOptions && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 
             {/* AfterParty */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 60 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0, ease: "easeOut" }}
-              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+              transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3 border-draw">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">AfterParty</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">Закрытая вечеринка со спикерами в 1 день — 29 мая</p>
@@ -241,10 +241,10 @@ export default function Tickets() {
 
             {/* Ротация визитки */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 60 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+              transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3 border-draw">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">Ротация QR-визитки</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">
@@ -267,10 +267,10 @@ export default function Tickets() {
 
             {/* Ротация шоурила */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 60 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+              transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3 border-draw">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">Ротация шоурила</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">На 3 экранах в холле показ вашего рекламного видео или шоурила</p>
@@ -290,10 +290,10 @@ export default function Tickets() {
 
             {/* Записи +1 год */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 60 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
-              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+              transition={{ duration: 0.8, delay: 0.85, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3 border-draw">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">Записи +1 год</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">Продление доступа к записям всех лекций до 1 года</p>
