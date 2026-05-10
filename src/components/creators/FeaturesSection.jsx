@@ -8,7 +8,6 @@ const DEFAULT_FEATURES = [
     title: "Питчинг Сериалов и Шоу",
     desc: "Авторы презентуют идеи инвесторам, продюсерам и онлайн-кинотеатрам. Мы ориентируемся на реальные гранты и финансирование. Проходит при участии ИРИ. Приём заявок завершен.",
     icon: Zap,
-    badge: "Pro Vip",
   },
   {
     id: "02",
@@ -16,7 +15,7 @@ const DEFAULT_FEATURES = [
     title: "Зал менторов",
     desc: "Личные бизнес-консультации от экспертов по темам управления продакшном. Финансы, процессы, продукт, продвижение. Владельцы успешных компаний дадут конкретные шаги. 30 минут, один-на-один. Доступно с тарифа PRO.",
     icon: Sparkles,
-    badge: "Pro Vip",
+    badge: "PRO / VIP",
   },
   {
     id: "03",
@@ -28,7 +27,7 @@ const DEFAULT_FEATURES = [
   {
     id: "04",
     tag: "Tech Expo",
-    title: "Выставка оборудования и AI-инструментов",
+    title: "Выставка оборудования\nи AI-сервисов",
     desc: "Камеры, свет, объективы, AI-сервисы и софт. Можно протестировать, поговорить с инженерами и получить специальные цены. Окупает полностью билет на форум.",
     icon: Zap,
   },
@@ -45,6 +44,7 @@ const DEFAULT_FEATURES = [
     title: "Вечерний нетворкинг",
     desc: "500 ключевых участников форума, спикеры и специальные гости. Закрытая вечеринка для своих. Здесь рождаются новые проекты.",
     icon: Mic2,
+    badge: "Отдельная опция",
     highlight: true,
   },
   {
@@ -72,7 +72,7 @@ const DEFAULT_FEATURES = [
   },
 ];
 
-function FeatureCard({ feature }) {
+function FeatureCard({ feature, isFirstRow }) {
   const Icon = feature.icon;
 
   // Parse description for markdown-like bold syntax
@@ -89,7 +89,7 @@ function FeatureCard({ feature }) {
   const descWithNewlines = feature.desc.split('\n');
 
   return (
-    <div className={`rounded-2xl p-6 hover:border-primary/30 transition-colors flex flex-col gap-4 group relative border ${
+    <div className={`rounded-2xl p-6 hover:border-primary/30 transition-colors flex flex-col gap-4 group relative border ${isFirstRow ? "min-h-0" : ""} ${
       feature.highlight
         ? "bg-[#1a0a2e] border-[#7c3aed]/60"
         : "bg-[#0a0a0a] border-white/10"
@@ -128,7 +128,7 @@ function FeatureCard({ feature }) {
           <span className={`text-[9px] font-bold px-2.5 py-1 rounded-full ${
             feature.badge === "Эксклюзив" 
               ? "bg-red-500/20 text-red-400"
-              : feature.badge === "Pro Vip"
+              : feature.badge === "PRO / VIP"
               ? "bg-primary/20 text-primary"
               : "bg-white/10 text-white/60"
           }`}>
@@ -156,7 +156,7 @@ export default function FeaturesSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {DEFAULT_FEATURES.map((f) => (
-            <FeatureCard key={f.id} feature={f} />
+            <FeatureCard key={f.id} feature={f} isFirstRow={f.id <= "3"} />
           ))}
         </div>
       </div>
