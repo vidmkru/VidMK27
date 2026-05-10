@@ -88,7 +88,7 @@ function FeatureCard({ feature, isAdmin, onUpdate }) {
   const Icon = feature.icon;
 
   return (
-    <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-colors flex flex-col gap-4 group">
+    <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-colors flex flex-col gap-4 group relative">
       {editing && isAdmin ? (
         <div className="flex flex-col gap-3">
           <input
@@ -137,6 +137,7 @@ function FeatureCard({ feature, isAdmin, onUpdate }) {
         </div>
       ) : (
         <>
+          <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4ebd268f3_image.png" alt="VidMK" className="absolute top-4 right-4 h-5 opacity-20" />
           <div className="flex items-start gap-4">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
               <Icon className="w-5 h-5 text-primary" />
