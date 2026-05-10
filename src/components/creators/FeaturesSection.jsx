@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Mic2, Users, Video, Zap, QrCode, Film, Camera, Star } from "lucide-react";
+import { base44 } from "@/api/base44Client";
 
 const FEATURES = [
   {
@@ -53,18 +54,66 @@ const FEATURES = [
 ];
 
 export default function FeaturesSection() {
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [editingTitle, setEditingTitle] = useState(false);
+  const [editingDesc, setEditingDesc] = useState(false);
+  const [title, setTitle] = useState("Десять особенностей форума");
+  const [desc, setDesc] = useState("VidMK26 спроектирован как набор инструментов: каждая зона — это конкретная польза, которую вы уносите с собой в виде контактов, знаний и контрактов.");
+
+  useEffect(() => {
+    base44.auth.me().then((user) => {
+      if (user?.role === "admin") setIsAdmin(true);
+    }).catch(() => {});
+  }, []);
+
   return (
     <section className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
           <span className="w-8 h-px bg-primary" />Что есть на форуме
         </span>
-        <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1] tracking-tight uppercase font-black mb-3">
-          Десять <span className="text-primary">фишек</span>,<br />которых нет ни на одной видео-конференции.
-        </h2>
-        <p className="text-base text-white/50 mb-10 max-w-[650px] leading-relaxed">
-          Форум спроектирован как набор инструментов: каждая фишка — это конкретная польза, которую вы уносите с собой в виде контактов, знаний и контрактов.
-        </p>
+        {editingTitle && isAdmin ? (
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onBlur={() => setEditingTitle(false)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setEditingTitle(false);
+            }}
+            className="bg-black/70 border border-primary/50 rounded px-3 py-2 text-[clamp(28px,4vw,64px)] font-display font-black uppercase mb-3 w-full focus:outline-none focus:border-primary"
+            autoFocus
+          />
+        ) : (
+          <h2 
+            className="font-display text-[clamp(28px,4vw,64px)] leading-[1] tracking-tight uppercase font-black mb-3 cursor-pointer hover:text-primary/80 transition-colors"
+            onClick={() => isAdmin && setEditingTitle(true)}
+          >
+            {title}
+          </h2>
+        )}
+        {editingDesc && isAdmin ? (
+          <textarea
+            value={desc}
+            onChange={(e) => setDesc(e.target.value)}
+            onBlur={() => setEditingDesc(false)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setEditingDesc(false);
+            }}
+            className="bg-black/70 border border-primary/50 rounded px-3 py-2 text-base text-white/80 mb-10 max-w-[650px] w-full resize-none h-24 focus:outline-none focus:border-primary"
+            autoFocus
+          />
+        ) : (
+          <p 
+            className="text-base text-white/50 mb-10 max-w-[650px] leading-relaxed cursor-pointer hover:text-white/70 transition-colors"
+            onClick={() => isAdmin && setEditingDesc(true)}
+          >
+            {desc}
+          </p>
+        )}
+        {isAdmin && (
+         <div className="text-[10px] text-white/40 mb-6">💡 Кликните на заголовок или описание для редактирования</div>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {FEATURES.map((f) => (
