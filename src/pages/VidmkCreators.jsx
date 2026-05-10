@@ -221,9 +221,6 @@ export default function VidmkCreators() {
       {/* COMMUNITY */}
       <CommunitySection />
 
-      {/* PARTNER INTEGRATION */}
-      <PartnerIntegration />
-
       {/* COLLABORATION */}
       <CollaborationSection />
 
@@ -232,6 +229,9 @@ export default function VidmkCreators() {
 
       {/* ECOSYSTEM */}
       <EcosystemSection />
+
+      {/* PARTNER INTEGRATION */}
+      <PartnerIntegration />
 
       {/* FAQ (shared with main site) */}
       <FAQ />
