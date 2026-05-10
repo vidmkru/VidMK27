@@ -185,7 +185,7 @@ export default function VidmkCreators() {
             </div>
             <div className="relative rounded-2xl overflow-hidden aspect-video">
               <iframe
-                src="https://kinescope.io/embed/hKvbEZfkJnwaxTxweQ99b4"
+                src="https://kinescope.io/embed/hKvbEZfkJnwaxTxweQ99b4?cc=false"
                 className="w-full h-full"
                 style={{ border: "none" }}
                 allow="autoplay; fullscreen"
