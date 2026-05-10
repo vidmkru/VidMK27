@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Calendar, MapPin, Star } from "lucide-react";
 import HallsSection from "../components/creators/HallsSection.jsx";
+import CrisisTransition from "../components/creators/CreisisTransition";
 import KeyThemeSection from "../components/creators/KeyThemeSection";
 import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
 import FeaturesSection from "../components/creators/FeaturesSection";
@@ -194,6 +195,9 @@ export default function VidmkCreators() {
 
       {/* 8 HALLS */}
       <HallsSection />
+
+      {/* CRISIS TRANSITION */}
+      <CrisisTransition />
 
       {/* KEY THEMES */}
       <KeyThemeSection />
