@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import TicketFormModal from "./TicketFormModal";
 import { X } from "lucide-react";
+import { motion } from "framer-motion";
 
 function RotationPopup({ onClose }) {
   return (
@@ -48,6 +49,7 @@ export default function Tickets() {
   const [showAdmin, setShowAdmin] = useState(false);
   const [modalTicket, setModalTicket] = useState(null);
   const [showRotationPopup, setShowRotationPopup] = useState(false);
+  const [showOptions, setShowOptions] = useState(false);
 
   useEffect(() => {
     base44.auth.me().then((user) => {
@@ -199,12 +201,27 @@ export default function Tickets() {
 
         {/* ДОПОЛНИТЕЛЬНЫЕ ОПЦИИ */}
         <div className="mt-14">
-          <h3 className="font-display text-xl uppercase font-black tracking-tight mb-1 text-white/80">Дополнительные опции</h3>
-          <p className="text-sm text-white/40 mb-6">Можно докупить к любому билету сразу или отдельно позже.</p>
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h3 className="font-display text-xl uppercase font-black tracking-tight mb-1 text-white/80">Дополнительные опции</h3>
+              <p className="text-sm text-white/40">Можно докупить к любому билету сразу или отдельно позже.</p>
+            </div>
+            <button
+              onClick={() => setShowOptions(!showOptions)}
+              className="bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap"
+            >
+              {showOptions ? "Скрыть опции" : "Показать опции"}
+            </button>
+          </div>
+          {showOptions && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 
             {/* AfterParty */}
-            <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">AfterParty</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">Закрытая вечеринка со спикерами в 1 день — 29 мая</p>
@@ -220,10 +237,14 @@ export default function Tickets() {
                   Докупить
                 </a>
               </div>
-            </div>
+            </motion.div>
 
             {/* Ротация визитки */}
-            <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">Ротация QR-визитки</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">
@@ -242,10 +263,14 @@ export default function Tickets() {
                   Докупить
                 </a>
               </div>
-            </div>
+            </motion.div>
 
             {/* Ротация шоурила */}
-            <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">Ротация шоурила</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">На 3 экранах в холле показ вашего рекламного видео или шоурила</p>
@@ -261,10 +286,14 @@ export default function Tickets() {
                   Докупить
                 </a>
               </div>
-            </div>
+            </motion.div>
 
             {/* Записи +1 год */}
-            <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">Записи +1 год</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">Продление доступа к записям всех лекций до 1 года</p>
@@ -280,9 +309,10 @@ export default function Tickets() {
                   Докупить
                 </a>
               </div>
-            </div>
+            </motion.div>
 
           </div>
+          )}
         </div>
 
       </div>
