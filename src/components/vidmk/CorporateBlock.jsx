@@ -14,9 +14,10 @@ export default function CorporateBlock() {
             <div className="p-8 md:p-12 order-last lg:order-first">
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-start">
                 <div>
-                  <h2 className="font-display text-[clamp(24px,3vw,48px)] font-black uppercase tracking-tight text-white mb-8">
+                  <h2 className="font-display text-[clamp(24px,3vw,48px)] font-black uppercase tracking-tight text-white mb-4">
                     КОРПОРАТИВНЫМ КЛИЕНТАМ
                   </h2>
+                  <p className="text-sm text-white/70 mb-6 lg:hidden">При покупке от 4 билетов действует скидка 15%.</p>
                   <p className="text-base text-white/70 mb-6 leading-relaxed">
                     Участие в форуме — это возможность:
                   </p>
@@ -45,7 +46,7 @@ export default function CorporateBlock() {
                 </div>
 
                 <div className="w-full lg:w-auto">
-                  <p className="text-sm text-white/70 mb-4">При покупке от 4 билетов действует скидка 15%.</p>
+                  <p className="text-sm text-white/70 mb-4 hidden lg:block">При покупке от 4 билетов действует скидка 15%.</p>
                   <button
                     onClick={() => setShowModal(true)}
                     className="block bg-primary text-black px-6 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase hover:bg-white transition-colors text-center whitespace-nowrap"
