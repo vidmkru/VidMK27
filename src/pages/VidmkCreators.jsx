@@ -89,21 +89,14 @@ export default function VidmkCreators() {
         {/* Content */}
         <div className="relative z-10 flex flex-col min-h-screen px-5 md:px-10 text-center">
 
-          {/* TOP: Logo + headline */}
+          {/* TOP: Logo + badges */}
           <div className="flex flex-col items-center pt-10 md:pt-14">
             <img
               src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
               alt="VidMK26"
               className="h-14 md:h-20 w-auto"
             />
-            <h1 className="font-display text-[clamp(18px,2.8vw,42px)] font-black uppercase leading-[1.1] tracking-tight mt-4 text-white/40 text-center">
-              Ежегодный форум и главная площадка<br />создателей кино и видео
-            </h1>
-          </div>
-
-          {/* MIDDLE: badges */}
-          <div className="flex flex-col items-center justify-center flex-1 py-10">
-            <div className="flex flex-wrap gap-3 justify-center">
+            <div className="flex flex-wrap gap-3 justify-center mt-5">
               {["29–30 мая 2026", "Москва + Онлайн", "Soluxe Hotel Moscow"].map((text) => (
                 <div key={text} className="inline-flex items-center px-5 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-sm text-white/90 font-semibold">
                   {text}
@@ -112,8 +105,14 @@ export default function VidmkCreators() {
             </div>
           </div>
 
-          {/* BOTTOM: Buttons + link */}
+          {/* MIDDLE: spacer */}
+          <div className="flex-1" />
+
+          {/* BOTTOM: Headline + Buttons + link */}
           <div className="flex flex-col items-center gap-5 pb-10 md:pb-14 relative w-full">
+            <h1 className="font-display text-[clamp(18px,2.8vw,42px)] font-black uppercase leading-[1.1] tracking-tight text-white/60 text-center mb-2">
+              Ежегодный форум и главная площадка<br />создателей кино и видео
+            </h1>
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
               <button
                 onClick={() => document.getElementById("price")?.scrollIntoView({ behavior: "smooth" })}
