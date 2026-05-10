@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { base44 } from "@/api/base44Client";
+import React from "react";
+import ExpoPartnersGrid from "./ExpoPartnersGrid";
 
 const HALLS = [
   {
@@ -116,13 +116,6 @@ function HallCard({ hall, className = "" }) {
 }
 
 export default function HallsSection() {
-  const [partners, setPartners] = useState([]);
-
-  useEffect(() => {
-    base44.entities.ExhibitionPartner.filter({ is_active: true }, "order", 50)
-      .then(setPartners)
-      .catch(() => {});
-  }, []);
 
   return (
     <section className="py-20 md:py-28 bg-black">
@@ -158,12 +151,8 @@ export default function HallsSection() {
         </div>
 
         {/* Exhibition banner */}
-        <div className="rounded-2xl bg-primary p-6 md:p-8 flex flex-col sm:flex-row items-center gap-6 relative overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-multiply"
-            style={{ backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/ff92dfcc1_image.png')" }}
-          />
-          <div className="flex-1 relative z-10">
+        <div className="rounded-2xl bg-primary p-6 md:p-8 flex flex-col sm:flex-row items-center gap-6">
+          <div className="flex-1">
             <div className="text-[10px] tracking-[.15em] uppercase font-bold text-black/50 mb-1">Выставка</div>
             <div className="font-display text-xl font-black uppercase tracking-tight text-black mb-2">
               Tech Expo & Индустриальные партнёры
@@ -172,28 +161,18 @@ export default function HallsSection() {
               Камеры, свет, AI-инструменты, оборудование. Протестируйте и пообщайтесь с инженерами.
             </p>
           </div>
-          {partners.length > 0 && (
-            <div className="relative z-10 flex flex-wrap gap-4 items-center justify-center">
-              {partners.map((p) =>
-                p.logo_url ? (
-                  <a key={p.id} href={p.website_url || "#"} target="_blank" rel="noopener noreferrer">
-                    <img src={p.logo_url} alt={p.name} className="h-8 object-contain grayscale brightness-0" />
-                  </a>
-                ) : (
-                  <span key={p.id} className="text-black/60 font-bold text-sm">{p.name}</span>
-                )
-              )}
-            </div>
-          )}
           <a
             href="https://t.me/VidMK_support"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative z-10 shrink-0 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-[#1a1a1a] transition-colors whitespace-nowrap"
+            className="shrink-0 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-[#1a1a1a] transition-colors whitespace-nowrap"
           >
             Условия интеграции
           </a>
         </div>
+
+        {/* Expo partners grid */}
+        <ExpoPartnersGrid />
       </div>
     </section>
   );
