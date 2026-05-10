@@ -8,19 +8,21 @@ const DEFAULT_FEATURES = [
     title: "Питчинг Сериалов и Шоу",
     desc: "Авторы презентуют идеи инвесторам, продюсерам и онлайн-кинотеатрам. Мы ориентируемся на реальные гранты и финансирование. Проходит при участии ИРИ. Приём заявок завершен.",
     icon: Zap,
+    badge: "Pro Vip",
   },
   {
     id: "02",
     tag: "Менторы",
     title: "Зал менторов",
-    desc: "Личные бизнес-консультации от экспертов по темам управления продакшном. Финансы, процессы, продукт, продвижение. Владельцы успешных продакшенов разберут и дадут конкретные шаги. 30 минут, один-на-один. Доступно с тарифа PRO.",
+    desc: "Личные бизнес-консультации от экспертов по темам управления продакшном. Финансы, процессы, продукт, продвижение. Владельцы успешных компаний дадут конкретные шаги. 30 минут, один-на-один. Доступно с тарифа PRO.",
     icon: Sparkles,
+    badge: "Pro Vip",
   },
   {
     id: "03",
     tag: "B2B Match Zone",
     title: "Организованный нетворкинг",
-    desc: "15-минутные встречи с маркетологами и бизнесом в зоне нетворкинга.",
+    desc: "15-минутные встречи с маркетологами и бизнесом в зоне нетворкинга. Поможет получить новые проекты.",
     icon: Users,
   },
   {
@@ -43,7 +45,8 @@ const DEFAULT_FEATURES = [
     title: "Вечерний нетворкинг",
     desc: "500 ключевых участников форума, спикеры и специальные гости. Закрытая вечеринка для своих. Здесь рождаются новые проекты.",
     icon: Mic2,
-    badge: "Отдельная опция",
+    badge: "Pro Vip",
+    highlight: true,
   },
   {
     id: "07",
@@ -57,7 +60,7 @@ const DEFAULT_FEATURES = [
     id: "08",
     tag: "Актёрам",
     title: "Съёмка визиток актёров",
-    desc: "Профисъёмка актёрских визиток прямо на форуме. Консультации от талант-менеджеров. 5 лучших визиток попадают на разбор топовым кастинг-директорам.",
+    desc: "Съёмка актёрских визиток прямо на форуме. Консультации от талант-менеджеров. 5 лучших визиток попадают на разбор топовым кастинг-директорам. Лифт в индустрию для самых талантливым.",
     icon: Film,
     badge: "Эксклюзив",
   },
@@ -65,7 +68,7 @@ const DEFAULT_FEATURES = [
     id: "09",
     tag: "Нетворкинг и подарки",
     title: "Игровые знакомства",
-    desc: "Мы сделали простые активности, которые позволят вам шагнуть за рамки скромности и легко познакомиться с десятками ценных людей. Приготовили подарков на 500 000 рублей",
+    desc: "Мы сделали простые активности, которые позволят вам шагнуть за рамки скромности и легко познакомиться с десятками ценных людей.\nПриготовили подарков на **500 000** рублей",
     icon: Gift,
   },
 ];
@@ -73,18 +76,43 @@ const DEFAULT_FEATURES = [
 function FeatureCard({ feature }) {
   const Icon = feature.icon;
 
+  // Parse description for markdown-like bold syntax
+  const parseDesc = (text) => {
+    const parts = text.split(/(\*\*[^*]+\*\*)/);
+    return parts.map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={i}>{part.slice(2, -2)}</strong>;
+      }
+      return part;
+    });
+  };
+
+  const descWithNewlines = feature.desc.split('\n');
+
   return (
-    <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-colors flex flex-col gap-4 group relative">
+    <div className={`rounded-2xl p-6 hover:border-primary/30 transition-colors flex flex-col gap-4 group relative border ${
+      feature.highlight
+        ? "bg-[#1a0a2e] border-[#7c3aed]/60"
+        : "bg-[#0a0a0a] border-white/10"
+    }`}>
       {feature.id === "01" && (
         <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/2ac07ec0b_f_62564a2c35572acf11.jpg" alt="VidMK" className="absolute bottom-4 right-4 h-6 opacity-30" />
       )}
       <div className="flex items-start gap-4">
-        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-          <Icon className="w-5 h-5 text-primary" />
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+          feature.highlight
+            ? "bg-[#7c3aed]/20"
+            : "bg-primary/10"
+        }`}>
+          <Icon className={`w-5 h-5 ${feature.highlight ? "text-[#c4b5fd]" : "text-primary"}`} />
         </div>
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <div className="text-[10px] tracking-[.15em] uppercase text-primary font-bold">{feature.tag}</div>
+            <div className={`text-[10px] tracking-[.15em] uppercase font-bold ${
+              feature.highlight ? "text-[#c4b5fd]" : "text-primary"
+            }`}>
+              {feature.tag}
+            </div>
             {feature.badge && (
               <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
                 feature.badge === "Эксклюзив" 
@@ -98,7 +126,13 @@ function FeatureCard({ feature }) {
           <h3 className="font-display text-sm font-bold uppercase tracking-tight leading-tight">{feature.title}</h3>
         </div>
       </div>
-      <p className="text-xs text-white/45 leading-relaxed">{feature.desc}</p>
+      <div className="text-xs text-white/45 leading-relaxed">
+        {descWithNewlines.map((line, i) => (
+          <div key={i}>
+            {parseDesc(line)}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
