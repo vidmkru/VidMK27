@@ -172,8 +172,8 @@ export default function VidmkCreators() {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-white/40 mb-3">
-                А также: <span className="text-white/55">Маркетологи, PRD, Предприниматели, Инвесторы, Блогеры, Агентств</span>
+              <p className="text-sm text-white/55 mb-3">
+                Маркетологи, PR-директора, Предприниматели, Инвесторы, Блогеры, Агентства
               </p>
               <a href="/" className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">
                 → Перейти на страницу для бизнеса
