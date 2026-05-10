@@ -28,7 +28,7 @@ function RotationPopup({ onClose }) {
               <div className="text-xs text-white/40 mt-1 uppercase tracking-wider">оформление после оплаты</div>
             </div>
             <a
-              href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+              href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap"
@@ -197,7 +197,7 @@ export default function Tickets() {
               <div className="mt-auto flex items-center justify-between gap-3">
                 <span className="font-display text-xl font-black text-primary">4 500 ₽</span>
                 <a
-                  href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                  href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
@@ -219,7 +219,7 @@ export default function Tickets() {
               <div className="mt-auto flex items-center justify-between gap-3">
                 <span className="font-display text-xl font-black text-primary">2 000 ₽</span>
                 <a
-                  href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                  href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
@@ -238,7 +238,7 @@ export default function Tickets() {
               <div className="mt-auto flex items-center justify-between gap-3">
                 <span className="font-display text-xl font-black text-primary">20 000 ₽</span>
                 <a
-                  href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                  href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
@@ -257,7 +257,7 @@ export default function Tickets() {
               <div className="mt-auto flex items-center justify-between gap-3">
                 <span className="font-display text-xl font-black text-primary">4 900 ₽</span>
                 <a
-                  href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                  href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
