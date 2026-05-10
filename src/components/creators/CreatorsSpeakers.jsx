@@ -103,12 +103,22 @@ export default function CreatorsSpeakers() {
             href="https://rasp.vidmk.ru/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-center justify-center aspect-square rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border-2 border-dashed border-primary/50 hover:border-primary hover:bg-primary/10 transition-all"
+            className="group flex flex-col items-center justify-center aspect-square rounded-2xl bg-[#0a0a0a] border-2 border-primary/50 overflow-hidden relative"
+            style={{
+              background: "linear-gradient(90deg, #0a0a0a 0%, #0a0a0a 50%, rgba(249, 209, 72, 0.1) 50.5%, #0a0a0a 51%, #0a0a0a 100%)",
+              backgroundSize: "200% 100%",
+              animation: "shimmer 2s infinite"
+            }}
           >
+            <style>{`
+              @keyframes shimmer {
+                0% { background-position: 200% 0; }
+                100% { background-position: -200% 0; }
+              }
+            `}</style>
             <div className="text-center">
-              <div className="text-3xl mb-2">→</div>
-              <div className="font-display text-xs font-bold uppercase tracking-tight text-primary text-center leading-tight">
-                Полное<br />расписание
+              <div className="font-display text-xs font-bold uppercase tracking-tight text-white text-center leading-tight">
+                Страница<br />полного<br />расписания
               </div>
             </div>
           </a>
