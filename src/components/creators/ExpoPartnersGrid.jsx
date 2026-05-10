@@ -72,8 +72,12 @@ export default function ExpoPartnersGrid() {
 
   if (logos.length === 0) return null;
 
-  const expo = logos.filter((p) => p.partner_type === "expo" || !p.partner_type);
+  const expo = logos.filter((p) => p.partner_type === "expo");
+  const tech = logos.filter((p) => p.partner_type === "tech");
   const special = logos.filter((p) => p.partner_type === "special");
+  const general = logos.filter((p) => p.partner_type === "general" || !p.partner_type);
+  const info = logos.filter((p) => p.partner_type === "info");
+  const media = logos.filter((p) => p.partner_type === "media");
 
   return (
     <div>
@@ -88,6 +92,30 @@ export default function ExpoPartnersGrid() {
         badge="Expo"
         badgeColor="bg-primary/20 text-primary"
         partners={expo}
+      />
+      <PartnerGroup
+        title="Технические партнёры"
+        badge="Tech"
+        badgeColor="bg-blue-500/20 text-blue-300"
+        partners={tech}
+      />
+      <PartnerGroup
+        title="Партнёры"
+        badge="General"
+        badgeColor="bg-gray-500/20 text-gray-300"
+        partners={general}
+      />
+      <PartnerGroup
+        title="Информационные партнёры"
+        badge="Info"
+        badgeColor="bg-cyan-500/20 text-cyan-300"
+        partners={info}
+      />
+      <PartnerGroup
+        title="Медиапартнёры"
+        badge="Media"
+        badgeColor="bg-pink-500/20 text-pink-300"
+        partners={media}
       />
     </div>
   );
