@@ -148,16 +148,16 @@ function FeatureCard({ feature, isAdmin, onUpdate }) {
               <div className="text-[10px] tracking-[.15em] uppercase text-primary font-bold mb-1">{tag}</div>
               <h3 className="font-display text-sm font-bold uppercase tracking-tight leading-tight">{title}</h3>
             </div>
-            {isAdmin && (
-              <button
-                onClick={() => setEditing(true)}
-                className="opacity-0 group-hover:opacity-100 transition-opacity text-white/40 hover:text-primary text-xs"
-              >
-                ✎
-              </button>
-            )}
           </div>
           <p className="text-xs text-white/45 leading-relaxed">{desc}</p>
+          {isAdmin && (
+            <button
+              onClick={() => setEditing(true)}
+              className="opacity-0 group-hover:opacity-100 transition-opacity text-white/40 hover:text-primary text-xs mt-2"
+            >
+              ✎
+            </button>
+          )}
         </>
       )}
     </div>
