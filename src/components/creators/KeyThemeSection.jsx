@@ -128,14 +128,24 @@ export default function KeyThemeSection() {
           <h2 className="font-display text-[clamp(22px,3vw,42px)] leading-[1.05] tracking-tight uppercase font-black">
             Направления и <span className="text-primary">темы</span>
           </h2>
-          {isAdmin && (
-            <button
-              onClick={handleAdd}
-              className="flex items-center gap-2 bg-primary text-black font-bold text-sm px-4 py-2 rounded-full hover:bg-white transition-colors"
+          <div className="flex items-center gap-3">
+            <a
+              href="https://rasp.vidmk.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-primary/40 text-primary font-bold text-sm px-4 py-2 rounded-full uppercase tracking-wider hover:bg-primary hover:text-black transition-colors"
             >
-              <Plus className="w-4 h-4" /> Тема
-            </button>
-          )}
+              Расписание форума
+            </a>
+            {isAdmin && (
+              <button
+                onClick={handleAdd}
+                className="flex items-center gap-2 bg-primary text-black font-bold text-sm px-4 py-2 rounded-full hover:bg-white transition-colors"
+              >
+                <Plus className="w-4 h-4" /> Тема
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 bg-white/[0.05] rounded-2xl overflow-hidden p-px">
