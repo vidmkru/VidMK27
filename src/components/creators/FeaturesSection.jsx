@@ -23,6 +23,7 @@ const DEFAULT_FEATURES = [
     title: "Организованный нетворкинг",
     desc: "15-минутные встречи с маркетологами и бизнесом в зоне нетворкинга. Поможет получить новые проекты.",
     icon: Users,
+    image: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b32ae4a2f_image.png",
   },
   {
     id: "04",
