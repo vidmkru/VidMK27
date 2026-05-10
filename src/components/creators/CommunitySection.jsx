@@ -29,7 +29,7 @@ export default function CommunitySection() {
           </h2>
           
           <p className="font-display text-[clamp(24px,4vw,48px)] leading-[1.1] tracking-tight uppercase font-black text-primary mb-8">
-            Меняемся в индустрии.
+            Меняем индустрию.
           </p>
           
           <div className="text-xs tracking-[.18em] uppercase text-white/50 font-semibold mb-6">
