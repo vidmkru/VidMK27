@@ -106,7 +106,8 @@ export default function KeyThemeSection() {
     }).catch(() => {});
   }, []);
 
-  const displayedThemes = showAll ? themes : themes.slice(0, 8);
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const displayedThemes = (isMobile && !showAll) ? themes.slice(0, 8) : themes;
 
   const handleAdd = () => {
     const newId = (Math.max(...themes.map((t) => parseInt(t.id) || 0)) + 1).toString().padStart(2, "0");
