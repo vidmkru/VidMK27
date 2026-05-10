@@ -89,21 +89,20 @@ export default function VidmkCreators() {
         {/* Content */}
         <div className="relative z-10 flex flex-col min-h-screen px-5 md:px-10 text-center">
 
-          {/* TOP: Logo */}
+          {/* TOP: Logo + headline */}
           <div className="flex flex-col items-center pt-10 md:pt-14">
             <img
               src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
               alt="VidMK26"
               className="h-14 md:h-20 w-auto"
             />
-            <div className="text-white/45 text-[11px] tracking-[.22em] uppercase mt-2 font-text">форум создателей кино и видео</div>
+            <h1 className="font-display text-[clamp(18px,2.8vw,42px)] font-black uppercase leading-[1.1] tracking-tight mt-4 text-white/40 text-center">
+              Ежегодный форум и главная площадка<br />создателей кино и видео
+            </h1>
           </div>
 
-          {/* MIDDLE: Headline + badges */}
+          {/* MIDDLE: badges */}
           <div className="flex flex-col items-center justify-center flex-1 py-10">
-            <h1 className="font-display text-[clamp(22px,3.8vw,56px)] font-black uppercase leading-[1.05] tracking-tight mb-7 max-w-[820px] text-white/70">
-              Ежегодный форум и главная площадка создателей кино и видео
-            </h1>
             <div className="flex flex-wrap gap-3 justify-center">
               {["29–30 мая 2026", "Москва + Онлайн", "Soluxe Hotel Moscow"].map((text) => (
                 <div key={text} className="inline-flex items-center px-5 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-sm text-white/90 font-semibold">
@@ -114,7 +113,7 @@ export default function VidmkCreators() {
           </div>
 
           {/* BOTTOM: Buttons + link */}
-          <div className="flex flex-col items-center gap-5 pb-10 md:pb-14">
+          <div className="flex flex-col items-center gap-5 pb-10 md:pb-14 relative w-full">
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
               <button
                 onClick={() => document.getElementById("price")?.scrollIntoView({ behavior: "smooth" })}
@@ -131,7 +130,7 @@ export default function VidmkCreators() {
             </div>
             <a
               href="/"
-              className="text-white/35 hover:text-white transition-colors text-xs tracking-wider uppercase"
+              className="absolute right-0 bottom-0 pb-10 md:pb-14 text-white/35 hover:text-white transition-colors text-xs tracking-wider uppercase hidden sm:block"
             >
               перейти на страницу для бизнеса
             </a>
