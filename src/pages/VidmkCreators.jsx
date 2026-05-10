@@ -270,7 +270,10 @@ export default function VidmkCreators() {
       <footer className="bg-[#050505] border-t border-white/10 py-10">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="font-display text-2xl font-black text-white">Vid<span className="text-primary">MK</span>26</div>
+            <img
+              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+              alt="VidMK26"
+              className="h-8 w-auto" />
             <div className="text-xs text-white/30 mt-1">Форум создателей кино и видео</div>
           </div>
           <div className="flex gap-6">
