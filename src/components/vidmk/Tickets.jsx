@@ -135,21 +135,28 @@ export default function Tickets() {
           </div>
 
           {/* STANDART */}
-          <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/20 hover:-translate-y-1 transition-all">
-            <div className="font-display text-3xl font-black uppercase tracking-tight">Standart</div>
-            <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
+          <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/20 hover:-translate-y-1 transition-all relative overflow-hidden">
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-25"
+              style={{
+                backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9635209a_image.png')"
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/70 to-[#0a0a0a]/40" />
+            <div className="font-display text-3xl font-black uppercase tracking-tight relative z-10">Standart</div>
+            <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5] relative z-10">
               {["Офлайн-участие 2 дня", "Онлайн-трансляция", "Записи VidMK26, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
             </ul>
-            <div className="mt-2">
+            <div className="mt-2 relative z-10">
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">8 900 ₽</span>
                 <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">9 900 ₽</span>
               </div>
               <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 15 мая 2026</p>
             </div>
-            <button onClick={() => setModalTicket("Standart")} className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto">Купить билет</button>
+            <button onClick={() => setModalTicket("Standart")} className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</button>
           </div>
 
           {/* PRO */}
