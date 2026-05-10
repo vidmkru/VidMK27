@@ -92,24 +92,21 @@ export default function PartnerIntegration() {
             <div className="font-display text-base font-bold uppercase tracking-tight mb-1">Анна Титова</div>
             <div className="text-sm text-white/45 mb-3">Партнёрские интеграции</div>
             <div className="flex flex-wrap gap-2">
-              <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer"
+              <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-xs px-4 py-2 rounded-full hover:bg-white transition-colors">
                 <Send className="w-3.5 h-3.5" /> Telegram
               </a>
               <span className="inline-flex items-center gap-1.5 border border-white/20 text-white/50 text-xs px-3 py-2 rounded-full">
-                <Mail className="w-3.5 h-3.5" /> partners@vidmk.ru
-              </span>
-              <span className="inline-flex items-center gap-1.5 border border-white/20 text-white/50 text-xs px-3 py-2 rounded-full">
-                +7 922 677-78-78
+                <Mail className="w-3.5 h-3.5" /> info@vidmk.ru
               </span>
             </div>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer"
+            <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer"
               className="bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
               Оставить заявку
             </a>
-            <a href="https://vidmk.ru/mediakit" target="_blank" rel="noopener noreferrer"
+            <a href="https://files.vidmk.ru/VidMK26.pdf" target="_blank" rel="noopener noreferrer"
               className="border border-white/20 text-white font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors">
               Скачать медиа-кит
             </a>
