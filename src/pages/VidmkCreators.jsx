@@ -106,11 +106,11 @@ export default function VidmkCreators() {
           </div>
 
           {/* MIDDLE: spacer */}
-          <div className="flex-1" />
+          <div className="flex-1 max-h-[30vh]" />
 
           {/* BOTTOM: Headline + Buttons + link */}
-          <div className="flex flex-col items-center gap-5 pb-10 md:pb-14 relative w-full">
-            <h1 className="font-display text-[clamp(18px,2.8vw,42px)] font-black uppercase leading-[1.1] tracking-tight text-white/60 text-center mb-2">
+          <div className="flex flex-col items-center gap-5 pb-16 md:pb-14 relative w-full">
+            <h1 className="font-display text-[clamp(26px,2.8vw,42px)] font-black uppercase leading-[1.1] tracking-tight text-white/60 text-center mb-2 px-4">
               Ежегодный форум и главная площадка<br />создателей кино и видео
             </h1>
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
@@ -129,7 +129,7 @@ export default function VidmkCreators() {
             </div>
             <a
               href="/"
-              className="absolute right-0 bottom-0 pb-10 md:pb-14 text-white/35 hover:text-white transition-colors text-xs tracking-wider uppercase hidden sm:block"
+              className="absolute right-0 bottom-0 pb-16 md:pb-14 text-white/35 hover:text-white transition-colors text-xs tracking-wider uppercase hidden sm:block"
             >
               перейти на страницу для бизнеса
             </a>
