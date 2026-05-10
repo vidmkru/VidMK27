@@ -204,7 +204,7 @@ export default function Tickets() {
           <div className="flex items-start gap-6 mb-6">
             <button
               onClick={() => setShowOptions(!showOptions)}
-              className="bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap border-draw-button"
+              className={`bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap border-draw-button ${!showOptions ? "neon-flicker" : ""}`}
             >
               {showOptions ? "Скрыть опции" : "Показать опции"}
             </button>
