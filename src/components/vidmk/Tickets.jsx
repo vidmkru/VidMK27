@@ -56,6 +56,14 @@ export default function Tickets() {
 
     const stored = localStorage.getItem("vidmk_price_deadline");
     if (stored) setDeadline(stored);
+
+    // Scroll to online ticket if hash is #online
+    if (window.location.hash === "#online") {
+      setTimeout(() => {
+        const el = document.getElementById("online");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 500);
+    }
   }, []);
 
   const handleSaveDeadline = () => {
@@ -108,7 +116,7 @@ export default function Tickets() {
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-14">
 
           {/* ONLINE */}
-          <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/15 hover:-translate-y-1 transition-all relative">
+          <div id="online" className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/15 hover:-translate-y-1 transition-all relative">
             <div className="absolute -top-3 right-6 bg-white/10 border border-white/20 text-white/70 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">Online</div>
             <div className="font-display text-3xl font-black uppercase tracking-tight text-white/80">Online</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
