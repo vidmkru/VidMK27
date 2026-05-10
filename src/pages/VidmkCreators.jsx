@@ -183,7 +183,7 @@ export default function VidmkCreators() {
                 → Перейти на страницу для бизнеса
               </a>
             </div>
-            <div className="relative rounded-2xl overflow-hidden aspect-video">
+            <div className="relative rounded-2xl overflow-hidden aspect-video md:mt-12">
               <iframe
                 src="https://kinescope.io/embed/hKvbEZfkJnwaxTxweQ99b4?cc=false"
                 className="w-full h-full"
