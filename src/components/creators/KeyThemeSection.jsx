@@ -33,47 +33,63 @@ function ThemeCard({ theme, isAdmin, onUpdate, onDelete }) {
   const [desc, setDesc] = useState(theme.desc);
 
   const handleSave = () => {
-    onUpdate(theme.id, { title, desc });
+    if (title.trim()) {
+      onUpdate(theme.id, { title: title.trim(), desc: desc.trim() });
+    }
     setEditing(false);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && e.ctrlKey) {
+      handleSave();
+    } else if (e.key === "Escape") {
+      setEditing(false);
+      setTitle(theme.title);
+      setDesc(theme.desc);
+    }
+  };
+
   return (
-    <div className="bg-[#050505] px-4 py-3 hover:bg-white/5 transition-colors group border border-transparent hover:border-white/10">
+    <div className="bg-[#050505] px-4 py-3 transition-colors group border border-transparent hover:border-white/10"
+      style={{ backgroundColor: editing ? "rgba(255,255,255,0.05)" : "" }}>
       {editing && isAdmin ? (
         <div className="flex flex-col gap-2">
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="bg-black/50 border border-white/20 rounded px-2 py-1 text-xs text-white font-bold"
+            onKeyDown={handleKeyDown}
             onBlur={handleSave}
+            className="bg-black/70 border border-primary/50 rounded px-2 py-1.5 text-xs text-white font-bold w-full focus:outline-none focus:border-primary"
             autoFocus
           />
           <textarea
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
-            className="bg-black/50 border border-white/20 rounded px-2 py-1 text-[11px] text-white/70 resize-none h-16"
+            onKeyDown={handleKeyDown}
             onBlur={handleSave}
+            className="bg-black/70 border border-primary/50 rounded px-2 py-1.5 text-[11px] text-white/80 resize-none h-14 w-full focus:outline-none focus:border-primary"
           />
+          <div className="text-[10px] text-white/40 mt-1">Ctrl+Enter или потеря фокуса = сохранить</div>
         </div>
       ) : (
-        <>
-          <div
-            className="font-display text-xs font-bold uppercase tracking-tight text-white cursor-default group-hover:text-primary transition-colors"
-            onClick={() => isAdmin && setEditing(true)}
-          >
+        <div className="cursor-pointer" onClick={() => isAdmin && setEditing(true)}>
+          <div className="font-display text-xs font-bold uppercase tracking-tight text-white group-hover:text-primary transition-colors">
             {title}
           </div>
           <div className="text-[11px] text-white/35 mt-1 leading-tight line-clamp-2">{desc}</div>
           {isAdmin && (
             <button
-              onClick={() => onDelete(theme.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onDelete(theme.id);
+              }}
               className="mt-2 text-[10px] text-white/30 hover:text-red-400 transition-colors"
             >
               ✕ Удалить
             </button>
           )}
-        </>
+        </div>
       )}
     </div>
   );
