@@ -72,7 +72,6 @@ const BANNERS = [
 
 export default function Home() {
   const [countdownDismissed, setCountdownDismissed] = useState(false);
-  const priceDeadline = localStorage.getItem("vidmk_price_deadline") || "2026-05-15T23:59:59";
 
   return (
     <div className={`font-text bg-background text-foreground overflow-x-hidden${!countdownDismissed ? " pb-12" : ""}`}>
@@ -104,7 +103,7 @@ export default function Home() {
       <Venue />
       <FinalCTA />
       <Footer />
-      {!countdownDismissed && <PriceCountdown priceDeadline={priceDeadline} onDismiss={() => setCountdownDismissed(true)} />}
+      {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
     </div>
   );
 }

@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { Calendar, MapPin, Star } from "lucide-react";
+import React, { useState } from "react";
 import MagneticButton from "../components/ui/MagneticButton.jsx";
 import HallsSection from "../components/creators/HallsSection.jsx";
 import CrisisTransition from "../components/creators/CreisisTransition";
@@ -14,6 +13,7 @@ import PartnerIntegration from "../components/creators/PartnerIntegration";
 import CommunitySection from "../components/creators/CommunitySection";
 import Tickets from "../components/vidmk/Tickets";
 import FAQ from "../components/vidmk/FAQ";
+import PriceCountdown from "../components/vidmk/PriceCountdown";
 
 const STATS = [
 { val: "5000+", label: "зрителей онлайн" },
@@ -38,29 +38,10 @@ function Ticker() {
 }
 
 export default function VidmkCreators() {
-  const [days, setDays] = useState(0);
-  const [hours, setHours] = useState(0);
-  const [mins, setMins] = useState(0);
-  const [secs, setSecs] = useState(0);
-
-  useEffect(() => {
-    const endDate = new Date("2026-05-29T10:00:00");
-    const tick = () => {
-      const now = new Date();
-      const diff = endDate - now;
-      if (diff <= 0) return;
-      setDays(Math.floor(diff / 86400000));
-      setHours(Math.floor(diff % 86400000 / 3600000));
-      setMins(Math.floor(diff % 3600000 / 60000));
-      setSecs(Math.floor(diff % 60000 / 1000));
-    };
-    tick();
-    const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
-  }, []);
+  const [countdownDismissed, setCountdownDismissed] = useState(false);
 
   return (
-    <div className="min-h-screen bg-black text-white font-text">
+    <div className={`min-h-screen bg-black text-white font-text${!countdownDismissed ? " pb-12" : ""}`}>
 
       {/* HERO */}
       <section className="relative min-h-screen flex flex-col overflow-hidden bg-black">
@@ -285,6 +266,7 @@ export default function VidmkCreators() {
           <div className="text-xs text-white/25">© 2026 VidMK. 29–30 мая · Soluxe Hotel Moscow</div>
         </div>
       </footer>
-    </div>);
-
-}
+      {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
+      </div>
+      );
+      }

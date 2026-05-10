@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { X, ArrowUp } from "lucide-react";
+import { X } from "lucide-react";
 
-export default function PriceCountdown({ priceDeadline, onDismiss }) {
+const DEADLINE = "2026-05-15T23:59:59";
+const LABEL = "До повышения цен осталось:";
+const CTA_TEXT = "К билетам";
+
+export default function PriceCountdown({ onDismiss }) {
   const [visible, setVisible] = useState(false);
   const [show, setShow] = useState(false);
   const [time, setTime] = useState(null);
@@ -16,11 +20,11 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
   }, []);
 
   useEffect(() => {
-    if (!visible || !priceDeadline) return;
+    if (!visible) return;
 
     const tick = () => {
       const now = new Date().getTime();
-      const deadline = new Date(priceDeadline).getTime();
+      const deadline = new Date(DEADLINE).getTime();
       const diff = deadline - now;
 
       if (diff <= 0) {
@@ -39,7 +43,7 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
     tick();
     const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
-  }, [visible, priceDeadline]);
+  }, [visible]);
 
   const handleClose = () => {
     setShow(false);
@@ -92,11 +96,11 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
       `}</style>
       <div className="max-w-[1280px] mx-auto">
         {/* Mobile layout */}
-        <div className="flex sm:hidden flex-col gap-2.5 py-1">
-          {/* Row 1: label + timer + close */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 flex-1 min-w-0">
-              <span className="text-white/60 font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">До подорожания:</span>
+         <div className="flex sm:hidden flex-col gap-2.5 py-1">
+           {/* Row 1: label + timer + close */}
+           <div className="flex items-center justify-between gap-2">
+             <div className="flex items-center gap-2 flex-1 min-w-0">
+               <span className="text-white/60 font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">{LABEL}</span>
               <div className="flex gap-2 font-display font-black text-lg text-white">
                 <div className="text-center">
                   <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
@@ -128,14 +132,14 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
             onClick={() => scrollTo("price")}
             className="w-full bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-[13px] py-2 rounded-full transition-colors"
           >
-            К билетам
+            {CTA_TEXT}
           </button>
         </div>
 
         {/* Desktop layout */}
         <div className="hidden sm:flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 flex-1 min-w-0">
-            <span className="text-white font-semibold text-base whitespace-nowrap">До повышения цен осталось:</span>
+            <span className="text-white font-semibold text-base whitespace-nowrap">{LABEL}</span>
             <div className="flex gap-3 font-display font-black text-3xl text-white">
               <div className="text-center">
                 <div className="leading-none">{String(time.days).padStart(2, '0')}</div>
@@ -160,7 +164,7 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
               onClick={() => scrollTo("price")}
               className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-sm px-6 py-2 rounded-full transition-colors whitespace-nowrap"
             >
-              К билетам
+              {CTA_TEXT}
             </button>
             <button onClick={handleClose} className="w-8 h-8 flex items-center justify-center text-white hover:text-yellow-400 transition-colors">
               <X className="w-5 h-5" />
