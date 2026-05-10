@@ -27,26 +27,17 @@ const THEMES = [
 
 export default function KeyThemeSection() {
   return (
-    <section className="py-20 md:py-28 bg-black">
+    <section className="py-16 md:py-20 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-          <span className="w-8 h-px bg-primary" />Ключевая тема форума
-        </span>
-        <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1] tracking-tight uppercase font-black mb-4">
-          Кризис в индустрии.<br /><span className="text-primary">Меняемся вместе.</span>
+        <h2 className="font-display text-[clamp(22px,3vw,42px)] leading-[1.05] tracking-tight uppercase font-black mb-6">
+          22 <span className="text-primary">темы форума</span>
         </h2>
-        <p className="text-base text-white/50 mb-10 max-w-[650px] leading-relaxed">
-          Программа собрана из реальных запросов индустрии: что реально болит у создателей видео в 2026. Каждая тема — отдельная панель, мастер-класс или круглый стол.
-        </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 rounded-2xl overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 bg-white/[0.05] rounded-2xl overflow-hidden p-px">
           {THEMES.map((t) => (
-            <div key={t.num} className="bg-black px-6 py-4 flex items-start gap-5 hover:bg-white/5 transition-colors group">
-              <span className="font-display text-xl text-primary/25 font-black group-hover:text-primary transition-colors w-10 shrink-0 mt-0.5">{t.num}</span>
-              <div>
-                <div className="font-display text-sm font-bold uppercase tracking-tight group-hover:text-primary transition-colors">{t.title}</div>
-                <div className="text-xs text-white/40 mt-1 leading-relaxed">{t.desc}</div>
-              </div>
+            <div key={t.num} className="bg-[#050505] px-4 py-3 hover:bg-white/5 transition-colors group border border-transparent hover:border-white/10">
+              <div className="font-display text-xs font-bold uppercase tracking-tight text-primary group-hover:text-white transition-colors">{t.title}</div>
+              <div className="text-[11px] text-white/35 mt-1 leading-tight line-clamp-2">{t.desc}</div>
             </div>
           ))}
         </div>

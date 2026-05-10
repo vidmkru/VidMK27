@@ -2,27 +2,39 @@ import React from "react";
 
 export default function CrisisTransition() {
   return (
-    <section className="relative h-[400px] md:h-[500px] flex items-center overflow-hidden bg-black">
-      {/* Background image */}
+    <section className="relative h-[450px] md:h-[550px] flex items-center overflow-hidden bg-black group">
+      {/* Background image with zoom effect */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
         style={{
           backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/5e8e7444d_OA6_0123_resized.jpg')",
         }}
       />
       
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/50" />
+      {/* Dark overlay with gradient */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/50" />
+      
+      {/* Blur effect element */}
+      <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] -top-40 right-0 pointer-events-none" />
       
       {/* Content */}
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="max-w-[700px]">
-          <h2 className="font-display text-[clamp(32px,6vw,72px)] leading-[1.1] tracking-tight uppercase font-black text-white mb-6">
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-6">
+            <span className="w-8 h-px bg-primary" />Ключевая тема форума
+          </span>
+          
+          <h2 className="font-display text-[clamp(32px,6vw,72px)] leading-[1.1] tracking-tight uppercase font-black text-white mb-4">
             Кризис в<br />индустрии.
           </h2>
-          <p className="font-display text-[clamp(24px,4vw,48px)] leading-[1.1] tracking-tight uppercase font-black text-primary">
+          
+          <p className="font-display text-[clamp(24px,4vw,48px)] leading-[1.1] tracking-tight uppercase font-black text-primary mb-8">
             Меняемся вместе.
           </p>
+          
+          <div className="text-xs tracking-[.18em] uppercase text-white/50 font-semibold">
+            29–30 мая 2026 · Москва
+          </div>
         </div>
       </div>
     </section>
