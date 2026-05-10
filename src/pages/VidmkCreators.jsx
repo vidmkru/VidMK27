@@ -11,6 +11,7 @@ import CollaborationSection from "../components/creators/CollaborationSection";
 import OrganizerWord from "../components/creators/OrganizerWord";
 import EcosystemSection from "../components/creators/EcosystemSection";
 import PartnerIntegration from "../components/creators/PartnerIntegration";
+import CommunitySection from "../components/creators/CommunitySection";
 import Tickets from "../components/vidmk/Tickets";
 import FAQ from "../components/vidmk/FAQ";
 
@@ -216,6 +217,9 @@ export default function VidmkCreators() {
 
       {/* DISCOUNTS */}
       <DiscountsSection />
+
+      {/* COMMUNITY */}
+      <CommunitySection />
 
       {/* PARTNER INTEGRATION */}
       <PartnerIntegration />
