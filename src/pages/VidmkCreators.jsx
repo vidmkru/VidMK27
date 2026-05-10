@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Calendar, MapPin, Star } from "lucide-react";
+import MagneticButton from "../components/ui/MagneticButton.jsx";
 import HallsSection from "../components/creators/HallsSection.jsx";
 import CrisisTransition from "../components/creators/CreisisTransition";
 import KeyThemeSection from "../components/creators/KeyThemeSection";
@@ -110,23 +111,25 @@ export default function VidmkCreators() {
           <div className="flex-1 max-h-[30vh] md:max-h-[50vh]" />
 
           {/* BOTTOM: Headline + Buttons + link */}
-          <div className="flex flex-col items-center gap-5 pb-16 md:pb-14 relative w-full">
-            <h1 className="font-display text-[clamp(26px,2.8vw,42px)] font-black uppercase leading-[1.1] tracking-tight text-white/60 text-center mb-2 px-4">
-              Ежегодный форум и главная площадка<br />создателей кино и видео
+          <div className="flex flex-col items-center gap-6 pb-12 md:pb-10 relative w-full">
+            <h1 className="font-display text-[clamp(24px,2.6vw,40px)] font-black uppercase leading-[1.1] tracking-tight text-white/60 text-center px-4">
+              Ежегодный форум и главная площадка создателей кино и видео
             </h1>
-            <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-              <button
+            <div className="flex flex-col sm:flex-row gap-4 items-center justify-center w-full px-4">
+              <MagneticButton
                 onClick={() => document.getElementById("price")?.scrollIntoView({ behavior: "smooth" })}
-                className="w-64 sm:w-auto bg-primary text-black font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
-                
+                variant="primary"
+                className="w-full sm:w-auto"
+              >
                 Купить билет
-              </button>
-              <button
+              </MagneticButton>
+              <MagneticButton
                 onClick={() => document.getElementById("speakers")?.scrollIntoView({ behavior: "smooth" })}
-                className="w-64 sm:w-auto border border-white/40 text-white font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors">
-                
+                variant="secondary"
+                className="w-full sm:w-auto"
+              >
                 Спикеры
-              </button>
+              </MagneticButton>
             </div>
             <a
               href="/"
