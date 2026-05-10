@@ -28,9 +28,7 @@ export default function OrganizerWord() {
               </p>
             </div>
             <div className="mt-8 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary font-display font-black text-lg shrink-0 overflow-hidden">
-                <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/997a6482b_image.png" alt="Денис Мищенко" className="w-full h-full object-cover" />
-              </div>
+              <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary font-display font-black text-lg shrink-0">Д</div>
               <div>
                 <div className="font-bold text-white">Денис Мищенко</div>
                 <div className="text-sm text-white/45">Основатель VidMK, организатор форума</div>
