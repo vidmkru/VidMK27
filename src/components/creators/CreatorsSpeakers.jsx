@@ -1,12 +1,89 @@
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Send, User } from "lucide-react";
+import { Send, User, ChevronUp, ChevronDown } from "lucide-react";
+
+function SpeakerCard({ speaker, isAdmin }) {
+  const [adjusting, setAdjusting] = useState(false);
+  const [yOffset, setYOffset] = useState(0);
+
+  const handleSavePosition = async () => {
+    await base44.entities.Speaker.update(speaker.id, { photo_position_y: yOffset });
+    setAdjusting(false);
+  };
+
+  const objectPosition = `center ${yOffset}%`;
+
+  return (
+    <div className="group flex flex-col">
+      <div className="aspect-square rounded-2xl bg-[#0a0a0a] border border-white/10 overflow-hidden relative mb-3">
+        {speaker.photo_url ? (
+          <img
+            src={speaker.photo_url}
+            alt={speaker.name}
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition }}
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <User className="w-12 h-12 text-white/15" />
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        
+        {isAdmin && (
+          <button
+            onClick={() => setAdjusting(!adjusting)}
+            className="absolute top-2 right-2 bg-black/50 hover:bg-primary text-white text-xs px-2 py-1 rounded transition-colors"
+          >
+            {adjusting ? "✓" : "∘"}
+          </button>
+        )}
+      </div>
+
+      {adjusting && isAdmin ? (
+        <div className="mb-3 flex flex-col gap-2">
+          <div className="flex gap-1">
+            <button
+              onClick={() => setYOffset(Math.max(-50, yOffset - 10))}
+              className="flex-1 bg-black/50 hover:bg-primary text-white text-xs py-1 rounded transition-colors"
+            >
+              <ChevronUp className="w-3 h-3 mx-auto" />
+            </button>
+            <button
+              onClick={() => setYOffset(Math.min(50, yOffset + 10))}
+              className="flex-1 bg-black/50 hover:bg-primary text-white text-xs py-1 rounded transition-colors"
+            >
+              <ChevronDown className="w-3 h-3 mx-auto" />
+            </button>
+          </div>
+          <button
+            onClick={handleSavePosition}
+            className="bg-primary text-black text-xs font-bold px-2 py-1 rounded hover:bg-white transition-colors"
+          >
+            Сохранить
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="font-display text-sm font-bold uppercase tracking-tight leading-tight text-white group-hover:text-primary transition-colors">
+            {speaker.name}
+          </div>
+          {speaker.role && <div className="text-xs text-white/45 mt-1 leading-relaxed">{speaker.role}</div>}
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function CreatorsSpeakers() {
   const [speakers, setSpeakers] = useState([]);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     base44.entities.Speaker.filter({ is_active: true }, "order", 50).then(setSpeakers);
+    base44.auth.me().then((user) => {
+      if (user?.role === "admin") setIsAdmin(true);
+    }).catch(() => {});
   }, []);
 
   return (
@@ -23,22 +100,7 @@ export default function CreatorsSpeakers() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {speakers.map((s) => (
-            <div key={s.id} className="group flex flex-col">
-              {/* Photo */}
-              <div className="aspect-square rounded-2xl bg-[#0a0a0a] border border-white/10 overflow-hidden relative mb-3">
-                {s.photo_url ? (
-                  <img src={s.photo_url} alt={s.name} className="absolute inset-0 w-full h-full object-cover object-top" />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <User className="w-12 h-12 text-white/15" />
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              </div>
-              {/* Info below card */}
-              <div className="font-display text-sm font-bold uppercase tracking-tight leading-tight text-white group-hover:text-primary transition-colors">{s.name}</div>
-              {s.role && <div className="text-xs text-white/45 mt-1 leading-relaxed">{s.role}</div>}
-            </div>
+            <SpeakerCard key={s.id} speaker={s} isAdmin={isAdmin} />
           ))}
         </div>
       </div>
