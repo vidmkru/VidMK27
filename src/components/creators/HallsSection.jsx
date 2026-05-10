@@ -126,9 +126,17 @@ export default function HallsSection() {
         <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
           8 залов — <span className="text-primary">8 направлений.</span>
         </h2>
-        <p className="text-base text-white/50 mb-10 max-w-[600px] leading-relaxed">
+        <p className="text-base text-white/50 mb-6 max-w-[600px] leading-relaxed">
           Каждый зал — отдельная тема и отдельная аудитория. Выбирайте свой трек.
         </p>
+        <a
+          href="https://rasp.vidmk.ru/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 border border-primary/40 text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-primary hover:text-black transition-colors mb-10"
+        >
+          Расписание форума →
+        </a>
 
         {/* Line 1: Hall 1 (big) + Hall 2 (smaller) */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
