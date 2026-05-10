@@ -90,18 +90,19 @@ function FeatureCard({ feature, isFirstRow }) {
   const descWithNewlines = feature.desc.split('\n');
 
   return (
-    <div className={`rounded-2xl p-6 hover:border-primary/30 transition-colors flex flex-col gap-4 group relative border ${isFirstRow ? "min-h-0" : ""} ${
+    <div className={`rounded-2xl p-6 hover:border-primary/30 transition-colors flex flex-col gap-4 group relative border overflow-hidden ${isFirstRow ? "min-h-0" : ""} ${
       feature.highlight
         ? "bg-[#1a0a2e] border-[#7c3aed]/60"
         : "bg-[#0a0a0a] border-white/10"
     }`}>
-      {feature.id === "01" && (
-        <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/2ac07ec0b_f_62564a2c35572acf11.jpg" alt="VidMK" className="absolute bottom-4 right-4 h-6 opacity-30" />
-      )}
       {feature.image && (
-        <img src={feature.image} alt={feature.title} className="absolute bottom-0 right-0 h-20 opacity-30 object-cover rounded-tr-2xl" />
+        <img src={feature.image} alt={feature.title} className="absolute inset-0 w-full h-full object-cover opacity-30" />
       )}
-      <div className="flex items-start gap-4">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/50 to-black/30" />
+      {feature.id === "01" && (
+        <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/2ac07ec0b_f_62564a2c35572acf11.jpg" alt="VidMK" className="absolute bottom-4 right-4 h-6 opacity-30 z-10" />
+      )}
+      <div className="flex items-start gap-4 relative z-10">
         <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
           feature.highlight
             ? "bg-[#7c3aed]/20"
@@ -120,7 +121,7 @@ function FeatureCard({ feature, isFirstRow }) {
           <h3 className="font-display text-sm font-bold uppercase tracking-tight leading-tight">{feature.title}</h3>
         </div>
       </div>
-      <div className="text-xs text-white/45 leading-relaxed flex-1">
+      <div className="text-xs text-white/45 leading-relaxed flex-1 relative z-10">
         {descWithNewlines.map((line, i) => (
           <div key={i}>
             {parseDesc(line)}
@@ -128,7 +129,7 @@ function FeatureCard({ feature, isFirstRow }) {
         ))}
       </div>
       {feature.badge && (
-        <div className="flex justify-end">
+        <div className="flex justify-end relative z-10">
           <span className={`text-[9px] font-bold px-2.5 py-1 rounded-full ${
             feature.badge === "Эксклюзив" 
               ? "bg-red-500/20 text-red-400"
