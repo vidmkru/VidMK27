@@ -118,33 +118,26 @@ export default function CollaborationSection() {
 
         {/* Panel */}
         {tab && (
-          <div className="bg-white rounded-2xl p-8 text-black grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            {tab.photo && (
-              <div className="flex justify-center">
-                <img src={tab.photo} alt={tab.contact.name} className="w-48 h-64 object-cover rounded-xl" />
+          <div className="bg-white rounded-2xl p-8 text-black">
+            <h3 className="font-display text-3xl font-black uppercase tracking-tight mb-4">{tab.title}</h3>
+            <div className="flex items-center gap-4 mb-4">
+              {tab.photo && <img src={tab.photo} alt={tab.contact.name} className="w-20 h-20 rounded-full object-cover" />}
+              {!tab.photo && <div className="w-20 h-20 rounded-full bg-black/10 flex items-center justify-center text-xs font-bold text-black/40">ФО</div>}
+              <div>
+                <div className="font-bold text-lg">{tab.contact.name}</div>
+                <div className="text-sm text-black/50">{tab.contact.role}</div>
               </div>
-            )}
-            <div>
-              <h3 className="font-display text-3xl font-black uppercase tracking-tight mb-4">{tab.title}</h3>
-              <div className="flex items-center gap-3 mb-4">
-                {tab.photo && <img src={tab.photo} alt={tab.contact.name} className="w-12 h-12 rounded-full object-cover" />}
-                {!tab.photo && <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center text-xs font-bold text-black/40">ФО</div>}
-                <div>
-                  <div className="font-bold text-sm">{tab.contact.name}</div>
-                  <div className="text-xs text-black/50">{tab.contact.role}</div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2 mb-2">
-                <a href={tab.tg} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-xs px-4 py-2 rounded-full hover:bg-yellow-300 transition-colors">
-                  <Send className="w-3.5 h-3.5" /> Telegram
-                </a>
-                <span className="inline-flex items-center gap-1.5 border border-black/20 text-black/60 text-xs px-3 py-2 rounded-full">
-                  <Mail className="w-3.5 h-3.5" /> {tab.email}
-                </span>
-                {tab.phone && (
-                  <span className="inline-flex items-center gap-1.5 border border-black/20 text-black/60 text-xs px-3 py-2 rounded-full">{tab.phone}</span>
-                )}
-              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 mb-2">
+              <a href={tab.tg} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-xs px-4 py-2 rounded-full hover:bg-yellow-300 transition-colors">
+                <Send className="w-3.5 h-3.5" /> Telegram
+              </a>
+              <span className="inline-flex items-center gap-1.5 border border-black/20 text-black/60 text-xs px-3 py-2 rounded-full">
+                <Mail className="w-3.5 h-3.5" /> {tab.email}
+              </span>
+              {tab.phone && (
+                <span className="inline-flex items-center gap-1.5 border border-black/20 text-black/60 text-xs px-3 py-2 rounded-full">{tab.phone}</span>
+              )}
             </div>
           </div>
         )}
