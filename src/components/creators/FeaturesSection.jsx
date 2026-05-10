@@ -45,7 +45,6 @@ const DEFAULT_FEATURES = [
     title: "Вечерний нетворкинг",
     desc: "500 ключевых участников форума, спикеры и специальные гости. Закрытая вечеринка для своих. Здесь рождаются новые проекты.",
     icon: Mic2,
-    badge: "Pro Vip",
     highlight: true,
   },
   {
@@ -113,26 +112,30 @@ function FeatureCard({ feature }) {
             }`}>
               {feature.tag}
             </div>
-            {feature.badge && (
-              <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
-                feature.badge === "Эксклюзив" 
-                  ? "bg-red-500/20 text-red-400"
-                  : "bg-white/10 text-white/60"
-              }`}>
-                {feature.badge}
-              </span>
-            )}
           </div>
           <h3 className="font-display text-sm font-bold uppercase tracking-tight leading-tight">{feature.title}</h3>
         </div>
       </div>
-      <div className="text-xs text-white/45 leading-relaxed">
+      <div className="text-xs text-white/45 leading-relaxed flex-1">
         {descWithNewlines.map((line, i) => (
           <div key={i}>
             {parseDesc(line)}
           </div>
         ))}
       </div>
+      {feature.badge && (
+        <div className="flex justify-end">
+          <span className={`text-[9px] font-bold px-2.5 py-1 rounded-full ${
+            feature.badge === "Эксклюзив" 
+              ? "bg-red-500/20 text-red-400"
+              : feature.badge === "Pro Vip"
+              ? "bg-primary/20 text-primary"
+              : "bg-white/10 text-white/60"
+          }`}>
+            {feature.badge}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
