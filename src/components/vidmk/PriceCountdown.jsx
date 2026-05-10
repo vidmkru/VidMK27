@@ -61,10 +61,17 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-40 px-3 py-2 sm:px-5 sm:py-4 shadow-2xl transition-opacity duration-300 overflow-hidden ${
-        show ? "opacity-100" : "opacity-0"
-      }`}
-      style={{ backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", background: "rgba(10,8,2,0.72)" }}
+      className={`fixed bottom-0 left-0 right-0 z-40 px-3 py-2 sm:px-5 sm:py-4 shadow-2xl overflow-hidden`}
+      style={{
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        background: "rgba(10,8,2,0.72)",
+        transform: show ? "translateY(0)" : "translateY(100%)",
+        transition: show
+          ? "transform 5s cubic-bezier(0.16, 1, 0.3, 1), opacity 5s cubic-bezier(0.16, 1, 0.3, 1)"
+          : "transform 3s cubic-bezier(0.4, 0, 1, 1), opacity 3s cubic-bezier(0.4, 0, 1, 1)",
+        opacity: show ? 1 : 0,
+      }}
     >
       {/* Animated shimmer layer */}
       <div
