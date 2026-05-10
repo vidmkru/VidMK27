@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Mail, Send } from "lucide-react";
+import { Mail, Send, Globe } from "lucide-react";
 
 const TABS = [
   {
@@ -7,6 +7,7 @@ const TABS = [
     label: "Инфопартнёр",
     title: "Стать инфо-партнёром",
     contact: { name: "Анастасия Ботова", role: "Руководитель направления PR" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/e3e95ebad_image.png",
     tg: "https://t.me/Peccha",
     email: "info@vidmk.ru",
     desc: "Если у вас есть ресурсы, на которых вы готовы анонсировать VidMK26 и содействовать продвижению форума — напишите нам. За анонс предоставляем бесплатный билет и размещение на сайте в статусе «Инфопартнёр форума».",
@@ -17,6 +18,7 @@ const TABS = [
     label: "Стать спикером",
     title: "Стать спикером",
     contact: { name: "Алёна Алпатова", role: "Руководитель программного комитета" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/ef9da2654_image.png",
     tg: "https://t.me/Alena_Magission",
     email: "info@vidmk.ru",
     desc: "Мы практически не принимаем заявки на спикерство. Однако если у вас сильный опыт и кейсы — готовы рассмотреть. Расскажите о себе, и, возможно, вы окажетесь на сцене VidMK26. В зале Брендов продакшены могут презентовать кейс на коммерческих условиях.",
@@ -27,6 +29,7 @@ const TABS = [
     label: "Я блогер",
     title: "Я блогер",
     contact: { name: "Мария Жилина", role: "Руководитель направления блогеров" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ad2c4549_image.png",
     tg: "https://t.me/trostnikovaya_fleita",
     email: "info@vidmk.ru",
     desc: "Приглашаем к сотрудничеству блогеров. Рассказывайте о своих ожиданиях форума VidMK26, приходите развиваться и делать контент. Оставляйте заявку или пишите в TG.",
@@ -37,6 +40,7 @@ const TABS = [
     label: "Аккредитация СМИ",
     title: "Аккредитация СМИ",
     contact: { name: "Анастасия Ботова", role: "Руководитель направления PR" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/e3e95ebad_image.png",
     tg: "https://t.me/Peccha",
     email: "info@vidmk.ru",
     desc: "VidMK — масштабный форум, направленный на объединение профессионалов для развития кино и видео в России. Участие для СМИ это в том числе возможность прокачать своих специалистов в работе с AI.",
@@ -47,6 +51,7 @@ const TABS = [
     label: "Коммерческое партнёрство",
     title: "Коммерческое партнёрство",
     contact: { name: "Анна Титова", role: "Партнёрские интеграции" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/7234f599e_image.png",
     tg: "https://t.me/annya_yana",
     email: "partners@vidmk.ru",
     phone: "+7 922 677-78-78",
@@ -59,6 +64,7 @@ const TABS = [
     label: "Инвестору",
     title: "Инвестору",
     contact: { name: "Денис Мищенко", role: "Основатель экосистемы VidMK" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/74063f8c4_image.png",
     tg: "https://t.me/lv_denis",
     email: "denis@lvpro.ru",
     phone: "+7 978 815 84 00",
@@ -74,6 +80,7 @@ const TABS = [
     email: "info@vidmk.ru",
     desc: "100 волонтёров делают форум возможным. Помощь спикерам, регистрация, нетворкинг-зона, фото- и видеосъёмка. В обмен — бесплатное участие, мерч, подпись документов прохождения практики, записи видео всех лекций, доступ к лицам проекта и ценный опыт на проекте мечты!",
     form: "https://t.me/VidMK_support",
+    useIcon: true,
   },
 ];
 
@@ -117,7 +124,15 @@ export default function CollaborationSection() {
             <div>
               <h3 className="font-display text-3xl font-black uppercase tracking-tight mb-4">{tab.title}</h3>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center text-xs font-bold text-black/40">ФО</div>
+                <div className="w-16 h-16 rounded-full bg-black/10 flex items-center justify-center text-xs font-bold text-black/40 shrink-0 overflow-hidden">
+                  {tab.useIcon ? (
+                    <Globe className="w-8 h-8 text-black/40" />
+                  ) : tab.photo ? (
+                    <img src={tab.photo} alt={tab.contact.name} className="w-full h-full object-cover" />
+                  ) : (
+                    "ФО"
+                  )}
+                </div>
                 <div>
                   <div className="font-bold text-sm">{tab.contact.name}</div>
                   <div className="text-xs text-black/50">{tab.contact.role}</div>
