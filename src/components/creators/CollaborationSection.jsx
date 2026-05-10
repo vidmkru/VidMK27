@@ -90,6 +90,9 @@ export default function CollaborationSection() {
         <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1] tracking-tight uppercase font-black mb-3">
           Как <span className="text-primary">попасть</span> в команду
         </h2>
+        <p className="text-base text-white/50 mb-8 max-w-[600px]">
+          Семь форматов сотрудничества — от спикерства до коммерческого партнёрства. Выбирайте, что вам ближе, и пишите ответственному.
+        </p>
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-6">
