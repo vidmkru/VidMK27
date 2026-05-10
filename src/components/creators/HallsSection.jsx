@@ -54,8 +54,8 @@ const HALLS = [
     num: "7",
     name: "Зал менторов",
     desc: "Личные консультации от топ-спикеров. 30 минут, один-на-один, по записи.",
-    color: "border-primary/40",
-    tag: "PRO/VIP",
+    color: "border-white/20",
+    tag: null,
   },
   {
     num: "8",
@@ -126,23 +126,24 @@ export default function HallsSection() {
           Каждый зал — отдельная тема и отдельная аудитория. Выбирайте свой трек.
         </p>
 
-        {/* Line 1: Hall 1 big (50%) + Hall 2 + Hall 3 */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-          {HALLS.slice(0, 3).map((hall) => (
-            <HallCard key={hall.num} hall={hall} className={hall.big ? "sm:col-span-2" : "sm:col-span-1"} />
-          ))}
+        {/* Line 1: Hall 1 (big) + Hall 2 (smaller) */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <HallCard hall={HALLS[0]} className="sm:col-span-2" />
+          <HallCard hall={HALLS[1]} className="sm:col-span-1" />
         </div>
 
-        {/* Line 2: Hall 4 + Hall 5 + Hall 6 + Hall 7 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-          {HALLS.slice(3, 7).map((hall) => (
+        {/* Line 2: Hall 3 + Hall 4 + Hall 5 */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          {HALLS.slice(2, 5).map((hall) => (
             <HallCard key={hall.num} hall={hall} />
           ))}
         </div>
 
-        {/* Line 3: Hall 8 */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
-          <HallCard hall={HALLS[7]} className="sm:col-span-2" />
+        {/* Line 3: Hall 6 + Hall 7 + Hall 8 */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          {HALLS.slice(5, 8).map((hall) => (
+            <HallCard key={hall.num} hall={hall} />
+          ))}
         </div>
 
         {/* Exhibition banner */}
