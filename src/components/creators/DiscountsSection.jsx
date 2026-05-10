@@ -18,12 +18,12 @@ export default function DiscountsSection() {
           {/* Corporate */}
           <div className="rounded-2xl border-2 border-primary/50 bg-[#0a0a0a] overflow-hidden relative group">
             <div
-              className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:opacity-25 transition-opacity"
+              className="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-35 transition-opacity"
               style={{
-                backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b0d4919a9_image.png')",
+                backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a917660ae_image.png')",
               }}
             />
-            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 bg-black/20" />
             <div className="relative z-10 p-7 flex flex-col gap-3">
               <div className="text-[10px] tracking-[.15em] uppercase text-primary font-bold">Команда от 4 человек</div>
               <div className="font-display text-5xl font-black text-primary leading-none">-15%</div>
