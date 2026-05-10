@@ -73,28 +73,21 @@ export default function ExpoPartnersGrid() {
   if (logos.length === 0) return null;
 
   const expo = logos.filter((p) => p.partner_type === "expo" || !p.partner_type);
-  const tech = logos.filter((p) => p.partner_type === "tech");
   const special = logos.filter((p) => p.partner_type === "special");
 
   return (
     <div>
       <PartnerGroup
-        title="Участники выставки"
-        badge="Expo"
-        badgeColor="bg-primary/20 text-primary"
-        partners={expo}
-      />
-      <PartnerGroup
-        title="Технические партнёры"
-        badge="Tech"
-        badgeColor="bg-blue-500/20 text-blue-400"
-        partners={tech}
-      />
-      <PartnerGroup
         title="Специальные партнёры"
         badge="Special"
         badgeColor="bg-[#7c3aed]/20 text-[#c4b5fd]"
         partners={special}
+      />
+      <PartnerGroup
+        title="Участники выставки"
+        badge="Expo"
+        badgeColor="bg-primary/20 text-primary"
+        partners={expo}
       />
     </div>
   );
