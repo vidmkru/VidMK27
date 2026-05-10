@@ -61,10 +61,28 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-40 bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 px-3 py-2 sm:px-5 sm:py-4 shadow-2xl transition-opacity duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-40 px-3 py-2 sm:px-5 sm:py-4 shadow-2xl transition-opacity duration-300 overflow-hidden ${
         show ? "opacity-100" : "opacity-0"
       }`}
+      style={{ backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", background: "rgba(10,8,2,0.72)" }}
     >
+      {/* Animated shimmer layer */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "linear-gradient(120deg, transparent 0%, rgba(249,209,72,0.10) 30%, rgba(249,209,72,0.22) 50%, rgba(249,209,72,0.10) 70%, transparent 100%)",
+          backgroundSize: "200% 100%",
+          animation: "shimmer-gold 5s ease-in-out infinite",
+          pointerEvents: "none",
+        }}
+      />
+      <style>{`
+        @keyframes shimmer-gold {
+          0% { background-position: 200% center; }
+          100% { background-position: -200% center; }
+        }
+      `}</style>
       <div className="max-w-[1280px] mx-auto">
         {/* Mobile layout */}
         <div className="flex sm:hidden flex-col gap-2.5 py-1">
