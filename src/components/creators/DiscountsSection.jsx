@@ -1,17 +1,16 @@
 import React from "react";
-import MagneticButton from "@/components/ui/MagneticButton";
 
 export default function DiscountsSection() {
   return (
     <section className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-3">
+        <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
           <span className="w-8 h-px bg-primary" />Специальная цена
         </span>
-        <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1] tracking-tight uppercase font-black mb-2">
+        <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1] tracking-tight uppercase font-black mb-3">
           Как купить <span className="text-primary">дешевле.</span>
         </h2>
-        <p className="text-base text-white/50 mb-6 max-w-[550px]">
+        <p className="text-base text-white/50 mb-10 max-w-[550px]">
           Мы любим, когда приходят командой и приглашают друзей.
         </p>
 
@@ -39,14 +38,14 @@ export default function DiscountsSection() {
             <div className="font-display text-5xl font-black text-primary leading-none">до -90%</div>
             <div className="font-display text-base font-bold uppercase tracking-tight">Специальная цена</div>
             <p className="text-xs text-white/45 leading-relaxed flex-1">Мы подготовили простые задания, выполняя которые можно получить значительный дискаунт на билеты категории STANDART. Вы содействуете нам, а мы предоставляем возможности для вас.</p>
-            <MagneticButton
+            <a
               href="https://t.me/vidmkru"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors text-center block"
+              className="mt-2 bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors text-center"
             >
               Приложение TG
-            </MagneticButton>
+            </a>
           </div>
 
           {/* Referral */}
@@ -55,14 +54,14 @@ export default function DiscountsSection() {
             <div className="font-display text-5xl font-black text-primary leading-none">20%</div>
             <div className="font-display text-base font-bold uppercase tracking-tight">Реферальный кешбек</div>
             <p className="text-xs text-white/45 leading-relaxed flex-1">Заполните форму амбассадора — получите личный промокод и 20% от стоимости каждого билета, купленного по нему.</p>
-            <MagneticButton
+            <a
               href="https://partner.vidmk.ru/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors text-center block"
+              className="mt-2 bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors text-center"
             >
               Регистрация партнера
-            </MagneticButton>
+            </a>
           </div>
         </div>
 
