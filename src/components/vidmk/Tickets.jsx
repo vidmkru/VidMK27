@@ -1,12 +1,53 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import TicketFormModal from "./TicketFormModal";
+import { X } from "lucide-react";
+
+function RotationPopup({ onClose }) {
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm px-4" onClick={onClose}>
+      <div className="relative bg-black border border-white/10 rounded-3xl w-full max-w-[540px] overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        {/* Gold blur */}
+        <div className="absolute w-64 h-64 rounded-full bg-primary/20 blur-[80px] -bottom-10 left-10 pointer-events-none" />
+        <button onClick={onClose} className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-10">
+          <X className="w-4 h-4 text-white" />
+        </button>
+        <div className="relative z-10 p-8 md:p-12">
+          <h2 className="font-display text-[clamp(28px,4vw,42px)] font-black uppercase leading-[1] tracking-tight mb-6">
+            Ротация <span className="text-primary">QR-визиток</span><br />на экранах
+          </h2>
+          <p className="text-[15px] text-white/80 leading-relaxed mb-6">
+            На экранах по всему форуму транслировались визитки участников. На каждой — фото, краткое био, специализация, ключевые навыки и QR-код для сохранения контактов.
+          </p>
+          <p className="text-[13px] text-white/45 leading-relaxed mb-8">
+            Это удобный инструмент для того, чтобы заявить о себе, привлечь внимание потенциальных заказчиков, найти партнёров, подрядчиков или новых членов команды — без лишних барьеров в коммуникации.
+          </p>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="font-display text-3xl font-black text-primary">2 000 ₽</div>
+              <div className="text-xs text-white/40 mt-1 uppercase tracking-wider">оформление после оплаты</div>
+            </div>
+            <a
+              href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap"
+            >
+              Докупить
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Tickets() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [deadline, setDeadline] = useState("2026-05-15T23:59:59");
   const [showAdmin, setShowAdmin] = useState(false);
   const [modalTicket, setModalTicket] = useState(null);
+  const [showRotationPopup, setShowRotationPopup] = useState(false);
 
   useEffect(() => {
     base44.auth.me().then((user) => {
@@ -71,14 +112,14 @@ export default function Tickets() {
             <div className="absolute -top-3 right-6 bg-white/10 border border-white/20 text-white/70 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">Online</div>
             <div className="font-display text-3xl font-black uppercase tracking-tight text-white/80">Online</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
-              {["Онлайн-трансляция 2 дней", "Записи VidMK26, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
+              {["Онлайн-трансляция 2 дней", "Записи VidMK26, 3 месяца доступа", "Презентации спикеров", "Нетворкинг-чат форума", "Далее подписка 900 ₽/мес"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
             </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">2 900 ₽</span>
-                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">3 900 ₽</span>
+                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">7 900 ₽</span>
+                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">8 900 ₽</span>
               </div>
               <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 15 мая 2026</p>
             </div>
@@ -146,33 +187,97 @@ export default function Tickets() {
           <h3 className="font-display text-xl uppercase font-black tracking-tight mb-1 text-white/80">Дополнительные опции</h3>
           <p className="text-sm text-white/40 mb-6">Можно докупить к любому билету</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {[
-              { title: "Preparty", desc: "Вечеринка накануне форума, 28 мая", price: "2 500 ₽", type: "Preparty" },
-              { title: "AfterParty", desc: "Закрытая вечеринка после форума, 30 мая", price: "2 500 ₽", type: "AfterParty" },
-              { title: "Записи лекций +3 мес", desc: "Расширенный доступ к записям VidMK26 на 3 месяца", price: "3 900 ₽", type: "Записи +3 мес" },
-              { title: "Клуб продакшнов", desc: "3 месяца в закрытом клубе для владельцев студий", price: "4 900 ₽", type: "Клуб продакшнов" },
-            ].map((opt) => (
-              <div key={opt.type} className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
-                <div>
-                  <div className="font-display text-base font-bold uppercase tracking-tight">{opt.title}</div>
-                  <p className="text-xs text-white/45 leading-relaxed mt-1">{opt.desc}</p>
-                </div>
-                <div className="mt-auto flex items-center justify-between gap-3">
-                  <span className="font-display text-xl font-black text-primary">{opt.price}</span>
+
+            {/* AfterParty */}
+            <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+              <div>
+                <div className="font-display text-base font-bold uppercase tracking-tight">AfterParty</div>
+                <p className="text-xs text-white/45 leading-relaxed mt-1">Закрытая вечеринка со спикерами в 1 день — 29 мая</p>
+              </div>
+              <div className="mt-auto flex items-center justify-between gap-3">
+                <span className="font-display text-xl font-black text-primary">4 500 ₽</span>
+                <a
+                  href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
+                >
+                  Докупить
+                </a>
+              </div>
+            </div>
+
+            {/* Ротация визитки */}
+            <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+              <div>
+                <div className="font-display text-base font-bold uppercase tracking-tight">Ротация QR-визитки</div>
+                <p className="text-xs text-white/45 leading-relaxed mt-1">Ваша визитка на экранах форума. Оформление после оплаты.</p>
+              </div>
+              <div className="mt-auto flex items-center justify-between gap-3">
+                <span className="font-display text-xl font-black text-primary">2 000 ₽</span>
+                <div className="flex gap-2">
                   <button
-                    onClick={() => setModalTicket(opt.type)}
-                    className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
+                    onClick={() => setShowRotationPopup(true)}
+                    className="text-[12px] font-bold px-3 py-2 rounded-full border border-white/20 text-white/50 hover:border-white/50 hover:text-white transition-colors uppercase tracking-wider whitespace-nowrap"
                   >
-                    Добавить
+                    Подробнее
                   </button>
+                  <a
+                    href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12px] font-bold px-3 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
+                  >
+                    Докупить
+                  </a>
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* Ротация шоурила */}
+            <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+              <div>
+                <div className="font-display text-base font-bold uppercase tracking-tight">Ротация шоурила</div>
+                <p className="text-xs text-white/45 leading-relaxed mt-1">На 3 экранах в холле показ вашего рекламного видео или шоурила</p>
+              </div>
+              <div className="mt-auto flex items-center justify-between gap-3">
+                <span className="font-display text-xl font-black text-primary">20 000 ₽</span>
+                <a
+                  href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
+                >
+                  Докупить
+                </a>
+              </div>
+            </div>
+
+            {/* Записи +1 год */}
+            <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
+              <div>
+                <div className="font-display text-base font-bold uppercase tracking-tight">Записи +1 год</div>
+                <p className="text-xs text-white/45 leading-relaxed mt-1">Продление доступа к записям всех лекций до 1 года</p>
+              </div>
+              <div className="mt-auto flex items-center justify-between gap-3">
+                <span className="font-display text-xl font-black text-primary">—</span>
+                <a
+                  href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
+                >
+                  Докупить
+                </a>
+              </div>
+            </div>
+
           </div>
         </div>
 
       </div>
       {modalTicket && <TicketFormModal ticketType={modalTicket} onClose={() => setModalTicket(null)} />}
+      {showRotationPopup && <RotationPopup onClose={() => setShowRotationPopup(false)} />}
     </section>);
 
 }
