@@ -8,7 +8,7 @@ export default function DiscountsSection() {
           <span className="w-8 h-px bg-primary" />Специальная цена
         </span>
         <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1] tracking-tight uppercase font-black mb-3">
-          Как купить <span className="text-primary">дешевле.</span>
+          Как купить <span className="text-primary">выгоднее.</span>
         </h2>
         <p className="text-base text-white/50 mb-10 max-w-[550px]">
           Мы любим, когда приходят командой и приглашают друзей.
@@ -35,7 +35,7 @@ export default function DiscountsSection() {
           {/* Discount App */}
           <div className="rounded-2xl border-2 border-primary/50 bg-[#0a0a0a] p-7 flex flex-col gap-3">
             <div className="text-[10px] tracking-[.15em] uppercase text-white/40 font-bold">Дискаунт приложение</div>
-            <div className="font-display text-5xl font-black text-primary leading-none">до -90%</div>
+            <div className="font-display text-5xl font-black text-primary leading-none">до -60%</div>
             <div className="font-display text-base font-bold uppercase tracking-tight">Специальная цена</div>
             <p className="text-xs text-white/45 leading-relaxed flex-1">Мы подготовили простые задания, выполняя которые можно получить значительный дискаунт на билеты категории STANDART. Вы содействуете нам, а мы предоставляем возможности для вас.</p>
             <a
