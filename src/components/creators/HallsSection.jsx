@@ -30,6 +30,7 @@ const HALLS = [
     desc: "Мастер-классы от операторов и гаферов. Съёмка с роборукой, предметная и фуд-съёмка, съёмка на плёнку, работа с лазерами.",
     color: "border-white/20",
     tag: null,
+    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/126340df7_2026-05-10_15-43-45.png",
   },
   {
     num: "5",
@@ -37,6 +38,7 @@ const HALLS = [
     desc: "МК от киномонтажёров, практика по цвету, звуку, CG, VFX и виртуальному продакшену.",
     color: "border-white/20",
     tag: null,
+    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/95ddad19c_2026-05-10_15-43-07.png",
   },
   {
     num: "6",
@@ -56,6 +58,7 @@ const HALLS = [
     desc: "Продвижение с помощью видео. Кейсы от продакшнов и крупных компаний.",
     color: "border-white/20",
     tag: null,
+    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/fc9e36c88_image.png",
   },
   {
     num: "8",
@@ -63,18 +66,25 @@ const HALLS = [
     desc: "Бизнес-процессы в продакшенах и инхаус-отделах компаний. Внедрение AI.",
     color: "border-white/20",
     tag: null,
+    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/fc9e36c88_image.png",
   },
 ];
 
 function HallCard({ hall, className = "" }) {
   return (
     <div
-      className={`rounded-2xl border-2 p-6 flex flex-col gap-3 ${
+      className={`rounded-2xl border-2 p-6 flex flex-col gap-3 relative overflow-hidden ${
         hall.highlight ? "bg-[#1a0a2e]" : "bg-[#0a0a0a]"
       } ${hall.color} transition-colors hover:border-primary/50 ${className}`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="font-display text-4xl font-black text-white/10 leading-none">{hall.num}</div>
+      {hall.bg && (
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-15"
+          style={{ backgroundImage: `url('${hall.bg}')` }}
+        />
+      )}
+      <div className="relative z-10 flex items-start justify-between gap-2">
+        <div className="font-display text-4xl font-black text-primary leading-none">{hall.num}</div>
         {hall.tag && (
           <span className={`text-[10px] tracking-[.12em] uppercase font-bold px-2.5 py-1 rounded-full ${
             hall.highlight ? "bg-[#7c3aed] text-white" : "border border-primary/40 text-primary"
@@ -83,10 +93,10 @@ function HallCard({ hall, className = "" }) {
           </span>
         )}
       </div>
-      <div className="font-display text-base font-bold uppercase tracking-tight text-white">{hall.name}</div>
-      {hall.desc && <p className="text-xs text-white/45 leading-relaxed flex-1">{hall.desc}</p>}
+      <div className="relative z-10 font-display text-base font-bold uppercase tracking-tight text-white">{hall.name}</div>
+      {hall.desc && <p className="relative z-10 text-xs text-white/45 leading-relaxed flex-1">{hall.desc}</p>}
       {hall.links && (
-        <div className="flex flex-wrap gap-2 mt-1">
+        <div className="relative z-10 flex flex-wrap gap-2 mt-1">
           {hall.links.map((link) => (
             <a
               key={link.label}
@@ -147,8 +157,12 @@ export default function HallsSection() {
         </div>
 
         {/* Exhibition banner */}
-        <div className="rounded-2xl bg-primary p-6 md:p-8 flex flex-col sm:flex-row items-center gap-6">
-          <div className="flex-1">
+        <div className="rounded-2xl bg-primary p-6 md:p-8 flex flex-col sm:flex-row items-center gap-6 relative overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-multiply"
+            style={{ backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/ff92dfcc1_image.png')" }}
+          />
+          <div className="flex-1 relative z-10">
             <div className="text-[10px] tracking-[.15em] uppercase font-bold text-black/50 mb-1">Выставка</div>
             <div className="font-display text-xl font-black uppercase tracking-tight text-black mb-2">
               Tech Expo & Индустриальные партнёры
@@ -158,7 +172,7 @@ export default function HallsSection() {
             </p>
           </div>
           {partners.length > 0 && (
-            <div className="flex flex-wrap gap-4 items-center justify-center">
+            <div className="relative z-10 flex flex-wrap gap-4 items-center justify-center">
               {partners.map((p) =>
                 p.logo_url ? (
                   <a key={p.id} href={p.website_url || "#"} target="_blank" rel="noopener noreferrer">
@@ -174,7 +188,7 @@ export default function HallsSection() {
             href="https://t.me/VidMK_support"
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-[#1a1a1a] transition-colors whitespace-nowrap"
+            className="relative z-10 shrink-0 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-[#1a1a1a] transition-colors whitespace-nowrap"
           >
             Условия интеграции
           </a>
