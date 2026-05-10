@@ -4,46 +4,46 @@ import { base44 } from "@/api/base44Client";
 const HALLS = [
   {
     num: "1",
-    name: "Open Talks",
-    desc: "Главная сцена форума. Ключевые доклады, тренды индустрии, громкие имена.",
+    name: "Главный зал OPEN TALKS",
+    desc: "Хедлайнеры индустрии. Дискуссии от лидеров на самые наболевшие темы.",
     color: "border-white/20",
     tag: null,
     big: true,
   },
   {
     num: "2",
-    name: "AI & Реклама",
-    desc: "Нейросети в производстве, AI-инструменты для видеомейкеров, автоматизация.",
+    name: "Кино и сериалы",
+    desc: "Режиссура, продюсирование кино.",
     color: "border-white/20",
     tag: null,
   },
   {
     num: "3",
-    name: "Постпродакшн",
-    desc: "Монтаж, цветокоррекция, VFX, звук. Разборы с профессионалами.",
+    name: "Реклама и AI",
+    desc: "Инновации в AI и коммерческом видео. Опыт лидеров AI рынка в продюсировании и создании рекламы.",
     color: "border-white/20",
     tag: null,
   },
   {
     num: "4",
-    name: "Кино & Сериалы",
-    desc: "Полный метр, короткий метр, сериалы — производство, дистрибуция, финансирование.",
+    name: "Зал практики",
+    desc: "Мастер-классы от операторов и гаферов. Съёмка с роборукой, предметная и фуд-съёмка, съёмка на плёнку, работа с лазерами.",
     color: "border-white/20",
     tag: null,
   },
   {
     num: "5",
-    name: "Блогеры & Бренды",
-    desc: "Монетизация, коллаборации, продажи через видео, работа с брендами.",
+    name: "Постпродакшн",
+    desc: "МК от киномонтажёров, практика по цвету, звуку, CG, VFX и виртуальному продакшену.",
     color: "border-white/20",
     tag: null,
   },
   {
     num: "6",
-    name: "Зал инвестиций",
-    desc: "Питчинг проектов инвесторам и платформам в прямом эфире. Реальные деньги, реальные сделки.",
+    name: "Зал для инвесторов / Питчинг",
+    desc: null,
     color: "border-[#7c3aed]/60",
-    tag: "PRO/VIP",
+    tag: null,
     highlight: true,
     links: [
       { label: "Инвест-зал →", href: "https://vidmk.ru/investzal" },
@@ -52,15 +52,15 @@ const HALLS = [
   },
   {
     num: "7",
-    name: "Зал менторов",
-    desc: "Личные консультации от топ-спикеров. 30 минут, один-на-один, по записи.",
+    name: "Для брендов",
+    desc: "Продвижение с помощью видео. Кейсы от продакшнов и крупных компаний.",
     color: "border-white/20",
     tag: null,
   },
   {
     num: "8",
-    name: "B2B Match Zone",
-    desc: "15-минутные слоты с предварительным матчингом: бренд × автор × студия.",
+    name: "Управление",
+    desc: "Бизнес-процессы в продакшенах и инхаус-отделах компаний. Внедрение AI.",
     color: "border-white/20",
     tag: null,
   },
@@ -84,7 +84,7 @@ function HallCard({ hall, className = "" }) {
         )}
       </div>
       <div className="font-display text-base font-bold uppercase tracking-tight text-white">{hall.name}</div>
-      <p className="text-xs text-white/45 leading-relaxed flex-1">{hall.desc}</p>
+      {hall.desc && <p className="text-xs text-white/45 leading-relaxed flex-1">{hall.desc}</p>}
       {hall.links && (
         <div className="flex flex-wrap gap-2 mt-1">
           {hall.links.map((link) => (
