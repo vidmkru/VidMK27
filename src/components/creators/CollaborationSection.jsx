@@ -7,6 +7,7 @@ const TABS = [
     label: "Инфопартнёр",
     title: "Стать инфо-партнёром",
     contact: { name: "Анастасия Ботова", role: "Руководитель направления PR" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/e3e95ebad_image.png",
     tg: "https://t.me/Peccha",
     email: "info@vidmk.ru",
     desc: "Если у вас есть ресурсы, на которых вы готовы анонсировать VidMK26 и содействовать продвижению форума — напишите нам. За анонс предоставляем бесплатный билет и размещение на сайте в статусе «Инфопартнёр форума».",
@@ -17,6 +18,7 @@ const TABS = [
     label: "Стать спикером",
     title: "Стать спикером",
     contact: { name: "Алёна Алпатова", role: "Руководитель программного комитета" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/ef9da2654_image.png",
     tg: "https://t.me/Alena_Magission",
     email: "info@vidmk.ru",
     desc: "Мы практически не принимаем заявки на спикерство. Однако если у вас сильный опыт и кейсы — готовы рассмотреть. Расскажите о себе, и, возможно, вы окажетесь на сцене VidMK26. В зале Брендов продакшены могут презентовать кейс на коммерческих условиях.",
@@ -27,6 +29,7 @@ const TABS = [
     label: "Я блогер",
     title: "Я блогер",
     contact: { name: "Мария Жилина", role: "Руководитель направления блогеров" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ad2c4549_image.png",
     tg: "https://t.me/trostnikovaya_fleita",
     email: "info@vidmk.ru",
     desc: "Приглашаем к сотрудничеству блогеров. Рассказывайте о своих ожиданиях форума VidMK26, приходите развиваться и делать контент. Оставляйте заявку или пишите в TG.",
@@ -47,6 +50,7 @@ const TABS = [
     label: "Коммерческое партнёрство",
     title: "Коммерческое партнёрство",
     contact: { name: "Анна Титова", role: "Партнёрские интеграции" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/7234f599e_image.png",
     tg: "https://t.me/annya_yana",
     email: "partners@vidmk.ru",
     phone: "+7 922 677-78-78",
@@ -59,6 +63,7 @@ const TABS = [
     label: "Инвестору",
     title: "Инвестору",
     contact: { name: "Денис Мищенко", role: "Основатель экосистемы VidMK" },
+    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/74063f8c4_image.png",
     tg: "https://t.me/lv_denis",
     email: "denis@lvpro.ru",
     phone: "+7 978 815 84 00",
@@ -114,10 +119,16 @@ export default function CollaborationSection() {
         {/* Panel */}
         {tab && (
           <div className="bg-white rounded-2xl p-8 text-black grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            {tab.photo && (
+              <div className="flex justify-center">
+                <img src={tab.photo} alt={tab.contact.name} className="w-48 h-64 object-cover rounded-xl" />
+              </div>
+            )}
             <div>
               <h3 className="font-display text-3xl font-black uppercase tracking-tight mb-4">{tab.title}</h3>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center text-xs font-bold text-black/40">ФО</div>
+                {tab.photo && <img src={tab.photo} alt={tab.contact.name} className="w-12 h-12 rounded-full object-cover" />}
+                {!tab.photo && <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center text-xs font-bold text-black/40">ФО</div>}
                 <div>
                   <div className="font-bold text-sm">{tab.contact.name}</div>
                   <div className="text-xs text-black/50">{tab.contact.role}</div>
@@ -135,21 +146,21 @@ export default function CollaborationSection() {
                 )}
               </div>
             </div>
-            <div className="flex flex-col gap-4">
-              <p className="text-sm text-black/60 leading-relaxed">{tab.desc}</p>
-              <div className="flex flex-wrap gap-3">
-                <a href={tab.form} target="_blank" rel="noopener noreferrer"
-                  className="bg-primary text-black font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-yellow-300 transition-colors">
-                  Оставить заявку
-                </a>
-                {tab.mediakit && (
-                  <a href="https://vidmk.ru/mediakit" target="_blank" rel="noopener noreferrer"
-                    className="border border-black/20 text-black font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-black/5 transition-colors">
-                    Скачать медиа-кит
-                  </a>
-                )}
-              </div>
-            </div>
+          </div>
+        )}
+        {tab && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            <p className="w-full text-sm text-white/60 leading-relaxed">{tab.desc}</p>
+            <a href={tab.form} target="_blank" rel="noopener noreferrer"
+              className="bg-primary text-black font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-yellow-300 transition-colors">
+              Оставить заявку
+            </a>
+            {tab.mediakit && (
+              <a href="https://vidmk.ru/mediakit" target="_blank" rel="noopener noreferrer"
+                className="border border-white/20 text-white font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors">
+                Скачать медиа-кит
+              </a>
+            )}
           </div>
         )}
       </div>
