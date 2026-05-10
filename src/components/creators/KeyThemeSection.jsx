@@ -30,7 +30,7 @@ export default function KeyThemeSection() {
     <section className="py-16 md:py-20 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <h2 className="font-display text-[clamp(22px,3vw,42px)] leading-[1.05] tracking-tight uppercase font-black mb-6">
-          22 <span className="text-primary">темы форума</span>
+          Направления и <span className="text-primary">темы</span>
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 bg-white/[0.05] rounded-2xl overflow-hidden p-px">
