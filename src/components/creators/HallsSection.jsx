@@ -9,6 +9,7 @@ const HALLS = [
     color: "border-white/20",
     tag: null,
     big: true,
+    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/afab8e10d_image.png",
   },
   {
     num: "2",
@@ -58,7 +59,7 @@ const HALLS = [
     desc: "Продвижение с помощью видео. Кейсы от продакшнов и крупных компаний.",
     color: "border-white/20",
     tag: null,
-    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/fc9e36c88_image.png",
+    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/804e1ad61_image.png",
   },
   {
     num: "8",
