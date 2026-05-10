@@ -106,7 +106,7 @@ export default function VidmkCreators() {
           </div>
 
           {/* MIDDLE: spacer */}
-          <div className="flex-1 max-h-[30vh]" />
+          <div className="flex-1 max-h-[30vh] md:max-h-[50vh]" />
 
           {/* BOTTOM: Headline + Buttons + link */}
           <div className="flex flex-col items-center gap-5 pb-16 md:pb-14 relative w-full">
