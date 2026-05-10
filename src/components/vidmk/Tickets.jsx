@@ -17,7 +17,7 @@ function RotationPopup({ onClose }) {
             Ротация <span className="text-primary">QR-визиток</span><br />на экранах
           </h2>
           <p className="text-[15px] text-white/80 leading-relaxed mb-6">
-            На экранах по всему форуму транслировались визитки участников. На каждой — фото, краткое био, специализация, ключевые навыки и QR-код для сохранения контактов.
+            На экранах по всему форуму транслируются визитки участников. На каждой — фото, краткое био, специализация, ключевые навыки и QR-код для сохранения контактов.
           </p>
           <p className="text-[13px] text-white/45 leading-relaxed mb-8">
             Это удобный инструмент для того, чтобы заявить о себе, привлечь внимание потенциальных заказчиков, найти партнёров, подрядчиков или новых членов команды — без лишних барьеров в коммуникации.
@@ -185,7 +185,7 @@ export default function Tickets() {
         {/* ДОПОЛНИТЕЛЬНЫЕ ОПЦИИ */}
         <div className="mt-14">
           <h3 className="font-display text-xl uppercase font-black tracking-tight mb-1 text-white/80">Дополнительные опции</h3>
-          <p className="text-sm text-white/40 mb-6">Можно докупить к любому билету</p>
+          <p className="text-sm text-white/40 mb-6">Можно докупить к любому билету сразу или отдельно позже.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 
             {/* AfterParty */}
@@ -213,24 +213,24 @@ export default function Tickets() {
                 <div className="font-display text-base font-bold uppercase tracking-tight">Ротация QR-визитки</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">Ваша визитка на экранах форума. Оформление после оплаты.</p>
               </div>
-              <div className="mt-auto flex items-center justify-between gap-3">
-                <span className="font-display text-xl font-black text-primary">2 000 ₽</span>
-                <div className="flex gap-2">
+              <div className="mt-auto">
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <span className="font-display text-xl font-black text-primary">2 000 ₽</span>
                   <button
                     onClick={() => setShowRotationPopup(true)}
-                    className="text-[12px] font-bold px-3 py-2 rounded-full border border-white/20 text-white/50 hover:border-white/50 hover:text-white transition-colors uppercase tracking-wider whitespace-nowrap"
+                    className="text-[11px] font-bold text-white/40 hover:text-primary transition-colors uppercase tracking-wider underline underline-offset-2"
                   >
                     Подробнее
                   </button>
-                  <a
-                    href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[12px] font-bold px-3 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
-                  >
-                    Докупить
-                  </a>
                 </div>
+                <a
+                  href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full block text-center text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider"
+                >
+                  Докупить
+                </a>
               </div>
             </div>
 
@@ -260,7 +260,7 @@ export default function Tickets() {
                 <p className="text-xs text-white/45 leading-relaxed mt-1">Продление доступа к записям всех лекций до 1 года</p>
               </div>
               <div className="mt-auto flex items-center justify-between gap-3">
-                <span className="font-display text-xl font-black text-primary">—</span>
+                <span className="font-display text-xl font-black text-primary">4 900 ₽</span>
                 <a
                   href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
                   target="_blank"
