@@ -211,23 +211,18 @@ export default function Tickets() {
             <div className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-primary/40 transition-colors flex flex-col gap-3">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">Ротация QR-визитки</div>
-                <p className="text-xs text-white/45 leading-relaxed mt-1">Ваша визитка на экранах форума. Оформление после оплаты.</p>
+                <p className="text-xs text-white/45 leading-relaxed mt-1">
+                  Ваша визитка на экранах форума. Оформление после оплаты.{" "}
+                  <button onClick={() => setShowRotationPopup(true)} className="text-primary underline underline-offset-2 hover:opacity-70 transition-opacity">Подробнее</button>
+                </p>
               </div>
-              <div className="mt-auto">
-                <div className="flex items-center justify-between gap-3 mb-2">
-                  <span className="font-display text-xl font-black text-primary">2 000 ₽</span>
-                  <button
-                    onClick={() => setShowRotationPopup(true)}
-                    className="text-[11px] font-bold text-white/40 hover:text-primary transition-colors uppercase tracking-wider underline underline-offset-2"
-                  >
-                    Подробнее
-                  </button>
-                </div>
+              <div className="mt-auto flex items-center justify-between gap-3">
+                <span className="font-display text-xl font-black text-primary">2 000 ₽</span>
                 <a
                   href="https://events.nethouse.ru/form/135311/tickets/258506.258509.258512/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full block text-center text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider"
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
                 >
                   Докупить
                 </a>
