@@ -99,6 +99,19 @@ export default function CreatorsSpeakers() {
           {speakers.map((s) => (
             <SpeakerCard key={s.id} speaker={s} isAdmin={isAdmin} />
           ))}
+          <a
+            href="https://rasp.vidmk.ru/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col items-center justify-center aspect-square rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border-2 border-dashed border-primary/50 hover:border-primary hover:bg-primary/10 transition-all"
+          >
+            <div className="text-center">
+              <div className="text-3xl mb-2">→</div>
+              <div className="font-display text-xs font-bold uppercase tracking-tight text-primary text-center leading-tight">
+                Полное<br />расписание
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
