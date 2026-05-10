@@ -69,7 +69,7 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
         transform: show ? "translateY(0)" : "translateY(100%)",
         transition: show
           ? "transform 5s cubic-bezier(0.16, 1, 0.3, 1), opacity 5s cubic-bezier(0.16, 1, 0.3, 1)"
-          : "transform 3s cubic-bezier(0.4, 0, 1, 1), opacity 3s cubic-bezier(0.4, 0, 1, 1)",
+          : "transform 5s cubic-bezier(0.4, 0, 0.6, 1), opacity 5s cubic-bezier(0.4, 0, 0.6, 1)",
         opacity: show ? 1 : 0,
       }}
     >
