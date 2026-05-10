@@ -37,6 +37,7 @@ const DEFAULT_FEATURES = [
     title: "Разбор вашего видео",
     desc: "Принесите ролик — топы разберут по кадрам и подскажут, что улучшить. Предметная дискуссия про конкретику без воды.",
     icon: Video,
+    image: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/9e02aa195_image.png",
   },
   {
     id: "06",
@@ -96,6 +97,9 @@ function FeatureCard({ feature, isFirstRow }) {
     }`}>
       {feature.id === "01" && (
         <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/2ac07ec0b_f_62564a2c35572acf11.jpg" alt="VidMK" className="absolute bottom-4 right-4 h-6 opacity-30" />
+      )}
+      {feature.image && (
+        <img src={feature.image} alt={feature.title} className="absolute bottom-0 right-0 h-20 opacity-30 object-cover rounded-tr-2xl" />
       )}
       <div className="flex items-start gap-4">
         <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
