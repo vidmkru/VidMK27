@@ -79,7 +79,7 @@ export default function Tickets() {
               <span className="w-8 h-px bg-primary" />Билеты
             </span>
             <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
-              Выберите <span className="text-primary">свой формат</span> участия.
+              Выберите <span className="text-primary">свой формат</span>
             </h2>
             <div className="inline-block bg-primary/10 border border-dashed border-primary rounded-[10px] px-3.5 py-2.5 text-xs text-primary font-semibold tracking-wider mt-2">
               ⚡ Текущие цены действуют до 15 мая 2026.
