@@ -3,42 +3,43 @@ import { base44 } from "@/api/base44Client";
 
 const HALLS = [
   {
-    num: "01",
+    num: "1",
     name: "Open Talks",
     desc: "Главная сцена форума. Ключевые доклады, тренды индустрии, громкие имена.",
     color: "border-white/20",
     tag: null,
+    big: true,
   },
   {
-    num: "02",
-    name: "AI & Advertising",
+    num: "2",
+    name: "AI & Реклама",
     desc: "Нейросети в производстве, AI-инструменты для видеомейкеров, автоматизация.",
     color: "border-white/20",
     tag: null,
   },
   {
-    num: "03",
-    name: "Post-production",
+    num: "3",
+    name: "Постпродакшн",
     desc: "Монтаж, цветокоррекция, VFX, звук. Разборы с профессионалами.",
     color: "border-white/20",
     tag: null,
   },
   {
-    num: "04",
+    num: "4",
     name: "Кино & Сериалы",
     desc: "Полный метр, короткий метр, сериалы — производство, дистрибуция, финансирование.",
     color: "border-white/20",
     tag: null,
   },
   {
-    num: "05",
+    num: "5",
     name: "Блогеры & Бренды",
     desc: "Монетизация, коллаборации, продажи через видео, работа с брендами.",
     color: "border-white/20",
     tag: null,
   },
   {
-    num: "06",
+    num: "6",
     name: "Зал инвестиций",
     desc: "Питчинг проектов инвесторам и платформам в прямом эфире. Реальные деньги, реальные сделки.",
     color: "border-[#7c3aed]/60",
@@ -50,20 +51,58 @@ const HALLS = [
     ],
   },
   {
-    num: "07",
-    name: "Менторы",
+    num: "7",
+    name: "Зал менторов",
     desc: "Личные консультации от топ-спикеров. 30 минут, один-на-один, по записи.",
     color: "border-primary/40",
     tag: "PRO/VIP",
   },
   {
-    num: "08",
+    num: "8",
     name: "B2B Match Zone",
     desc: "15-минутные слоты с предварительным матчингом: бренд × автор × студия.",
     color: "border-white/20",
     tag: null,
   },
 ];
+
+function HallCard({ hall, className = "" }) {
+  return (
+    <div
+      className={`rounded-2xl border-2 p-6 flex flex-col gap-3 ${
+        hall.highlight ? "bg-[#1a0a2e]" : "bg-[#0a0a0a]"
+      } ${hall.color} transition-colors hover:border-primary/50 ${className}`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <div className="font-display text-4xl font-black text-white/10 leading-none">{hall.num}</div>
+        {hall.tag && (
+          <span className={`text-[10px] tracking-[.12em] uppercase font-bold px-2.5 py-1 rounded-full ${
+            hall.highlight ? "bg-[#7c3aed] text-white" : "border border-primary/40 text-primary"
+          }`}>
+            {hall.tag}
+          </span>
+        )}
+      </div>
+      <div className="font-display text-base font-bold uppercase tracking-tight text-white">{hall.name}</div>
+      <p className="text-xs text-white/45 leading-relaxed flex-1">{hall.desc}</p>
+      {hall.links && (
+        <div className="flex flex-wrap gap-2 mt-1">
+          {hall.links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-bold text-[#c4b5fd] hover:text-white transition-colors underline underline-offset-2"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function HallsSection() {
   const [partners, setPartners] = useState([]);
@@ -87,43 +126,23 @@ export default function HallsSection() {
           Каждый зал — отдельная тема и отдельная аудитория. Выбирайте свой трек.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          {HALLS.map((hall) => (
-            <div
-              key={hall.num}
-              className={`rounded-2xl border-2 p-6 flex flex-col gap-3 ${
-                hall.highlight ? "bg-[#1a0a2e]" : "bg-[#0a0a0a]"
-              } ${hall.color} transition-colors hover:border-primary/50`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="font-display text-4xl font-black text-white/10 leading-none">{hall.num}</div>
-                {hall.tag && (
-                  <span className={`text-[10px] tracking-[.12em] uppercase font-bold px-2.5 py-1 rounded-full ${
-                    hall.highlight ? "bg-[#7c3aed] text-white" : "border border-primary/40 text-primary"
-                  }`}>
-                    {hall.tag}
-                  </span>
-                )}
-              </div>
-              <div className="font-display text-base font-bold uppercase tracking-tight text-white">{hall.name}</div>
-              <p className="text-xs text-white/45 leading-relaxed flex-1">{hall.desc}</p>
-              {hall.links && (
-                <div className="flex flex-wrap gap-2 mt-1">
-                  {hall.links.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[11px] font-bold text-[#c4b5fd] hover:text-white transition-colors underline underline-offset-2"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+        {/* Line 1: Hall 1 big (50%) + Hall 2 + Hall 3 */}
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+          {HALLS.slice(0, 3).map((hall) => (
+            <HallCard key={hall.num} hall={hall} className={hall.big ? "sm:col-span-2" : "sm:col-span-1"} />
           ))}
+        </div>
+
+        {/* Line 2: Hall 4 + Hall 5 + Hall 6 + Hall 7 */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          {HALLS.slice(3, 7).map((hall) => (
+            <HallCard key={hall.num} hall={hall} />
+          ))}
+        </div>
+
+        {/* Line 3: Hall 8 */}
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+          <HallCard hall={HALLS[7]} className="sm:col-span-2" />
         </div>
 
         {/* Exhibition banner */}
