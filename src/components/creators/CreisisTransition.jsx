@@ -32,9 +32,20 @@ export default function CrisisTransition() {
             Меняемся вместе.
           </p>
           
-          <div className="text-xs tracking-[.18em] uppercase text-white/50 font-semibold">
+          <div className="text-xs tracking-[.18em] uppercase text-white/50 font-semibold mb-6">
             29–30 мая 2026 · Москва + Онлайн
           </div>
+          
+          <a
+            href="#price"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("price")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="inline-block bg-primary text-black font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+          >
+            Билеты
+          </a>
         </div>
       </div>
     </section>
