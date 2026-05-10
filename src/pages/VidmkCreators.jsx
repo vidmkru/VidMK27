@@ -173,23 +173,14 @@ export default function VidmkCreators() {
                 ))}
               </div>
             </div>
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=800&q=80"
-                alt="Forum participants"
-                className="w-full rounded-2xl object-cover aspect-video opacity-70"
+            <div className="relative rounded-2xl overflow-hidden aspect-video">
+              <iframe
+                src="https://kinescope.io/embed/hKvbEZfkJnwaxTxweQ99b4"
+                className="w-full h-full"
+                style={{ border: "none" }}
+                allow="autoplay; fullscreen"
+                allowFullScreen
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-2xl" />
-              <div className="absolute bottom-4 left-4 right-4 flex gap-4 flex-wrap">
-                <a href="https://vidmk.ru/uchastniki" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-5 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
-                  Список компаний
-                </a>
-                <a href="https://t.me/+oZ8kw0zju91mYWMy" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/30 text-white font-bold text-sm px-5 py-2.5 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors">
-                  Pre-party чат
-                </a>
-              </div>
             </div>
           </div>
         </div>
