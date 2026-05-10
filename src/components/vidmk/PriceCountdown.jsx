@@ -124,14 +124,12 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
             </button>
           </div>
           {/* Row 2: button full width */}
-          <a
-            href="https://biz.vidmk.ru/#online"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full block text-center bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-[13px] py-2 rounded-full transition-colors"
+          <button
+            onClick={() => scrollTo("price")}
+            className="w-full bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-[13px] py-2 rounded-full transition-colors"
           >
             К билетам
-          </a>
+          </button>
         </div>
 
         {/* Desktop layout */}
@@ -158,14 +156,12 @@ export default function PriceCountdown({ priceDeadline, onDismiss }) {
             </div>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="https://biz.vidmk.ru/#online"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => scrollTo("price")}
               className="bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-sm px-6 py-2 rounded-full transition-colors whitespace-nowrap"
             >
               К билетам
-            </a>
+            </button>
             <button onClick={handleClose} className="w-8 h-8 flex items-center justify-center text-white hover:text-yellow-400 transition-colors">
               <X className="w-5 h-5" />
             </button>
