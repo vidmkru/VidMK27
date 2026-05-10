@@ -5,8 +5,8 @@ export default function DiscountsSection() {
   return (
     <section className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-          <span className="w-8 h-px bg-primary" />Скидки
+        <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">СПЕЦИАЛЬНАЯ ЦЕНА
+
         </span>
         <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1] tracking-tight uppercase font-black mb-3">
           Как купить <span className="text-primary">дешевле.</span>
@@ -51,13 +51,13 @@ export default function DiscountsSection() {
             href="https://t.me/vidmkru"
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap inline-flex items-center gap-2"
-          >
+            className="shrink-0 bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap inline-flex items-center gap-2">
+            
             <Send className="w-4 h-4" />
             Открыть бот в Telegram
           </a>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
