@@ -1,4 +1,5 @@
 import React from "react";
+import { Send } from "lucide-react";
 
 export default function OrganizerWord() {
   return (
@@ -29,7 +30,10 @@ export default function OrganizerWord() {
             </div>
             <div className="mt-8">
               <div className="font-bold text-white">Денис Мищенко</div>
-              <div className="text-sm text-white/45">Основатель VidMK, организатор форума</div>
+              <div className="text-sm text-white/45 mb-3">Основатель VidMK, организатор форума</div>
+              <a href="https://t.me/lv_denis_book/548?single" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-bold">
+                <Send className="w-4 h-4" /> Канал TG
+              </a>
             </div>
           </div>
           <div className="relative">
