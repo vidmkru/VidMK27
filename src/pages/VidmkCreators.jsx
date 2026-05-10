@@ -87,58 +87,51 @@ export default function VidmkCreators() {
         <div className="absolute bottom-0 left-0 right-0 h-40 z-[2]" style={{ background: "linear-gradient(to bottom, transparent, black)" }} />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col items-center justify-center flex-1 min-h-screen px-5 md:px-10 text-center pb-16 pt-8">
-          {/* Logo */}
-          <div className="mb-10 mt-4">
-            <div className="font-display text-5xl md:text-6xl font-black tracking-tight leading-none">
-              <span className="text-white">Vid</span><span className="text-primary">MK</span><span className="text-white">26</span>
+        <div className="relative z-10 flex flex-col min-h-screen px-5 md:px-10 text-center">
+
+          {/* TOP: Logo */}
+          <div className="flex flex-col items-center pt-10 md:pt-14">
+            <img
+              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+              alt="VidMK26"
+              className="h-14 md:h-20 w-auto"
+            />
+            <div className="text-white/45 text-[11px] tracking-[.22em] uppercase mt-2 font-text">форум создателей кино и видео</div>
+          </div>
+
+          {/* MIDDLE: Headline + badges */}
+          <div className="flex flex-col items-center justify-center flex-1 py-10">
+            <h1 className="font-display text-[clamp(22px,3.8vw,56px)] font-black uppercase leading-[1.05] tracking-tight mb-7 max-w-[820px] text-white/70">
+              Ежегодный форум и главная площадка создателей кино и видео
+            </h1>
+            <div className="flex flex-wrap gap-3 justify-center">
+              {["29–30 мая 2026", "Москва + Онлайн", "Soluxe Hotel Moscow"].map((text) => (
+                <div key={text} className="inline-flex items-center px-5 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-sm text-white/90 font-semibold">
+                  {text}
+                </div>
+              ))}
             </div>
-            <div className="text-white/55 text-xs tracking-[.2em] uppercase mt-1.5 font-text">форум создателей кино и видео</div>
           </div>
 
-          {/* Headline */}
-          <h1 className="font-display text-[clamp(30px,5.5vw,82px)] font-black uppercase leading-[1.0] tracking-tight mb-8 max-w-[900px]">
-            Ежегодный форум и главная площадка
-            <br />
-            <span className="text-white/75">создателей кино и видео</span>
-          </h1>
-
-          {/* Badges */}
-          <div className="flex flex-wrap gap-3 justify-center mb-10">
-            {["29–30 мая 2026", "Москва + Онлайн", "Soluxe Hotel Moscow"].map((text) => (
-              <div key={text} className="inline-flex items-center px-5 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-sm text-white/90 font-semibold">
-                {text}
-              </div>
-            ))}
-          </div>
-
-          {/* CTA buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-            <button
-              onClick={() => document.getElementById("price")?.scrollIntoView({ behavior: "smooth" })}
-              className="w-64 sm:w-auto bg-primary text-black font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-            >
-              Купить билет
-            </button>
-            <button
-              onClick={() => document.getElementById("speakers")?.scrollIntoView({ behavior: "smooth" })}
-              className="w-64 sm:w-auto border border-white/40 text-white font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors"
-            >
-              Спикеры
-            </button>
-          </div>
-
-          {/* Bottom nav */}
-          <div className="absolute bottom-8 left-0 right-0 flex justify-between px-8 md:px-16 z-10">
-            <button
-              onClick={() => {}}
-              className="text-white/40 hover:text-white transition-colors text-xs tracking-wider uppercase"
-            >
-              остаться на этой странице
-            </button>
+          {/* BOTTOM: Buttons + link */}
+          <div className="flex flex-col items-center gap-5 pb-10 md:pb-14">
+            <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+              <button
+                onClick={() => document.getElementById("price")?.scrollIntoView({ behavior: "smooth" })}
+                className="w-64 sm:w-auto bg-primary text-black font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+              >
+                Купить билет
+              </button>
+              <button
+                onClick={() => document.getElementById("speakers")?.scrollIntoView({ behavior: "smooth" })}
+                className="w-64 sm:w-auto border border-white/40 text-white font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors"
+              >
+                Спикеры
+              </button>
+            </div>
             <a
               href="/"
-              className="text-white/40 hover:text-white transition-colors text-xs tracking-wider uppercase"
+              className="text-white/35 hover:text-white transition-colors text-xs tracking-wider uppercase"
             >
               перейти на страницу для бизнеса
             </a>
