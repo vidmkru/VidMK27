@@ -42,7 +42,7 @@ export default function CrisisTransition() {
               e.preventDefault();
               document.getElementById("price")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="inline-block bg-primary text-black font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+            className="inline-block bg-primary text-black font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
           >
             Билеты
           </a>
