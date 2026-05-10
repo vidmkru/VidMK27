@@ -165,13 +165,19 @@ export default function VidmkCreators() {
               <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-6">
                 Профессионалы <span className="text-primary">кино и видео</span>
               </h2>
-              <div className="flex flex-wrap gap-2">
-                {["Маркетологи", "Блогеры", "Мобильные креаторы", "CG-специалисты", "Видеомейкеры", "Продюсеры", "Предприниматели", "Владельцы продакшнов", "Сценаристы", "Монтажеры", "Режиссеры"].map((r) => (
-                  <span key={r} className="px-3 py-1.5 border border-white/15 rounded-full text-sm text-white/70 hover:border-primary/50 hover:text-primary transition-colors cursor-default">
+              <div className="flex flex-wrap gap-2 mb-4">
+                {["Продюсеры", "Режиссёры", "Операторы", "Монтажеры", "Актёры", "AI-креаторы", "CG-специалисты", "Владельцы продакшнов", "Сценаристы", "Видеомейкеры", "Мобильные креаторы"].map((r) => (
+                  <span key={r} className="px-3 py-1.5 border border-primary/40 rounded-full text-sm text-white/80 hover:border-primary hover:text-primary transition-colors cursor-default">
                     {r}
                   </span>
                 ))}
               </div>
+              <p className="text-sm text-white/40 mb-3">
+                А также: <span className="text-white/55">Маркетологи, PR-директора, Предприниматели, Инвесторы, Блогеры, Агентства</span>
+              </p>
+              <a href="/" className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">
+                → Перейти на страницу для бизнеса
+              </a>
             </div>
             <div className="relative rounded-2xl overflow-hidden aspect-video">
               <iframe
