@@ -39,7 +39,7 @@ export default function DiscountsSection() {
             <div className="font-display text-base font-bold uppercase tracking-tight">Специальная цена</div>
             <p className="text-xs text-white/45 leading-relaxed flex-1">Мы подготовили простые задания, выполняя которые можно получить значительный дискаунт на билеты категории STANDART. Вы содействуете нам, а мы предоставляем возможности для вас.</p>
             <a
-              href="https://t.me/vidmkru"
+              href="https://t.me/vidmk_promo_bot"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 bg-primary text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors text-center"
