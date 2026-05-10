@@ -16,15 +16,24 @@ export default function DiscountsSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           {/* Corporate */}
-          <div className="rounded-2xl border-2 border-primary/50 bg-[#0a0a0a] p-7 flex flex-col gap-3">
-            <div className="text-[10px] tracking-[.15em] uppercase text-primary font-bold">Команда от 4 человек</div>
-            <div className="font-display text-5xl font-black text-primary leading-none">-15%</div>
-            <div className="font-display text-base font-bold uppercase tracking-tight">Корпоративный билет</div>
-            <p className="text-xs text-white/45 leading-relaxed">При покупке от 4 билетов одной компанией — скидка 15% на любой тариф. Подойдёт для in-house команд и продакшнов.</p>
+          <div className="rounded-2xl border-2 border-primary/50 bg-[#0a0a0a] overflow-hidden relative group">
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:opacity-25 transition-opacity"
+              style={{
+                backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b0d4919a9_image.png')",
+              }}
+            />
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="relative z-10 p-7 flex flex-col gap-3">
+              <div className="text-[10px] tracking-[.15em] uppercase text-primary font-bold">Команда от 4 человек</div>
+              <div className="font-display text-5xl font-black text-primary leading-none">-15%</div>
+              <div className="font-display text-base font-bold uppercase tracking-tight">Корпоративный билет</div>
+              <p className="text-xs text-white/45 leading-relaxed">При покупке от 4 билетов одной компанией — скидка 15% на любой тариф. Подойдёт для in-house команд и продакшнов.</p>
+            </div>
           </div>
 
           {/* Discount App */}
-          <div className="rounded-2xl border border-white/15 bg-[#0a0a0a] p-7 flex flex-col gap-3">
+          <div className="rounded-2xl border-2 border-primary/50 bg-[#0a0a0a] p-7 flex flex-col gap-3">
             <div className="text-[10px] tracking-[.15em] uppercase text-white/40 font-bold">Дискаунт приложение</div>
             <div className="font-display text-5xl font-black text-primary leading-none">до -90%</div>
             <div className="font-display text-base font-bold uppercase tracking-tight">Специальная цена</div>
@@ -40,7 +49,7 @@ export default function DiscountsSection() {
           </div>
 
           {/* Referral */}
-          <div className="rounded-2xl border border-white/15 bg-[#0a0a0a] p-7 flex flex-col gap-3">
+          <div className="rounded-2xl border-2 border-primary/50 bg-[#0a0a0a] p-7 flex flex-col gap-3">
             <div className="text-[10px] tracking-[.15em] uppercase text-white/40 font-bold">Партнерская программа</div>
             <div className="font-display text-5xl font-black text-primary leading-none">20%</div>
             <div className="font-display text-base font-bold uppercase tracking-tight">Реферальный кешбек</div>
