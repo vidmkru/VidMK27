@@ -111,9 +111,9 @@ export default function VidmkCreators() {
           <div className="flex-1 max-h-[30vh] md:max-h-[50vh]" />
 
           {/* BOTTOM: Headline + Buttons + link */}
-          <div className="flex flex-col items-center gap-6 pb-12 md:pb-10 relative w-full">
-            <h1 className="font-display text-[clamp(24px,2.6vw,40px)] font-black uppercase leading-[1.1] tracking-tight text-white/60 text-center px-4">
-              Ежегодный форум и главная площадка создателей кино и видео
+          <div className="flex flex-col items-center gap-4 pb-8 md:pb-6 relative w-full">
+            <h1 className="font-display text-[clamp(22px,2.4vw,36px)] font-black uppercase leading-[1.1] tracking-tight text-white/60 text-center px-4">
+              Ежегодный форум и главная площадка<br />создателей кино и видео
             </h1>
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center w-full px-4">
               <MagneticButton
