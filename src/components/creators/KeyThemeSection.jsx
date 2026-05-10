@@ -106,8 +106,7 @@ export default function KeyThemeSection() {
     }).catch(() => {});
   }, []);
 
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-  const displayedThemes = (isMobile && !showAll) ? themes.slice(0, 8) : themes;
+  const displayedThemes = !showAll ? themes.slice(0, 8) : themes;
 
   const handleAdd = () => {
     const newId = (Math.max(...themes.map((t) => parseInt(t.id) || 0)) + 1).toString().padStart(2, "0");
@@ -148,9 +147,9 @@ export default function KeyThemeSection() {
         {!showAll && themes.length > 8 && (
           <button
             onClick={() => setShowAll(true)}
-            className="md:hidden mt-4 w-full bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-sm py-3 rounded-full transition-colors"
+            className="mt-4 w-full bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-sm py-3 rounded-full transition-colors"
           >
-            Ещё {themes.length - 8}
+            Показать больше
           </button>
         )}
       </div>
