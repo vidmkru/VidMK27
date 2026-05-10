@@ -27,12 +27,9 @@ export default function OrganizerWord() {
                 Мы убеждены, что они владеют уникальными талантами и инструментами, благодаря которым создается контент, влияющий на развитие всех отраслей, страны и мира.
               </p>
             </div>
-            <div className="mt-8 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary font-display font-black text-lg shrink-0">Д</div>
-              <div>
-                <div className="font-bold text-white">Денис Мищенко</div>
-                <div className="text-sm text-white/45">Основатель VidMK, организатор форума</div>
-              </div>
+            <div className="mt-8">
+              <div className="font-bold text-white">Денис Мищенко</div>
+              <div className="text-sm text-white/45">Основатель VidMK, организатор форума</div>
             </div>
           </div>
           <div className="relative">
