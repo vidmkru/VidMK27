@@ -137,7 +137,9 @@ function FeatureCard({ feature, isAdmin, onUpdate }) {
         </div>
       ) : (
         <>
-          <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4ebd268f3_image.png" alt="VidMK" className="absolute top-4 right-4 h-5 opacity-20" />
+          {feature.id === "01" && (
+            <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/2ac07ec0b_f_62564a2c35572acf11.jpg" alt="VidMK" className="absolute top-4 right-4 h-6 opacity-30" />
+          )}
           <div className="flex items-start gap-4">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
               <Icon className="w-5 h-5 text-primary" />
