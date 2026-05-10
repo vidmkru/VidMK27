@@ -13,7 +13,7 @@ export default function CreatorsSpeakers() {
   const visible = showAll ? speakers : speakers.slice(0, 9);
 
   return (
-    <section className="py-20 md:py-28 bg-[#050505]">
+    <section id="speakers" className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
           <div>

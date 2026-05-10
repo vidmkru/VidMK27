@@ -60,69 +60,88 @@ export default function VidmkCreators() {
     <div className="min-h-screen bg-black text-white font-text">
 
       {/* HERO */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-black">
-        <div className="absolute inset-0 opacity-20" style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1536240478700-b869ad10e128?w=1600&q=80')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black" />
-        <div className="absolute w-96 h-96 rounded-full bg-primary/20 blur-[120px] top-1/3 left-1/4 pointer-events-none" />
+      <section className="relative min-h-screen flex flex-col overflow-hidden bg-black">
+        {/* Video background */}
+        <div className="absolute inset-0 z-0">
+          <iframe
+            src="https://kinescope.io/embed/vjxCnaYYAp8ArGTB38gGwF?autoplay=1&mute=1&loop=1&controls=0&playsinline=1"
+            className="absolute inset-0 w-full h-full"
+            style={{ border: "none", pointerEvents: "none" }}
+            allow="autoplay; fullscreen"
+            allowFullScreen
+          />
+          {/* Fallback photo shown behind iframe if video fails */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+              backgroundSize: "cover",
+              backgroundPosition: "center top",
+              zIndex: -1,
+            }}
+          />
+        </div>
+        {/* Dark overlay */}
+        <div className="absolute inset-0 z-[1] bg-black/60" />
+        {/* Bottom fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 z-[2]" style={{ background: "linear-gradient(to bottom, transparent, black)" }} />
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 text-center py-20">
-          <div className="mb-10">
-            <div className="font-display text-5xl md:text-7xl font-black tracking-tight leading-none">
+        {/* Content */}
+        <div className="relative z-10 flex flex-col items-center justify-center flex-1 min-h-screen px-5 md:px-10 text-center pb-16 pt-8">
+          {/* Logo */}
+          <div className="mb-10 mt-4">
+            <div className="font-display text-5xl md:text-6xl font-black tracking-tight leading-none">
               <span className="text-white">Vid</span><span className="text-primary">MK</span><span className="text-white">26</span>
             </div>
-            <div className="text-white/50 text-sm tracking-[.2em] uppercase mt-2 font-text">Форум создателей кино и видео</div>
+            <div className="text-white/55 text-xs tracking-[.2em] uppercase mt-1.5 font-text">форум создателей кино и видео</div>
           </div>
 
-          <h1 className="font-display text-[clamp(32px,5vw,80px)] font-black uppercase leading-[1] tracking-tight mb-6">
-            Ежегодный форум<br />
-            <span className="text-white/40">и</span> главная площадка<br />
-            <span className="text-white/40">создателей кино и видео</span>
+          {/* Headline */}
+          <h1 className="font-display text-[clamp(30px,5.5vw,82px)] font-black uppercase leading-[1.0] tracking-tight mb-8 max-w-[900px]">
+            Ежегодный форум и главная площадка
+            <br />
+            <span className="text-white/75">создателей кино и видео</span>
           </h1>
 
+          {/* Badges */}
           <div className="flex flex-wrap gap-3 justify-center mb-10">
-            {[
-              { icon: Calendar, text: "29–30 мая 2026" },
-              { icon: MapPin, text: "Москва + Онлайн" },
-              { icon: Star, text: "Soluxe Hotel Moscow" },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm text-sm text-white/80">
-                <Icon className="w-3.5 h-3.5 text-primary" />
+            {["29–30 мая 2026", "Москва + Онлайн", "Soluxe Hotel Moscow"].map((text) => (
+              <div key={text} className="inline-flex items-center px-5 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-sm text-white/90 font-semibold">
                 {text}
               </div>
             ))}
           </div>
 
-          {/* Countdown */}
-          <div className="flex gap-6 justify-center mb-10">
-            {[
-              { val: days, label: "дней" },
-              { val: hours, label: "часов" },
-              { val: mins, label: "минут" },
-              { val: secs, label: "секунд" },
-            ].map(({ val, label }) => (
-              <div key={label} className="text-center min-w-[60px]">
-                <div className="font-display text-4xl md:text-6xl font-black text-primary tabular-nums leading-none">{val}</div>
-                <div className="text-[11px] text-white/40 uppercase tracking-widest mt-1">{label}</div>
-              </div>
-            ))}
+          {/* CTA buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+            <button
+              onClick={() => document.getElementById("price")?.scrollIntoView({ behavior: "smooth" })}
+              className="w-64 sm:w-auto bg-primary text-black font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+            >
+              Купить билет
+            </button>
+            <button
+              onClick={() => document.getElementById("speakers")?.scrollIntoView({ behavior: "smooth" })}
+              className="w-64 sm:w-auto border border-white/40 text-white font-bold text-base px-12 py-4 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors"
+            >
+              Спикеры
+            </button>
           </div>
 
-          <a
-            href="#price"
-            onClick={(e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth" }); }}
-            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-          >
-            Билеты
-          </a>
-
-          <div className="mt-8 flex gap-4 justify-center">
-            <a href="https://t.me/vidmkru" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-primary transition-colors text-sm">Telegram</a>
-            <a href="https://vk.com/vidmkru" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-primary transition-colors text-sm">VK</a>
-            <a href="https://www.youtube.com/@VidMK" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-primary transition-colors text-sm">YouTube</a>
+          {/* Bottom nav */}
+          <div className="absolute bottom-8 left-0 right-0 flex justify-between px-8 md:px-16 z-10">
+            <button
+              onClick={() => {}}
+              className="text-white/40 hover:text-white transition-colors text-xs tracking-wider uppercase"
+            >
+              остаться на этой странице
+            </button>
+            <a
+              href="/"
+              className="text-white/40 hover:text-white transition-colors text-xs tracking-wider uppercase"
+            >
+              перейти на страницу для бизнеса
+            </a>
           </div>
         </div>
       </section>
