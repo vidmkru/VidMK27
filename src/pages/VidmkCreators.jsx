@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Calendar, MapPin, Star } from "lucide-react";
-import HallsSection from "../components/creators/HallsSection";
+import HallsSection from "../components/creators/HallsSection.jsx";
 import KeyThemeSection from "../components/creators/KeyThemeSection";
 import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
 import FeaturesSection from "../components/creators/FeaturesSection";
