@@ -33,7 +33,7 @@ export default function CrisisTransition() {
           </p>
           
           <div className="text-xs tracking-[.18em] uppercase text-white/50 font-semibold">
-            29–30 мая 2026 · Москва
+            29–30 мая 2026 · Москва + Онлайн
           </div>
         </div>
       </div>
