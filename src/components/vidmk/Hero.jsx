@@ -1,7 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import MagneticButton from "@/components/ui/MagneticButton";
 
 const HERO_IMG = "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/98ba16043_VZG_3198.jpg";
 
@@ -36,31 +35,31 @@ export default function Hero() {
         WebkitMaskImage: "radial-gradient(ellipse at center, #000 30%, transparent 80%)",
       }} />
 
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-8 items-start pt-4 lg:pt-0">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-8 items-start">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <span className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-white/20 rounded-full text-xs tracking-widest uppercase text-white backdrop-blur-md bg-white/5">
             <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_12px_hsl(47,100%,57%)]" style={{ animation: "pulse-dot 2s infinite" }} />
             29–30 мая 2026 · Soluxe Hotel Moscow
           </span>
 
-          <h1 className="font-display text-[clamp(28px,4vw,58px)] leading-[1.05] tracking-tight mt-5 mb-5 lg:mt-7 lg:mb-7 uppercase font-black">
+          <h1 className="font-display text-[clamp(28px,4vw,58px)] leading-[1.05] tracking-tight mt-7 mb-7 uppercase font-black">
             Ваш бренд<br />
             <span className="text-transparent" style={{ WebkitTextStroke: "1.5px hsl(47,100%,57%)" }}>в главном</span><br />
             <span className="text-primary">видео-событии</span><br />
             года <span className="text-primary">/</span> <span className="text-primary">2026</span>
           </h1>
 
-          <p className="text-lg md:text-xl leading-relaxed text-white/55 max-w-[560px] mb-6 lg:mb-10">
+          <p className="text-lg md:text-xl leading-relaxed text-white/55 max-w-[560px] mb-10">
             VidMK26 — форум, где <b className="text-white font-semibold">3000+ создателей видео</b> и <b className="text-white font-semibold">400+ блогеров с совокупным охватом 500M</b> встречаются с брендами. Два дня, чтобы начать масштабировать бизнес через видео.
           </p>
 
           <div className="flex gap-3.5 flex-wrap items-center">
-            <MagneticButton onClick={() => scrollTo("price")} className="inline-flex items-center gap-3 bg-primary text-black font-bold text-[15px] px-8 py-[18px] rounded-full tracking-wider uppercase hover:bg-white transition-colors">
+            <button onClick={() => scrollTo("price")} className="inline-flex items-center gap-3 bg-primary text-black font-bold text-[15px] px-8 py-[18px] rounded-full tracking-wider uppercase hover:bg-white hover:-translate-y-0.5 transition-all">
               Купить билет <ArrowRight className="w-4 h-4" />
-            </MagneticButton>
-            <MagneticButton onClick={() => scrollTo("solutions")} className="inline-flex items-center px-8 py-[18px] rounded-full font-bold text-[15px] tracking-wider uppercase text-white border border-white/20 hover:border-primary hover:text-primary transition-colors">
+            </button>
+            <button onClick={() => scrollTo("solutions")} className="inline-flex items-center px-8 py-[18px] rounded-full font-bold text-[15px] tracking-wider uppercase text-white border border-white/20 hover:border-primary hover:text-primary transition-all">
               Что даст форум бренду
-            </MagneticButton>
+            </button>
           </div>
 
         </motion.div>
