@@ -9,7 +9,7 @@ const RussiaMap = ({ cities, onCityClick, selectedCity }) => {
       <svg
         viewBox="0 0 1200 700"
         className="w-full h-full"
-        style={{ background: "#050505" }}
+        style={{ backgroundColor: "#050505" }}
       >
         {/* Фон карты */}
         <defs>
