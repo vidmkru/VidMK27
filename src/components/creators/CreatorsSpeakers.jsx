@@ -80,7 +80,7 @@ export default function CreatorsSpeakers() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    base44.entities.Speaker.filter({ is_active: true }, "order", 50).then(setSpeakers);
+    base44.entities.Speaker.filter({ is_active: true, appearance: { $in: ["Main", "Biz"] } }, "order", 50).then(setSpeakers);
     base44.auth.me().then((user) => {
       if (user?.role === "admin") setIsAdmin(true);
     }).catch(() => {});

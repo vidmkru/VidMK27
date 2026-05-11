@@ -6,7 +6,7 @@ export default function PitchingSpeakers() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    base44.entities.Speaker.filter({ is_active: true }, "order", 100)
+    base44.entities.Speaker.filter({ is_active: true, appearance: { $in: ["Pitch"] } }, "order", 100)
       .then(setSpeakers)
       .finally(() => setLoading(false));
   }, []);
