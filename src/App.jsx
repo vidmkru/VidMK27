@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import VidmkCreators from './pages/VidmkCreators';
 import Politics from './pages/Politics';
 import InvestZal from './pages/InvestZal';
+import Pitching from './pages/Pitching';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -41,6 +42,7 @@ const AuthenticatedApp = () => {
       <Route path="/biz" element={<Home />} />
       <Route path="/creators" element={<VidmkCreators />} />
       <Route path="/investzal" element={<InvestZal />} />
+      <Route path="/pitching" element={<Pitching />} />
       <Route path="/politics" element={<Politics />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>

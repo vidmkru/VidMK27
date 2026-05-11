@@ -1,0 +1,341 @@
+import React, { useState } from "react";
+import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
+
+const NOMINATIONS = [
+  {
+    name: "Шоу для телеканалов и платформ",
+    desc: "Мы ждем твою заявку на шоу для тв и digital. Жанр и тематика не так важны. Главное, чтобы был понятен формат и движок проекта.",
+  },
+  {
+    name: "Сериалы",
+    desc: "Мы ждем многосерийные фильмы с несколькими эпизодами, желательно от 8 серий. Жанр не так важен — пожалуйста, всё, что вас вдохновляет.",
+  },
+];
+
+const JURY = [
+  { name: "Татьяна Матвеева", role: "Главный редактор АНО 'ИРИ'" },
+  { name: "Олег Титов", role: "Креативный продюсер Medium Quality Production" },
+  { name: "Галина Стрижевская", role: "Продюсер кинокомпании Gala Production" },
+  { name: "Екатерина Беар", role: "Ведущий специалист контент-студии 'Юг.Кино'" },
+  { name: "Лидия Филиппова", role: "Режиссер, продюсер Фонда поддержки регионального кинематографа" },
+  { name: "Максим Казанцев", role: "Креативный продюсер КиноЦех" },
+  { name: "Валерия Любимова", role: "Президент ассоциации АПРОДО К" },
+  { name: "Вячеслав Попов", role: "Генеральный продюсер Trigger Film" },
+  { name: "Алексей Федоров", role: "Директор по производству RUTUBE и PREMIER" },
+  { name: "Владислав Вульфович", role: "Генеральный продюсер ООО '495 Медиа'" },
+];
+
+const STAGES = [
+  { num: "1", title: "15 апреля — 11 мая", desc: "Приём заявок и отбор на конкурс" },
+  { num: "2", title: "12–20 мая", desc: "Дистанционная работа с заявками в шорт-листе" },
+  { num: "3", title: "30 мая", desc: "Очный питчинг в Москве перед экспертами и жюри" },
+  { num: "4", title: "30 мая – 5 июня", desc: "Подписание соглашений на производство продукта" },
+];
+
+const SHOW_REQUIREMENTS = [
+  "Название",
+  "Жанр",
+  "Хронометраж",
+  "Идея: инсайт, почему эта идея родилась",
+  "Описание проекта",
+  "Формат и структура",
+  "Ведущий/ведущие и критерии выбора",
+  "Референсы по визуалу, темпу, жанру",
+  "Целевая аудитория",
+  "Важные детали проекта",
+  "Контакты",
+];
+
+const SERIES_REQUIREMENTS = [
+  "Название",
+  "Жанр",
+  "Логлайн",
+  "Синопсис (отдельным файлом)",
+  "Хронометраж: не менее 8 серий",
+  "Идея проекта",
+  "Дримкаст героев",
+  "Референсы по визуалу, темпу, жанру",
+  "Целевая аудитория",
+  "Контакты",
+];
+
+export default function Pitching() {
+  const [email, setEmail] = useState("");
+  const [showForm, setShowForm] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-black text-white font-text">
+      {/* HERO */}
+      <section className="relative min-h-[60vh] flex flex-col justify-center py-24 overflow-hidden bg-black">
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage:
+              "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center top",
+          }}
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 opacity-20" style={{
+          backgroundImage: "linear-gradient(rgba(249,209,72,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,209,72,0.05) 1px, transparent 1px)",
+          backgroundSize: "80px 80px"
+        }} />
+        <div className="absolute w-[700px] h-[700px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+
+        <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 w-full text-center">
+          <a href="/creators">
+            <img
+              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+              alt="VidMK26"
+              className="h-12 md:h-16 w-auto mx-auto mb-8"
+            />
+          </a>
+
+          <h1 className="font-display text-[clamp(32px,5.5vw,80px)] leading-[1] tracking-tight uppercase font-black mb-4">
+            III опен-колл на <span className="text-primary">питчинг</span>
+          </h1>
+          <p className="font-display text-[clamp(16px,2vw,26px)] text-white/60 text-center mb-6 font-bold uppercase tracking-tight">
+            Для сценаристов, авторов, режиссеров и продюсеров
+          </p>
+          <p className="text-base text-white/50 max-w-[700px] mx-auto text-center leading-relaxed mb-8">
+            Сбор заявок открыт. Защита проектов состоится 30 мая в рамках форума VidMK26.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+            <a
+              href="https://vidmk.ru/regl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors flex items-center gap-2"
+            >
+              Регламент питчинга <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <button
+              onClick={() => setShowForm(true)}
+              className="border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors"
+            >
+              Подать заявку
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* NOMINALATIONS */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
+            Номинации <span className="text-primary">питчинга</span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {NOMINATIONS.map((nom, i) => (
+              <div key={i} className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8 hover:border-primary/40 transition-colors">
+                <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-3 text-primary">
+                  {nom.name}
+                </h3>
+                <p className="text-base text-white/65 leading-relaxed">{nom.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ЦЕЛЬ ПИТЧИНГА */}
+      <section className="py-20 md:py-28 bg-[#050505]">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+            <span className="w-8 h-px bg-primary" />Зачем это нужно
+          </span>
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-8">
+            Цель <span className="text-primary">питчинга</span>
+          </h2>
+          <div className="max-w-[900px] space-y-6 text-base text-white/65 leading-relaxed">
+            <p>
+              Питчинг проводится с целью выявить новые имена среди креативных молодых авторов и дать возможность авторам реализовать свои идеи на одной из ведущих платформ или телеканалов.
+            </p>
+            <p>
+              В прошлом году на VidMK25 прошёл питчинг в партнёрстве с Kino-Teatr.Ru. В номинации «Сериалы» выиграл проект «М.О.Д.О.», который наши партнёры взяли в разработку и довели до питчинга ИРИ.
+            </p>
+            <p>
+              Этой весной ИРИ опубликовал список победителей конкурса в игровом и детском контенте. Общий объем финансирования, направленный на реализацию этих проектов в 2026–2027 годах, составил 5,1 млрд рублей на 35 проектов.
+            </p>
+            <p className="border-l-2 border-primary pl-4 italic text-white/55">
+              «Питчинг прошёл комфортно, жюри — действующие специалисты индустрии. Я получил обратную связь. Спасибо VidMK, что заметили проект и дали возможность представить его индустрии.» — Дмитрий Кондратенко, режиссер и автор сценария проекта «М.О.Д.О.»
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ЭТАПЫ */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
+            Этапы <span className="text-primary">проведения</span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {STAGES.map((stage, i) => (
+              <div key={i} className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors">
+                <div className="font-display text-5xl font-black text-primary mb-3">{stage.num}</div>
+                <h3 className="font-bold text-sm uppercase tracking-wider mb-2">{stage.title}</h3>
+                <p className="text-xs text-white/50">{stage.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 p-8 bg-primary text-black rounded-2xl text-center">
+            <div className="font-display text-2xl font-black uppercase mb-2">21 мая</div>
+            <p className="font-bold">Объявление шорт-листа</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ЖЮРИ */}
+      <section className="py-20 md:py-28 bg-[#050505]">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
+            Жюри и <span className="text-primary">эксперты</span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {JURY.map((j, i) => (
+              <div key={i} className="bg-black border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors">
+                <h3 className="font-display text-lg font-black uppercase tracking-tight mb-2">{j.name}</h3>
+                <p className="text-sm text-white/55">{j.role}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-sm text-white/40 mt-8">*Список жюри пополняется</p>
+        </div>
+      </section>
+
+      {/* ТРЕБОВАНИЯ */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
+            Требования к <span className="text-primary">заявкам</span>
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Shows */}
+            <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8">
+              <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-6 text-primary">
+                Шоу для телеканалов
+              </h3>
+              <ul className="space-y-3">
+                {SHOW_REQUIREMENTS.map((req, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm text-white/65">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+                    <span>{req}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Series */}
+            <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8">
+              <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-6 text-primary">
+                Сериалы
+              </h3>
+              <ul className="space-y-3">
+                {SERIES_REQUIREMENTS.map((req, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm text-white/65">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+                    <span>{req}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* КОНТАКТЫ И ПОДАЧА ЗАЯВОК */}
+      <section className="py-20 md:py-28 bg-[#050505] relative overflow-hidden">
+        <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="relative max-w-[1280px] mx-auto px-5 md:px-10">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-8">
+            Как <span className="text-primary">подать</span> заявку
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+              <p className="text-base text-white/65 mb-6 leading-relaxed">
+                В теме письма необходимо указать "Питчинг VidMK" и название проекта.
+              </p>
+              <div className="space-y-4">
+                <a
+                  href="mailto:pitching@vidmk.ru"
+                  className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+                >
+                  <Mail className="w-4 h-4" /> Написать письмо
+                </a>
+                <p className="text-sm text-white/50">до 11 мая включительно</p>
+              </div>
+            </div>
+            <div>
+              <p className="text-base text-white/65 mb-6 leading-relaxed">
+                Или воспользуйтесь формой ниже для быстрой подачи заявки.
+              </p>
+              <button
+                onClick={() => setShowForm(true)}
+                className="inline-flex items-center gap-2 border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors"
+              >
+                <Send className="w-4 h-4" /> Форма заявки
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-12 p-8 bg-black border border-white/10 rounded-2xl">
+            <h3 className="font-display text-lg font-black uppercase tracking-tight mb-4">Контакты</h3>
+            <div className="space-y-3">
+              <a href="mailto:pitching@vidmk.ru" className="flex items-center gap-2 text-primary hover:text-white transition-colors">
+                <Mail className="w-4 h-4" /> pitching@vidmk.ru
+              </a>
+              <a href="tel:+79933433411" className="flex items-center gap-2 text-primary hover:text-white transition-colors">
+                <Phone className="w-4 h-4" /> +7 (993) 343-34-11
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-black pt-14 pb-8 border-t border-white/10">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
+            <div>
+              <a href="/creators">
+                <img
+                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+                  alt="VidMK26"
+                  className="h-8 w-auto mb-4"
+                />
+              </a>
+              <p className="text-sm text-white/55 mb-4 leading-relaxed max-w-[400px]">
+                Питчинг VidMK26 — возможность реализовать свои идеи на ведущих телеканалах и платформах.
+              </p>
+              <div className="flex gap-6 text-sm">
+                <a href="/creators" className="text-white/50 hover:text-primary transition-colors">Форум</a>
+                <a href="/investzal" className="text-white/50 hover:text-primary transition-colors">Инвест-зал</a>
+                <a href="/biz" className="text-white/50 hover:text-primary transition-colors">Для бизнеса</a>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-6">
+              <div>
+                <h4 className="text-xs tracking-[.14em] uppercase text-white/35 font-semibold mb-3">Навигация</h4>
+                <a href="/creators" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">VidMK26</a>
+                <a href="/investzal" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">Инвест-зал</a>
+                <a href="/biz" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">Для бизнеса</a>
+              </div>
+              <div>
+                <h4 className="text-xs tracking-[.14em] uppercase text-white/35 font-semibold mb-3">Контакты</h4>
+                <a href="mailto:pitching@vidmk.ru" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">Питчинг</a>
+                <a href="mailto:info@vidmk.ru" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">Основной контакт</a>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-white/10 pt-8 flex flex-wrap justify-between text-white/35 text-xs gap-3">
+            <span>© 2026 VidMK. Все права защищены.</span>
+            <span>Питчинг проводится 30 мая в рамках форума VidMK26</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
