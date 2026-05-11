@@ -168,6 +168,12 @@ export default function InvestZal() {
 
       {/* HERO */}
       <section className="relative min-h-[70vh] flex flex-col justify-center py-24 overflow-hidden bg-black">
+        <div className="absolute inset-0 opacity-30" style={{
+          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b9c847dee_VZG_4670_resized.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center"
+        }} />
+        <div className="absolute inset-0 bg-black/60" />
         <div className="absolute inset-0 opacity-20" style={{
           backgroundImage: "linear-gradient(rgba(249,209,72,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,209,72,0.05) 1px, transparent 1px)",
           backgroundSize: "80px 80px"
