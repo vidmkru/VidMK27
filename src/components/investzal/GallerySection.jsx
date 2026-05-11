@@ -56,12 +56,14 @@ export default function GallerySection() {
             />
           </div>
 
-          {/* Правая часть: сетка 3x2 */}
-          <div className="grid grid-cols-3 gap-4">
-            {gridImages.map((img) => (
+          {/* Правая часть: сетка с первой длинной фото */}
+          <div className="grid grid-cols-2 gap-4">
+            {gridImages.map((img, idx) => (
               <div
                 key={img.id}
-                className="rounded-2xl overflow-hidden aspect-square"
+                className={`rounded-2xl overflow-hidden ${
+                  idx === 0 ? "col-span-2 aspect-video" : "aspect-square"
+                }`}
               >
                 <img
                   src={img.src}
