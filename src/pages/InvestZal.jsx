@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Mail, Phone, Send, Zap, Users, TrendingUp, Target, Eye, Lightbulb } from "lucide-react";
+import GallerySection from "../components/investzal/GallerySection";
 
 const TOPICS = [
   {
@@ -281,6 +282,9 @@ export default function InvestZal() {
           </div>
         </div>
       </section>
+
+      {/* ГАЛЕРЕЯ */}
+      <GallerySection />
 
       {/* ЧТО ПОЛУЧАТ */}
       <section className="py-20 md:py-28 bg-[#050505]">
