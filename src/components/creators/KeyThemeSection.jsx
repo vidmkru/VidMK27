@@ -125,7 +125,7 @@ export default function KeyThemeSection() {
     <section className="py-16 md:py-20 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="flex items-center justify-between gap-4 mb-6">
-          <h2 className="font-display text-[clamp(22px,3vw,42px)] leading-[1.05] tracking-tight uppercase font-black">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black">
             Направления и <span className="text-primary">темы</span>
           </h2>
           <div className="flex items-center gap-3">
