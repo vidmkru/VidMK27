@@ -8,6 +8,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Home from './pages/Home';
 import VidmkCreators from './pages/VidmkCreators';
 import Politics from './pages/Politics';
+import InvestZal from './pages/InvestZal';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -39,6 +40,7 @@ const AuthenticatedApp = () => {
       <Route path="/" element={<Navigate to="/biz" replace />} />
       <Route path="/biz" element={<Home />} />
       <Route path="/creators" element={<VidmkCreators />} />
+      <Route path="/investzal" element={<InvestZal />} />
       <Route path="/politics" element={<Politics />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
