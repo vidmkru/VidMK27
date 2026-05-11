@@ -94,7 +94,7 @@ export default function Home() {
       <Networking />
       <InvestHall />
       <QuoteBanner {...BANNERS[3]} />
-      <Speakers />
+      <Speakers appearance={["Biz"]} />
       <QuoteBanner {...BANNERS[4]} />
       <Tickets />
       <CorporateBlock />

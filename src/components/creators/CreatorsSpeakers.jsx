@@ -75,16 +75,16 @@ function SpeakerCard({ speaker, isAdmin }) {
   );
 }
 
-export default function CreatorsSpeakers() {
+export default function CreatorsSpeakers({ appearance = ["Main"] }) {
   const [speakers, setSpeakers] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    base44.entities.Speaker.filter({ is_active: true, appearance: { $in: ["Main", "Biz"] } }, "order", 50).then(setSpeakers);
+    base44.entities.Speaker.filter({ is_active: true, appearance: { $in: appearance } }, "order", 50).then(setSpeakers);
     base44.auth.me().then((user) => {
       if (user?.role === "admin") setIsAdmin(true);
     }).catch(() => {});
-  }, []);
+  }, [appearance]);
 
   return (
     <section id="speakers" className="py-20 md:py-28 bg-[#050505]">

@@ -195,7 +195,7 @@ export default function VidmkCreators() {
       <KeyThemeSection />
 
       {/* SPEAKERS */}
-      <CreatorsSpeakers />
+      <CreatorsSpeakers appearance={["Main"]} />
 
       {/* 10 FEATURES */}
       <FeaturesSection />
