@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
-import GalleryGrid from "../components/GalleryGrid";
 
 
 const TOPICS = [
@@ -397,9 +396,6 @@ export default function InvestZal() {
           </div>
         </div>
       </section>
-
-      {/* ГАЛЕРЕЯ */}
-      <GalleryGrid />
 
       {/* КУРАТОР */}
       <section className="py-20 md:py-28 bg-black">
