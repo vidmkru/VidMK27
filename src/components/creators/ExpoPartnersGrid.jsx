@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 
-function TiltCard({ partner }) {
+function TiltCard({ partner, isLarge }) {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -26,11 +26,11 @@ function TiltCard({ partner }) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="flex items-center justify-center p-5 rounded-xl bg-white cursor-pointer min-h-[72px]"
+      className={`flex items-center justify-center p-5 rounded-xl bg-white cursor-pointer ${isLarge ? "min-h-[144px]" : "min-h-[72px]"}`}
       style={{ transition: "transform 0.15s ease", willChange: "transform" }}
     >
       {partner.logo_url ? (
-        <img src={partner.logo_url} alt={partner.name} className="h-14 max-w-[150px] object-contain" />
+        <img src={partner.logo_url} alt={partner.name} className={`${isLarge ? "h-20" : "h-14"} max-w-[150px] object-contain`} />
       ) : (
         <span className="text-black font-bold text-sm text-center leading-tight">{partner.name}</span>
       )}
@@ -42,7 +42,7 @@ function TiltCard({ partner }) {
   ) : inner;
 }
 
-function PartnerGroup({ title, badge, partners, badgeColor }) {
+function PartnerGroup({ title, badge, partners, badgeColor, isLarge }) {
   if (partners.length === 0) return null;
   return (
     <div className="mt-6">
@@ -52,9 +52,9 @@ function PartnerGroup({ title, badge, partners, badgeColor }) {
         </span>
         <span className="text-xs text-white/30 uppercase tracking-wider">{title}</span>
       </div>
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+      <div className={isLarge ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" : "grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"}>
         {partners.map((p) => (
-          <TiltCard key={p.id} partner={p} />
+          <TiltCard key={p.id} partner={p} isLarge={isLarge} />
         ))}
       </div>
     </div>
@@ -82,22 +82,23 @@ export default function ExpoPartnersGrid() {
   return (
     <div>
       <PartnerGroup
+        title="Технические партнёры"
+        badge="Tech"
+        badgeColor="bg-blue-500/20 text-blue-300"
+        partners={tech}
+      />
+      <PartnerGroup
         title="Специальные партнёры"
         badge="Special"
         badgeColor="bg-[#7c3aed]/20 text-[#c4b5fd]"
         partners={special}
+        isLarge={true}
       />
       <PartnerGroup
         title="Участники выставки"
         badge="Expo"
         badgeColor="bg-primary/20 text-primary"
         partners={expo}
-      />
-      <PartnerGroup
-        title="Технические партнёры"
-        badge="Tech"
-        badgeColor="bg-blue-500/20 text-blue-300"
-        partners={tech}
       />
       <PartnerGroup
         title="Партнёры"
