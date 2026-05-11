@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
+import GalleryHero from "../components/investzal/GalleryHero";
 
 
 const TOPICS = [
@@ -347,7 +348,15 @@ export default function InvestZal() {
         </div>
       </section>
 
-
+      {/* ГАЛЕРЕЯ */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 mb-10">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-2">
+            Впечатления от <span className="text-primary">форума</span>
+          </h2>
+        </div>
+        <GalleryHero />
+      </section>
 
       {/* ЧТО ПОЛУЧАТ УЧАСТНИКИ */}
       <section className="py-20 md:py-28 bg-black">
