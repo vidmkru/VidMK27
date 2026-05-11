@@ -39,7 +39,7 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/biz" replace />} />
+      <Route path="/" element={<VidmkCreators />} />
       <Route path="/biz" element={<Home />} />
       <Route path="/creators" element={<VidmkCreators />} />
       <Route path="/investzal" element={<InvestZal />} />
