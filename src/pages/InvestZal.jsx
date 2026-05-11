@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
 import GallerySection from "../components/investzal/GallerySection";
 
@@ -160,7 +161,7 @@ function PartnerModal({ onClose }) {
 
 export default function InvestZal() {
   const [showModal, setShowModal] = useState(false);
-  const [expandedTopic, setExpandedTopic] = useState(0);
+  const [expandedTopic, setExpandedTopic] = useState(-1);
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
@@ -312,14 +313,26 @@ export default function InvestZal() {
                     </svg>
                   </div>
                   {isExpanded && (
-                    <ul className="space-y-2.5 pl-14">
+                    <motion.ul
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="space-y-2.5 pl-14 overflow-hidden"
+                    >
                       {topic.items.map((item, i) => (
-                        <li key={i} className="text-sm text-white/60 flex items-start gap-2">
+                        <motion.li
+                          key={i}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.2, delay: i * 0.05 }}
+                          className="text-sm text-white/60 flex items-start gap-2"
+                        >
                           <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
                           <span>{item}</span>
-                        </li>
+                        </motion.li>
                       ))}
-                    </ul>
+                    </motion.ul>
                   )}
                 </button>
               );
