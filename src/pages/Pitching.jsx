@@ -197,11 +197,8 @@ export default function Pitching() {
       {/* ЖЮРИ */}
       <section className="py-20 md:py-28 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <h3 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5 inline-flex items-center gap-3">
-            <span className="w-8 h-px bg-primary" />Эксперты
-          </h3>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
-            Жюри и <span className="text-primary">эксперты</span>
+            <span className="text-primary">Жюри</span> и эксперты
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {JURY.map((j, i) => (
