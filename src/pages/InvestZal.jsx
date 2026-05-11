@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
-import InvestZalGallery from "../components/investzal/InvestZalGallery";
 
 
 const TOPICS = [
@@ -348,8 +347,7 @@ export default function InvestZal() {
         </div>
       </section>
 
-      {/* ГАЛЕРЕЯ */}
-      <InvestZalGallery />
+
 
       {/* ЧТО ПОЛУЧАТ УЧАСТНИКИ */}
       <section className="py-20 md:py-28 bg-black">
