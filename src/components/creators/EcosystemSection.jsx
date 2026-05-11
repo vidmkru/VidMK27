@@ -1,12 +1,35 @@
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
 
 const PROJECTS = [
-  { name: "VidMK Forum", desc: "Ежегодный форум создателей кино и видео. 3000+ участников, 200+ спикеров.", url: "https://vidmk.ru", badge: "Форум" },
-  { name: "rasp.vidmk.ru", desc: "Расписание и программа форума. Все спикеры, темы и залы.", url: "https://rasp.vidmk.ru", badge: "Программа" },
-  { name: "VidMK Club", desc: "Закрытый клуб продакшнов — ежемесячные встречи, база подрядчиков, внутренние ресурсы.", url: "#", badge: "Клуб" },
-  { name: "VidMK Online", desc: "Онлайн-трансляции и архив записей всех лекций форума.", url: "#", badge: "Онлайн" },
-  { name: "Invest Hall", desc: "Зал инвестиций — питчинги проектов инвесторам и платформам в прямом эфире.", url: "https://vidmk.ru/investzal", badge: "Инвестиции" },
-  { name: "VidMK Media", desc: "Редакция и медиа-ресурсы форума: новости, интервью, репортажи.", url: "https://t.me/vidmkru", badge: "Медиа" },
+  {
+    name: "Клуб продакшенов HoV",
+    desc: "Закрытый клуб для продакшн-компаний — ежемесячные встречи, база подрядчиков, нетворкинг и внутренние ресурсы индустрии.",
+    url: "https://hov.pro",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/5809561c1_image.png",
+    bg: "#050505",
+  },
+  {
+    name: "SKILLOUT хакатон",
+    desc: "Турнир генеративного контента от создателей VidMK. AI, видео, креатив — соревнования для профессионалов.",
+    url: "https://skillout.pro",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/6211a8bc3_image.png",
+    bg: "#050505",
+  },
+  {
+    name: "Хаб AI креаторов",
+    desc: "Профессиональная сеть AI-креаторов — рейтинги, проекты, сообщество и возможности для роста.",
+    url: "https://hub.skillout.pro",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/300cb1832_image.png",
+    bg: "#050505",
+  },
+  {
+    name: "Вечеринки RESET",
+    desc: "Серия неформальных индустриальных вечеринок для тех, кто делает кино, видео и контент.",
+    url: "https://vidmk.ru/reset",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3e514b53d_image.png",
+    bg: "#050505",
+  },
 ];
 
 export default function EcosystemSection() {
@@ -20,25 +43,41 @@ export default function EcosystemSection() {
         <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
           VidMK — это <span className="text-primary">экосистема.</span>
         </h2>
-        <p className="text-base text-white/50 mb-10 max-w-[600px] leading-relaxed">
-          Форум — только один из проектов. Вокруг него выстроена целая инфраструктура для роста в видеоиндустрии.
+        <p className="text-base text-white/50 mb-10 max-w-[640px] leading-relaxed">
+          VidMK26 — флагманский проект экосистемы. Вокруг него выстроена целая инфраструктура для роста в AI-, кино- и видеоиндустрии.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {PROJECTS.map((p) => (
-            <a
+            <div
               key={p.name}
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors flex flex-col gap-3"
+              className="group bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="font-display text-base font-bold uppercase tracking-tight group-hover:text-primary transition-colors">{p.name}</div>
-                <span className="text-[10px] tracking-[.12em] uppercase border border-primary/30 text-primary px-2 py-1 rounded-full whitespace-nowrap">{p.badge}</span>
+              {/* Logo area */}
+              <div className="flex items-center justify-center bg-[#050505] h-[160px] overflow-hidden">
+                <img
+                  src={p.logo}
+                  alt={p.name}
+                  className="w-full h-full object-contain p-4"
+                />
               </div>
-              <p className="text-sm text-white/45 leading-relaxed">{p.desc}</p>
-            </a>
+
+              {/* Content */}
+              <div className="flex flex-col gap-3 p-5 flex-1">
+                <div className="font-display text-base font-bold uppercase tracking-tight group-hover:text-primary transition-colors leading-tight">
+                  {p.name}
+                </div>
+                <p className="text-sm text-white/45 leading-relaxed flex-1">{p.desc}</p>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-white transition-colors mt-1"
+                >
+                  Перейти <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
           ))}
         </div>
       </div>
