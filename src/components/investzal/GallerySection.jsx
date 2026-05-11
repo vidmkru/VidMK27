@@ -41,15 +41,14 @@ const GALLERY_IMAGES = [
 
 export default function GallerySection() {
   const featuredImage = GALLERY_IMAGES.find(img => img.featured);
-  const mainImage = GALLERY_IMAGES.find(img => img.alt === "Спикер выступает");
-  const gridImages = GALLERY_IMAGES.filter(img => !img.featured && img.alt !== "Спикер выступает");
+  const gridImages = GALLERY_IMAGES.filter(img => !img.featured);
 
   return (
     <section className="py-20 md:py-28 bg-black">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6">
-          {/* Левая часть */}
-          <div className="rounded-3xl overflow-hidden aspect-[4/5]">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr_1fr] gap-4" style={{ gridTemplateRows: "auto auto auto" }}>
+          {/* Левая часть: большой квадрат на всю высоту */}
+          <div className="lg:row-span-3 rounded-3xl overflow-hidden aspect-square lg:aspect-auto">
             <img
               src={featuredImage.src}
               alt={featuredImage.alt}
@@ -57,30 +56,28 @@ export default function GallerySection() {
             />
           </div>
 
-          {/* Правая часть: большое фото + сетка */}
-          <div className="flex flex-col gap-4">
-            <div className="rounded-3xl overflow-hidden aspect-video">
-              <img
-                src={mainImage.src}
-                alt={mainImage.alt}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-              />
+          {/* Справа вверху: два маленьких квадрата */}
+          {gridImages.slice(0, 2).map((img) => (
+            <div key={img.id} className="rounded-2xl overflow-hidden aspect-square">
+              <img src={img.src} alt={img.alt} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
             </div>
-            <div className="grid grid-cols-3 gap-4">
-              {gridImages.map((img) => (
-                <div
-                  key={img.id}
-                  className="rounded-2xl overflow-hidden aspect-square"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-              ))}
-            </div>
+          ))}
+
+          {/* Справа в середине: горизонтальный двойной квадрат */}
+          <div className="lg:col-span-2 rounded-2xl overflow-hidden aspect-video">
+            <img
+              src={gridImages[2]?.src}
+              alt={gridImages[2]?.alt}
+              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
           </div>
+
+          {/* Справа внизу: два маленьких квадрата */}
+          {gridImages.slice(3, 5).map((img) => (
+            <div key={img.id} className="rounded-2xl overflow-hidden aspect-square">
+              <img src={img.src} alt={img.alt} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+          ))}
         </div>
       </div>
     </section>
