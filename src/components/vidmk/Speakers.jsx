@@ -179,17 +179,17 @@ function SpeakerCard({ speaker, onPhotoUpload, onUpdate, onDelete, isAdmin, drag
   );
 }
 
-export default function Speakers() {
+export default function Speakers({ appearance = ["Biz"] }) {
   const [speakers, setSpeakers] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
   const [adding, setAdding] = useState(false);
 
   useEffect(() => {
-    base44.entities.Speaker.filter({ is_active: true }, "order", 50).then(setSpeakers);
+    base44.entities.Speaker.filter({ is_active: true, appearance: { $in: appearance } }, "order", 50).then(setSpeakers);
     base44.auth.me().then(user => {
       if (user?.role === "admin") setIsAdmin(true);
     }).catch(() => {});
-  }, []);
+  }, [appearance]);
 
   const handlePhotoUpload = (id, url) => {
     setSpeakers(prev => prev.map(s => s.id === id ? { ...s, photo_url: url } : s));
