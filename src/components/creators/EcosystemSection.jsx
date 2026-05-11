@@ -1,5 +1,5 @@
-import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import React, { useRef } from "react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 const PROJECTS = [
   {
@@ -7,51 +7,78 @@ const PROJECTS = [
     desc: "Закрытый клуб для продакшн-компаний — ежемесячные встречи, база подрядчиков, нетворкинг и внутренние ресурсы индустрии.",
     url: "https://hov.pro",
     logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/5809561c1_image.png",
-    bg: "#050505",
   },
   {
     name: "SKILLOUT хакатон",
     desc: "Турнир генеративного контента от создателей VidMK. AI, видео, креатив — соревнования для профессионалов.",
     url: "https://skillout.pro",
     logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/6211a8bc3_image.png",
-    bg: "#050505",
   },
   {
     name: "Хаб AI креаторов",
     desc: "Профессиональная сеть AI-креаторов — рейтинги, проекты, сообщество и возможности для роста.",
     url: "https://hub.skillout.pro",
     logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/300cb1832_image.png",
-    bg: "#050505",
   },
   {
     name: "Вечеринки RESET",
     desc: "Серия неформальных индустриальных вечеринок для тех, кто делает кино, видео и контент.",
     url: "https://vidmk.ru/reset",
     logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3e514b53d_image.png",
-    bg: "#050505",
+  },
+  {
+    name: "Образовательная платформа",
+    desc: "Архив записей всех лекций VidMK — смотри в любое время. Доступ по билету или подписке.",
+    url: "https://platform.vidmk.ru",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4654e6922_image.png",
   },
 ];
 
 export default function EcosystemSection() {
+  const scrollRef = useRef(null);
+
+  const scrollNext = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: 300, behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="py-20 md:py-28 bg-black relative overflow-hidden">
       <div className="absolute w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-      <div className="relative max-w-[1280px] mx-auto px-5 md:px-10">
-        <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-          <span className="w-8 h-px bg-primary" />Экосистема
-        </span>
-        <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
-          VidMK — это <span className="text-primary">экосистема.</span>
-        </h2>
-        <p className="text-base text-white/50 mb-10 max-w-[640px] leading-relaxed">
-          VidMK26 — флагманский проект экосистемы. Вокруг него выстроена целая инфраструктура для роста в AI-, кино- и видеоиндустрии.
-        </p>
+      <div className="relative max-w-[1280px] mx-auto">
+        <div className="px-5 md:px-10">
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+            <span className="w-8 h-px bg-primary" />Экосистема
+          </span>
+          <div className="flex items-end justify-between gap-4 mb-3">
+            <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black">
+              VidMK — это <span className="text-primary">экосистема.</span>
+            </h2>
+            {/* Arrow button */}
+            <button
+              onClick={scrollNext}
+              className="shrink-0 w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-primary hover:text-primary transition-colors mb-1"
+              aria-label="Следующий"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+          <p className="text-base text-white/50 mb-10 max-w-[640px] leading-relaxed">
+            VidMK26 — флагманский проект экосистемы. Вокруг него выстроена целая инфраструктура для роста в AI-, кино- и видеоиндустрии.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Scrollable cards — peek effect via padding-right */}
+        <div
+          ref={scrollRef}
+          className="flex gap-4 overflow-x-auto scroll-smooth px-5 md:px-10 pb-4"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           {PROJECTS.map((p) => (
             <div
               key={p.name}
-              className="group bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors"
+              className="group bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors flex-shrink-0 w-[260px]"
             >
               {/* Logo area */}
               <div className="flex items-center justify-center bg-[#050505] h-[160px] overflow-hidden">
@@ -79,6 +106,8 @@ export default function EcosystemSection() {
               </div>
             </div>
           ))}
+          {/* Extra right padding so last card doesn't flush the edge */}
+          <div className="flex-shrink-0 w-4 md:w-6" />
         </div>
       </div>
     </section>
