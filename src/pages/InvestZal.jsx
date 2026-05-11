@@ -161,7 +161,36 @@ function PartnerModal({ onClose }) {
 
 export default function InvestZal() {
   const [showModal, setShowModal] = useState(false);
-  const [expandedTopic, setExpandedTopic] = useState(-1);
+  const [expandedTopics, setExpandedTopics] = useState([]);
+  const [expandedRow, setExpandedRow] = useState(-1);
+
+  const handleTopicToggle = (idx) => {
+    const row = Math.floor(idx / 2);
+    const isExpanded = expandedTopics.includes(idx);
+
+    // На мобильном (1 колонка): всегда только один открытый
+    const isMobile = window.innerWidth < 768;
+    
+    if (isMobile) {
+      setExpandedTopics(isExpanded ? [] : [idx]);
+      setExpandedRow(isExpanded ? -1 : row);
+    } else {
+      // На десктопе: если другой ряд, закрываем все
+      if (expandedRow !== row && expandedRow !== -1) {
+        setExpandedTopics(isExpanded ? [] : [idx]);
+        setExpandedRow(isExpanded ? -1 : row);
+      } else {
+        // Одна строка - добавляем/удаляем без закрытия других
+        if (isExpanded) {
+          setExpandedTopics(expandedTopics.filter(t => t !== idx));
+          if (expandedTopics.length === 1) setExpandedRow(-1);
+        } else {
+          setExpandedTopics([...expandedTopics, idx]);
+          setExpandedRow(row);
+        }
+      }
+    }
+  };
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
@@ -273,11 +302,11 @@ export default function InvestZal() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {TOPICS.map((topic, idx) => {
               const Icon = topic.icon;
-              const isExpanded = expandedTopic === idx;
+              const isExpanded = expandedTopics.includes(idx);
               return (
                 <button
                   key={idx}
-                  onClick={() => setExpandedTopic(isExpanded ? -1 : idx)}
+                  onClick={() => handleTopicToggle(idx)}
                   className="bg-black border border-white/10 rounded-2xl p-7 hover:border-primary/40 transition-colors text-left cursor-pointer"
                 >
                   <div className="flex items-start gap-4 mb-5">
