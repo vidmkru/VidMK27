@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Home from './pages/Home';
 import VidmkCreators from './pages/VidmkCreators';
+import Politics from './pages/Politics';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -37,6 +38,7 @@ const AuthenticatedApp = () => {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/creators" element={<VidmkCreators />} />
+      <Route path="/politics" element={<Politics />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
