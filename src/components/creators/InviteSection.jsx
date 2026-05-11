@@ -73,7 +73,7 @@ export default function InviteSection() {
                 transition={{ duration: 0.6, delay: (idx % 5) * 0.1, ease: "easeOut" }}
                 viewport={{ once: true, margin: "-100px" }}
                 onClick={() => setSelectedVideo(invite.video_url)}
-                className="group flex-shrink-0 w-[72vw] sm:w-[46vw] md:w-[280px] h-[280px] rounded-2xl overflow-hidden relative cursor-pointer hover:scale-105 transition-transform"
+                className="group flex-shrink-0 w-[72vw] sm:w-[46vw] md:w-[160px] aspect-[9/16] rounded-2xl overflow-hidden relative cursor-pointer hover:scale-105 transition-transform"
               >
                 <img
                   src={invite.cover_url}
@@ -104,7 +104,7 @@ export default function InviteSection() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
-          <div className="w-full max-w-4xl aspect-video rounded-2xl overflow-hidden">
+          <div className="w-full max-w-sm aspect-[9/16] rounded-2xl overflow-hidden">
             <iframe
               src={selectedVideo}
               className="w-full h-full"
