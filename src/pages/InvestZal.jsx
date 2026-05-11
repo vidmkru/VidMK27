@@ -207,48 +207,49 @@ export default function InvestZal() {
         </div>
       </section>
 
-      {/* ПУТИН / ГОСУДАРСТВО */}
-      <section className="py-16 md:py-24 bg-[#050505]">
+      {/* ПУТИНА ЦИТАТА */}
+      <section className="py-20 md:py-24 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left: photo + quote */}
-            <div className="relative">
-              <div className="bg-[#0a0a0a] border border-primary/20 rounded-2xl p-8 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1 h-full bg-primary rounded-l-2xl" />
-                <p className="text-lg md:text-xl text-white/90 leading-relaxed italic mb-6 pl-6">
-                  «Креативные индустрии играют <strong className="text-primary">огромную роль</strong> в преображении среды для жизни, в создании возможностей для людей»
-                </p>
-                <div className="pl-6 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
-                    <span className="text-primary font-black text-lg">ВП</span>
-                  </div>
-                  <div>
-                    <div className="font-bold text-white">Владимир Путин</div>
-                    <div className="text-sm text-white/40">Президент Российской Федерации</div>
-                  </div>
-                </div>
+          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            {/* Left: Круглое фото */}
+            <div className="flex-shrink-0">
+              <div className="w-32 md:w-48 h-32 md:h-48 rounded-full bg-primary/20 flex items-center justify-center border-2 border-primary/40">
+                <span className="text-primary font-black text-6xl md:text-8xl">ВП</span>
               </div>
             </div>
-            {/* Right: text */}
+            {/* Right: Цитата */}
             <div>
-              <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-                <span className="w-8 h-px bg-primary" />Почему сейчас
-              </span>
-              <h2 className="font-display text-[clamp(24px,3vw,42px)] leading-[1.1] tracking-tight uppercase font-black mb-6">
-                Креативные индустрии —<br /><span className="text-primary">динамично растущий</span><br />сектор экономики
-              </h2>
-              <div className="space-y-4 text-base text-white/65 leading-relaxed">
-                <p>
-                  Государство сегодня становится одним из ключевых участников развития креативных индустрий, кино, AI и технологических проектов.
-                </p>
-                <p>
-                  Президент России поручил правительству подготовить долгосрочную стратегию и федеральный проект по развитию креативной экономики.
-                </p>
-                <p>
-                  Форум VidMK объединяет инвесторов и лидеров индустрии, которые эффективно взаимодействуют и создают новую форму контента и технологий.
-                </p>
+              <p className="text-2xl md:text-3xl text-white/90 leading-relaxed italic mb-6 font-bold">
+                «Креативные индустрии играют <span className="text-primary">огромную роль</span> в преображении среды для жизни, в создании возможностей для людей»
+              </p>
+              <div>
+                <div className="font-bold text-white text-lg">Владимир Путин</div>
+                <div className="text-sm text-white/40">Президент Российской Федерации</div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ГОСУДАРСТВО И ИНДУСТРИЯ */}
+      <section className="py-16 md:py-24 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+            <span className="w-8 h-px bg-primary" />Почему сейчас
+          </span>
+          <h2 className="font-display text-[clamp(24px,3vw,42px)] leading-[1.1] tracking-tight uppercase font-black mb-6 max-w-[700px]">
+            Креативные индустрии —<br /><span className="text-primary">динамично растущий</span><br />сектор экономики
+          </h2>
+          <div className="space-y-4 text-base text-white/65 leading-relaxed max-w-[700px]">
+            <p>
+              Государство сегодня становится одним из ключевых участников развития креативных индустрий, кино, AI и технологических проектов.
+            </p>
+            <p>
+              Президент России поручил правительству подготовить долгосрочную стратегию и федеральный проект по развитию креативной экономики.
+            </p>
+            <p>
+              Форум VidMK объединяет инвесторов и лидеров индустрии, которые эффективно взаимодействуют и создают новую форму контента и технологий.
+            </p>
           </div>
         </div>
       </section>
