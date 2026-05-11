@@ -30,7 +30,7 @@ function TiltCard({ partner }) {
       style={{ transition: "transform 0.15s ease", willChange: "transform" }}
     >
       {partner.logo_url ? (
-        <img src={partner.logo_url} alt={partner.name} className="h-14 max-w-[150px] object-contain" />
+        <img src={partner.logo_url} alt={partner.name} className="h-10 sm:h-14 max-w-[85%] sm:max-w-[150px] object-contain" />
       ) : (
         <span className="text-black font-bold text-sm text-center leading-tight">{partner.name}</span>
       )}
