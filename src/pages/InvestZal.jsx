@@ -233,45 +233,45 @@ export default function InvestZal() {
         </div>
       </section>
 
-      {/* ГОСУДАРСТВО И ИНДУСТРИЯ */}
-      <section className="py-16 md:py-24 bg-black">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />Почему сейчас
-          </span>
-          <h2 className="font-display text-[clamp(24px,3vw,42px)] leading-[1.1] tracking-tight uppercase font-black mb-6 max-w-[700px]">
-            Креативные индустрии —<br /><span className="text-primary">динамично растущий</span><br />сектор экономики
-          </h2>
-          <div className="space-y-4 text-base text-white/65 leading-relaxed max-w-[700px]">
-            <p>
-              Государство сегодня становится одним из ключевых участников развития креативных индустрий, кино, AI и технологических проектов.
-            </p>
-            <p>
-              Президент России поручил правительству подготовить долгосрочную стратегию и федеральный проект по развитию креативной экономики.
-            </p>
-            <p>
-              Форум VidMK объединяет инвесторов и лидеров индустрии, которые эффективно взаимодействуют и создают новую форму контента и технологий.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* ДЛЯ КОГО — хештеги */}
       <section className="py-16 md:py-24 bg-black">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-10">
-            Для <span className="text-primary">кого</span>?
-          </h2>
-          <div className="border border-white/10 rounded-2xl p-8 bg-[#0a0a0a]">
-            <div className="flex flex-wrap gap-3">
-              {FOR_WHO.map((tag) => (
-                <span key={tag} className="px-5 py-2.5 rounded-full border border-primary/40 bg-primary/5 text-sm text-primary font-bold tracking-wide hover:bg-primary hover:text-black transition-colors cursor-default">
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+         <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-10">
+           Для <span className="text-primary">кого</span>?
+         </h2>
+         <div className="border border-white/10 rounded-2xl p-8 bg-[#0a0a0a]">
+           <div className="flex flex-wrap gap-3">
+             {FOR_WHO.map((tag) => (
+               <span key={tag} className="px-5 py-2.5 rounded-full border border-primary/40 bg-primary/5 text-sm text-primary font-bold tracking-wide hover:bg-primary hover:text-black transition-colors cursor-default">
+                 #{tag}
+               </span>
+             ))}
+           </div>
+         </div>
+       </div>
+      </section>
+
+      {/* ГОСУДАРСТВО И ИНДУСТРИЯ */}
+      <section className="py-16 md:py-24 bg-black">
+       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+         <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+           <span className="w-8 h-px bg-primary" />Почему сейчас
+         </span>
+         <h2 className="font-display text-[clamp(24px,3vw,42px)] leading-[1.1] tracking-tight uppercase font-black mb-6 max-w-[700px]">
+           Креативные индустрии —<br /><span className="text-primary">динамично растущий</span><br />сектор экономики
+         </h2>
+         <div className="space-y-4 text-base text-white/65 leading-relaxed max-w-[700px]">
+           <p>
+             Государство сегодня становится одним из ключевых участников развития креативных индустрий, кино, AI и технологических проектов.
+           </p>
+           <p>
+             Президент России поручил правительству подготовить долгосрочную стратегию и федеральный проект по развитию креативной экономики.
+           </p>
+           <p>
+             Форум VidMK объединяет инвесторов и лидеров индустрии, которые эффективно взаимодействуют и создают новую форму контента и технологий.
+           </p>
+         </div>
+       </div>
       </section>
 
       {/* ПРОГРАММА */}
