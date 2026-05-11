@@ -324,6 +324,50 @@ export default function InvestZal() {
       {/* ГАЛЕРЕЯ */}
       <GallerySection />
 
+      {/* ОНЛАЙН КИНОТЕАТРЫ */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="max-w-[900px] mb-14">
+            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+              <span className="w-8 h-px bg-primary" />Партнеры
+            </span>
+            <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
+              Онлайн <span className="text-primary">кинотеатры</span>
+            </h2>
+            <p className="text-base text-white/50">Платформы, которые инвестируют в развитие российского кино и видеоконтента</p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+            {[
+              { name: "Кинопоиск", logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/kinopoisk.png" },
+              { name: "Яндекс.Кино", logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/yandex_kino.png" },
+              { name: "ivi", logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/ivi.png" },
+              { name: "Okko", logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/okko.png" },
+              { name: "PREMIER", logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/premier.png" },
+              { name: "Wink", logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/wink.png" },
+              { name: "МегаФон ТВ", logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/megafon.png" },
+              { name: "Rutube", logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/rutube.png" }
+            ].map((cinema) => (
+              <div
+                key={cinema.name}
+                className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 flex items-center justify-center h-40 hover:border-primary/40 transition-colors"
+              >
+                <img
+                  src={cinema.logo}
+                  alt={cinema.name}
+                  className="w-full h-full object-contain p-4"
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                    e.target.nextSibling.style.display = 'block';
+                  }}
+                />
+                <div className="text-sm font-bold text-white/70 text-center hidden">{cinema.name}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ЧТО ПОЛУЧАТ УЧАСТНИКИ */}
       <section className="py-20 md:py-28 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
