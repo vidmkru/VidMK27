@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight, ChevronLeft } from "lucide-react";
 
 const PROJECTS = [
   {
@@ -39,7 +39,13 @@ export default function EcosystemSection() {
 
   const scrollNext = () => {
     if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: 300, behavior: "smooth" });
+      scrollRef.current.scrollBy({ left: 280, behavior: "smooth" });
+    }
+  };
+
+  const scrollPrev = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: -280, behavior: "smooth" });
     }
   };
 
@@ -51,22 +57,29 @@ export default function EcosystemSection() {
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
             <span className="w-8 h-px bg-primary" />Экосистема
           </span>
-          <div className="flex items-end justify-between gap-4 mb-3">
-            <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black">
-              VidMK — это <span className="text-primary">экосистема.</span>
-            </h2>
-            {/* Arrow button */}
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
+            VidMK — это <span className="text-primary">экосистема.</span>
+          </h2>
+          <p className="text-base text-white/50 mb-8 max-w-[640px] leading-relaxed">
+            VidMK26 — флагманский проект экосистемы. Вокруг него выстроена целая инфраструктура для роста в AI-, кино- и видеоиндустрии.
+          </p>
+          {/* Nav arrows */}
+          <div className="flex gap-2 mb-6">
+            <button
+              onClick={scrollPrev}
+              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-primary hover:text-primary transition-colors"
+              aria-label="Назад"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
             <button
               onClick={scrollNext}
-              className="shrink-0 w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-primary hover:text-primary transition-colors mb-1"
-              aria-label="Следующий"
+              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-primary hover:text-primary transition-colors"
+              aria-label="Вперёд"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
-          <p className="text-base text-white/50 mb-10 max-w-[640px] leading-relaxed">
-            VidMK26 — флагманский проект экосистемы. Вокруг него выстроена целая инфраструктура для роста в AI-, кино- и видеоиндустрии.
-          </p>
         </div>
 
         {/* Scrollable cards — peek effect via padding-right */}
@@ -78,7 +91,7 @@ export default function EcosystemSection() {
           {PROJECTS.map((p) => (
             <div
               key={p.name}
-              className="group bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors flex-shrink-0 w-[260px]"
+              className="group bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors flex-shrink-0 w-[240px]"
             >
               {/* Logo area */}
               <div className="flex items-center justify-center bg-[#050505] h-[160px] overflow-hidden">
