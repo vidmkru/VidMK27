@@ -26,13 +26,13 @@ function TiltCard({ partner, isLarge }) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`flex items-center justify-center p-5 rounded-xl bg-white cursor-pointer ${isLarge ? "min-h-[144px]" : "min-h-[72px]"}`}
+      className={`flex items-center justify-center p-3 sm:p-5 rounded-xl bg-white cursor-pointer ${isLarge ? "min-h-[96px] sm:min-h-[144px]" : "min-h-[56px] sm:min-h-[72px]"}`}
       style={{ transition: "transform 0.15s ease", willChange: "transform" }}
     >
       {partner.logo_url ? (
-        <img src={partner.logo_url} alt={partner.name} className={`${isLarge ? "h-20" : "h-14"} max-w-[150px] object-contain`} />
+        <img src={partner.logo_url} alt={partner.name} className={`${isLarge ? "h-12 sm:h-20" : "h-10 sm:h-14"} max-w-[120px] sm:max-w-[150px] object-contain`} />
       ) : (
-        <span className="text-black font-bold text-sm text-center leading-tight">{partner.name}</span>
+        <span className="text-black font-bold text-xs sm:text-sm text-center leading-tight line-clamp-2">{partner.name}</span>
       )}
     </div>
   );
