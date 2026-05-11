@@ -216,32 +216,6 @@ export default function InvestZal() {
         </div>
       </section>
 
-      {/* ПУТИНА ЦИТАТА */}
-      <section className="py-20 md:py-24 bg-[#050505]">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-            {/* Left: Круглое фото */}
-            <div className="flex-shrink-0">
-              <img 
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/8eb39c8df_image.png"
-                alt="Владимир Путин"
-                className="w-32 md:w-48 h-32 md:h-48 rounded-full object-cover border-2 border-primary/40"
-              />
-            </div>
-            {/* Right: Цитата */}
-            <div>
-              <p className="text-2xl md:text-3xl text-white/90 leading-relaxed italic mb-6 font-bold">
-                «Креативные индустрии играют <span className="text-primary">огромную роль</span> в преображении среды для жизни, в создании возможностей для людей»
-              </p>
-              <div>
-                <div className="font-bold text-white text-lg">Владимир Путин</div>
-                <div className="text-sm text-white/40">Президент Российской Федерации</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ДЛЯ КОГО — хештеги */}
       <section className="py-16 md:py-24 bg-black">
        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
