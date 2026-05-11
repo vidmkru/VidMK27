@@ -159,6 +159,7 @@ function PartnerModal({ onClose }) {
 
 export default function InvestZal() {
   const [showModal, setShowModal] = useState(false);
+  const [expandedTopic, setExpandedTopic] = useState(0);
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
@@ -290,26 +291,36 @@ export default function InvestZal() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {TOPICS.map((topic, idx) => {
               const Icon = topic.icon;
+              const isExpanded = expandedTopic === idx;
               return (
-                <div key={idx} className="bg-black border border-white/10 rounded-2xl p-7 hover:border-primary/40 transition-colors">
+                <button
+                  key={idx}
+                  onClick={() => setExpandedTopic(isExpanded ? -1 : idx)}
+                  className="bg-black border border-white/10 rounded-2xl p-7 hover:border-primary/40 transition-colors text-left cursor-pointer"
+                >
                   <div className="flex items-start gap-4 mb-5">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <Icon className="w-5 h-5 text-primary" />
                     </div>
-                    <div>
+                    <div className="flex-1">
                       <h3 className="font-display text-base font-black uppercase tracking-tight leading-tight mb-1">{topic.title}</h3>
                       <p className="text-xs text-primary font-semibold">{topic.desc}</p>
                     </div>
+                    <svg className={`w-5 h-5 text-primary flex-shrink-0 transition-transform ${isExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
                   </div>
-                  <ul className="space-y-2.5 pl-14">
-                    {topic.items.map((item, i) => (
-                      <li key={i} className="text-sm text-white/60 flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  {isExpanded && (
+                    <ul className="space-y-2.5 pl-14">
+                      {topic.items.map((item, i) => (
+                        <li key={i} className="text-sm text-white/60 flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </button>
               );
             })}
           </div>
