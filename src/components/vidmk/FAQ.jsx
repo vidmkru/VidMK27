@@ -5,18 +5,20 @@ import { base44 } from "@/api/base44Client";
 const URL_REGEX = /(https?:\/\/[^\s]+)/g;
 
 function renderAnswer(text) {
-  return text.split("\n").map((line, li) =>
-  <span key={li}>
+  return text.split("\n").map((line, li) => (
+    <span key={li}>
       {li > 0 && <br />}
-      {line.split(URL_REGEX).map((part, pi) =>
-    URL_REGEX.test(part) ?
-    <a key={pi} href={part} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity break-all">
+      {line.split(URL_REGEX).filter(Boolean).map((part, pi) =>
+        URL_REGEX.test(part) ? (
+          <a key={pi} href={part} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity break-all">
             {part}
-          </a> :
-    part
-    )}
+          </a>
+        ) : (
+          <span key={pi}>{part}</span>
+        )
+      )}
     </span>
-  );
+  ));
 }
 
 export default function FAQ() {
@@ -35,8 +37,8 @@ export default function FAQ() {
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
             <span className="w-8 h-px bg-primary" />Частые вопросы
           </span>
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">ЧТО СПРАШИВАЮТ
-
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
+            Что <span className="text-primary">спрашивают</span>.
           </h2>
         </div>
         <div className="max-w-[900px] mx-auto mt-14">
