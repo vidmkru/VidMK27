@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
+import PitchingSpeakers from "../components/pitching/PitchingSpeakers";
 
 const NOMINATIONS = [
   {
@@ -196,6 +197,9 @@ export default function Pitching() {
       {/* ЖЮРИ */}
       <section className="py-20 md:py-28 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <h3 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5 inline-flex items-center gap-3">
+            <span className="w-8 h-px bg-primary" />Эксперты
+          </h3>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
             Жюри и <span className="text-primary">эксперты</span>
           </h2>
@@ -210,6 +214,9 @@ export default function Pitching() {
           <p className="text-center text-sm text-white/40 mt-8">*Список жюри пополняется</p>
         </div>
       </section>
+
+      {/* СПИКЕРЫ */}
+      <PitchingSpeakers />
 
       {/* ТРЕБОВАНИЯ */}
       <section className="py-20 md:py-28 bg-black">
