@@ -10,6 +10,7 @@ import VidmkCreators from './pages/VidmkCreators';
 import Politics from './pages/Politics';
 import InvestZal from './pages/InvestZal';
 import Pitching from './pages/Pitching';
+import Regions from './pages/Regions';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -43,6 +44,7 @@ const AuthenticatedApp = () => {
       <Route path="/creators" element={<VidmkCreators />} />
       <Route path="/investzal" element={<InvestZal />} />
       <Route path="/pitching" element={<Pitching />} />
+      <Route path="/regions" element={<Regions />} />
       <Route path="/politics" element={<Politics />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
