@@ -56,18 +56,9 @@ export default function GallerySection() {
             />
           </div>
 
-          {/* Правая часть: сетка с расширенной верхней фото */}
-          <div className="grid grid-cols-2 gap-4">
-            {/* Верхняя правая фото - занимает 2 колонны */}
-            <div className="col-span-2 rounded-2xl overflow-hidden aspect-video">
-              <img
-                src={gridImages[0].src}
-                alt={gridImages[0].alt}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            {/* Нижний ряд */}
-            {gridImages.slice(1).map((img) => (
+          {/* Правая часть: сетка 3x2 */}
+          <div className="grid grid-cols-3 gap-4">
+            {gridImages.map((img) => (
               <div
                 key={img.id}
                 className="rounded-2xl overflow-hidden aspect-square"
