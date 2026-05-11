@@ -255,51 +255,21 @@ export default function Pitching() {
         </div>
       </section>
 
-      {/* КОНТАКТЫ И ПОДАЧА ЗАЯВОК */}
+      {/* ПРИЁМ ЗАВЕРШЁН */}
       <section className="py-20 md:py-28 bg-[#050505] relative overflow-hidden">
         <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10">
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-8">
-            Как <span className="text-primary">подать</span> заявку
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-              <p className="text-base text-white/65 mb-6 leading-relaxed">
-                В теме письма необходимо указать "Питчинг VidMK" и название проекта.
-              </p>
-              <div className="space-y-4">
-                <a
-                  href="mailto:pitching@vidmk.ru"
-                  className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-                >
-                  <Mail className="w-4 h-4" /> Написать письмо
-                </a>
-                <p className="text-sm text-white/50">до 11 мая включительно</p>
-              </div>
-            </div>
-            <div>
-              <p className="text-base text-white/65 mb-6 leading-relaxed">
-                Или воспользуйтесь формой ниже для быстрой подачи заявки.
-              </p>
-              <button
-                onClick={() => setShowForm(true)}
-                className="inline-flex items-center gap-2 border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors"
-              >
-                <Send className="w-4 h-4" /> Форма заявки
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-12 p-8 bg-black border border-white/10 rounded-2xl">
-            <h3 className="font-display text-lg font-black uppercase tracking-tight mb-4">Контакты</h3>
-            <div className="space-y-3">
-              <a href="mailto:pitching@vidmk.ru" className="flex items-center gap-2 text-primary hover:text-white transition-colors">
-                <Mail className="w-4 h-4" /> pitching@vidmk.ru
-              </a>
-              <a href="tel:+79933433411" className="flex items-center gap-2 text-primary hover:text-white transition-colors">
-                <Phone className="w-4 h-4" /> +7 (993) 343-34-11
-              </a>
-            </div>
+          <div className="bg-black border-2 border-primary/50 rounded-3xl p-12 md:p-16 text-center">
+            <div className="mb-6 text-5xl md:text-6xl">🎬</div>
+            <h2 className="font-display text-[clamp(32px,5vw,64px)] leading-[1.1] tracking-tight uppercase font-black mb-4">
+              Приём заявок <span className="text-primary">завершён</span>
+            </h2>
+            <p className="text-lg text-white/60 mb-4 max-w-[600px] mx-auto leading-relaxed">
+              Спасибо всем, кто подал заявку на питчинг VidMK26! Жюри рассматривает все проекты. Результаты будут объявлены в ближайшее время.
+            </p>
+            <p className="text-base text-white/40">
+              Питчинг пройдёт 30 мая в рамках форума VidMK26
+            </p>
           </div>
         </div>
       </section>
