@@ -196,8 +196,7 @@ export default function Pitching() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {JURY.map((j, i) => (
-              <div key={i} className="bg-black border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors relative">
-                <span className="absolute -top-3 -right-3 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Завершен</span>
+              <div key={i} className="bg-black border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors">
                 <h3 className="font-display text-lg font-black uppercase tracking-tight mb-2">{j.name}</h3>
                 <p className="text-sm text-white/55">{j.role}</p>
               </div>
