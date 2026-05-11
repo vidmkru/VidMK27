@@ -36,7 +36,7 @@ export default function FAQ() {
             <span className="w-8 h-px bg-primary" />Частые вопросы
           </span>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
-            Что <span className="text-primary">спрашивают</span> бренды.
+            Что <span className="text-primary">спрашивают</span>.
           </h2>
         </div>
         <div className="max-w-[900px] mx-auto mt-14">
