@@ -82,12 +82,6 @@ export default function ExpoPartnersGrid() {
   return (
     <div>
       <PartnerGroup
-        title="Технические партнёры"
-        badge="Tech"
-        badgeColor="bg-blue-500/20 text-blue-300"
-        partners={tech}
-      />
-      <PartnerGroup
         title="Генеральный партнер"
         badge="General"
         badgeColor="bg-gray-500/20 text-gray-300"
@@ -106,6 +100,12 @@ export default function ExpoPartnersGrid() {
         badge="Expo"
         badgeColor="bg-primary/20 text-primary"
         partners={expo}
+      />
+      <PartnerGroup
+        title="Технические партнёры"
+        badge="Tech"
+        badgeColor="bg-blue-500/20 text-blue-300"
+        partners={tech}
       />
     </div>
   );
