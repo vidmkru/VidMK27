@@ -132,7 +132,7 @@ export default function VidmkCreators() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-px bg-white/10 rounded-2xl overflow-hidden">
             {STATS.map((s) =>
             <div key={s.label} className="bg-[#050505] px-6 py-8 text-center">
-                <div className="font-display text-4xl font-black text-primary leading-none">{s.val}</div>
+                <div className="font-display text-4xl md:text-6xl font-black text-primary leading-none">{s.val}</div>
                 <div className="text-xs text-white/40 uppercase tracking-widest mt-2">{s.label}</div>
               </div>
             )}
