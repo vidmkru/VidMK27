@@ -7,7 +7,7 @@ import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
 import FeaturesSection from "../components/creators/FeaturesSection";
 import DiscountsSection from "../components/creators/DiscountsSection";
 import CollaborationSection from "../components/creators/CollaborationSection";
-import TestimonialsSection from "../components/creators/TestimonialsSection";
+import FeedbackSection from "../components/creators/FeedbackSection";
 import OrganizerWord from "../components/creators/OrganizerWord";
 import EcosystemSection from "../components/creators/EcosystemSection";
 import PartnerIntegration from "../components/creators/PartnerIntegration";
@@ -208,8 +208,8 @@ export default function VidmkCreators() {
       {/* COLLABORATION */}
       <CollaborationSection />
 
-      {/* TESTIMONIALS */}
-      <TestimonialsSection />
+      {/* FEEDBACK */}
+      <FeedbackSection />
 
       {/* ORGANIZER WORD */}
       <OrganizerWord />
