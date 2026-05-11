@@ -265,12 +265,41 @@ export default function Pitching() {
               Приём заявок <span className="text-primary">завершён</span>
             </h2>
             <p className="text-lg text-white/60 mb-4 max-w-[600px] mx-auto leading-relaxed">
-              Спасибо всем, кто подал заявку на питчинг VidMK26! Жюри рассматривает все проекты. Результаты будут объявлены в ближайшее время.
+              Спасибо всем, кто подал заявку на питчинг VidMK26! Жюри рассматривает все проекты.
             </p>
-            <p className="text-base text-white/40">
-              Питчинг пройдёт 30 мая в рамках форума VidMK26
+            <p className="text-base text-primary font-semibold">
+              Результаты будут объявлены <span className="text-primary">21 мая</span>
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* РЕКЛАМА ФОРУМА */}
+      <section className="py-20 md:py-28 bg-black relative overflow-hidden">
+        <div className="absolute inset-0 opacity-30" style={{
+          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center top"
+        }} />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+        
+        <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 text-center">
+          <h2 className="font-display text-[clamp(32px,5vw,72px)] leading-[1.1] tracking-tight uppercase font-black mb-6">
+            Приходи на <span className="text-primary">VidMK26</span>
+          </h2>
+          <p className="text-xl text-white/70 max-w-[700px] mx-auto mb-8 leading-relaxed">
+            Стань свидетелем питчинга и встреч самых амбициозных создателей контента с инвесторами и партнёрами.
+          </p>
+          <p className="text-lg text-white/60 max-w-[700px] mx-auto mb-12 leading-relaxed">
+            Помимо питчинга, посети все остальные локации форума: 8 залов с программой, нетворкинг сессии, выставку технологий и множество встреч с лидерами индустрии.
+          </p>
+          <a
+            href="/creators"
+            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+          >
+            Узнать больше о форуме VidMK26
+          </a>
         </div>
       </section>
 
