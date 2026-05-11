@@ -53,32 +53,34 @@ export default function EcosystemSection() {
     <section className="py-20 md:py-28 bg-black relative overflow-hidden">
       <div className="absolute w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       <div className="relative max-w-[1280px] mx-auto">
-        <div className="px-5 md:px-10">
+        <div className="px-5 md:px-10 mb-8">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
             <span className="w-8 h-px bg-primary" />Экосистема
           </span>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
             VidMK — это <span className="text-primary">экосистема.</span>
           </h2>
-          <p className="text-base text-white/50 mb-8 max-w-[640px] leading-relaxed">
-            VidMK26 — флагманский проект экосистемы. Вокруг него выстроена целая инфраструктура для роста в AI-, кино- и видеоиндустрии.
-          </p>
-          {/* Nav arrows */}
-          <div className="flex gap-2 mb-6">
-            <button
-              onClick={scrollPrev}
-              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-primary hover:text-primary transition-colors"
-              aria-label="Назад"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={scrollNext}
-              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-primary hover:text-primary transition-colors"
-              aria-label="Вперёд"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
+          {/* Description + arrows side by side */}
+          <div className="flex items-end justify-between gap-6">
+            <p className="text-base text-white/50 max-w-[640px] leading-relaxed">
+              VidMK26 — флагманский проект экосистемы. Вокруг него выстроена целая инфраструктура для роста в AI-, кино- и видеоиндустрии.
+            </p>
+            <div className="flex gap-2 shrink-0">
+              <button
+                onClick={scrollPrev}
+                className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-primary hover:text-primary transition-colors"
+                aria-label="Назад"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={scrollNext}
+                className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-primary hover:text-primary transition-colors"
+                aria-label="Вперёд"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -91,7 +93,7 @@ export default function EcosystemSection() {
           {PROJECTS.map((p) => (
             <div
               key={p.name}
-              className="group bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors flex-shrink-0 w-[240px]"
+              className="group bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors flex-shrink-0 w-[72vw] sm:w-[46vw] md:w-[360px]"
             >
               {/* Logo area */}
               <div className="flex items-center justify-center bg-[#050505] h-[160px] overflow-hidden">
