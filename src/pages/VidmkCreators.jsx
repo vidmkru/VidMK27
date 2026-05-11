@@ -207,11 +207,11 @@ export default function VidmkCreators() {
       {/* COLLABORATION */}
       <CollaborationSection />
 
-      {/* TECH PARTNERS */}
-      <TechPartnersSection />
-
       {/* ORGANIZER WORD */}
       <OrganizerWord />
+
+      {/* TECH PARTNERS */}
+      <TechPartnersSection />
 
       {/* INFO PARTNERS */}
       <InfoPartnersSection />

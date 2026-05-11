@@ -88,6 +88,13 @@ export default function ExpoPartnersGrid() {
         partners={tech}
       />
       <PartnerGroup
+        title="Генеральный партнер"
+        badge="General"
+        badgeColor="bg-gray-500/20 text-gray-300"
+        partners={general}
+        isLarge={true}
+      />
+      <PartnerGroup
         title="Специальные партнёры"
         badge="Special"
         badgeColor="bg-[#7c3aed]/20 text-[#c4b5fd]"
@@ -99,24 +106,6 @@ export default function ExpoPartnersGrid() {
         badge="Expo"
         badgeColor="bg-primary/20 text-primary"
         partners={expo}
-      />
-      <PartnerGroup
-        title="Партнёры"
-        badge="General"
-        badgeColor="bg-gray-500/20 text-gray-300"
-        partners={general}
-      />
-      <PartnerGroup
-        title="Информационные партнёры"
-        badge="Info"
-        badgeColor="bg-cyan-500/20 text-cyan-300"
-        partners={info}
-      />
-      <PartnerGroup
-        title="Медиапартнёры"
-        badge="Media"
-        badgeColor="bg-pink-500/20 text-pink-300"
-        partners={media}
       />
     </div>
   );
