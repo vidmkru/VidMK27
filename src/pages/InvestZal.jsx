@@ -213,9 +213,11 @@ export default function InvestZal() {
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             {/* Left: Круглое фото */}
             <div className="flex-shrink-0">
-              <div className="w-32 md:w-48 h-32 md:h-48 rounded-full bg-primary/20 flex items-center justify-center border-2 border-primary/40">
-                <span className="text-primary font-black text-6xl md:text-8xl">ВП</span>
-              </div>
+              <img 
+                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/8eb39c8df_image.png"
+                alt="Владимир Путин"
+                className="w-32 md:w-48 h-32 md:h-48 rounded-full object-cover border-2 border-primary/40"
+              />
             </div>
             {/* Right: Цитата */}
             <div>
