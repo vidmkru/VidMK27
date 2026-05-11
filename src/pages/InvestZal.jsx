@@ -168,12 +168,12 @@ export default function InvestZal() {
 
       {/* HERO */}
       <section className="relative min-h-[70vh] flex flex-col justify-center py-24 overflow-hidden bg-black">
-        <div className="absolute inset-0 opacity-30" style={{
+        <div className="absolute inset-0 opacity-50" style={{
           backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b9c847dee_VZG_4670_resized.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center"
         }} />
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-black/30" />
         <div className="absolute inset-0 opacity-20" style={{
           backgroundImage: "linear-gradient(rgba(249,209,72,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,209,72,0.05) 1px, transparent 1px)",
           backgroundSize: "80px 80px"
@@ -181,7 +181,7 @@ export default function InvestZal() {
         <div className="absolute w-[700px] h-[700px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
 
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 w-full">
-          <div className="flex flex-col items-center text-center gap-6 mb-10">
+          <div className="flex flex-col items-center text-center gap-6 mb-10 pt-8">
             <a href="/creators">
               <img
                 src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
