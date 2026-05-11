@@ -5,11 +5,10 @@ import { base44 } from "@/api/base44Client";
 // Простая SVG карта России с регионами и возможностью кликать на них
 const RussiaMap = ({ cities, onCityClick, selectedCity }) => {
   return (
-    <div className="w-full aspect-video bg-[#0a0a0a] rounded-2xl border border-white/10 overflow-hidden relative">
+    <div className="w-full aspect-video bg-[#050505] rounded-2xl border border-white/10 overflow-hidden relative">
       <svg
         viewBox="0 0 1200 700"
         className="w-full h-full"
-        style={{ backgroundColor: "#050505" }}
       >
         {/* Фон карты */}
         <defs>
