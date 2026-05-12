@@ -121,12 +121,12 @@ export default function UniversalNavbar({ sections = [] }) {
               {/* Sections of current page */}
               {sections.length > 0 && (
                 <>
-                  <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3">Разделы страницы</div>
+                  <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3 text-right w-full">Разделы страницы</div>
                   {sections.map(([id, label]) => (
                     <button
                       key={id}
                       onClick={() => scrollTo(id)}
-                      className="text-left text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                      className="text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors w-full"
                     >
                       {label}
                     </button>
@@ -135,13 +135,13 @@ export default function UniversalNavbar({ sections = [] }) {
               )}
 
               {/* Pages */}
-              <div className="mt-1.5 pt-1.5 border-t border-white/10">
+              <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
                 <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3">Страницы сайта</div>
                 {PAGES.map((page) => (
                     <a
                       key={page.href}
                       href={page.href}
-                      className={`block text-sm font-medium py-2 px-3 rounded-lg transition-colors ${
+                      className={`block text-right text-sm font-medium py-2 px-3 rounded-lg transition-colors ${
                         location.pathname === page.href
                           ? "text-primary bg-primary/10"
                           : "text-white/70 hover:bg-white/10 hover:text-primary"
@@ -182,10 +182,10 @@ export default function UniversalNavbar({ sections = [] }) {
               </div>
 
               {/* Ecosystem */}
-              <div className="mt-1.5 pt-1.5 border-t border-white/10">
+              <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
                 <button
                   onClick={() => scrollTo("ecosystem")}
-                  className="block text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                  className="block text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors w-full"
                 >
                   VidMK Экосистема
                 </button>
