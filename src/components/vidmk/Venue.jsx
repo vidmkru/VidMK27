@@ -41,7 +41,7 @@ export default function Venue() {
                 <p className="font-display text-xl font-black uppercase tracking-tight text-white leading-tight">
                   Soluxe Hotel<br />Moscow
                 </p>
-                <p className="text-sm text-white/50">Ленинградский просп., 39, стр. 79</p>
+                <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-sm text-white/50 hover:text-primary transition-colors underline underline-offset-2">ул. Вильгельма Пика, д.16</a>
               </div>
 
               <div className="w-px bg-white/10 hidden sm:block" />
