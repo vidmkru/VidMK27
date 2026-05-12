@@ -129,6 +129,11 @@ function FeatureCard({ feature, isFirstRow }) {
             {parseDesc(line)}
           </div>
         )}
+        {feature.id === "01" && (
+          <a href="/pitching" className="inline-flex items-center gap-1 text-primary font-bold text-xs uppercase tracking-wider hover:text-white transition-colors mt-1">
+            → Страница питчинга
+          </a>
+        )}
       </div>
       {feature.badge &&
       <div className="flex justify-end relative z-10">
