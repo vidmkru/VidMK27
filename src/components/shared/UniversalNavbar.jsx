@@ -125,7 +125,7 @@ export default function UniversalNavbar({ sections = [] }) {
                     <button
                       key={id}
                       onClick={() => scrollTo(id)}
-                      className="w-full text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                      className="text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
                     >
                       {label}
                     </button>
@@ -139,7 +139,7 @@ export default function UniversalNavbar({ sections = [] }) {
                     <a
                       key={page.href}
                       href={page.href}
-                      className={`block w-full text-right text-sm font-medium py-2 px-3 rounded-lg transition-colors ${
+                      className={`block text-right text-sm font-medium py-2 px-3 rounded-lg transition-colors ${
                         location.pathname === page.href
                           ? "text-primary bg-primary/10"
                           : "text-white/70 hover:bg-white/10 hover:text-primary"
@@ -182,7 +182,7 @@ export default function UniversalNavbar({ sections = [] }) {
               <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full">
                 <button
                   onClick={() => scrollTo("ecosystem")}
-                  className="block w-full text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                  className="block text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
                 >
                   VidMK Экосистема
                 </button>
