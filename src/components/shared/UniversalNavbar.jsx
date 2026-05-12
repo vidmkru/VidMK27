@@ -48,7 +48,7 @@ export default function UniversalNavbar({ sections = [] }) {
           ? "bg-black/40 backdrop-blur-3xl shadow-[0_4px_30px_rgba(0,0,0,0.2)]"
           : "bg-white/5 backdrop-blur-2xl"
       }`}>
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between h-14">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between h-14 w-full">
           {/* Logo */}
           <button 
             onClick={goHome} 
@@ -57,23 +57,25 @@ export default function UniversalNavbar({ sections = [] }) {
             VidMK<span className="text-primary">26</span>
           </button>
 
-          {/* Desktop links - sections */}
-          {sections.length > 0 && (
-            <div className="hidden lg:flex items-center gap-6 text-sm text-white/55 font-medium">
-              {sections.map(([id, label]) => (
-                <button 
-                  key={id} 
-                  onClick={() => scrollTo(id)} 
-                  className="hover:text-primary transition-colors"
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
+          {/* Right section */}
+          <div className="flex items-center gap-6 ml-auto">
+            {/* Desktop links - sections */}
+            {sections.length > 0 && (
+              <div className="hidden lg:flex items-center gap-6 text-sm text-white/55 font-medium">
+                {sections.map(([id, label]) => (
+                  <button 
+                    key={id} 
+                    onClick={() => scrollTo(id)} 
+                    className="hover:text-primary transition-colors"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
 
-          {/* Right actions */}
-          <div className="flex items-center gap-2">
+            {/* Actions */}
+            <div className="flex items-center gap-2">
             <button
               onClick={() => scrollTo("price")}
               className="bg-primary text-black font-bold text-[11px] px-4 py-2 rounded-full tracking-wider uppercase hover:bg-white transition-colors"
@@ -87,6 +89,7 @@ export default function UniversalNavbar({ sections = [] }) {
             >
               {menuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
             </button>
+            </div>
           </div>
         </div>
       </nav>
