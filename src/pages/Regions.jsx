@@ -1,87 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { MapPin, MessageSquare, User } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-
-// Простая SVG карта России с регионами и возможностью кликать на них
-const RussiaMap = ({ cities, onCityClick, selectedCity }) => {
-  return (
-    <div className="w-full aspect-video bg-[#050505] rounded-2xl border border-white/10 overflow-hidden relative">
-      <svg
-        viewBox="0 0 1200 700"
-        className="w-full h-full"
-      >
-        {/* Фон карты */}
-        <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" strokeWidth="0.5" opacity="0.05" />
-          </pattern>
-        </defs>
-        <rect width="1200" height="700" fill="url(#grid)" />
-
-        {/* Границы регионов (упрощённо) */}
-        <g stroke="#ffffff" strokeWidth="1" opacity="0.1" fill="none">
-          {/* Примеры границ основных регионов */}
-          <circle cx="200" cy="200" r="80" fill="#ffffff" opacity="0.02" />
-          <circle cx="600" cy="250" r="120" fill="#ffffff" opacity="0.02" />
-          <circle cx="950" cy="300" r="100" fill="#ffffff" opacity="0.02" />
-          <circle cx="150" cy="500" r="90" fill="#ffffff" opacity="0.02" />
-          <circle cx="500" cy="500" r="110" fill="#ffffff" opacity="0.02" />
-          <circle cx="850" cy="450" r="85" fill="#ffffff" opacity="0.02" />
-        </g>
-
-        {/* Города */}
-        {cities.map((city) => (
-          <g
-            key={city.id}
-            onClick={() => onCityClick(city)}
-            style={{ cursor: "pointer" }}
-          >
-            {/* Ореол при выборе */}
-            {selectedCity?.id === city.id && (
-              <circle
-                cx={city.longitude}
-                cy={city.latitude}
-                r="25"
-                fill="#f9d148"
-                opacity="0.1"
-              />
-            )}
-            {/* Основной круг города */}
-            <circle
-              cx={city.longitude}
-              cy={city.latitude}
-              r="12"
-              fill={selectedCity?.id === city.id ? "#f9d148" : "#ffffff"}
-              opacity={selectedCity?.id === city.id ? 1 : 0.7}
-              className="hover:opacity-100 transition-all"
-            />
-            {/* Точка в центре */}
-            <circle
-              cx={city.longitude}
-              cy={city.latitude}
-              r="5"
-              fill={selectedCity?.id === city.id ? "#000000" : "#050505"}
-            />
-            {/* Название города при наведении */}
-            <title>{city.name}</title>
-          </g>
-        ))}
-      </svg>
-
-      {/* Легенда */}
-      <div className="absolute bottom-4 left-4 text-xs text-white/50 flex gap-4">
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-white/70" />
-          <span>Город</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-primary" />
-          <span>Выбранный</span>
-        </div>
-      </div>
-    </div>
-  );
-};
+import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
 
 export default function Regions() {
   const [cities, setCities] = useState([]);
@@ -144,12 +65,37 @@ export default function Regions() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Карта */}
-              <div className="lg:col-span-2">
-                <RussiaMap
-                  cities={cities}
-                  onCityClick={setSelectedCity}
-                  selectedCity={selectedCity}
-                />
+              <div className="lg:col-span-2 rounded-2xl overflow-hidden border border-white/10" style={{ height: 480 }}>
+                <MapContainer
+                  center={[62, 95]}
+                  zoom={3}
+                  style={{ height: "100%", width: "100%", background: "#050505" }}
+                  zoomControl={true}
+                  attributionControl={false}
+                >
+                  <TileLayer
+                    url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                    attribution=""
+                  />
+                  {cities.map((city) => (
+                    <CircleMarker
+                      key={city.id}
+                      center={[city.latitude, city.longitude]}
+                      radius={selectedCity?.id === city.id ? 12 : 8}
+                      pathOptions={{
+                        color: selectedCity?.id === city.id ? "#f9d148" : "#ffffff",
+                        fillColor: selectedCity?.id === city.id ? "#f9d148" : "#ffffff",
+                        fillOpacity: selectedCity?.id === city.id ? 1 : 0.7,
+                        weight: selectedCity?.id === city.id ? 2 : 1,
+                      }}
+                      eventHandlers={{ click: () => setSelectedCity(city) }}
+                    >
+                      <Tooltip direction="top" offset={[0, -8]} opacity={0.9}>
+                        <span className="text-black font-bold text-xs">{city.name}</span>
+                      </Tooltip>
+                    </CircleMarker>
+                  ))}
+                </MapContainer>
               </div>
 
               {/* Информация о выбранном городе */}
