@@ -141,7 +141,9 @@ export default function UniversalNavbar({ sections = [] }) {
                       target={page.external ? "_blank" : undefined}
                       rel={page.external ? "noopener noreferrer" : undefined}
                       className={`text-right text-sm font-medium py-2 px-3 rounded-lg transition-colors w-fit ml-auto block ${
-                        page.color ? page.color : location.pathname === page.href
+                        page.color 
+                          ? `${page.color} bg-purple-500/10 hover:bg-purple-500/20`
+                          : location.pathname === page.href
                           ? "text-primary bg-primary/10"
                           : "text-white/70 hover:bg-white/10 hover:text-primary"
                       }`}
