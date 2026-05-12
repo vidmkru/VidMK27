@@ -105,14 +105,6 @@ export default function Pitching() {
 
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
             <a
-              href="https://vidmk.ru/regl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors flex items-center gap-2">
-              
-              Регламент питчинга <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <a
               href="#jury"
               onClick={(e) => { e.preventDefault(); document.getElementById("jury")?.scrollIntoView({ behavior: "smooth" }); }}
               className="border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors">
