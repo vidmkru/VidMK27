@@ -49,14 +49,35 @@ function ThemeCard({ theme, isAdmin, onUpdate, onDelete, isLast = false }) {
     }
   };
 
+  if (isLast) {
+    return (
+      <div className="px-4 py-6 bg-primary rounded-lg flex flex-col justify-between h-full">
+        <div>
+          <div className="font-display text-sm font-black uppercase tracking-tight text-black">
+            Полное расписание
+          </div>
+          <div className="text-[12px] mt-3 leading-tight text-black/70">
+            100 выступлений за 2 дня
+          </div>
+        </div>
+        <a
+          href="https://rasp.vidmk.ru/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block mt-4 text-[11px] font-bold text-black hover:underline transition-colors"
+        >
+          К расписанию →
+        </a>
+      </div>
+    );
+  }
+
   return (
-    <div className={`px-4 py-3 transition-colors group border rounded-lg ${
-      isLast ? "bg-primary/20 border-primary hover:border-primary" : "bg-[#050505] border-transparent hover:border-white/10"
-    }`}
+    <div className={`px-4 py-3 transition-colors group border rounded-lg bg-[#050505] border-transparent hover:border-white/10`}
       style={{ backgroundColor: editing ? "rgba(255,255,255,0.05)" : undefined }}>
       {editing && isAdmin ? (
         <div className="flex flex-col gap-2">
-          <input
+           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -64,50 +85,33 @@ function ThemeCard({ theme, isAdmin, onUpdate, onDelete, isLast = false }) {
             onBlur={handleSave}
             className="bg-black/70 border border-primary/50 rounded px-2 py-1.5 text-xs text-white font-bold w-full focus:outline-none focus:border-primary"
             autoFocus
-          />
-          <textarea
+           />
+           <textarea
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
             onKeyDown={handleKeyDown}
             onBlur={handleSave}
             className="bg-black/70 border border-primary/50 rounded px-2 py-1.5 text-[11px] text-white/80 resize-none h-14 w-full focus:outline-none focus:border-primary"
-          />
-          <div className="text-[10px] text-white/40 mt-1">Ctrl+Enter или потеря фокуса = сохранить</div>
+           />
+           <div className="text-[10px] text-white/40 mt-1">Ctrl+Enter или потеря фокуса = сохранить</div>
         </div>
       ) : (
         <div className="cursor-pointer" onClick={() => isAdmin && setEditing(true)}>
-          <div className={`font-display text-xs font-bold uppercase tracking-tight ${
-            isLast ? "text-black" : "text-white"
-          } group-hover:${isLast ? "text-black" : "text-primary"} transition-colors`}>
-            {title}
-          </div>
-          <div className={`text-[11px] mt-1 leading-tight line-clamp-2 ${
-            isLast ? "text-black/70" : "text-white/35"
-          }`}>{desc}</div>
-          {isLast && (
-            <a
-              href="https://rasp.vidmk.ru/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block mt-2 text-[10px] font-bold text-black hover:underline transition-colors"
-              onClick={(e) => e.stopPropagation()}
-            >
-              Полное расписание →
-            </a>
-          )}
-          {isAdmin && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onDelete(theme.id);
-              }}
-              className={`mt-2 text-[10px] transition-colors ${
-                isLast ? "text-black/40 hover:text-red-600" : "text-white/30 hover:text-red-400"
-              }`}
-            >
-              ✕ Удалить
-            </button>
-          )}
+           <div className="font-display text-xs font-bold uppercase tracking-tight text-white group-hover:text-primary transition-colors">
+             {title}
+           </div>
+           <div className="text-[11px] mt-1 leading-tight line-clamp-2 text-white/35">{desc}</div>
+           {isAdmin && (
+             <button
+               onClick={(e) => {
+                 e.stopPropagation();
+                 onDelete(theme.id);
+               }}
+               className="mt-2 text-[10px] text-white/30 hover:text-red-400 transition-colors"
+             >
+               ✕ Удалить
+             </button>
+           )}
         </div>
       )}
     </div>
