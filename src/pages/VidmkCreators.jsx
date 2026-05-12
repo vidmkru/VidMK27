@@ -182,7 +182,7 @@ export default function VidmkCreators() {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-white/55 mb-3">Маркетологи, PR-директора, СММ,Предприниматели, Инвесторы, Блогеры, Агентства
+              <p className="text-sm text-white/55 mb-3">Маркетологи, PR-директора, СММ, Би, Инвесторы, Блогеры, Агентства
 
               </p>
               <a href="/" className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">
