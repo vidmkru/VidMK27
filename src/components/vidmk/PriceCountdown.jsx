@@ -11,6 +11,21 @@ export default function PriceCountdown({ onDismiss }) {
   const [time, setTime] = useState(null);
 
   useEffect(() => {
+    const now = new Date();
+    const lastDismissedTime = localStorage.getItem('priceCountdownDismissed');
+    
+    // Check if dismissed today and within 2-minute window
+    if (lastDismissedTime) {
+      const dismissed = new Date(lastDismissedTime);
+      const isSameDay = dismissed.toDateString() === now.toDateString();
+      const diffMinutes = (now - dismissed) / (1000 * 60);
+      
+      if (isSameDay && diffMinutes < 2) {
+        // Still within 2-minute cooldown, skip showing
+        return;
+      }
+    }
+    
     // Show after 15 seconds
     const timer = setTimeout(() => {
       setVisible(true);
@@ -46,6 +61,7 @@ export default function PriceCountdown({ onDismiss }) {
   }, [visible]);
 
   const handleClose = () => {
+    localStorage.setItem('priceCountdownDismissed', new Date().toISOString());
     setShow(false);
     setTimeout(() => {
       setVisible(false);
