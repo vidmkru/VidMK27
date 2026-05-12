@@ -6,13 +6,13 @@ const PROJECTS = [
     name: "Клуб продакшенов HoV",
     desc: "Закрытый клуб для продакшн-компаний — ежемесячные встречи, база подрядчиков, нетворкинг и внутренние ресурсы индустрии.",
     url: "https://hov.pro",
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/70c248f56_-7.png",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/0a35b60fe_-12.png",
   },
   {
     name: "SKILLOUT хакатон",
     desc: "Турнир генеративного контента от создателей VidMK. AI, видео, креатив — соревнования для профессионалов.",
     url: "https://skillout.pro",
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4219a7b92_3.png",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/83abedd6a_2.png",
   },
   {
     name: "НРАВКИ",
@@ -24,7 +24,7 @@ const PROJECTS = [
     name: "Хаб AI креаторов",
     desc: "Профессиональная сеть AI-креаторов — рейтинги, проекты, сообщество и возможности для роста.",
     url: "https://hub.skillout.pro",
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/83abedd6a_2.png",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4219a7b92_3.png",
   },
   {
     name: "Вечеринки RESET",
@@ -36,7 +36,7 @@ const PROJECTS = [
     name: "Образовательная платформа",
     desc: "Архив записей всех лекций VidMK — смотри в любое время. Доступ по билету или подписке.",
     url: "https://platform.vidmk.ru",
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/0a35b60fe_-12.png",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/70c248f56_-7.png",
   },
 ];
 
