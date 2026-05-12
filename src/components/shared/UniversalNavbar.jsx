@@ -75,8 +75,8 @@ export default function UniversalNavbar({ sections = [] }) {
 
           {/* Desktop support links */}
           <div className="hidden lg:flex items-center gap-3 ml-auto shrink-0">
-            <a href="tel:+79169944767" className="text-sm text-white/55 hover:text-primary transition-colors">
-              +7 916 994 4767
+            <a href="tel:+79933433411" className="text-sm text-white/55 hover:text-primary transition-colors">
+              +7 993 343 3411
             </a>
             <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-primary transition-colors">
               TG поддержка
