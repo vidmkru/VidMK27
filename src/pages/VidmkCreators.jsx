@@ -13,6 +13,7 @@ import InviteSection from "../components/creators/InviteSection";
 import OrganizerWord from "../components/creators/OrganizerWord";
 import EcosystemSection from "../components/creators/EcosystemSection";
 import PartnerIntegration from "../components/creators/PartnerIntegration";
+import VenueBlock from "../components/shared/VenueBlock";
 import CommunitySection from "../components/creators/CommunitySection";
 import TechPartnersSection from "../components/creators/TechPartnersSection";
 import InfoPartnersSection from "../components/creators/InfoPartnersSection";
@@ -249,6 +250,9 @@ export default function VidmkCreators() {
 
       {/* PARTNER INTEGRATION */}
       <PartnerIntegration />
+
+      {/* VENUE */}
+      <VenueBlock />
 
       {/* FAQ (shared with main site) */}
       <FAQ />

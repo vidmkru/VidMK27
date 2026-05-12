@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
+import VenueBlock from "../components/shared/VenueBlock";
 
 
 const TOPICS = [
@@ -218,9 +219,14 @@ export default function InvestZal() {
                 className="h-12 md:h-16 w-auto" />
             </a>
             <div className="flex flex-wrap gap-3 justify-center">
-              {["29–30 мая 2026", "Москва", "Soluxe Hotel Moscow"].map(t => (
+              {["29–30 мая 2026", "Москва"].map(t => (
                 <div key={t} className="px-5 py-2 rounded-full border border-white/20 bg-white/5 text-sm text-white/80 font-semibold">{t}</div>
               ))}
+              <a
+                href="#venue"
+                onClick={(e) => { e.preventDefault(); document.getElementById("venue")?.scrollIntoView({ behavior: "smooth" }); }}
+                className="px-5 py-2 rounded-full border border-white/20 bg-white/5 text-sm text-white/80 font-semibold hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              >Soluxe Hotel Moscow</a>
             </div>
           </div>
 
@@ -438,6 +444,9 @@ export default function InvestZal() {
           </div>
         </div>
       </section>
+
+      {/* VENUE */}
+      <VenueBlock />
 
       {/* FOOTER */}
       <footer className="bg-black pt-10 pb-8 border-t border-white/10">

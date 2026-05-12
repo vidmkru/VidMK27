@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
 import PitchingSpeakers from "../components/pitching/PitchingSpeakers";
+import VenueBlock from "../components/shared/VenueBlock";
 
 const NOMINATIONS = [
 {
@@ -103,12 +104,18 @@ export default function Pitching() {
 
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center flex-wrap">
             <a
               href="#jury"
               onClick={(e) => { e.preventDefault(); document.getElementById("jury")?.scrollIntoView({ behavior: "smooth" }); }}
               className="border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors">
               Жюри питчинга
+            </a>
+            <a
+              href="#venue"
+              onClick={(e) => { e.preventDefault(); document.getElementById("venue")?.scrollIntoView({ behavior: "smooth" }); }}
+              className="border border-white/20 text-white/60 font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:border-primary hover:text-primary transition-colors">
+              Soluxe Hotel Moscow →
             </a>
           </div>
         </div>
@@ -280,6 +287,9 @@ export default function Pitching() {
           </a>
         </div>
       </section>
+
+      {/* VENUE */}
+      <VenueBlock />
 
       {/* FOOTER */}
       <footer className="bg-black pt-14 pb-8 border-t border-white/10">

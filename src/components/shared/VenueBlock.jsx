@@ -1,0 +1,83 @@
+import React from "react";
+import { MapPin, ArrowRight } from "lucide-react";
+
+export default function VenueBlock() {
+  return (
+    <section id="venue" className="relative overflow-hidden">
+      {/* Background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('https://s0.rbk.ru/v6_top_pics/resized/1200xH/media/img/0/32/756645292435320.png')" }}
+      />
+      <div className="absolute inset-0 bg-black/75" />
+      {/* Gold accent line */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
+
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 py-20 md:py-28">
+        <div className="grid grid-cols-1 gap-14 items-center">
+          <div className="flex flex-col gap-8">
+            <div>
+              <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+                <span className="w-8 h-px bg-primary" />Место проведения
+              </span>
+              <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black text-white whitespace-nowrap">
+                Где и <span className="text-primary">когда.</span>
+              </h2>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-8">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-primary">
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  <span className="font-display text-sm uppercase font-bold tracking-wider">Площадка</span>
+                </div>
+                <p className="font-display text-xl font-black uppercase tracking-tight text-white leading-tight">
+                  Soluxe Hotel<br />Moscow
+                </p>
+                <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-sm text-white/50 hover:text-primary transition-colors underline underline-offset-2">
+                  ул. Вильгельма Пика, д.16
+                </a>
+                <p className="text-sm text-white/50">м. Ботанический сад</p>
+                <div className="flex gap-3 mt-1">
+                  <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:text-white transition-colors underline underline-offset-2">Яндекс карты</a>
+                  <a href="https://2gis.ru/moscow/firm/70000001050202311" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:text-white transition-colors underline underline-offset-2">2GIS</a>
+                </div>
+              </div>
+
+              <div className="w-px bg-white/10 hidden sm:block" />
+
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-primary">
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  <span className="font-display text-sm uppercase font-bold tracking-wider">Дата</span>
+                </div>
+                <p className="font-display text-xl font-black uppercase tracking-tight text-white leading-tight">
+                  29–30 мая 2026
+                </p>
+                <p className="text-sm text-white/50">10:00 — 20:00</p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-4 pt-2">
+              <a
+                href="#price"
+                onClick={(e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth" }); }}
+                className="inline-flex items-center gap-2 bg-primary text-black font-bold text-[15px] px-8 py-[18px] rounded-full tracking-wider uppercase hover:bg-white transition-colors"
+              >
+                Купить билет <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="https://rasp.vidmk.ru/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-white/20 text-white font-bold text-[15px] px-8 py-[18px] rounded-full tracking-wider uppercase hover:border-primary hover:text-primary transition-colors"
+              >
+                Программа 2026
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

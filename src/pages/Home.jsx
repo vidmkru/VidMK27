@@ -18,7 +18,7 @@ import Tickets from "../components/vidmk/Tickets";
 import Stats from "../components/vidmk/Stats";
 import FAQ from "../components/vidmk/FAQ";
 import FinalCTA from "../components/vidmk/FinalCTA";
-import Venue from "../components/vidmk/Venue";
+import VenueBlock from "../components/shared/VenueBlock";
 import Footer from "../components/vidmk/Footer";
 import PriceCountdown from "../components/vidmk/PriceCountdown";
 import CorporateBlock from "../components/vidmk/CorporateBlock";
@@ -100,7 +100,7 @@ export default function Home() {
       <CorporateBlock />
       <Stats />
       <FAQ />
-      <Venue />
+      <VenueBlock />
       <FinalCTA />
       <Footer />
       {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
