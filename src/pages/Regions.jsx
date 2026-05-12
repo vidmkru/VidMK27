@@ -74,7 +74,7 @@ export default function Regions() {
                   attributionControl={false}
                 >
                   <TileLayer
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
                     attribution=""
                   />
                   {cities.map((city) => {
