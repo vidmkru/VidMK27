@@ -181,7 +181,7 @@ export default function VidmkCreators() {
               <p className="text-sm text-white/55 mb-3">Маркетологи, PR-директора, СММ, Бизнес, Инвесторы, Блогеры, Агентства
 
               </p>
-              <a href="/" className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">
+              <a href="/biz" className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">
                 → Перейти на страницу для бизнеса
               </a>
             </div>
