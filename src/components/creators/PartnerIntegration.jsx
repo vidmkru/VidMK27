@@ -63,17 +63,17 @@ export default function PartnerIntegration() {
                   : "border-white/15 bg-[#0a0a0a] hover:border-white/30"
               }`}
             >
-              <div className="flex items-start justify-between gap-3 mb-4">
-                <div>
-                    <div className="text-[10px] tracking-[.15em] uppercase text-white/40 font-bold mb-1">{opt.label}</div>
-                    <div className="font-display text-3xl md:text-3xl font-black text-primary leading-none whitespace-nowrap">{opt.price}</div>
-                  </div>
-                <span className={`text-[10px] tracking-[.12em] uppercase px-3 py-1.5 rounded-full font-bold whitespace-nowrap ${
-                  selected === opt.id ? "bg-primary text-black" : "border border-primary/30 text-primary"
-                }`}>
-                  {opt.badge}
-                </span>
-              </div>
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
+                 <div>
+                   <div className="text-[10px] tracking-[.15em] uppercase text-white/40 font-bold mb-1">{opt.label}</div>
+                   <div className="font-display text-3xl font-black text-primary leading-none">{opt.price}</div>
+                 </div>
+                 <span className={`text-[10px] tracking-[.12em] uppercase px-3 py-1.5 rounded-full font-bold whitespace-nowrap ${
+                   selected === opt.id ? "bg-primary text-black" : "border border-primary/30 text-primary"
+                 }`}>
+                   {opt.badge}
+                 </span>
+               </div>
               <ul className="space-y-2">
                 {opt.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm text-white/65">
