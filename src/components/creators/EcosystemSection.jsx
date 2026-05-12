@@ -26,6 +26,18 @@ const PROJECTS = [
     url: "https://hub.skillout.pro",
     logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/83abedd6a_2.png",
   },
+  {
+    name: "Вечеринки RESET",
+    desc: "Серия неформальных индустриальных вечеринок для тех, кто делает кино, видео и контент.",
+    url: "https://vidmk.ru/reset",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/63cb417ac_-8.png",
+  },
+  {
+    name: "Образовательная платформа",
+    desc: "Архив записей всех лекций VidMK — смотри в любое время. Доступ по билету или подписке.",
+    url: "https://platform.vidmk.ru",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/0a35b60fe_-12.png",
+  },
 ];
 
 export default function EcosystemSection() {
