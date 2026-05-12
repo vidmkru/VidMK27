@@ -177,7 +177,7 @@ export default function Regions() {
       </section>
 
       {/* ПРЕИМУЩЕСТВА */}
-      <section className="py-20 md:py-28 bg-[#050505]">
+      <section id="benefits" className="py-20 md:py-28 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
             Зачем это <span className="text-primary">нужно</span>
