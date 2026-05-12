@@ -167,10 +167,9 @@ export default function UniversalNavbar({ sections = [] }) {
 
               {/* Ecosystem & Forum */}
               <div className="mt-1.5 pt-1.5 border-t border-white/10">
-                <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3">Экосистема</div>
                 <button
                   onClick={() => scrollTo("ecosystem")}
-                  className="w-full text-left text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                  className="block text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
                 >
                   VidMK Экосистема
                 </button>
