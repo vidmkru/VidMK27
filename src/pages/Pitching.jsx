@@ -3,62 +3,62 @@ import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
 import PitchingSpeakers from "../components/pitching/PitchingSpeakers";
 
 const NOMINATIONS = [
-  {
-    name: "Шоу для телеканалов и платформ",
-    desc: "Мы ждем твою заявку на шоу для тв и digital. Жанр и тематика не так важны. Главное, чтобы был понятен формат и движок проекта.",
-  },
-  {
-    name: "Сериалы",
-    desc: "Мы ждем многосерийные фильмы с несколькими эпизодами, желательно от 8 серий. Жанр не так важен — пожалуйста, всё, что вас вдохновляет.",
-  },
-];
+{
+  name: "Шоу для телеканалов и платформ",
+  desc: "Мы ждем твою заявку на шоу для тв и digital. Жанр и тематика не так важны. Главное, чтобы был понятен формат и движок проекта."
+},
+{
+  name: "Сериалы",
+  desc: "Мы ждем многосерийные фильмы с несколькими эпизодами, желательно от 8 серий. Жанр не так важен — пожалуйста, всё, что вас вдохновляет."
+}];
+
 
 const JURY = [
-  { name: "Татьяна Матвеева", role: "Главный редактор АНО 'ИРИ'" },
-  { name: "Олег Титов", role: "Креативный продюсер Medium Quality Production" },
-  { name: "Галина Стрижевская", role: "Продюсер кинокомпании Gala Production" },
-  { name: "Екатерина Беар", role: "Ведущий специалист контент-студии 'Юг.Кино'" },
-  { name: "Лидия Филиппова", role: "Режиссер, продюсер Фонда поддержки регионального кинематографа" },
-  { name: "Максим Казанцев", role: "Креативный продюсер КиноЦех" },
-  { name: "Валерия Любимова", role: "Президент ассоциации АПРОДО К" },
-  { name: "Вячеслав Попов", role: "Генеральный продюсер Trigger Film" },
-  { name: "Алексей Федоров", role: "Директор по производству RUTUBE и PREMIER" },
-  { name: "Владислав Вульфович", role: "Генеральный продюсер ООО '495 Медиа'" },
-];
+{ name: "Татьяна Матвеева", role: "Главный редактор АНО 'ИРИ'" },
+{ name: "Олег Титов", role: "Креативный продюсер Medium Quality Production" },
+{ name: "Галина Стрижевская", role: "Продюсер кинокомпании Gala Production" },
+{ name: "Екатерина Беар", role: "Ведущий специалист контент-студии 'Юг.Кино'" },
+{ name: "Лидия Филиппова", role: "Режиссер, продюсер Фонда поддержки регионального кинематографа" },
+{ name: "Максим Казанцев", role: "Креативный продюсер КиноЦех" },
+{ name: "Валерия Любимова", role: "Президент ассоциации АПРОДО К" },
+{ name: "Вячеслав Попов", role: "Генеральный продюсер Trigger Film" },
+{ name: "Алексей Федоров", role: "Директор по производству RUTUBE и PREMIER" },
+{ name: "Владислав Вульфович", role: "Генеральный продюсер ООО '495 Медиа'" }];
+
 
 const STAGES = [
-  { num: "1", title: "15 апреля — 11 мая", desc: "Приём заявок и отбор на конкурс" },
-  { num: "2", title: "12–20 мая", desc: "Дистанционная работа с заявками в шорт-листе" },
-  { num: "3", title: "30 мая", desc: "Очный питчинг в Москве перед экспертами и жюри" },
-  { num: "4", title: "30 мая – 5 июня", desc: "Подписание соглашений на производство продукта" },
-];
+{ num: "1", title: "15 апреля — 11 мая", desc: "Приём заявок и отбор на конкурс" },
+{ num: "2", title: "12–20 мая", desc: "Дистанционная работа с заявками в шорт-листе" },
+{ num: "3", title: "30 мая", desc: "Очный питчинг в Москве перед экспертами и жюри" },
+{ num: "4", title: "30 мая – 5 июня", desc: "Подписание соглашений на производство продукта" }];
+
 
 const SHOW_REQUIREMENTS = [
-  "Название",
-  "Жанр",
-  "Хронометраж",
-  "Идея: инсайт, почему эта идея родилась",
-  "Описание проекта",
-  "Формат и структура",
-  "Ведущий/ведущие и критерии выбора",
-  "Референсы по визуалу, темпу, жанру",
-  "Целевая аудитория",
-  "Важные детали проекта",
-  "Контакты",
-];
+"Название",
+"Жанр",
+"Хронометраж",
+"Идея: инсайт, почему эта идея родилась",
+"Описание проекта",
+"Формат и структура",
+"Ведущий/ведущие и критерии выбора",
+"Референсы по визуалу, темпу, жанру",
+"Целевая аудитория",
+"Важные детали проекта",
+"Контакты"];
+
 
 const SERIES_REQUIREMENTS = [
-  "Название",
-  "Жанр",
-  "Логлайн",
-  "Синопсис (отдельным файлом)",
-  "Хронометраж: не менее 8 серий",
-  "Идея проекта",
-  "Дримкаст героев",
-  "Референсы по визуалу, темпу, жанру",
-  "Целевая аудитория",
-  "Контакты",
-];
+"Название",
+"Жанр",
+"Логлайн",
+"Синопсис (отдельным файлом)",
+"Хронометраж: не менее 8 серий",
+"Идея проекта",
+"Дримкаст героев",
+"Референсы по визуалу, темпу, жанру",
+"Целевая аудитория",
+"Контакты"];
+
 
 export default function Pitching() {
   const [email, setEmail] = useState("");
@@ -72,11 +72,11 @@ export default function Pitching() {
           className="absolute inset-0 opacity-30"
           style={{
             backgroundImage:
-              "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+            "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
             backgroundSize: "cover",
-            backgroundPosition: "center top",
-          }}
-        />
+            backgroundPosition: "center top"
+          }} />
+        
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 opacity-20" style={{
           backgroundImage: "linear-gradient(rgba(249,209,72,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,209,72,0.05) 1px, transparent 1px)",
@@ -89,8 +89,8 @@ export default function Pitching() {
             <img
               src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
               alt="VidMK26"
-              className="h-12 md:h-16 w-auto mx-auto mb-8"
-            />
+              className="h-12 md:h-16 w-auto mx-auto mb-8" />
+            
           </a>
 
           <h1 className="font-display text-[clamp(32px,5.5vw,80px)] leading-[1] tracking-tight uppercase font-black mb-4">
@@ -99,8 +99,8 @@ export default function Pitching() {
           <p className="font-display text-[clamp(16px,2vw,26px)] text-white/60 text-center mb-6 font-bold uppercase tracking-tight">
             Для сценаристов, авторов, режиссеров и продюсеров
           </p>
-          <p className="text-base text-white/50 max-w-[700px] mx-auto text-center leading-relaxed mb-8">
-            Сбор заявок открыт. Защита проектов состоится 30 мая в рамках форума VidMK26.
+          <p className="text-base text-white/50 max-w-[700px] mx-auto text-center leading-relaxed mb-8">Сбор заявок закр. Защита проектов состоится 30 мая в рамках форума VidMK26.
+
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
@@ -108,14 +108,14 @@ export default function Pitching() {
               href="https://vidmk.ru/regl"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors flex items-center gap-2"
-            >
+              className="bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors flex items-center gap-2">
+              
               Регламент питчинга <ArrowUpRight className="w-4 h-4" />
             </a>
             <button
               onClick={() => setShowForm(true)}
-              className="border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors"
-            >
+              className="border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors">
+              
               Подать заявку
             </button>
           </div>
@@ -129,14 +129,14 @@ export default function Pitching() {
             Номинации <span className="text-primary">питчинга</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {NOMINATIONS.map((nom, i) => (
-              <div key={i} className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8 hover:border-primary/40 transition-colors">
+            {NOMINATIONS.map((nom, i) =>
+            <div key={i} className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8 hover:border-primary/40 transition-colors">
                 <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-3 text-primary">
                   {nom.name}
                 </h3>
                 <p className="text-base text-white/65 leading-relaxed">{nom.desc}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -174,18 +174,18 @@ export default function Pitching() {
             Этапы <span className="text-primary">проведения</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {STAGES.map((stage, i) => (
-              <div key={i} className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors relative">
-                {i === 0 && (
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider rounded-full">
+            {STAGES.map((stage, i) =>
+            <div key={i} className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors relative">
+                {i === 0 &&
+              <div className="absolute top-4 right-4 px-3 py-1 bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider rounded-full">
                     Завершен
                   </div>
-                )}
+              }
                 <div className="font-display text-5xl font-black text-primary mb-3">{stage.num}</div>
                 <h3 className="font-bold text-sm uppercase tracking-wider mb-2">{stage.title}</h3>
                 <p className="text-xs text-white/50">{stage.desc}</p>
               </div>
-            ))}
+            )}
           </div>
           <div className="mt-12 p-8 bg-primary text-black rounded-2xl text-center">
             <div className="font-display text-2xl font-black uppercase mb-2">21 мая</div>
@@ -212,12 +212,12 @@ export default function Pitching() {
                 Шоу для телеканалов
               </h3>
               <ul className="space-y-3">
-                {SHOW_REQUIREMENTS.map((req, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-white/65">
+                {SHOW_REQUIREMENTS.map((req, i) =>
+                <li key={i} className="flex items-start gap-3 text-sm text-white/65">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
                     <span>{req}</span>
                   </li>
-                ))}
+                )}
               </ul>
             </div>
 
@@ -227,12 +227,12 @@ export default function Pitching() {
                 Сериалы
               </h3>
               <ul className="space-y-3">
-                {SERIES_REQUIREMENTS.map((req, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-white/65">
+                {SERIES_REQUIREMENTS.map((req, i) =>
+                <li key={i} className="flex items-start gap-3 text-sm text-white/65">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
                     <span>{req}</span>
                   </li>
-                ))}
+                )}
               </ul>
             </div>
           </div>
@@ -280,8 +280,8 @@ export default function Pitching() {
           </p>
           <a
             href="/creators"
-            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-          >
+            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
+            
             Узнать больше о форуме VidMK26
           </a>
         </div>
@@ -296,8 +296,8 @@ export default function Pitching() {
                 <img
                   src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
                   alt="VidMK26"
-                  className="h-8 w-auto mb-4"
-                />
+                  className="h-8 w-auto mb-4" />
+                
               </a>
               <p className="text-sm text-white/55 mb-4 leading-relaxed max-w-[400px]">
                 Питчинг VidMK26 — возможность реализовать свои идеи на ведущих телеканалах и платформах.
@@ -328,6 +328,6 @@ export default function Pitching() {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>);
+
 }
