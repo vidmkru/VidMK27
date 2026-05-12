@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle, Phone, Download } from "lucide-react";
 
 export default function FinalCTA() {
   const PARTNERSHIP_OPTIONS = [
@@ -101,6 +101,16 @@ export default function FinalCTA() {
           <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8">
             Свяжитесь с нами
           </h3>
+          <div className="flex justify-end mb-6">
+            <a
+              href="https://files.vidmk.ru/VidMK26.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-black/80 transition-colors"
+            >
+              <Download className="w-4 h-4" /> Скачать медиа-кит
+            </a>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="flex items-start gap-4">
               <MessageCircle className="w-5 h-5 text-black shrink-0 mt-1" />
