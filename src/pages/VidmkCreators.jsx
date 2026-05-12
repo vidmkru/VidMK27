@@ -97,10 +97,12 @@ export default function VidmkCreators() {
 
           {/* TOP: Logo + badges */}
           <div className="flex flex-col items-center pt-10 md:pt-14">
-            <img
-              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
-              alt="VidMK26"
-              className="h-14 md:h-20 w-auto" />
+            <a href="/creators">
+              <img
+                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+                alt="VidMK26"
+                className="h-14 md:h-20 w-auto" />
+            </a>
             
             <div className="flex flex-wrap gap-3 justify-center mt-5">
               {["29–30 мая 2026", "Москва + Онлайн", "Soluxe Hotel Moscow"].map((text) =>
