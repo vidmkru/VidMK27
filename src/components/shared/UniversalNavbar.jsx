@@ -112,10 +112,10 @@ export default function UniversalNavbar({ sections = [] }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 3, ease: "easeOut" }}
+            exit={{ opacity: 0, y: -30 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
             className="fixed top-[56px] left-0 right-0 z-40 bg-white/10 backdrop-blur-3xl border-b border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
           >
             <div className="max-w-[1280px] mx-auto px-5 py-2 flex flex-col gap-0 w-full">
