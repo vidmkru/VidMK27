@@ -43,10 +43,10 @@ export default function UniversalNavbar({ sections = [] }) {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/10 ${
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/5 ${
         scrolled
-          ? "bg-black/70 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
-          : "bg-white/5 backdrop-blur-xl"
+          ? "bg-black/40 backdrop-blur-3xl shadow-[0_4px_30px_rgba(0,0,0,0.2)]"
+          : "bg-white/5 backdrop-blur-2xl"
       }`}>
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between h-[56px]">
           {/* Logo */}

@@ -30,13 +30,12 @@ const STATS = [
 { val: "2", label: "дня" }];
 
 const SECTIONS = [
-  ["halls", "8 залов"],
+  ["key-themes", "Темы"],
   ["speakers", "Спикеры"],
-  ["features", "Возможности"],
+  ["features", "Что будет"],
   ["price", "Билеты"],
-  ["ecosystem", "Экосистема"],
-  ["partner-integration", "Партнёры"],
-  ["venue", "Место и время"],
+  ["discounts", "Скидки"],
+  ["venue", "Где и когда"],
   ["faq", "FAQ"],
 ];
 
@@ -57,16 +56,26 @@ function Ticker() {
 export default function VidmkCreators() {
   const [countdownDismissed, setCountdownDismissed] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [showNavbar, setShowNavbar] = useState(false);
 
   useEffect(() => {
     base44.auth.me().then((u) => setIsAdmin(u?.role === 'admin')).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowNavbar(window.scrollY > window.innerHeight);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
 
 
   return (
     <div className={`min-h-screen bg-black text-white font-text${!countdownDismissed ? " pb-12" : ""}`}>
-      <UniversalNavbar sections={SECTIONS} />
+      {showNavbar && <UniversalNavbar sections={SECTIONS} />}
 
       {/* HERO */}
       <section className="relative min-h-screen flex flex-col overflow-hidden bg-black">
