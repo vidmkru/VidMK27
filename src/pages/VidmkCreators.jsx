@@ -138,7 +138,7 @@ export default function VidmkCreators() {
               </MagneticButton>
             </div>
             <a
-              href="/biz"
+              href="/"
               className="absolute right-0 bottom-0 pb-16 md:pb-14 text-white/35 hover:text-white transition-colors text-xs tracking-wider uppercase hidden sm:block">
               
               перейти на страницу для бизнеса
