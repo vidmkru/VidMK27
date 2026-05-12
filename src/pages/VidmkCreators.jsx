@@ -106,11 +106,16 @@ export default function VidmkCreators() {
             </a>
             
             <div className="flex flex-wrap gap-3 justify-center mt-5">
-              {["29–30 мая 2026", "Москва + Онлайн", "Soluxe Hotel Moscow"].map((text) =>
+              {["29–30 мая 2026", "Москва + Онлайн"].map((text) =>
               <div key={text} className="inline-flex items-center px-5 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-sm text-white/90 font-semibold">
                   {text}
                 </div>
               )}
+              <a
+                href="#venue"
+                onClick={(e) => { e.preventDefault(); document.getElementById("venue")?.scrollIntoView({ behavior: "smooth" }); }}
+                className="inline-flex items-center px-5 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-sm text-white/90 font-semibold hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              >Soluxe Hotel Moscow</a>
             </div>
           </div>
 
