@@ -126,7 +126,7 @@ export default function UniversalNavbar({ sections = [] }) {
                     <button
                       key={id}
                       onClick={() => scrollTo(id)}
-                      className="text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                      className="text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors inline-block"
                     >
                       {label}
                     </button>
@@ -140,7 +140,7 @@ export default function UniversalNavbar({ sections = [] }) {
                     <a
                       key={page.href}
                       href={page.href}
-                      className={`block text-right text-sm font-medium py-2 px-3 rounded-lg transition-colors ${
+                      className={`text-right text-sm font-medium py-2 px-3 rounded-lg transition-colors inline-block ${
                         location.pathname === page.href
                           ? "text-primary bg-primary/10"
                           : "text-white/70 hover:bg-white/10 hover:text-primary"
@@ -161,7 +161,7 @@ export default function UniversalNavbar({ sections = [] }) {
                         href={item.href}
                         target={item.href.startsWith("http") ? "_blank" : undefined}
                         rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors justify-end"
+                        className="inline-flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors justify-end"
                       >
                         <Icon className="w-4 h-4" />
                         <span>{item.label}</span>
@@ -172,7 +172,7 @@ export default function UniversalNavbar({ sections = [] }) {
                    href="https://t.me/vidmkru"
                    target="_blank"
                    rel="noopener noreferrer"
-                   className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors justify-end"
+                   className="inline-flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors justify-end"
                  >
                    <Send className="w-4 h-4" />
                    <span>Telegram канал форума</span>
