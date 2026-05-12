@@ -81,18 +81,18 @@ export default function Regions() {
                     const isSelected = selectedCity?.id === city.id;
                     return (
                       <CircleMarker
-                        key={city.id + (isSelected ? "_sel" : "")}
+                        key={city.id}
                         center={[city.latitude, city.longitude]}
-                        radius={isSelected ? 14 : 9}
+                        radius={isSelected ? 12 : 8}
                         pathOptions={{
-                          color: isSelected ? "#f9d148" : "#f9d148",
-                          fillColor: isSelected ? "#f9d148" : "#ffffff",
-                          fillOpacity: isSelected ? 1 : 0.85,
-                          weight: isSelected ? 3 : 2,
+                          color: "#f9d148",
+                          fillColor: isSelected ? "#f9d148" : "#fff",
+                          fillOpacity: 1,
+                          weight: 2,
                         }}
                         eventHandlers={{ click: () => setSelectedCity(city) }}
                       >
-                        <Tooltip direction="top" offset={[0, -10]} permanent={false} opacity={1}>
+                        <Tooltip direction="top" offset={[0, -8]} opacity={0.95} sticky={false}>
                           {city.name}
                         </Tooltip>
                       </CircleMarker>
