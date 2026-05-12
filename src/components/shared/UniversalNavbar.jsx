@@ -37,8 +37,8 @@ export default function UniversalNavbar({ sections = [] }) {
   ];
 
   const SUPPORT = [
-    { label: "Телефон", href: "tel:+79226777878", icon: Phone },
-    { label: "Telegram", href: "https://t.me/VidMK_support", icon: Send },
+    { label: "+7 916 994 4767", href: "tel:+79169944767", icon: Phone },
+    { label: "Telegram поддержка", href: "https://t.me/VidMK_support", icon: Send },
   ];
 
   return (
@@ -122,33 +122,47 @@ export default function UniversalNavbar({ sections = [] }) {
               <div className="mt-1.5 pt-1.5 border-t border-white/10">
                 <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3">Страницы сайта</div>
                 {PAGES.map((page) => (
-                  <a
-                    key={page.href}
-                    href={page.href}
-                    className="block text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
-                  >
-                    {page.label}
-                  </a>
-                ))}
+                    <a
+                      key={page.href}
+                      href={page.href}
+                      className={`block text-sm font-medium py-2 px-3 rounded-lg transition-colors ${
+                        location.pathname === page.href
+                          ? "text-primary bg-primary/10"
+                          : "text-white/70 hover:bg-white/10 hover:text-primary"
+                      }`}
+                    >
+                      {page.label}
+                    </a>
+                  ))}
               </div>
 
               {/* Support */}
               <div className="mt-1.5 pt-1.5 border-t border-white/10">
                 <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3">Поддержка</div>
                 {SUPPORT.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target={item.href.startsWith("http") ? "_blank" : undefined}
-                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
-                    >
-                      <Icon className="w-4 h-4" /> {item.label}
-                    </a>
-                  );
-                })}
+                    const Icon = item.icon;
+                    return (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                      >
+                        <Icon className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </a>
+                    );
+                  })}
+                 <a
+                   href="https://t.me/vidmkru"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                 >
+                   <Send className="w-4 h-4" />
+                   <span>Telegram канал форума</span>
+                 </a>
               </div>
 
               {/* Ecosystem & Forum */}
