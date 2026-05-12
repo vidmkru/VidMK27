@@ -34,6 +34,7 @@ export default function UniversalNavbar({ sections = [] }) {
     { label: "Для бизнеса", href: "/biz" },
     { label: "Питчинг", href: "/pitching" },
     { label: "Инвестзал", href: "/investzal" },
+    { label: "Полное расписание", href: "https://rasp.vidmk.ru", external: true, color: "text-purple-400" },
   ];
 
   const SUPPORT = [
@@ -137,8 +138,10 @@ export default function UniversalNavbar({ sections = [] }) {
                     <a
                       key={page.href}
                       href={page.href}
+                      target={page.external ? "_blank" : undefined}
+                      rel={page.external ? "noopener noreferrer" : undefined}
                       className={`text-right text-sm font-medium py-2 px-3 rounded-lg transition-colors w-fit ml-auto block ${
-                        location.pathname === page.href
+                        page.color ? page.color : location.pathname === page.href
                           ? "text-primary bg-primary/10"
                           : "text-white/70 hover:bg-white/10 hover:text-primary"
                       }`}
