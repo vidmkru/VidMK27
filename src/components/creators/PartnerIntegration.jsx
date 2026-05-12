@@ -65,9 +65,9 @@ export default function PartnerIntegration() {
             >
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div>
-                  <div className="text-[10px] tracking-[.15em] uppercase text-white/40 font-bold mb-1">{opt.label}</div>
-                  <div className="font-display text-3xl font-black text-primary leading-none">{opt.price}</div>
-                </div>
+                    <div className="text-[10px] tracking-[.15em] uppercase text-white/40 font-bold mb-1">{opt.label}</div>
+                    <div className="font-display text-3xl md:text-3xl font-black text-primary leading-none whitespace-nowrap">{opt.price}</div>
+                  </div>
                 <span className={`text-[10px] tracking-[.12em] uppercase px-3 py-1.5 rounded-full font-bold whitespace-nowrap ${
                   selected === opt.id ? "bg-primary text-black" : "border border-primary/30 text-primary"
                 }`}>
