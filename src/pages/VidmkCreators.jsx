@@ -47,7 +47,7 @@ export default function VidmkCreators() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    base44.auth.me().then(u => setIsAdmin(u?.role === 'admin')).catch(() => {});
+    base44.auth.me().then((u) => setIsAdmin(u?.role === 'admin')).catch(() => {});
   }, []);
 
   const handleDownloadCsv = async () => {
@@ -125,15 +125,15 @@ export default function VidmkCreators() {
               <MagneticButton
                 onClick={() => document.getElementById("price")?.scrollIntoView({ behavior: "smooth" })}
                 variant="primary"
-                className="w-full sm:w-auto"
-              >
+                className="w-full sm:w-auto">
+                
                 Купить билет
               </MagneticButton>
               <MagneticButton
                 onClick={() => document.getElementById("speakers")?.scrollIntoView({ behavior: "smooth" })}
                 variant="secondary"
-                className="w-full sm:w-auto"
-              >
+                className="w-full sm:w-auto">
+                
                 Спикеры
               </MagneticButton>
             </div>
@@ -182,8 +182,8 @@ export default function VidmkCreators() {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-white/55 mb-3">
-                Маркетологи, PR-директора, Предприниматели, Инвесторы, Блогеры, Агентства
+              <p className="text-sm text-white/55 mb-3">Маркетологи, PR-директора, СММ,Предприниматели, Инвесторы, Блогеры, Агентства
+
               </p>
               <a href="/" className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">
                 → Перейти на страницу для бизнеса
@@ -346,14 +346,14 @@ export default function VidmkCreators() {
         </div>
       </footer>
       {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
-      {isAdmin && (
-        <button
-          onClick={handleDownloadCsv}
-          className="fixed bottom-20 right-5 z-50 bg-primary text-black font-bold text-xs px-4 py-2 rounded-full shadow-lg hover:bg-white transition-colors uppercase tracking-wider"
-        >
+      {isAdmin &&
+      <button
+        onClick={handleDownloadCsv}
+        className="fixed bottom-20 right-5 z-50 bg-primary text-black font-bold text-xs px-4 py-2 rounded-full shadow-lg hover:bg-white transition-colors uppercase tracking-wider">
+        
           ⬇ CSV спикеров
         </button>
-      )}
-      </div>
-      );
       }
+      </div>);
+
+}
