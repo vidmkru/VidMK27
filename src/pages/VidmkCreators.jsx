@@ -51,17 +51,7 @@ export default function VidmkCreators() {
     base44.auth.me().then((u) => setIsAdmin(u?.role === 'admin')).catch(() => {});
   }, []);
 
-  const handleDownloadCsv = async () => {
-    const res = await base44.functions.invoke('exportSpeakersCsv', {});
-    const csv = typeof res.data === 'string' ? res.data : JSON.stringify(res.data);
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'speakers.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+
 
   return (
     <div className={`min-h-screen bg-black text-white font-text${!countdownDismissed ? " pb-12" : ""}`}>
@@ -355,14 +345,7 @@ export default function VidmkCreators() {
         </div>
       </footer>
       {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
-      {isAdmin &&
-      <button
-        onClick={handleDownloadCsv}
-        className="fixed bottom-20 right-5 z-50 bg-primary text-black font-bold text-xs px-4 py-2 rounded-full shadow-lg hover:bg-white transition-colors uppercase tracking-wider">
-        
-          ⬇ CSV спикеров
-        </button>
-      }
+
       </div>);
 
 }
