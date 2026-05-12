@@ -74,6 +74,19 @@ export default function UniversalNavbar({ sections = [] }) {
               </div>
             )}
 
+            {/* Desktop support links */}
+            <div className="hidden lg:flex items-center gap-3">
+              <a href="tel:+79169944767" className="text-sm text-white/55 hover:text-primary transition-colors">
+                +7 916 994 4767
+              </a>
+              <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-primary transition-colors">
+                TG поддержка
+              </a>
+              <a href="https://t.me/vidmkru" target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-primary transition-colors">
+                TG канал
+              </a>
+            </div>
+
             {/* Actions */}
             <div className="flex items-center gap-2">
             <button
@@ -104,7 +117,7 @@ export default function UniversalNavbar({ sections = [] }) {
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="fixed top-[56px] left-0 right-0 z-40 bg-white/10 backdrop-blur-3xl border-b border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
           >
-            <div className="max-w-[1280px] mx-auto px-5 py-2 flex flex-col gap-0">
+            <div className="max-w-[1280px] mx-auto px-5 py-2 flex flex-col gap-0 items-end">
               {/* Sections of current page */}
               {sections.length > 0 && (
                 <>
