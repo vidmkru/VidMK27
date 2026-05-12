@@ -112,12 +112,12 @@ export default function Pitching() {
               
               Регламент питчинга <ArrowUpRight className="w-4 h-4" />
             </a>
-            <button
-              onClick={() => setShowForm(true)}
+            <a
+              href="#jury"
+              onClick={(e) => { e.preventDefault(); document.getElementById("jury")?.scrollIntoView({ behavior: "smooth" }); }}
               className="border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors">
-              
-              Подать заявку
-            </button>
+              Жюри питчинга
+            </a>
           </div>
         </div>
       </section>
@@ -197,7 +197,9 @@ export default function Pitching() {
 
 
       {/* СПИКЕРЫ */}
-      <PitchingSpeakers />
+      <div id="jury">
+        <PitchingSpeakers />
+      </div>
 
       {/* ТРЕБОВАНИЯ */}
       <section className="py-20 md:py-28 bg-black">
