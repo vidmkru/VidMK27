@@ -77,24 +77,27 @@ export default function Regions() {
                     url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
                     attribution=""
                   />
-                  {cities.map((city) => (
-                    <CircleMarker
-                      key={city.id}
-                      center={[city.latitude, city.longitude]}
-                      radius={selectedCity?.id === city.id ? 12 : 8}
-                      pathOptions={{
-                        color: selectedCity?.id === city.id ? "#f9d148" : "#ffffff",
-                        fillColor: selectedCity?.id === city.id ? "#f9d148" : "#ffffff",
-                        fillOpacity: selectedCity?.id === city.id ? 1 : 0.7,
-                        weight: selectedCity?.id === city.id ? 2 : 1,
-                      }}
-                      eventHandlers={{ click: () => setSelectedCity(city) }}
-                    >
-                      <Tooltip direction="top" offset={[0, -8]} opacity={0.9}>
-                        <span className="text-black font-bold text-xs">{city.name}</span>
-                      </Tooltip>
-                    </CircleMarker>
-                  ))}
+                  {cities.map((city) => {
+                    const isSelected = selectedCity?.id === city.id;
+                    return (
+                      <CircleMarker
+                        key={city.id + (isSelected ? "_sel" : "")}
+                        center={[city.latitude, city.longitude]}
+                        radius={isSelected ? 14 : 9}
+                        pathOptions={{
+                          color: isSelected ? "#f9d148" : "#f9d148",
+                          fillColor: isSelected ? "#f9d148" : "#ffffff",
+                          fillOpacity: isSelected ? 1 : 0.85,
+                          weight: isSelected ? 3 : 2,
+                        }}
+                        eventHandlers={{ click: () => setSelectedCity(city) }}
+                      >
+                        <Tooltip direction="top" offset={[0, -10]} permanent={false} opacity={1}>
+                          {city.name}
+                        </Tooltip>
+                      </CircleMarker>
+                    );
+                  })}
                 </MapContainer>
               </div>
 
