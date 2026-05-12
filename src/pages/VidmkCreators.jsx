@@ -231,7 +231,9 @@ export default function VidmkCreators() {
       <InviteSection />
 
       {/* KEY THEMES */}
-      <KeyThemeSection />
+      <div id="key-themes">
+        <KeyThemeSection />
+      </div>
 
       {/* SPEAKERS */}
       <div id="speakers">
@@ -247,7 +249,9 @@ export default function VidmkCreators() {
       <Tickets />
 
       {/* DISCOUNTS */}
-      <DiscountsSection />
+      <div id="discounts">
+        <DiscountsSection />
+      </div>
 
       {/* COMMUNITY */}
       <CommunitySection />
