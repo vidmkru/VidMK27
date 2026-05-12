@@ -27,7 +27,7 @@ const DEFAULT_THEMES = [
   { id: "22", title: "Будущее видео: 2027", desc: "Куда движется индустрия — взгляд CEO, продюсеров и тех-визионеров." },
 ];
 
-function ThemeCard({ theme, isAdmin, onUpdate, onDelete }) {
+function ThemeCard({ theme, isAdmin, onUpdate, onDelete, isLast = false }) {
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(theme.title);
   const [desc, setDesc] = useState(theme.desc);
@@ -50,8 +50,10 @@ function ThemeCard({ theme, isAdmin, onUpdate, onDelete }) {
   };
 
   return (
-    <div className="bg-[#050505] px-4 py-3 transition-colors group border border-transparent hover:border-white/10"
-      style={{ backgroundColor: editing ? "rgba(255,255,255,0.05)" : "" }}>
+    <div className={`px-4 py-3 transition-colors group border rounded-lg ${
+      isLast ? "bg-primary/20 border-primary hover:border-primary" : "bg-[#050505] border-transparent hover:border-white/10"
+    }`}
+      style={{ backgroundColor: editing ? "rgba(255,255,255,0.05)" : undefined }}>
       {editing && isAdmin ? (
         <div className="flex flex-col gap-2">
           <input
@@ -74,17 +76,34 @@ function ThemeCard({ theme, isAdmin, onUpdate, onDelete }) {
         </div>
       ) : (
         <div className="cursor-pointer" onClick={() => isAdmin && setEditing(true)}>
-          <div className="font-display text-xs font-bold uppercase tracking-tight text-white group-hover:text-primary transition-colors">
+          <div className={`font-display text-xs font-bold uppercase tracking-tight ${
+            isLast ? "text-black" : "text-white"
+          } group-hover:${isLast ? "text-black" : "text-primary"} transition-colors`}>
             {title}
           </div>
-          <div className="text-[11px] text-white/35 mt-1 leading-tight line-clamp-2">{desc}</div>
+          <div className={`text-[11px] mt-1 leading-tight line-clamp-2 ${
+            isLast ? "text-black/70" : "text-white/35"
+          }`}>{desc}</div>
+          {isLast && (
+            <a
+              href="https://rasp.vidmk.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-2 text-[10px] font-bold text-black hover:underline transition-colors"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Полное расписание →
+            </a>
+          )}
           {isAdmin && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onDelete(theme.id);
               }}
-              className="mt-2 text-[10px] text-white/30 hover:text-red-400 transition-colors"
+              className={`mt-2 text-[10px] transition-colors ${
+                isLast ? "text-black/40 hover:text-red-600" : "text-white/30 hover:text-red-400"
+              }`}
             >
               ✕ Удалить
             </button>
@@ -149,8 +168,15 @@ export default function KeyThemeSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 bg-white/[0.05] rounded-2xl overflow-hidden p-px">
-          {displayedThemes.map((t) => (
-            <ThemeCard key={t.id} theme={t} isAdmin={isAdmin} onUpdate={handleUpdate} onDelete={handleDelete} />
+          {displayedThemes.map((t, idx) => (
+            <ThemeCard 
+              key={t.id} 
+              theme={t} 
+              isAdmin={isAdmin} 
+              onUpdate={handleUpdate} 
+              onDelete={handleDelete}
+              isLast={showAll && idx === displayedThemes.length - 1}
+            />
           ))}
         </div>
 
