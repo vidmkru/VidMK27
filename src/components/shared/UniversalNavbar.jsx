@@ -121,7 +121,6 @@ export default function UniversalNavbar({ sections = [] }) {
               {/* Sections of current page */}
               {sections.length > 0 && (
                 <>
-                  <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3 text-right w-full">Разделы страницы</div>
                   {sections.map(([id, label]) => (
                     <button
                       key={id}
@@ -136,7 +135,6 @@ export default function UniversalNavbar({ sections = [] }) {
 
               {/* Pages */}
               <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
-                <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3">Страницы сайта</div>
                 {PAGES.map((page) => (
                     <a
                       key={page.href}
@@ -154,7 +152,6 @@ export default function UniversalNavbar({ sections = [] }) {
 
               {/* Support */}
               <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
-                <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3">Поддержка</div>
                 {SUPPORT.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -182,7 +179,7 @@ export default function UniversalNavbar({ sections = [] }) {
               </div>
 
               {/* Ecosystem */}
-              <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
+              <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full">
                 <button
                   onClick={() => scrollTo("ecosystem")}
                   className="block w-full text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
