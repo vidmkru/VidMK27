@@ -168,7 +168,7 @@ export default function UniversalNavbar({ sections = [] }) {
                  </a>
               </div>
 
-              {/* Ecosystem & Forum */}
+              {/* Ecosystem */}
               <div className="mt-1.5 pt-1.5 border-t border-white/10">
                 <button
                   onClick={() => scrollTo("ecosystem")}
@@ -176,14 +176,6 @@ export default function UniversalNavbar({ sections = [] }) {
                 >
                   VidMK Экосистема
                 </button>
-                <a
-                  href="https://t.me/vidmkru"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
-                >
-                  <Send className="w-4 h-4" /> Telegram канал форума
-                </a>
               </div>
             </div>
           </motion.div>
