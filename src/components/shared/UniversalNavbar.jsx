@@ -49,11 +49,11 @@ export default function UniversalNavbar({ sections = [] }) {
           : "bg-white/5 backdrop-blur-2xl"
       }`}
       style={{ transition: "all 3s ease-out" }}>
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between h-14 w-full">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center h-14 w-full gap-6">
           {/* Logo */}
           <button 
             onClick={goHome} 
-            className="font-display text-[22px] font-black tracking-tight text-white hover:text-primary transition-colors"
+            className="font-display text-[22px] font-black tracking-tight text-white hover:text-primary transition-colors shrink-0"
           >
             VidMK<span className="text-primary">26</span>
           </button>
@@ -73,23 +73,21 @@ export default function UniversalNavbar({ sections = [] }) {
             </div>
           )}
 
-          {/* Right section */}
-          <div className="flex items-center gap-6 ml-auto">
-            {/* Desktop support links */}
-            <div className="hidden lg:flex items-center gap-3">
-              <a href="tel:+79169944767" className="text-sm text-white/55 hover:text-primary transition-colors">
-                +7 916 994 4767
-              </a>
-              <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-primary transition-colors">
-                TG поддержка
-              </a>
-              <a href="https://t.me/vidmkru" target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-primary transition-colors">
-                TG канал
-              </a>
-            </div>
+          {/* Desktop support links */}
+          <div className="hidden lg:flex items-center gap-3 ml-auto shrink-0">
+            <a href="tel:+79169944767" className="text-sm text-white/55 hover:text-primary transition-colors">
+              +7 916 994 4767
+            </a>
+            <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-primary transition-colors">
+              TG поддержка
+            </a>
+            <a href="https://t.me/vidmkru" target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 hover:text-primary transition-colors">
+              TG канал
+            </a>
+          </div>
 
-            {/* Actions */}
-            <div className="flex items-center gap-2">
+          {/* Actions */}
+          <div className="flex items-center gap-2 ml-auto lg:ml-0 shrink-0">
             <button
               onClick={() => scrollTo("price")}
               className="bg-primary text-black font-bold text-[11px] px-4 py-2 rounded-full tracking-wider uppercase hover:bg-white transition-colors"
@@ -103,7 +101,6 @@ export default function UniversalNavbar({ sections = [] }) {
             >
               {menuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
             </button>
-            </div>
           </div>
         </div>
       </nav>
