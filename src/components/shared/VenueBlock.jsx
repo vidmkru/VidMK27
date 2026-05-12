@@ -17,26 +17,16 @@ export default function VenueBlock() {
         <div className="grid grid-cols-1 gap-14 items-center">
           <div className="flex flex-col gap-8">
             <div>
-              <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-                <span className="w-8 h-px bg-primary" />Место проведения
-              </span>
-              <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black text-white whitespace-nowrap">
+              <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black text-white whitespace-nowrap mb-8">
                 Где и <span className="text-primary">когда.</span>
               </h2>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-8">
               <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-2 text-primary">
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                  <span className="font-display text-sm uppercase font-bold tracking-wider">Площадка</span>
-                </div>
                 <p className="font-display text-xl font-black uppercase tracking-tight text-white leading-tight">
-                  Soluxe Hotel<br />Moscow
+                  Soluxe Hotel Moscow, ул. Вильгельма Пика, д.16
                 </p>
-                <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-sm text-white/50 hover:text-primary transition-colors underline underline-offset-2">
-                  ул. Вильгельма Пика, д.16
-                </a>
                 <p className="text-sm text-white/50">м. Ботанический сад</p>
                 <div className="flex gap-3 mt-1">
                   <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:text-white transition-colors underline underline-offset-2">Яндекс карты</a>
@@ -47,10 +37,6 @@ export default function VenueBlock() {
               <div className="w-px bg-white/10 hidden sm:block" />
 
               <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-2 text-primary">
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                  <span className="font-display text-sm uppercase font-bold tracking-wider">Дата</span>
-                </div>
                 <p className="font-display text-xl font-black uppercase tracking-tight text-white leading-tight">
                   29–30 мая 2026
                 </p>
