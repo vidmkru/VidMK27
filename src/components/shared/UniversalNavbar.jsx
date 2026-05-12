@@ -180,10 +180,10 @@ export default function UniversalNavbar({ sections = [] }) {
               </div>
 
               {/* Ecosystem */}
-              <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full">
+              <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
                 <button
                   onClick={() => scrollTo("ecosystem")}
-                  className="block text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                  className="text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
                 >
                   VidMK Экосистема
                 </button>
