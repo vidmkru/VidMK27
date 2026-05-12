@@ -117,7 +117,7 @@ export default function UniversalNavbar({ sections = [] }) {
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="fixed top-[56px] left-0 right-0 z-40 bg-white/10 backdrop-blur-3xl border-b border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
           >
-            <div className="max-w-[1280px] mx-auto px-5 py-2 flex flex-col gap-0 items-end">
+            <div className="max-w-[1280px] mx-auto px-5 py-2 flex flex-col gap-0 w-full">
               {/* Sections of current page */}
               {sections.length > 0 && (
                 <>
@@ -153,7 +153,7 @@ export default function UniversalNavbar({ sections = [] }) {
               </div>
 
               {/* Support */}
-              <div className="mt-1.5 pt-1.5 border-t border-white/10">
+              <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
                 <div className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold py-1.5 px-3">Поддержка</div>
                 {SUPPORT.map((item) => {
                     const Icon = item.icon;
@@ -163,7 +163,7 @@ export default function UniversalNavbar({ sections = [] }) {
                         href={item.href}
                         target={item.href.startsWith("http") ? "_blank" : undefined}
                         rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                        className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors justify-end"
                       >
                         <Icon className="w-4 h-4" />
                         <span>{item.label}</span>
@@ -174,7 +174,7 @@ export default function UniversalNavbar({ sections = [] }) {
                    href="https://t.me/vidmkru"
                    target="_blank"
                    rel="noopener noreferrer"
-                   className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                   className="flex items-center gap-2 text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors justify-end"
                  >
                    <Send className="w-4 h-4" />
                    <span>Telegram канал форума</span>
