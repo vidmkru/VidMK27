@@ -35,8 +35,8 @@ export default function Hero() {
         WebkitMaskImage: "radial-gradient(ellipse at center, #000 30%, transparent 80%)",
       }} />
 
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10 flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="flex-1 min-w-0">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-8 items-start">
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <span className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-white/20 rounded-full text-xs tracking-widest uppercase text-white backdrop-blur-md bg-white/5">
             <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_12px_hsl(47,100%,57%)]" style={{ animation: "pulse-dot 2s infinite" }} />
             29–30 мая 2026 · Soluxe Hotel Moscow
@@ -68,7 +68,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative aspect-[3/4] rounded-[28px] overflow-hidden bg-secondary border border-white/20 max-h-[593px] self-start flex-shrink-0 w-full lg:w-auto lg:flex-1"
+          className="relative aspect-[3/4] rounded-[28px] overflow-hidden bg-secondary border border-white/20 max-h-[593px] self-start"
         >
           <img src={HERO_IMG} alt="Участники форума VidMK" className="absolute inset-0 w-full h-full object-cover object-[center_15%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
