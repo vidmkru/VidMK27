@@ -98,19 +98,9 @@ export default function FinalCTA() {
         </div>
 
         <div className="bg-black/10 border border-black/20 rounded-2xl p-8 md:p-12">
-          <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
-            <h3 className="font-display text-2xl font-black uppercase tracking-tight">
-              Свяжитесь с нами
-            </h3>
-            <a
-              href="https://files.vidmk.ru/VidMK26.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-black/80 transition-colors"
-            >
-              <Download className="w-4 h-4" /> Скачать медиа-кит
-            </a>
-          </div>
+          <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8">
+            Свяжитесь с нами
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="flex items-start gap-4">
               <MessageCircle className="w-5 h-5 text-black shrink-0 mt-1" />
@@ -133,17 +123,26 @@ export default function FinalCTA() {
               </div>
             </div>
 
-            <a
-              href="mailto:info@vidmk.ru"
-              className="flex items-start gap-4 hover:text-black/70 transition-colors">
-              
-              <Mail className="w-5 h-5 text-black shrink-0 mt-1" />
-              <div>
-                <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Email</p>
-                <p className="font-bold text-black">info@vidmk.ru</p>
-                <p className="text-xs text-black/50 mt-2">для всех вопросов</p>
-              </div>
-            </a>
+            <div className="flex flex-col gap-4">
+              <a
+                href="mailto:info@vidmk.ru"
+                className="flex items-start gap-4 hover:text-black/70 transition-colors">
+                <Mail className="w-5 h-5 text-black shrink-0 mt-1" />
+                <div>
+                  <p className="text-xs text-black/60 uppercase tracking-wider mb-1">Email</p>
+                  <p className="font-bold text-black">info@vidmk.ru</p>
+                  <p className="text-xs text-black/50 mt-2">для всех вопросов</p>
+                </div>
+              </a>
+              <a
+                href="https://files.vidmk.ru/VidMK26.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-black/80 transition-colors self-start"
+              >
+                <Download className="w-4 h-4" /> Скачать медиа-кит
+              </a>
+            </div>
           </div>
         </div>
       </div>
