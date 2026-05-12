@@ -57,12 +57,15 @@ export default function PartnerIntegration() {
             <div
               key={opt.id}
               onClick={() => setSelected(opt.id)}
-              className={`cursor-pointer rounded-2xl p-7 border-2 transition-all ${
+              className={`cursor-pointer rounded-2xl p-7 border-2 transition-all relative overflow-hidden ${
                 selected === opt.id
                   ? "border-primary bg-primary/5"
                   : "border-white/15 bg-[#0a0a0a] hover:border-white/30"
               }`}
+              style={opt.id === "extended" ? { backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b1afa9143_VidMK25_1_DSC00564.jpg')", backgroundSize: "cover", backgroundPosition: "center" } : {}}
             >
+              {opt.id === "extended" && <div className="absolute inset-0 bg-black/60" />}
+              <div className="relative z-10">
               <div className="mb-4">
                    <div className="text-[10px] tracking-[.15em] uppercase text-white/40 font-bold mb-1">{opt.label}</div>
                    <div className="font-display text-3xl font-black text-primary leading-none">{opt.price}</div>
@@ -75,9 +78,10 @@ export default function PartnerIntegration() {
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </div>
+              </div>
+              </div>
+              ))}
+              </div>
 
         {/* CTA */}
         <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
