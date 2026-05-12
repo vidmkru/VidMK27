@@ -170,9 +170,8 @@ export default function HallsSection() {
             </p>
           </div>
           <a
-            href="https://t.me/VidMK_support"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#partner-integration"
+            onClick={(e) => { e.preventDefault(); document.getElementById("partner-integration")?.scrollIntoView({ behavior: "smooth" }); }}
             className="shrink-0 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-[#1a1a1a] transition-colors whitespace-nowrap"
           >
             Условия интеграции
