@@ -1,7 +1,14 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
+import UniversalNavbar from "../components/shared/UniversalNavbar";
 import VenueBlock from "../components/shared/VenueBlock";
+
+const SECTIONS = [
+  ["program", "Программа"],
+  ["benefits", "Преимущества"],
+  ["venue", "Место и время"],
+];
 
 
 const TOPICS = [
@@ -195,6 +202,7 @@ export default function InvestZal() {
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
+      <UniversalNavbar sections={SECTIONS} />
 
       {/* HERO */}
       <section className="relative min-h-[70vh] flex flex-col justify-center py-24 overflow-hidden bg-black">
@@ -290,7 +298,7 @@ export default function InvestZal() {
       </section>
 
       {/* ПРОГРАММА */}
-      <section className="py-20 md:py-28 bg-[#050505]">
+      <section id="program" className="py-20 md:py-28 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <div className="max-w-[900px] mb-14">
             <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
@@ -356,7 +364,7 @@ export default function InvestZal() {
 
 
       {/* ЧТО ПОЛУЧАТ УЧАСТНИКИ */}
-      <section className="py-20 md:py-28 bg-black">
+      <section id="benefits" className="py-20 md:py-28 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <div className="max-w-[900px] mb-14">
             <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black">
@@ -446,7 +454,9 @@ export default function InvestZal() {
       </section>
 
       {/* VENUE */}
-      <VenueBlock />
+      <div id="venue">
+        <VenueBlock />
+      </div>
 
       {/* FOOTER */}
       <footer className="bg-black pt-10 pb-8 border-t border-white/10">

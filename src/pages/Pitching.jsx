@@ -1,7 +1,14 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
+import UniversalNavbar from "../components/shared/UniversalNavbar";
 import PitchingSpeakers from "../components/pitching/PitchingSpeakers";
 import VenueBlock from "../components/shared/VenueBlock";
+
+const SECTIONS = [
+  ["nominations", "Номинации"],
+  ["jury", "Жюри"],
+  ["venue", "Место и время"],
+];
 
 const NOMINATIONS = [
 {
@@ -67,6 +74,7 @@ export default function Pitching() {
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
+      <UniversalNavbar sections={SECTIONS} />
       {/* HERO */}
       <section className="relative min-h-[60vh] flex flex-col justify-center py-24 overflow-hidden bg-black">
         <div
@@ -122,7 +130,7 @@ export default function Pitching() {
       </section>
 
       {/* NOMINALATIONS */}
-      <section className="py-20 md:py-28 bg-black">
+      <section id="nominations" className="py-20 md:py-28 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
             Номинации <span className="text-primary">питчинга</span>
@@ -289,7 +297,9 @@ export default function Pitching() {
       </section>
 
       {/* VENUE */}
-      <VenueBlock />
+      <div id="venue">
+        <VenueBlock />
+      </div>
 
       {/* FOOTER */}
       <footer className="bg-black pt-14 pb-8 border-t border-white/10">

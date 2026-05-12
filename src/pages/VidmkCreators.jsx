@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import { base44 } from "@/api/base44Client";
+import UniversalNavbar from "../components/shared/UniversalNavbar";
 import MagneticButton from "../components/ui/MagneticButton.jsx";
 import HallsSection from "../components/creators/HallsSection.jsx";
 import CrisisTransition from "../components/creators/CreisisTransition";
@@ -28,6 +29,16 @@ const STATS = [
 { val: "200+", label: "спикеров" },
 { val: "2", label: "дня" }];
 
+const SECTIONS = [
+  ["halls", "8 залов"],
+  ["speakers", "Спикеры"],
+  ["features", "Возможности"],
+  ["price", "Билеты"],
+  ["ecosystem", "Экосистема"],
+  ["partner-integration", "Партнёры"],
+  ["venue", "Место и время"],
+  ["faq", "FAQ"],
+];
 
 const TICKER_TEXT = "КИНО · ВИДЕО · AI · REELS · SHORTS · ПРОДАКШН · НЕЙРОСЕТИ · МОНТАЖ · VFX · РЕЖИССУРА · СЦЕНАРИЙ · АНИМАЦИЯ · ";
 
@@ -55,6 +66,7 @@ export default function VidmkCreators() {
 
   return (
     <div className={`min-h-screen bg-black text-white font-text${!countdownDismissed ? " pb-12" : ""}`}>
+      <UniversalNavbar sections={SECTIONS} />
 
       {/* HERO */}
       <section className="relative min-h-screen flex flex-col overflow-hidden bg-black">
@@ -199,7 +211,9 @@ export default function VidmkCreators() {
       </section>
 
       {/* 8 HALLS */}
-      <HallsSection />
+      <div id="halls">
+        <HallsSection />
+      </div>
 
       {/* CRISIS TRANSITION */}
       <CrisisTransition />
@@ -211,10 +225,14 @@ export default function VidmkCreators() {
       <KeyThemeSection />
 
       {/* SPEAKERS */}
-      <CreatorsSpeakers appearance={["Main"]} />
+      <div id="speakers">
+        <CreatorsSpeakers appearance={["Main"]} />
+      </div>
 
       {/* 10 FEATURES */}
-      <FeaturesSection />
+      <div id="features">
+        <FeaturesSection />
+      </div>
 
       {/* TICKETS (shared with main site) */}
       <Tickets />
@@ -241,16 +259,24 @@ export default function VidmkCreators() {
       <InfoPartnersSection />
 
       {/* ECOSYSTEM */}
-      <EcosystemSection />
+      <div id="ecosystem">
+        <EcosystemSection />
+      </div>
 
       {/* PARTNER INTEGRATION */}
-      <PartnerIntegration />
+      <div id="partner-integration">
+        <PartnerIntegration />
+      </div>
 
       {/* VENUE */}
-      <VenueBlock />
+      <div id="venue">
+        <VenueBlock />
+      </div>
 
       {/* FAQ (shared with main site) */}
-      <FAQ />
+      <div id="faq">
+        <FAQ />
+      </div>
 
       {/* CTA */}
       <section className="py-20 md:py-28 bg-black relative overflow-hidden">

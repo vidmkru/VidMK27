@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { MapPin, MessageSquare, User } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import UniversalNavbar from "../components/shared/UniversalNavbar";
 import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+
+const SECTIONS = [
+  ["map", "Карта"],
+  ["benefits", "Преимущества"],
+];
 
 export default function Regions() {
   const [cities, setCities] = useState([]);
@@ -17,6 +23,7 @@ export default function Regions() {
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
+      <UniversalNavbar sections={SECTIONS} />
       {/* HERO */}
       <section className="relative min-h-[60vh] flex flex-col justify-center py-24 overflow-hidden bg-black">
         <div className="absolute inset-0 opacity-30" style={{
@@ -49,7 +56,7 @@ export default function Regions() {
       </section>
 
       {/* КАРТА */}
-      <section className="py-20 md:py-28 bg-black">
+      <section id="map" className="py-20 md:py-28 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
             <span className="w-8 h-px bg-primary" />Интерактивная карта

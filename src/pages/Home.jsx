@@ -1,5 +1,15 @@
 import React, { useState } from "react";
-import Navbar from "../components/vidmk/Navbar";
+import UniversalNavbar from "../components/shared/UniversalNavbar";
+
+const SECTIONS = [
+  ["pains2", "Вызовы"],
+  ["program", "Что будет"],
+  ["partners", "Участники"],
+  ["networking", "Тренды"],
+  ["invest", "Инвестзал"],
+  ["speakers", "Спикеры"],
+  ["price", "Цена"],
+];
 import Hero from "../components/vidmk/Hero";
 import Ticker from "../components/vidmk/Ticker";
 import PhotoGallery from "../components/vidmk/PhotoGallery";
@@ -75,7 +85,7 @@ export default function Home() {
 
   return (
     <div className={`font-text bg-background text-foreground overflow-x-hidden${!countdownDismissed ? " pb-12" : ""}`}>
-      <Navbar />
+      <UniversalNavbar sections={SECTIONS} />
       <Hero />
       <Ticker />
       <AudienceToggle />
