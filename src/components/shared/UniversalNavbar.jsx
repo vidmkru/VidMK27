@@ -58,23 +58,23 @@ export default function UniversalNavbar({ sections = [] }) {
             VidMK<span className="text-primary">26</span>
           </button>
 
+          {/* Desktop links - sections left */}
+          {sections.length > 0 && (
+            <div className="hidden lg:flex items-center gap-6 text-sm text-white/55 font-medium">
+              {sections.map(([id, label]) => (
+                <button 
+                  key={id} 
+                  onClick={() => scrollTo(id)} 
+                  className="hover:text-primary transition-colors"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+
           {/* Right section */}
           <div className="flex items-center gap-6 ml-auto">
-            {/* Desktop links - sections */}
-            {sections.length > 0 && (
-              <div className="hidden lg:flex items-center gap-6 text-sm text-white/55 font-medium">
-                {sections.map(([id, label]) => (
-                  <button 
-                    key={id} 
-                    onClick={() => scrollTo(id)} 
-                    className="hover:text-primary transition-colors"
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
-
             {/* Desktop support links */}
             <div className="hidden lg:flex items-center gap-3">
               <a href="tel:+79169944767" className="text-sm text-white/55 hover:text-primary transition-colors">
