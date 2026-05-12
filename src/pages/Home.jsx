@@ -3,8 +3,7 @@ import UniversalNavbar from "../components/shared/UniversalNavbar";
 
 const SECTIONS = [
   ["pains2", "Вызовы"],
-  ["program", "Что будет"],
-  ["solutions", "Что вы получите"],
+  ["solutions", "Что будет"],
   ["partners", "Участники"],
   ["networking", "Тренды"],
   ["speakers", "Спикеры"],
@@ -95,7 +94,6 @@ export default function Home() {
       <PainsNiches />
       <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
-      <Program />
       <div id="solutions">
         <Solutions />
       </div>
