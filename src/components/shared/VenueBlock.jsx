@@ -25,8 +25,11 @@ export default function VenueBlock() {
             <div className="flex flex-col sm:flex-row gap-8">
               <div className="flex flex-col gap-2">
                 <p className="font-display text-xl font-black uppercase tracking-tight text-white leading-tight">
-                  Soluxe Hotel Moscow, ул. Вильгельма Пика, д.16
+                  Soluxe Hotel<br />Moscow
                 </p>
+                <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-sm text-white/50 hover:text-primary transition-colors underline underline-offset-2">
+                  ул. Вильгельма Пика, д.16
+                </a>
                 <p className="text-sm text-white/50">м. Ботанический сад</p>
                 <div className="flex gap-3 mt-1">
                   <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:text-white transition-colors underline underline-offset-2">Яндекс карты</a>
