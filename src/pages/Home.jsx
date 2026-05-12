@@ -4,11 +4,11 @@ import UniversalNavbar from "../components/shared/UniversalNavbar";
 const SECTIONS = [
   ["pains2", "Вызовы"],
   ["program", "Что будет"],
+  ["solutions", "Что вы получите"],
   ["partners", "Участники"],
   ["networking", "Тренды"],
-  ["invest", "Инвестзал"],
   ["speakers", "Спикеры"],
-  ["price", "Цена"],
+  ["faq", "FAQ"],
 ];
 import Hero from "../components/vidmk/Hero";
 import Ticker from "../components/vidmk/Ticker";
@@ -95,21 +95,23 @@ export default function Home() {
       <PainsNiches />
       <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
-      <Solutions />
+      <Program />
+      <div id="solutions">
+        <Solutions />
+      </div>
       <QuoteBanner {...BANNERS[1]} />
       <Partners />
       <PhotoGallery2 />
-      <Program />
       <QuoteBanner {...BANNERS[2]} />
       <Networking />
-      <InvestHall />
       <QuoteBanner {...BANNERS[3]} />
       <Speakers appearance={["Biz"]} />
       <QuoteBanner {...BANNERS[4]} />
-      <Tickets />
       <CorporateBlock />
       <Stats />
-      <FAQ />
+      <div id="faq">
+        <FAQ />
+      </div>
       <VenueBlock />
       <FinalCTA />
       <Footer />
