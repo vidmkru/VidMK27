@@ -48,7 +48,7 @@ export default function UniversalNavbar({ sections = [] }) {
           ? "bg-black/70 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
           : "bg-white/5 backdrop-blur-xl"
       }`}>
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between h-[72px]">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-between h-[56px]">
           {/* Logo */}
           <button 
             onClick={goHome} 
@@ -99,7 +99,7 @@ export default function UniversalNavbar({ sections = [] }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed top-[72px] left-0 right-0 z-40 bg-black/80 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+            className="fixed top-[56px] left-0 right-0 z-40 bg-white/10 backdrop-blur-3xl border-b border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
           >
             <div className="max-w-[1280px] mx-auto px-5 py-2 flex flex-col gap-0">
               {/* Sections of current page */}
