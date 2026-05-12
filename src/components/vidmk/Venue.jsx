@@ -42,6 +42,11 @@ export default function Venue() {
                   Soluxe Hotel<br />Moscow
                 </p>
                 <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-sm text-white/50 hover:text-primary transition-colors underline underline-offset-2">ул. Вильгельма Пика, д.16</a>
+                <p className="text-sm text-white/50">м. Ботанический сад</p>
+                <div className="flex gap-3 mt-1">
+                  <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:text-white transition-colors underline underline-offset-2">Яндекс карты</a>
+                  <a href="https://2gis.ru/moscow/firm/70000001050202311" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:text-white transition-colors underline underline-offset-2">2GIS</a>
+                </div>
               </div>
 
               <div className="w-px bg-white/10 hidden sm:block" />
