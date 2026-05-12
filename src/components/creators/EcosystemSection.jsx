@@ -3,16 +3,16 @@ import { ArrowUpRight, ChevronRight, ChevronLeft } from "lucide-react";
 
 const PROJECTS = [
   {
-    name: "Хаб AI креаторов",
-    desc: "Профессиональная сеть AI-креаторов — рейтинги, проекты, сообщество и возможности для роста.",
-    url: "https://hub.skillout.pro",
+    name: "Клуб продакшенов HoV",
+    desc: "Закрытый клуб для продакшн-компаний — ежемесячные встречи, база подрядчиков, нетворкинг и внутренние ресурсы индустрии.",
+    url: "https://hov.pro",
     logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/70c248f56_-7.png",
   },
   {
     name: "SKILLOUT хакатон",
     desc: "Турнир генеративного контента от создателей VidMK. AI, видео, креатив — соревнования для профессионалов.",
     url: "https://skillout.pro",
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/0a35b60fe_-12.png",
+    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4219a7b92_3.png",
   },
   {
     name: "НРАВКИ",
@@ -21,22 +21,10 @@ const PROJECTS = [
     logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/f34c1ede5_-4.png",
   },
   {
-    name: "Вечеринки RESET",
-    desc: "Серия неформальных индустриальных вечеринок для тех, кто делает кино, видео и контент.",
-    url: "https://vidmk.ru/reset",
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/63cb417ac_-8.png",
-  },
-  {
-    name: "Образовательная платформа",
-    desc: "Архив записей всех лекций VidMK — смотри в любое время. Доступ по билету или подписке.",
-    url: "https://platform.vidmk.ru",
+    name: "Хаб AI креаторов",
+    desc: "Профессиональная сеть AI-креаторов — рейтинги, проекты, сообщество и возможности для роста.",
+    url: "https://hub.skillout.pro",
     logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/83abedd6a_2.png",
-  },
-  {
-    name: "Клуб продакшенов HoV",
-    desc: "Закрытый клуб для продакшн-компаний — ежемесячные встречи, база подрядчиков, нетворкинг и внутренние ресурсы индустрии.",
-    url: "https://hov.pro",
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4219a7b92_3.png",
   },
 ];
 
@@ -101,12 +89,12 @@ export default function EcosystemSection() {
               key={p.name}
               className="group bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors flex-shrink-0 w-[72vw] sm:w-[46vw] md:w-[360px]"
             >
-              {/* Logo area */}
-              <div className="flex items-center justify-center bg-[#050505] aspect-video overflow-hidden">
+              {/* Logo area — full width/height of image */}
+              <div className="flex items-center justify-center bg-[#050505] overflow-hidden flex-shrink-0">
                 <img
                   src={p.logo}
                   alt={p.name}
-                  className="w-full h-full object-contain p-4"
+                  className="w-full h-auto object-cover"
                 />
               </div>
 
