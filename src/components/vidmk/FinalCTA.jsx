@@ -98,10 +98,10 @@ export default function FinalCTA() {
         </div>
 
         <div className="bg-black/10 border border-black/20 rounded-2xl p-8 md:p-12">
-          <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8">
-            Свяжитесь с нами
-          </h3>
-          <div className="flex justify-end mb-6">
+          <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
+            <h3 className="font-display text-2xl font-black uppercase tracking-tight">
+              Свяжитесь с нами
+            </h3>
             <a
               href="https://files.vidmk.ru/VidMK26.pdf"
               target="_blank"
