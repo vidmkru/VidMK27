@@ -105,6 +105,7 @@ export default function Home() {
       <QuoteBanner {...BANNERS[3]} />
       <Speakers appearance={["Biz"]} />
       <QuoteBanner {...BANNERS[4]} />
+      <Tickets />
       <CorporateBlock />
       <Stats />
       <div id="faq">
