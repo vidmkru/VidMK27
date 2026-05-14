@@ -38,7 +38,7 @@ export default function UniversalNavbar({ sections = [] }) {
   ];
 
   const SUPPORT = [
-    { label: "+7 916 994 4767", href: "tel:+79169944767", icon: Phone },
+    { label: "+7 993 343 3411", href: "tel:+79933433411", icon: Phone },
     { label: "Telegram поддержка", href: "https://t.me/VidMK_support", icon: Send },
   ];
 
@@ -183,12 +183,12 @@ export default function UniversalNavbar({ sections = [] }) {
 
               {/* Ecosystem */}
               <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
-                <button
-                  onClick={() => scrollTo("ecosystem")}
-                  className="text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors"
+                <a
+                  href="/creators#ecosystem"
+                  className="text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors block w-fit ml-auto"
                 >
                   VidMK Экосистема
-                </button>
+                </a>
               </div>
             </div>
           </motion.div>
