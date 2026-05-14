@@ -165,7 +165,7 @@ export default function Tickets() {
           <div className="rounded-3xl p-7 flex flex-col gap-4 bg-primary text-black hover:-translate-y-1 transition-all">
             <div className="font-display text-3xl font-black uppercase tracking-tight">PRO</div>
             <ul className="flex flex-col gap-2 text-[13px] text-black">
-              {["Офлайн-участие 2 дня", "Записи VidMK26 и VidMK25, 3 месяца доступа", "Приоритетный доступ в зал инвестиций", "Зал менторов с консультациями от спикеров", "Ротация вашей визитки на экранах", "Preparty"].map((f) =>
+              {["Офлайн-участие 2 дня", "Записи VidMK26 и VidMK25, 3 месяца доступа", "Приоритетный доступ в зал инвестиций", "Зал менторов с консультациями от спикеров", "Ротация вашей визитки на экранах"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">{f}</li>
               )}
             </ul>
@@ -184,7 +184,7 @@ export default function Tickets() {
             <div className="absolute -top-3 right-6 bg-[#7c3aed] text-white px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">VIP</div>
             <div className="font-display text-3xl font-black uppercase tracking-tight text-[#c4b5fd]">VIP</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
-              {["Приоритетный доступ ко ВСЕМ залам 2 дня", "Записи всех лекций, 6 месяцев доступа", "Preparty + AfterParty", "Доступ в спикерскую", "Клуб продакшнов — 3 месяца", "Горячие обеды оба дня", "Такси бизнес-класса 2 дня", "Личный менеджер 24/7"].map((f) =>
+              {["Приоритетный доступ ко ВСЕМ залам 2 дня", "Записи всех лекций, 6 месяцев доступа", "AfterParty", "Доступ в спикерскую", "Клуб продакшнов — 3 месяца", "Горячие обеды оба дня", "Такси бизнес-класса 2 дня", "Личный менеджер 24/7"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-[#c4b5fd] before:font-bold">{f}</li>
               )}
             </ul>
