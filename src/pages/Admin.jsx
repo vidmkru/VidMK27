@@ -35,6 +35,9 @@ export default function Admin() {
     }).catch(() => navigate("/"));
   }, []);
 
+  const [priceUpdateResult, setPriceUpdateResult] = useState(null);
+  const [priceUpdating, setPriceUpdating] = useState(false);
+
   const loadStats = async () => {
     setLoading(true);
     setError(null);
@@ -45,6 +48,18 @@ export default function Admin() {
       setError(e.message || "Ошибка загрузки");
     }
     setLoading(false);
+  };
+
+  const runPriceUpdate = async (dryRun = false) => {
+    setPriceUpdating(true);
+    setPriceUpdateResult(null);
+    try {
+      const res = await base44.functions.invoke("nethouseUpdatePrice", { dry_run: dryRun });
+      setPriceUpdateResult(res.data);
+    } catch (e) {
+      setPriceUpdateResult({ error: e.message });
+    }
+    setPriceUpdating(false);
   };
 
   if (loading) {
@@ -89,14 +104,46 @@ export default function Admin() {
             Статистика <span className="text-primary">продаж</span>
           </h1>
         </div>
-        <button
-          onClick={loadStats}
-          className="text-xs text-white/40 hover:text-primary transition-colors border border-white/10 hover:border-primary/40 px-3 py-1.5 rounded-full"
-        >
-          ↻ Обновить
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => runPriceUpdate(true)}
+            disabled={priceUpdating}
+            className="text-xs text-white/40 hover:text-primary transition-colors border border-white/10 hover:border-primary/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {priceUpdating ? "..." : "⚡ Проверить цену Standart"}
+          </button>
+          <button
+            onClick={() => runPriceUpdate(false)}
+            disabled={priceUpdating}
+            className="text-xs text-primary hover:text-black hover:bg-primary transition-colors border border-primary/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {priceUpdating ? "..." : "↑ Обновить цену в Nethouse"}
+          </button>
+          <button
+            onClick={loadStats}
+            className="text-xs text-white/40 hover:text-primary transition-colors border border-white/10 hover:border-primary/40 px-3 py-1.5 rounded-full"
+          >
+            ↻ Обновить
+          </button>
+        </div>
       </div>
 
+      {priceUpdateResult && (
+        <div className={`mx-auto max-w-[1200px] px-5 md:px-10 pt-4`}>
+          <div className={`rounded-xl px-5 py-3 text-sm border ${priceUpdateResult.error ? "bg-red-500/10 border-red-500/30 text-red-400" : priceUpdateResult.status === "updated" ? "bg-primary/10 border-primary/30 text-primary" : "bg-white/5 border-white/10 text-white/60"}`}>
+            {priceUpdateResult.error
+              ? `❌ ${priceUpdateResult.error}`
+              : priceUpdateResult.status === "no_change"
+              ? `✅ ${priceUpdateResult.message} (продано: ${priceUpdateResult.sold} шт.)`
+              : priceUpdateResult.status === "dry_run"
+              ? `🔍 ${priceUpdateResult.message} (продано: ${priceUpdateResult.sold} шт.)`
+              : priceUpdateResult.status === "updated"
+              ? `🚀 ${priceUpdateResult.message} (продано: ${priceUpdateResult.sold} шт.)`
+              : JSON.stringify(priceUpdateResult)
+            }
+          </div>
+        </div>
+      )}
       <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-10 space-y-12">
 
         {/* ОБЩАЯ КАССА */}
