@@ -202,6 +202,7 @@ export default function UniversalNavbar({ sections = [] }) {
               <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right">
                 <a
                   href="/creators#ecosystem"
+                  onClick={() => setMenuOpen(false)}
                   className="text-right text-sm text-white/70 font-medium py-2 px-3 rounded-lg hover:bg-white/10 hover:text-primary transition-colors block w-fit ml-auto"
                 >
                   VidMK Экосистема
