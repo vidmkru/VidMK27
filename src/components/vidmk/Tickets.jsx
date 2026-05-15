@@ -203,7 +203,7 @@ export default function Tickets() {
                             style={{ width: `${(soldInCurrentStep / STANDART_STEP) * 100}%` }}
                           />
                         </div>
-                        <p className="text-[10px] text-white/30 mt-1.5">⚡ Каждые 5 купленных билетов цена растёт на 100 ₽</p>
+                        <p className="text-[10px] text-primary/60 mt-1.5">⚡ Цена в формате аукциона. Каждые 5 купленных билетов цена растёт на 100 ₽</p>
                       </div>
                     </>
                   )}
