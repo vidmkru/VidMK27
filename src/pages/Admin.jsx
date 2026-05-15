@@ -4,6 +4,14 @@ import { useNavigate } from "react-router-dom";
 
 const EVENT_ID = 135311;
 
+// Основные типы билетов (по названиям из Nethouse)
+const MAIN_TICKET_NAMES = [
+  "VidMK26 Москва Online",
+  "VidMK26 Москва Standart",
+  "VidMK26 Москва PRO",
+  "VIP",
+];
+
 function fmt(n) {
   return new Intl.NumberFormat("ru-RU").format(n);
 }
@@ -30,70 +38,73 @@ export default function Admin() {
   const loadStats = async () => {
     setLoading(true);
     setError(null);
-    const res = await base44.functions.invoke("nethouseStats", { action: "stats", event_id: EVENT_ID });
-    setData(res.data);
+    try {
+      const res = await base44.functions.invoke("nethouseStats", { action: "stats", event_id: EVENT_ID });
+      setData(res.data);
+    } catch (e) {
+      setError(e.message || "Ошибка загрузки");
+    }
     setLoading(false);
   };
 
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-white/40 text-sm">Загружаем данные Nethouse...</p>
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center text-red-400">
-        {error}
+      <div className="min-h-screen bg-black flex items-center justify-center flex-col gap-4">
+        <p className="text-red-400">{error}</p>
+        <button onClick={loadStats} className="text-sm text-primary border border-primary/40 px-4 py-2 rounded-full hover:bg-primary/10 transition-colors">
+          Повторить
+        </button>
       </div>
     );
   }
 
   const { summary, byTicketType } = data;
 
-  // Разделяем платные и бесплатные билеты
-  const paid = byTicketType.filter(t => t.price > 0);
-  const free = byTicketType.filter(t => t.price === 0);
+  const mainTickets = byTicketType.filter(t => MAIN_TICKET_NAMES.includes(t.name));
+  const options = byTicketType.filter(t => !MAIN_TICKET_NAMES.includes(t.name));
 
-  const totalPaidCount = paid.reduce((s, t) => s + t.count, 0);
-  const totalFreeCount = free.reduce((s, t) => s + t.count, 0);
-
-  // Основные типы билетов (не опции)
-  const mainTickets = byTicketType.filter(t =>
-    ["VidMK26 Москва Online", "VidMK26 Москва Standart", "VidMK26 Москва PRO", "VIP"].includes(t.name)
-  );
-  const options = byTicketType.filter(t =>
-    !["VidMK26 Москва Online", "VidMK26 Москва Standart", "VidMK26 Москва PRO", "VIP"].includes(t.name)
-  );
+  const paidTickets = byTicketType.filter(t => t.price > 0);
+  const freeTickets = byTicketType.filter(t => t.price === 0);
+  const totalPaidCount = paidTickets.reduce((s, t) => s + t.count, 0);
+  const totalFreeCount = freeTickets.reduce((s, t) => s + t.count, 0);
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
       {/* Header */}
-      <div className="border-b border-white/10 px-6 py-4 flex items-center justify-between">
+      <div className="border-b border-white/10 px-6 py-4 flex items-center justify-between sticky top-0 bg-black/80 backdrop-blur z-10">
         <div className="flex items-center gap-4">
           <a href="/creators" className="text-white/40 hover:text-primary text-sm transition-colors">← VidMK26</a>
           <h1 className="font-display text-xl font-black uppercase tracking-tight">
-            Админ <span className="text-primary">/ Статистика</span>
+            Статистика <span className="text-primary">продаж</span>
           </h1>
         </div>
         <button
           onClick={loadStats}
           className="text-xs text-white/40 hover:text-primary transition-colors border border-white/10 hover:border-primary/40 px-3 py-1.5 rounded-full"
         >
-          Обновить
+          ↻ Обновить
         </button>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-10 space-y-10">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-10 space-y-12">
 
         {/* ОБЩАЯ КАССА */}
         <div>
-          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Общая касса</h2>
+          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Общая касса (только оплаченные)</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard label="Выручка (расчётная)" value={fmtRub(summary.totalRevenue)} highlight />
-            <StatCard label="Заказов всего" value={fmt(summary.totalOrders)} />
+            <StatCard label="Выручка" value={fmtRub(summary.totalRevenue)} highlight />
+            <StatCard label="Оплаченных заказов" value={fmt(summary.totalOrders)} />
             <StatCard label="Билетов продано" value={fmt(summary.totalTickets)} />
             <StatCard label="Средний чек" value={fmtRub(summary.totalOrders > 0 ? summary.totalRevenue / summary.totalOrders : 0)} />
           </div>
@@ -101,10 +112,10 @@ export default function Admin() {
 
         {/* ПЛАТНЫЕ / БЕСПЛАТНЫЕ */}
         <div>
-          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Платные / Бесплатные</h2>
+          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Платные / Бесплатные билеты</h2>
           <div className="grid grid-cols-2 gap-4">
-            <StatCard label="Платных билетов" value={fmt(totalPaidCount)} sub={`${paid.length} типов`} />
-            <StatCard label="Бесплатных билетов" value={fmt(totalFreeCount)} sub={`${free.length} типов`} />
+            <StatCard label="Платных билетов" value={fmt(totalPaidCount)} sub={`${paidTickets.length} типов`} />
+            <StatCard label="Бесплатных (цена 0)" value={fmt(totalFreeCount)} sub={`${freeTickets.length} типов`} />
           </div>
         </div>
 
@@ -114,9 +125,9 @@ export default function Admin() {
           <TicketTable tickets={mainTickets} totalRevenue={summary.totalRevenue} />
         </div>
 
-        {/* ОПЦИИ И ПРОЧЕЕ */}
+        {/* ОПЦИИ */}
         <div>
-          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Опции и прочее</h2>
+          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Опции и дополнения</h2>
           <TicketTable tickets={options} totalRevenue={summary.totalRevenue} />
         </div>
 
@@ -136,12 +147,13 @@ function StatCard({ label, value, sub, highlight }) {
 }
 
 function TicketTable({ tickets, totalRevenue }) {
+  if (!tickets.length) return <p className="text-white/30 text-sm">Нет данных</p>;
   return (
     <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden">
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-white/10 text-white/35 text-xs uppercase tracking-wider">
-            <th className="text-left px-5 py-3">Тип билета</th>
+            <th className="text-left px-5 py-3">Тип</th>
             <th className="text-right px-5 py-3">Цена</th>
             <th className="text-right px-5 py-3">Кол-во</th>
             <th className="text-right px-5 py-3">Выручка</th>
@@ -150,19 +162,19 @@ function TicketTable({ tickets, totalRevenue }) {
         </thead>
         <tbody>
           {tickets.map((t, i) => {
-            const share = totalRevenue > 0 ? (t.revenue / totalRevenue * 100).toFixed(1) : "—";
+            const share = totalRevenue > 0 ? (t.revenue / totalRevenue * 100).toFixed(1) : "0.0";
             const isFree = t.price === 0;
             return (
               <tr key={t.ticket_id} className={`border-b border-white/5 hover:bg-white/5 transition-colors ${i % 2 === 0 ? "" : "bg-white/[0.02]"}`}>
                 <td className="px-5 py-3 font-medium text-white/80">{t.name}</td>
                 <td className="px-5 py-3 text-right text-white/50">
-                  {isFree ? <span className="text-white/30 italic">бесплатно</span> : fmtRub(t.price)}
+                  {isFree ? <span className="text-white/25 text-xs italic">бесплатно</span> : fmtRub(t.price)}
                 </td>
                 <td className="px-5 py-3 text-right font-bold text-white">{fmt(t.count)}</td>
-                <td className="px-5 py-3 text-right text-primary font-bold">
+                <td className="px-5 py-3 text-right font-bold text-primary">
                   {isFree ? <span className="text-white/20">—</span> : fmtRub(t.revenue)}
                 </td>
-                <td className="px-5 py-3 text-right text-white/40">
+                <td className="px-5 py-3 text-right text-white/40 text-xs">
                   {isFree ? "—" : `${share}%`}
                 </td>
               </tr>
@@ -170,8 +182,8 @@ function TicketTable({ tickets, totalRevenue }) {
           })}
         </tbody>
         <tfoot>
-          <tr className="border-t border-white/20 text-white/60 text-xs">
-            <td className="px-5 py-3 uppercase tracking-wider">Итого</td>
+          <tr className="border-t border-white/20">
+            <td className="px-5 py-3 text-xs uppercase tracking-wider text-white/40">Итого</td>
             <td />
             <td className="px-5 py-3 text-right font-bold text-white">{fmt(tickets.reduce((s, t) => s + t.count, 0))}</td>
             <td className="px-5 py-3 text-right font-bold text-primary">{fmtRub(tickets.reduce((s, t) => s + t.revenue, 0))}</td>

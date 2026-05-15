@@ -90,8 +90,15 @@ Deno.serve(async (req) => {
       const ticketMap = {};
       tickets.forEach(t => { ticketMap[t.id] = t; });
 
+      // Only count PAID orders
+      // Nethouse API status: 2 = completed (paid). Also check status_name as fallback.
+      const paidOrderIds = new Set(
+        orders.filter(o => o.status === 2 || o.status_name === 'Завершён').map(o => o.id)
+      );
+
       const byTicketType = {};
       orderTickets.forEach(ot => {
+        if (!paidOrderIds.has(ot.order_id)) return; // skip unpaid
         const tid = ot.ticket_id;
         const tname = ticketMap[tid]?.name || `Билет #${tid}`;
         if (!byTicketType[tid]) {
@@ -107,16 +114,16 @@ Deno.serve(async (req) => {
         byTicketType[tid].revenue += ticketMap[tid]?.price || 0;
       });
 
-      const totalOrders = orders.length;
-      const totalTickets = orderTickets.length;
+      const paidOrders = orders.filter(o => o.status === 2 || o.status_name === 'Завершён');
+      const totalOrders = paidOrders.length;
+      const totalTickets = Object.values(byTicketType).reduce((s, t) => s + t.count, 0);
       // Revenue from byTicketType (price * count), since orders.total_price may be 0
       const totalRevenue = Object.values(byTicketType).reduce((sum, t) => sum + t.revenue, 0);
 
       const byDate = {};
-      orders.forEach(o => {
+      paidOrders.forEach(o => {
         let date = 'unknown';
         if (o.created_at) {
-          // created_at may be unix timestamp (number) or ISO string
           const ts = typeof o.created_at === 'number' ? o.created_at * 1000 : Date.parse(o.created_at);
           if (!isNaN(ts)) {
             date = new Date(ts).toISOString().slice(0, 10);
