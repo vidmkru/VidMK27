@@ -97,47 +97,29 @@ function QrCardPopup({ onClose }) {
 
           {/* TV mockup */}
           <div className="relative flex justify-center mb-8">
-            {/* Wall shadow */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-8 bg-black/60 blur-2xl rounded-full" />
-            {/* TV */}
-            <div className="relative w-full max-w-[340px]">
+            {/* Wall ambient glow */}
+            <div className="absolute inset-x-0 top-4 bottom-4 bg-primary/5 blur-3xl rounded-full pointer-events-none" />
+            {/* TV screen shadow on wall */}
+            <div className="absolute inset-x-[5%] top-[10%] bottom-[15%] rounded-2xl blur-[40px] bg-[#3a1a6e]/50 pointer-events-none" />
+
+            <div className="relative w-full max-w-[380px]">
               {/* Screen glow */}
-              <div className="absolute inset-0 rounded-2xl blur-2xl bg-primary/20 scale-95 opacity-70" />
-              <div className="relative rounded-2xl overflow-hidden border-4 border-[#1a1a1a] shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(249,209,72,0.15)]">
-                {/* Simulated card on screen */}
-                <div className="bg-[#111] aspect-video flex items-center justify-center p-4">
-                  <div className="w-full h-full bg-gradient-to-br from-[#1a1a1a] to-[#0d0d0d] rounded-xl border border-white/10 flex gap-4 p-4 items-center">
-                    <div className="w-16 h-16 rounded-full bg-primary/20 border-2 border-primary/40 flex items-center justify-center shrink-0">
-                      <QrCode className="w-7 h-7 text-primary" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="h-3 bg-white/40 rounded-full w-3/4 mb-2" />
-                      <div className="h-2 bg-white/20 rounded-full w-full mb-1.5" />
-                      <div className="h-2 bg-white/20 rounded-full w-2/3 mb-3" />
-                      <div className="flex gap-2">
-                        <div className="h-1.5 bg-primary/50 rounded-full w-1/3" />
-                        <div className="h-1.5 bg-white/15 rounded-full w-1/4" />
-                      </div>
-                    </div>
-                    <div className="w-14 h-14 bg-white/10 rounded-lg border border-white/10 flex items-center justify-center shrink-0">
-                      <div className="w-10 h-10 grid grid-cols-3 gap-[2px]">
-                        {[...Array(9)].map((_, i) => (
-                          <div key={i} className={`rounded-[1px] ${i === 4 ? "bg-black" : "bg-white/70"}`} />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div className="absolute inset-0 rounded-2xl blur-3xl bg-[#2a0a5e]/60 scale-110 opacity-80 pointer-events-none" />
+              {/* TV frame */}
+              <div className="relative rounded-2xl overflow-hidden border-[6px] border-[#111] shadow-[0_30px_80px_rgba(0,0,0,0.9),0_0_60px_rgba(100,50,180,0.3),inset_0_0_0_1px_rgba(255,255,255,0.05)]">
+                <img
+                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/8b59b4b7d_image.png"
+                  alt="Пример QR-визитки на экране форума"
+                  className="w-full block"
+                />
               </div>
               {/* TV stand */}
-              <div className="flex justify-center">
-                <div className="w-10 h-3 bg-[#1a1a1a] rounded-b-sm" />
+              <div className="flex flex-col items-center">
+                <div className="w-12 h-4 bg-[#111] rounded-b-sm" />
+                <div className="w-24 h-2 bg-[#111] rounded-full" />
               </div>
-              <div className="flex justify-center">
-                <div className="w-20 h-1.5 bg-[#1a1a1a] rounded-full" />
-              </div>
-              {/* Wall shadow below stand */}
-              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[60%] h-3 bg-black/40 blur-xl rounded-full" />
+              {/* Shadow on wall below TV */}
+              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 w-[70%] h-5 bg-black/70 blur-2xl rounded-full" />
             </div>
           </div>
 
