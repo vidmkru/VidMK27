@@ -164,10 +164,13 @@ export default function Tickets() {
 
           {/* STANDART */}
           {(() => {
-            const currentPrice = calcStandartPrice(standartSold || 0);
+            const sold = standartSold === null ? 0 : standartSold;
+            const currentPrice = calcStandartPrice(sold);
             const nextPrice = currentPrice + STANDART_INCREMENT;
-            const soldInCurrentStep = (standartSold || 0) % STANDART_STEP;
+            const soldInCurrentStep = sold % STANDART_STEP;
             const toNextIncrease = STANDART_STEP - soldInCurrentStep;
+            const isLoading = standartSold === null;
+            
             return (
               <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/20 hover:-translate-y-1 transition-all relative overflow-hidden">
                 <div
@@ -184,8 +187,11 @@ export default function Tickets() {
                   )}
                 </ul>
                 <div className="mt-2 relative z-10">
-                  {standartSold === null ? (
-                    <div className="h-10 w-32 bg-white/10 rounded-lg animate-pulse" />
+                  {isLoading ? (
+                    <div className="space-y-2">
+                      <div className="h-8 w-40 bg-white/10 rounded-lg animate-pulse" />
+                      <div className="h-1 w-full bg-white/10 rounded-full animate-pulse" />
+                    </div>
                   ) : (
                     <>
                       <div className="flex items-baseline gap-2 flex-wrap">
