@@ -86,20 +86,37 @@ export default function Tickets() {
     }
 
     // Load standart price settings from database
-    base44.entities.StandartPriceSettings.list()
-      .then((records) => {
-        if (records.length > 0) {
-          setStandartSold(records[0].sold_count);
-          setStandartPrice(records[0].current_price);
-        } else {
+    const loadPriceSettings = () => {
+      base44.entities.StandartPriceSettings.list()
+        .then((records) => {
+          if (records.length > 0) {
+            setStandartSold(records[0].sold_count);
+            setStandartPrice(records[0].current_price);
+          } else {
+            setStandartSold(0);
+            setStandartPrice(STANDART_BASE_PRICE);
+          }
+        })
+        .catch(() => {
           setStandartSold(0);
           setStandartPrice(STANDART_BASE_PRICE);
-        }
-      })
-      .catch(() => {
-        setStandartSold(0);
-        setStandartPrice(STANDART_BASE_PRICE);
-      });
+        });
+    };
+
+    loadPriceSettings();
+
+    // Subscribe to real-time updates
+    const unsubscribe = base44.entities.StandartPriceSettings.subscribe((event) => {
+      loadPriceSettings();
+    });
+
+    // Sync every 10 minutes
+    const syncInterval = setInterval(loadPriceSettings, 10 * 60 * 1000);
+
+    return () => {
+      unsubscribe();
+      clearInterval(syncInterval);
+    };
   }, []);
 
   const handleSaveDeadline = () => {
