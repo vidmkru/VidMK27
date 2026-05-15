@@ -59,11 +59,11 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const action = body.action || 'stats';
 
-    // First try existing token, fall back to refresh
+    // Use API token directly; only refresh if it fails
     let token = Deno.env.get('NETHOUSE_API_TOKEN');
-
-    // Always refresh for now since token might be expired
-    token = await getAccessToken();
+    if (!token) {
+      token = await getAccessToken();
+    }
 
     if (action === 'events') {
       const data = await nethouseGet('/events', token);
@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
 
       const byDate = {};
       orders.forEach(o => {
-        const date = o.created_at ? o.created_at.slice(0, 10) : 'unknown';
+        const date = o.created_at ? String(o.created_at).slice(0, 10) : 'unknown';
         if (!byDate[date]) byDate[date] = { date, orders: 0, revenue: 0 };
         byDate[date].orders += 1;
         byDate[date].revenue += o.total_price || 0;
