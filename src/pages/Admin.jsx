@@ -39,6 +39,8 @@ export default function Admin() {
   const [priceUpdating, setPriceUpdating] = useState(false);
   const [tgResult, setTgResult] = useState(null);
   const [tgLoading, setTgLoading] = useState(false);
+  const [manualSoldCount, setManualSoldCount] = useState(0);
+  const [manualCurrentPrice, setManualCurrentPrice] = useState(8900);
 
   const loadStats = async () => {
     setLoading(true);
@@ -172,6 +174,40 @@ export default function Admin() {
           </div>
         </div>
       )}
+
+      {/* Ручное управление ценой Standart */}
+      <div className="mx-auto max-w-[1200px] px-5 md:px-10 pt-6">
+        <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-5">
+          <h3 className="text-sm font-bold text-white mb-4">⚙️ Ручное управление ценой Standart</h3>
+          <div className="flex flex-wrap items-end gap-3">
+            <div>
+              <label className="text-xs text-white/40 uppercase tracking-wider block mb-1">Куплено билетов в 5-ке</label>
+              <input
+                type="number"
+                value={manualSoldCount}
+                onChange={(e) => setManualSoldCount(Math.max(0, parseInt(e.target.value) || 0))}
+                className="bg-black/50 border border-white/10 rounded px-3 py-2 text-white text-sm w-28"
+              />
+            </div>
+            <div>
+              <label className="text-xs text-white/40 uppercase tracking-wider block mb-1">Текущая цена</label>
+              <input
+                type="number"
+                value={manualCurrentPrice}
+                onChange={(e) => setManualCurrentPrice(Math.max(0, parseInt(e.target.value) || 0))}
+                className="bg-black/50 border border-white/10 rounded px-3 py-2 text-white text-sm w-32"
+              />
+            </div>
+            <div className="bg-primary/10 border border-primary/30 rounded px-3 py-2">
+              <div className="text-xs text-white/40 uppercase tracking-wider">Следующая цена</div>
+              <div className="text-lg font-bold text-primary">{fmtRub(manualCurrentPrice + 100)}</div>
+            </div>
+            <div className="text-xs text-white/40">
+              До повышения: <span className="text-primary font-bold">{Math.max(0, 5 - (manualSoldCount % 5))}</span> шт.
+            </div>
+          </div>
+        </div>
+      </div>
       {tgResult && (
         <div className="mx-auto max-w-[1200px] px-5 md:px-10 pt-3">
           <div className={`rounded-xl px-5 py-3 text-sm border ${tgResult.error ? "bg-red-500/10 border-red-500/30 text-red-400" : tgResult.count > 0 ? "bg-blue-500/10 border-blue-500/30 text-blue-300" : "bg-white/5 border-white/10 text-white/60"}`}>
