@@ -4,13 +4,13 @@ import { Mail, Send, Globe } from "lucide-react";
 const TABS = [
   {
     id: "infopartner",
-    label: "Инфопартнёр",
-    title: "Стать инфо-партнёром",
+    label: "СМИ и Инфопартнёры",
+    title: "СМИ и Инфопартнёры",
     contact: { name: "Анастасия Ботова", role: "Руководитель направления PR" },
     photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/e3e95ebad_image.png",
     tg: "https://t.me/Peccha",
-    email: "info@vidmk.ru",
-    desc: "Если у вас есть ресурсы, на которых вы готовы анонсировать VidMK26 и содействовать продвижению форума — напишите нам. За анонс предоставляем бесплатный билет и размещение на сайте в статусе «Инфопартнёр форума».",
+    email: "anabot@internet.ru",
+    desc: "VidMK26 — крупнейший форум для профессионалов кино и видео в России. Мы открыты к партнёрству с медиа, каналами и изданиями, которые разделяют наши ценности. Если у вас есть ресурсы, на которых вы готовы анонсировать VidMK26 и содействовать продвижению форума — напишите нам. За публикацию предоставляем бесплатный билет и размещение на сайте в статусе «Инфопартнёр форума».\n\nДля аккредитации на форум пришлите на указанную почту название СМИ с активной ссылкой, ФИО редактора/корреспондента, данные техники (при необходимости) и контакты для связи.",
     form: "https://t.me/Peccha",
   },
   {
@@ -35,17 +35,7 @@ const TABS = [
     desc: "Приглашаем к сотрудничеству блогеров. Рассказывайте о своих ожиданиях форума VidMK26, приходите развиваться и делать контент. Оставляйте заявку или пишите в TG.",
     form: "https://t.me/trostnikovaya_fleita",
   },
-  {
-    id: "smi",
-    label: "Аккредитация СМИ",
-    title: "Аккредитация СМИ",
-    contact: { name: "Анастасия Ботова", role: "Руководитель направления PR" },
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/e3e95ebad_image.png",
-    tg: "https://t.me/Peccha",
-    email: "info@vidmk.ru",
-    desc: "VidMK — масштабный форум, направленный на объединение профессионалов для развития кино и видео в России. Участие для СМИ это в том числе возможность прокачать своих специалистов в работе с AI.",
-    form: "https://t.me/Peccha",
-  },
+
   {
     id: "partner",
     label: "Коммерческое партнёрство",
@@ -151,7 +141,11 @@ export default function CollaborationSection() {
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <p className="text-sm text-black/60 leading-relaxed">{tab.desc}</p>
+              <div className="flex flex-col gap-3">
+                {tab.desc.split('\n\n').map((para, i) => (
+                  <p key={i} className="text-sm text-black/60 leading-relaxed">{para}</p>
+                ))}
+              </div>
               <div className="flex flex-wrap gap-3">
                 <a href={tab.form} target="_blank" rel="noopener noreferrer"
                   className="bg-primary text-black font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-yellow-300 transition-colors">
