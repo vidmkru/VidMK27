@@ -41,6 +41,7 @@ export default function Admin() {
   const [tgLoading, setTgLoading] = useState(false);
   const [manualSoldCount, setManualSoldCount] = useState(0);
   const [manualCurrentPrice, setManualCurrentPrice] = useState(8900);
+  const [savingPrice, setSavingPrice] = useState(false);
 
   const loadStats = async () => {
     setLoading(true);
@@ -48,10 +49,36 @@ export default function Admin() {
     try {
       const res = await base44.functions.invoke("nethouseStats", { action: "stats", event_id: EVENT_ID });
       setData(res.data);
+      
+      // Load saved price settings
+      try {
+        const priceRes = await base44.functions.invoke("standartPriceSave", { action: "load" });
+        if (priceRes.data?.record) {
+          setManualSoldCount(priceRes.data.record.sold_count || 0);
+          setManualCurrentPrice(priceRes.data.record.current_price || 8900);
+        }
+      } catch (e) {
+        // Ignore if not found
+      }
     } catch (e) {
       setError(e.message || "Ошибка загрузки");
     }
     setLoading(false);
+  };
+
+  const savePriceSettings = async () => {
+    setSavingPrice(true);
+    try {
+      await base44.functions.invoke("standartPriceSave", {
+        sold_count: manualSoldCount,
+        current_price: manualCurrentPrice,
+      });
+      setPriceUpdateResult({ status: 'saved', message: '✅ Настройки сохранены' });
+      setTimeout(() => setPriceUpdateResult(null), 3000);
+    } catch (e) {
+      setPriceUpdateResult({ error: e.message });
+    }
+    setSavingPrice(false);
   };
 
   const runPriceUpdate = async (dryRun = false) => {
@@ -205,6 +232,13 @@ export default function Admin() {
             <div className="text-xs text-white/40">
               До повышения: <span className="text-primary font-bold">{Math.max(0, 5 - (manualSoldCount % 5))}</span> шт.
             </div>
+            <button
+              onClick={savePriceSettings}
+              disabled={savingPrice}
+              className="bg-primary text-black font-bold text-xs px-4 py-2 rounded-full hover:bg-yellow-300 transition-colors disabled:opacity-40"
+            >
+              {savingPrice ? "..." : "💾 Сохранить"}
+            </button>
           </div>
         </div>
       </div>
