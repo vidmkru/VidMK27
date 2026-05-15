@@ -11,6 +11,7 @@ import Politics from './pages/Politics';
 import InvestZal from './pages/InvestZal';
 import Pitching from './pages/Pitching';
 import Regions from './pages/Regions';
+import Admin from './pages/Admin';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -46,6 +47,7 @@ const AuthenticatedApp = () => {
       <Route path="/pitching" element={<Pitching />} />
       <Route path="/regions" element={<Regions />} />
       <Route path="/politics" element={<Politics />} />
+      <Route path="/admin" element={<Admin />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
