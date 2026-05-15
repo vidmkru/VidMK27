@@ -109,11 +109,19 @@ Deno.serve(async (req) => {
 
       const totalOrders = orders.length;
       const totalTickets = orderTickets.length;
-      const totalRevenue = orders.reduce((sum, o) => sum + (o.total_price || 0), 0);
+      // Revenue from byTicketType (price * count), since orders.total_price may be 0
+      const totalRevenue = Object.values(byTicketType).reduce((sum, t) => sum + t.revenue, 0);
 
       const byDate = {};
       orders.forEach(o => {
-        const date = o.created_at ? String(o.created_at).slice(0, 10) : 'unknown';
+        let date = 'unknown';
+        if (o.created_at) {
+          // created_at may be unix timestamp (number) or ISO string
+          const ts = typeof o.created_at === 'number' ? o.created_at * 1000 : Date.parse(o.created_at);
+          if (!isNaN(ts)) {
+            date = new Date(ts).toISOString().slice(0, 10);
+          }
+        }
         if (!byDate[date]) byDate[date] = { date, orders: 0, revenue: 0 };
         byDate[date].orders += 1;
         byDate[date].revenue += o.total_price || 0;
