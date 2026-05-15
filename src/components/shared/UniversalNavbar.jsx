@@ -1,13 +1,19 @@
 import React, { useState, useEffect } from "react";
-import { X, Menu, Send, Phone } from "lucide-react";
+import { X, Menu, Send, Phone, Settings } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
 
 export default function UniversalNavbar({ sections = [] }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    base44.auth.me().then(u => { if (u?.role === "admin") setIsAdmin(true); }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -190,6 +196,21 @@ export default function UniversalNavbar({ sections = [] }) {
                   VidMK Экосистема
                 </a>
               </div>
+
+              {/* Admin */}
+              {isAdmin && (
+                <div className="mt-1.5 pt-1.5 border-t border-white/10 w-full text-right pb-1">
+                  <a
+                    href="https://app.base44.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-xs text-white/30 font-medium py-2 px-3 rounded-lg hover:bg-white/5 hover:text-white/60 transition-colors w-fit ml-auto"
+                  >
+                    <Settings className="w-3.5 h-3.5" />
+                    <span>Панель управления</span>
+                  </a>
+                </div>
+              )}
             </div>
           </motion.div>
         )}
