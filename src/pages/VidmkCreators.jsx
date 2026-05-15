@@ -17,7 +17,7 @@ import PartnerIntegration from "../components/creators/PartnerIntegration";
 import VenueBlock from "../components/shared/VenueBlock";
 import CommunitySection from "../components/creators/CommunitySection";
 import TechPartnersSection from "../components/creators/TechPartnersSection";
-import InfoPartnersSection from "../components/creators/InfoPartnersSection";
+
 import Tickets from "../components/vidmk/Tickets";
 import FAQ from "../components/vidmk/FAQ";
 import PriceCountdown from "../components/vidmk/PriceCountdown";
@@ -267,9 +267,6 @@ export default function VidmkCreators() {
 
       {/* TECH PARTNERS */}
       <TechPartnersSection />
-
-      {/* INFO PARTNERS */}
-      <InfoPartnersSection />
 
       {/* ECOSYSTEM */}
       <div id="ecosystem">
