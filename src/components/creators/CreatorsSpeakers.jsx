@@ -75,16 +75,50 @@ function SpeakerCard({ speaker, isAdmin }) {
   );
 }
 
+const SCHEDULE_CARD = (
+  <a
+    href="https://rasp.vidmk.ru/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group flex flex-col items-center justify-center aspect-square rounded-2xl bg-[#0a0a0a] border-2 border-primary/50 overflow-hidden relative"
+    style={{
+      background: "linear-gradient(90deg, #0a0a0a 0%, #0a0a0a 50%, rgba(249, 209, 72, 0.1) 50.5%, #0a0a0a 51%, #0a0a0a 100%)",
+      backgroundSize: "200% 100%",
+      animation: "shimmer 2s infinite"
+    }}
+  >
+    <style>{`
+      @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+    `}</style>
+    <div className="text-center">
+      <div className="font-display text-xs font-bold uppercase tracking-tight text-white text-center leading-tight">
+        Страница<br />полного<br />расписания
+      </div>
+    </div>
+  </a>
+);
+
+// On mobile: show 11 speakers + schedule card (12 total), then load 12 more per tap
+// On desktop: show all speakers + schedule card
+const MOBILE_INITIAL = 11;
+const MOBILE_STEP = 12;
+
 export default function CreatorsSpeakers({ appearance = ["Main"] }) {
   const [speakers, setSpeakers] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [mobileVisible, setMobileVisible] = useState(MOBILE_INITIAL);
 
   useEffect(() => {
-    base44.entities.Speaker.filter({ is_active: true, appearance: { $in: appearance } }, "order", 50).then(setSpeakers);
+    base44.entities.Speaker.filter({ is_active: true, appearance: { $in: appearance } }, "order", 200).then(setSpeakers);
     base44.auth.me().then((user) => {
       if (user?.role === "admin") setIsAdmin(true);
     }).catch(() => {});
   }, [appearance]);
+
+  const hasMore = mobileVisible < speakers.length;
 
   return (
     <section id="speakers" className="py-20 md:py-28 bg-[#050505]">
@@ -103,34 +137,32 @@ export default function CreatorsSpeakers({ appearance = ["Main"] }) {
           </a>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        {/* Desktop: all speakers + schedule card */}
+        <div className="hidden sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {speakers.map((s) => (
             <SpeakerCard key={s.id} speaker={s} isAdmin={isAdmin} />
           ))}
-          <a
-            href="https://rasp.vidmk.ru/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col items-center justify-center aspect-square rounded-2xl bg-[#0a0a0a] border-2 border-primary/50 overflow-hidden relative"
-            style={{
-              background: "linear-gradient(90deg, #0a0a0a 0%, #0a0a0a 50%, rgba(249, 209, 72, 0.1) 50.5%, #0a0a0a 51%, #0a0a0a 100%)",
-              backgroundSize: "200% 100%",
-              animation: "shimmer 2s infinite"
-            }}
-          >
-            <style>{`
-              @keyframes shimmer {
-                0% { background-position: 200% 0; }
-                100% { background-position: -200% 0; }
-              }
-            `}</style>
-            <div className="text-center">
-              <div className="font-display text-xs font-bold uppercase tracking-tight text-white text-center leading-tight">
-                Страница<br />полного<br />расписания
-              </div>
-            </div>
-          </a>
+          {SCHEDULE_CARD}
         </div>
+
+        {/* Mobile: limited speakers + schedule card + load more */}
+        <div className="grid grid-cols-2 gap-4 sm:hidden">
+          {speakers.slice(0, mobileVisible).map((s) => (
+            <SpeakerCard key={s.id} speaker={s} isAdmin={isAdmin} />
+          ))}
+          {SCHEDULE_CARD}
+        </div>
+
+        {hasMore && (
+          <div className="flex justify-center mt-6 sm:hidden">
+            <button
+              onClick={() => setMobileVisible((v) => v + MOBILE_STEP)}
+              className="border border-primary/40 text-primary font-bold text-sm px-8 py-3 rounded-full uppercase tracking-wider hover:bg-primary hover:text-black transition-colors"
+            >
+              Показать больше
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
