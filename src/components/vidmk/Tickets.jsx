@@ -190,7 +190,6 @@ export default function Tickets() {
                     <>
                       <div className="flex items-baseline gap-2 flex-wrap">
                         <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">{fmtRub(currentPrice)}</span>
-                        <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">9 900 ₽</span>
                       </div>
                       {/* Прогресс до следующего повышения */}
                       <div className="mt-2">
@@ -204,6 +203,7 @@ export default function Tickets() {
                             style={{ width: `${(soldInCurrentStep / STANDART_STEP) * 100}%` }}
                           />
                         </div>
+                        <p className="text-[10px] text-white/30 mt-1.5">⚡ Каждые 5 купленных билетов цена растёт на 100 ₽</p>
                       </div>
                     </>
                   )}
