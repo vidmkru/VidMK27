@@ -365,6 +365,29 @@ export default function Tickets() {
               </div>
             </motion.div>
 
+            {/* Обед в отеле */}
+            <motion.div
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.1, ease: "easeOut" }}
+              className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-white/20 transition-colors flex flex-col gap-3">
+              <div>
+                <div className="font-display text-base font-bold uppercase tracking-tight">Обед в отеле</div>
+                <p className="text-xs text-white/45 leading-relaxed mt-1">Горячий обед в отеле в каждый день форума</p>
+              </div>
+              <div className="mt-auto flex items-center justify-between gap-3">
+                <span className="font-display text-xl font-black text-primary">2 500 ₽</span>
+                <a
+                  href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
+                >
+                  Докупить
+                </a>
+              </div>
+            </motion.div>
+
           </div>
           )}
         </div>
