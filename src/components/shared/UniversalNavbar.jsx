@@ -95,6 +95,17 @@ export default function UniversalNavbar({ sections = [] }) {
 
           {/* Actions */}
           <div className="flex items-center gap-2 ml-auto lg:ml-0 shrink-0">
+            {isAdmin && (
+              <a
+                href="https://app.base44.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Панель управления"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+              >
+                <Settings className="w-4 h-4 text-white/50" />
+              </a>
+            )}
             <button
               onClick={() => scrollTo("price")}
               className="bg-primary text-black font-bold text-[11px] px-4 py-2 rounded-full tracking-wider uppercase hover:bg-white transition-colors"
