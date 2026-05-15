@@ -1,25 +1,47 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 const BASE_URL = 'https://events.nethouse.ru/api/public/v1';
-const TOKEN = Deno.env.get('NETHOUSE_API_TOKEN');
 
-async function nethouseGet(path) {
+async function getAccessToken() {
+  const refreshToken = Deno.env.get('NETHOUSE_REFRESH_TOKEN');
+  const res = await fetch(`${BASE_URL}/refreshToken`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${refreshToken}`,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Token refresh failed: ${res.status} ${text}`);
+  }
+  const data = await res.json();
+  // Update the NETHOUSE_API_TOKEN in env is not possible at runtime,
+  // so we just return the token from the response
+  return data.token;
+}
+
+async function nethouseGet(path, token) {
   const res = await fetch(`${BASE_URL}${path}`, {
     headers: {
-      'Authorization': `Bearer ${TOKEN}`,
+      'Authorization': `Bearer ${token}`,
       'Accept': 'application/json',
     }
   });
-  if (!res.ok) throw new Error(`Nethouse API error: ${res.status} ${await res.text()}`);
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Nethouse API error: ${res.status} ${text}`);
+  }
   return res.json();
 }
 
-async function fetchAllPages(path, filterParam = '') {
+async function fetchAllPages(path, token, filterParam = '') {
   let results = [];
   let cursor = null;
   do {
     const cursorParam = cursor ? `&cursor=${cursor}` : '';
-    const data = await nethouseGet(`${path}?limit=100${filterParam}${cursorParam}`);
+    const data = await nethouseGet(`${path}?limit=100${filterParam}${cursorParam}`, token);
     results = results.concat(data.data || []);
     cursor = data.meta?.next_cursor || null;
   } while (cursor);
@@ -37,14 +59,20 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const action = body.action || 'stats';
 
-    if (action === 'ping') {
-      const data = await nethouseGet('/ping');
-      return Response.json({ ping: data });
-    }
+    // First try existing token, fall back to refresh
+    let token = Deno.env.get('NETHOUSE_API_TOKEN');
+
+    // Always refresh for now since token might be expired
+    token = await getAccessToken();
 
     if (action === 'events') {
-      const data = await nethouseGet('/events');
+      const data = await nethouseGet('/events', token);
       return Response.json({ events: data.data || [] });
+    }
+
+    if (action === 'ping') {
+      const data = await nethouseGet('/ping', token);
+      return Response.json({ ping: data });
     }
 
     if (action === 'stats') {
@@ -53,18 +81,15 @@ Deno.serve(async (req) => {
 
       const filterParam = `&event_id=${eventId}`;
 
-      // Fetch tickets types and orders in parallel
       const [tickets, orders, orderTickets] = await Promise.all([
-        fetchAllPages('/tickets', filterParam),
-        fetchAllPages('/orders', filterParam),
-        fetchAllPages('/orderTickets', filterParam),
+        fetchAllPages('/tickets', token, filterParam),
+        fetchAllPages('/orders', token, filterParam),
+        fetchAllPages('/orderTickets', token, filterParam),
       ]);
 
-      // Build ticket type map
       const ticketMap = {};
       tickets.forEach(t => { ticketMap[t.id] = t; });
 
-      // Count by ticket type
       const byTicketType = {};
       orderTickets.forEach(ot => {
         const tid = ot.ticket_id;
@@ -74,7 +99,6 @@ Deno.serve(async (req) => {
             ticket_id: tid,
             name: tname,
             price: ticketMap[tid]?.price || 0,
-            type: ticketMap[tid]?.type,
             count: 0,
             revenue: 0,
           };
@@ -83,12 +107,10 @@ Deno.serve(async (req) => {
         byTicketType[tid].revenue += ticketMap[tid]?.price || 0;
       });
 
-      // Order stats
       const totalOrders = orders.length;
       const totalTickets = orderTickets.length;
       const totalRevenue = orders.reduce((sum, o) => sum + (o.total_price || 0), 0);
 
-      // Orders by date
       const byDate = {};
       orders.forEach(o => {
         const date = o.created_at ? o.created_at.slice(0, 10) : 'unknown';
