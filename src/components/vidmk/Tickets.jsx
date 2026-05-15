@@ -110,7 +110,7 @@ export default function Tickets() {
               Выберите <span className="text-primary">свой формат</span>
             </h2>
             <div className="inline-block bg-primary/10 border border-dashed border-primary rounded-[10px] px-3.5 py-2.5 text-xs text-primary font-semibold tracking-wider mt-2">
-              ⚡ Текущие цены действуют до 15 мая 2026.
+              ⚡ Текущие цены действуют до 27 мая 2026.
             </div>
           </div>
           {isAdmin &&
@@ -157,7 +157,7 @@ export default function Tickets() {
                 <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">7 900 ₽</span>
                 <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">8 900 ₽</span>
               </div>
-              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 15 мая 2026</p>
+              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
             <button onClick={() => setModalTicket("Online")} className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</button>
           </div>
@@ -223,10 +223,10 @@ export default function Tickets() {
             </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">16 900 ₽</span>
-                <span className="text-sm font-bold opacity-40 line-through whitespace-nowrap">18 900 ₽</span>
+                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">18 900 ₽</span>
+                <span className="text-sm font-bold opacity-40 line-through whitespace-nowrap">20 900 ₽</span>
               </div>
-              <p className="text-[11px] opacity-50 uppercase tracking-wider mt-1">до 15 мая 2026</p>
+              <p className="text-[11px] opacity-50 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
             <button onClick={() => setModalTicket("PRO")} className="w-full block text-center bg-black text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</button>
           </div>
@@ -242,10 +242,10 @@ export default function Tickets() {
             </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap leading-none">59 900 ₽</span>
-                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">64 900 ₽</span>
+                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap leading-none">64 900 ₽</span>
+                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">69 900 ₽</span>
               </div>
-              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 15 мая 2026</p>
+              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
             <button onClick={() => setModalTicket("VIP")} className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</button>
           </div>
