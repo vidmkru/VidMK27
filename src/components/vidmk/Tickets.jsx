@@ -199,10 +199,15 @@ export default function Tickets() {
                       </div>
                       {/* Прогресс до следующего повышения */}
                       <div className="mt-2">
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[10px] text-white/40 uppercase tracking-wider">До повышения до {fmtRub(nextPrice)}</span>
-                          <span className="text-[10px] text-primary font-bold">{toNextIncrease} шт.</span>
-                        </div>
+                       {isAdmin && (
+                         <div className="text-[9px] text-white/30 mb-1 pb-1 border-b border-white/10">
+                           Продано: {sold} | Шаг: {soldInCurrentStep}/5 | Цена: {currentPrice}
+                         </div>
+                       )}
+                       <div className="flex items-center justify-between mb-1">
+                         <span className="text-[10px] text-white/40 uppercase tracking-wider">До повышения до {fmtRub(nextPrice)}</span>
+                         <span className="text-[10px] text-primary font-bold">{toNextIncrease} шт.</span>
+                       </div>
                         <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
                           <div
                             className="h-full bg-primary rounded-full transition-all duration-500"
