@@ -105,16 +105,10 @@ export default function Tickets() {
 
     loadPriceSettings();
 
-    // Subscribe to real-time updates
-    const unsubscribe = base44.entities.StandartPriceSettings.subscribe((event) => {
-      loadPriceSettings();
-    });
-
     // Sync every 10 minutes
     const syncInterval = setInterval(loadPriceSettings, 10 * 60 * 1000);
 
     return () => {
-      unsubscribe();
       clearInterval(syncInterval);
     };
   }, []);
