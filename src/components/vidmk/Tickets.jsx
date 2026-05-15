@@ -67,6 +67,7 @@ export default function Tickets() {
 
   // Standart dynamic pricing
   const [standartSold, setStandartSold] = useState(null); // null = loading
+  const [standartPrice, setStandartPrice] = useState(null); // null = loading
 
   useEffect(() => {
     base44.auth.me().then((user) => {
@@ -84,14 +85,21 @@ export default function Tickets() {
       }, 500);
     }
 
-    // Load standart sold count
-    base44.functions.invoke("nethouseStats", { action: "stats", event_id: EVENT_ID })
-      .then((res) => {
-        const byTicket = res.data?.byTicketType || [];
-        const standart = byTicket.find(t => t.name === STANDART_TICKET_NAME);
-        setStandartSold(standart?.count || 0);
+    // Load standart price settings from database
+    base44.entities.StandartPriceSettings.list()
+      .then((records) => {
+        if (records.length > 0) {
+          setStandartSold(records[0].sold_count);
+          setStandartPrice(records[0].current_price);
+        } else {
+          setStandartSold(0);
+          setStandartPrice(STANDART_BASE_PRICE);
+        }
       })
-      .catch(() => setStandartSold(0));
+      .catch(() => {
+        setStandartSold(0);
+        setStandartPrice(STANDART_BASE_PRICE);
+      });
   }, []);
 
   const handleSaveDeadline = () => {
@@ -163,13 +171,13 @@ export default function Tickets() {
           </div>
 
           {/* STANDART */}
-          {(() => {
+           {(() => {
             const sold = standartSold === null ? 0 : standartSold;
-            const currentPrice = calcStandartPrice(sold);
+            const currentPrice = standartPrice === null ? STANDART_BASE_PRICE : standartPrice;
             const nextPrice = currentPrice + STANDART_INCREMENT;
             const soldInCurrentStep = sold % STANDART_STEP;
             const toNextIncrease = STANDART_STEP - soldInCurrentStep;
-            const isLoading = standartSold === null;
+            const isLoading = standartSold === null || standartPrice === null;
             
             return (
               <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/20 hover:-translate-y-1 transition-all relative overflow-hidden">
@@ -199,11 +207,6 @@ export default function Tickets() {
                       </div>
                       {/* Прогресс до следующего повышения */}
                       <div className="mt-2">
-                       {isAdmin && (
-                         <div className="text-[9px] text-white/30 mb-1 pb-1 border-b border-white/10">
-                           Продано: {sold} | Шаг: {soldInCurrentStep}/5 | Цена: {currentPrice}
-                         </div>
-                       )}
                        <div className="flex items-center justify-between mb-1">
                          <span className="text-[10px] text-white/40 uppercase tracking-wider">До повышения до {fmtRub(nextPrice)}</span>
                          <span className="text-[10px] text-primary font-bold">{toNextIncrease} шт.</span>
