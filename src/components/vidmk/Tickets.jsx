@@ -193,7 +193,8 @@ export default function Tickets() {
             const currentPrice = standartPrice === null ? STANDART_BASE_PRICE : standartPrice;
             const nextPrice = currentPrice + STANDART_INCREMENT;
             const soldInCurrentStep = sold % STANDART_STEP;
-            const toNextIncrease = STANDART_STEP - soldInCurrentStep;
+            const toNextIncrease = soldInCurrentStep === 0 ? STANDART_STEP : (STANDART_STEP - soldInCurrentStep);
+            const progressPercent = soldInCurrentStep === 0 ? 0 : (soldInCurrentStep / STANDART_STEP) * 100;
             const isLoading = standartSold === null || standartPrice === null;
             
             return (
@@ -231,7 +232,7 @@ export default function Tickets() {
                         <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
                           <div
                             className="h-full bg-primary rounded-full transition-all duration-500"
-                            style={{ width: `${(soldInCurrentStep / STANDART_STEP) * 100}%` }}
+                            style={{ width: `${progressPercent}%` }}
                           />
                         </div>
                         <p className="text-[10px] text-primary/60 mt-1.5">⚡ Цена в формате аукциона. Каждые 5 купленных билетов цена растёт на 100 ₽</p>
