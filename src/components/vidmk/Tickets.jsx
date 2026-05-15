@@ -93,13 +93,15 @@ export default function Tickets() {
             setStandartSold(records[0].sold_count);
             setStandartPrice(records[0].current_price);
           } else {
-            setStandartSold(0);
-            setStandartPrice(STANDART_BASE_PRICE);
+            // Only set to 0 if no records exist on first load
+            if (standartSold === null) {
+              setStandartSold(0);
+              setStandartPrice(STANDART_BASE_PRICE);
+            }
           }
         })
         .catch(() => {
-          setStandartSold(0);
-          setStandartPrice(STANDART_BASE_PRICE);
+          // On error, keep existing values (don't reset to 0)
         });
     };
 
