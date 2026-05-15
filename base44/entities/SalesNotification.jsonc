@@ -1,0 +1,29 @@
+{
+  "name": "SalesNotification",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "description": "ID \u0437\u0430\u043a\u0430\u0437\u0430 \u0432 Nethouse (\u0434\u043b\u044f \u0434\u0435\u0434\u0443\u043f\u043b\u0438\u043a\u0430\u0446\u0438\u0438)"
+    },
+    "buyer_name": {
+      "type": "string",
+      "description": "\u0418\u043c\u044f \u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044f"
+    },
+    "ticket_type": {
+      "type": "string",
+      "description": "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u0442\u0430\u0440\u0438\u0444\u0430"
+    },
+    "price": {
+      "type": "number",
+      "description": "\u0421\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u0437\u0430\u043a\u0430\u0437\u0430 \u0432 \u0440\u0443\u0431\u043b\u044f\u0445"
+    },
+    "notified_at": {
+      "type": "string",
+      "description": "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0438 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+    }
+  },
+  "required": [
+    "order_id"
+  ]
+}

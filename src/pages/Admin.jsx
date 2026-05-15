@@ -37,6 +37,8 @@ export default function Admin() {
 
   const [priceUpdateResult, setPriceUpdateResult] = useState(null);
   const [priceUpdating, setPriceUpdating] = useState(false);
+  const [tgResult, setTgResult] = useState(null);
+  const [tgLoading, setTgLoading] = useState(false);
 
   const loadStats = async () => {
     setLoading(true);
@@ -60,6 +62,18 @@ export default function Admin() {
       setPriceUpdateResult({ error: e.message });
     }
     setPriceUpdating(false);
+  };
+
+  const runTgNotifier = async (dryRun = false) => {
+    setTgLoading(true);
+    setTgResult(null);
+    try {
+      const res = await base44.functions.invoke("nethouseTelegramNotifier", { dry_run: dryRun });
+      setTgResult(res.data);
+    } catch (e) {
+      setTgResult({ error: e.message });
+    }
+    setTgLoading(false);
   };
 
   if (loading) {
@@ -120,6 +134,20 @@ export default function Admin() {
             {priceUpdating ? "..." : "↑ Обновить цену в Nethouse"}
           </button>
           <button
+            onClick={() => runTgNotifier(true)}
+            disabled={tgLoading}
+            className="text-xs text-white/40 hover:text-blue-400 transition-colors border border-white/10 hover:border-blue-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {tgLoading ? "..." : "🔍 Проверить TG"}
+          </button>
+          <button
+            onClick={() => runTgNotifier(false)}
+            disabled={tgLoading}
+            className="text-xs text-blue-400 hover:text-black hover:bg-blue-400 transition-colors border border-blue-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {tgLoading ? "..." : "📬 Отправить TG"}
+          </button>
+          <button
             onClick={loadStats}
             className="text-xs text-white/40 hover:text-primary transition-colors border border-white/10 hover:border-primary/40 px-3 py-1.5 rounded-full"
           >
@@ -129,7 +157,7 @@ export default function Admin() {
       </div>
 
       {priceUpdateResult && (
-        <div className={`mx-auto max-w-[1200px] px-5 md:px-10 pt-4`}>
+        <div className="mx-auto max-w-[1200px] px-5 md:px-10 pt-4">
           <div className={`rounded-xl px-5 py-3 text-sm border ${priceUpdateResult.error ? "bg-red-500/10 border-red-500/30 text-red-400" : priceUpdateResult.status === "updated" ? "bg-primary/10 border-primary/30 text-primary" : "bg-white/5 border-white/10 text-white/60"}`}>
             {priceUpdateResult.error
               ? `❌ ${priceUpdateResult.error}`
@@ -141,6 +169,23 @@ export default function Admin() {
               ? `🚀 ${priceUpdateResult.message} (продано: ${priceUpdateResult.sold} шт.)`
               : JSON.stringify(priceUpdateResult)
             }
+          </div>
+        </div>
+      )}
+      {tgResult && (
+        <div className="mx-auto max-w-[1200px] px-5 md:px-10 pt-3">
+          <div className={`rounded-xl px-5 py-3 text-sm border ${tgResult.error ? "bg-red-500/10 border-red-500/30 text-red-400" : tgResult.count > 0 ? "bg-blue-500/10 border-blue-500/30 text-blue-300" : "bg-white/5 border-white/10 text-white/60"}`}>
+            {tgResult.error
+              ? `❌ Telegram: ${tgResult.error}`
+              : `📬 ${tgResult.message}`
+            }
+            {tgResult.orders?.length > 0 && (
+              <ul className="mt-2 space-y-0.5 text-xs opacity-70">
+                {tgResult.orders.map((o, i) => (
+                  <li key={i}>#{o.order_id} — {o.buyer} · {o.tickets} · {o.price} ₽</li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       )}
