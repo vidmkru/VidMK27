@@ -1,0 +1,364 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useNavigate } from "react-router-dom";
+
+const EVENT_ID = 135311;
+
+const MAIN_TICKET_NAMES = [
+  "ONE DAY",
+  "VidMK26 Москва Online",
+  "VidMK26 Москва Standart",
+  "VidMK26 Москва PRO",
+  "VIP",
+];
+
+function fmt(n) {
+  return new Intl.NumberFormat("ru-RU").format(n);
+}
+function fmtRub(n) {
+  return new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 }).format(n);
+}
+
+export default function Admin() {
+  const [authChecked, setAuthChecked] = useState(false);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [error, setError] = useState(null);
+  const [syncResult, setSyncResult] = useState(null);
+  const navigate = useNavigate();
+
+  // Price settings
+  const [manualSoldCount, setManualSoldCount] = useState(0);
+  const [manualCurrentPrice, setManualCurrentPrice] = useState(8900);
+  const [savingPrice, setSavingPrice] = useState(false);
+  const [priceMsg, setPriceMsg] = useState(null);
+
+  // TG notifier
+  const [tgLoading, setTgLoading] = useState(false);
+  const [tgResult, setTgResult] = useState(null);
+
+  useEffect(() => {
+    base44.auth.me().then((user) => {
+      if (!user || user.role !== "admin") {
+        navigate("/");
+        return;
+      }
+      setAuthChecked(true);
+      loadPriceSettings();
+    }).catch(() => navigate("/"));
+  }, []);
+
+  const loadPriceSettings = async () => {
+    try {
+      const res = await base44.functions.invoke("standartPriceSave", { action: "load" });
+      if (res.data?.record) {
+        setManualSoldCount(res.data.record.sold_count || 0);
+        setManualCurrentPrice(res.data.record.current_price || 8900);
+      }
+    } catch {}
+  };
+
+  const syncFromNethouse = async () => {
+    setSyncing(true);
+    setSyncResult(null);
+    setError(null);
+    try {
+      const res = await base44.functions.invoke("nethouseFullSync", {});
+      setSyncResult(res.data);
+      await loadStats();
+    } catch (e) {
+      setError(e.message || "Ошибка синхронизации");
+    }
+    setSyncing(false);
+  };
+
+  const loadStats = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await base44.functions.invoke("nethouseStats", { action: "stats", event_id: EVENT_ID });
+      setData(res.data);
+    } catch (e) {
+      setError(e.message || "Ошибка загрузки");
+    }
+    setLoading(false);
+  };
+
+  const savePriceSettings = async () => {
+    setSavingPrice(true);
+    try {
+      await base44.functions.invoke("standartPriceSave", {
+        sold_count: manualSoldCount,
+        current_price: manualCurrentPrice,
+      });
+      setPriceMsg("✅ Сохранено");
+      setTimeout(() => setPriceMsg(null), 3000);
+    } catch (e) {
+      setPriceMsg("❌ " + e.message);
+    }
+    setSavingPrice(false);
+  };
+
+  const runTgNotifier = async (dryRun = false) => {
+    setTgLoading(true);
+    setTgResult(null);
+    try {
+      const res = await base44.functions.invoke("nethouseTelegramNotifier", { dry_run: dryRun });
+      setTgResult(res.data);
+    } catch (e) {
+      setTgResult({ error: e.message });
+    }
+    setTgLoading(false);
+  };
+
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  const { summary, byTicketType } = data || {};
+
+  const isOption = (t) => t.is_free || !MAIN_TICKET_NAMES.includes(t.name);
+  const mainTickets = byTicketType ? byTicketType.filter(t => !isOption(t)) : [];
+  const options = byTicketType ? byTicketType.filter(t => isOption(t)) : [];
+  const mainPaid = mainTickets.filter(t => t.price > 0 || t.revenue > 0);
+  const mainFree = mainTickets.filter(t => t.price === 0 && t.revenue === 0);
+  const totalOptionsCount = options.reduce((s, t) => s + t.count, 0);
+
+  return (
+    <div className="min-h-screen bg-black text-white font-text">
+      {/* Header */}
+      <div className="border-b border-white/10 px-6 py-4 flex items-center justify-between sticky top-0 bg-black/80 backdrop-blur z-10">
+        <div className="flex items-center gap-4">
+          <a href="/creators" className="text-white/40 hover:text-primary text-sm transition-colors">← VidMK26</a>
+          <h1 className="font-display text-xl font-black uppercase tracking-tight">
+            Статистика <span className="text-primary">продаж</span>
+          </h1>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap justify-end">
+          <button
+            onClick={syncFromNethouse}
+            disabled={syncing}
+            className="text-sm font-bold text-black bg-primary hover:bg-yellow-300 transition-colors px-4 py-2 rounded-full disabled:opacity-40 flex items-center gap-2"
+          >
+            {syncing ? (
+              <><span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" /> Синхронизация...</>
+            ) : "⬇️ Выгрузить из Nethouse"}
+          </button>
+
+          {data && (
+            <button
+              onClick={loadStats}
+              disabled={loading}
+              className="text-xs text-white/40 hover:text-primary transition-colors border border-white/10 hover:border-primary/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+            >
+              {loading ? "..." : "↻ Обновить"}
+            </button>
+          )}
+
+          <button
+            onClick={() => runTgNotifier(true)}
+            disabled={tgLoading}
+            className="text-xs text-white/40 hover:text-blue-400 transition-colors border border-white/10 hover:border-blue-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {tgLoading ? "..." : "🔍 TG проверить"}
+          </button>
+          <button
+            onClick={() => runTgNotifier(false)}
+            disabled={tgLoading}
+            className="text-xs text-blue-400 hover:text-black hover:bg-blue-400 transition-colors border border-blue-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {tgLoading ? "..." : "📬 TG отправить"}
+          </button>
+        </div>
+      </div>
+
+      <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-6 space-y-6">
+
+        {syncResult && (
+          <div className="rounded-xl px-5 py-3 text-sm border bg-primary/10 border-primary/30 text-primary">
+            ✅ {syncResult.message || JSON.stringify(syncResult)}
+          </div>
+        )}
+
+        {error && (
+          <div className="rounded-xl px-5 py-3 text-sm border bg-red-500/10 border-red-500/30 text-red-400">
+            ❌ {error}
+          </div>
+        )}
+
+        {tgResult && (
+          <div className={`rounded-xl px-5 py-3 text-sm border ${tgResult.error ? "bg-red-500/10 border-red-500/30 text-red-400" : "bg-blue-500/10 border-blue-500/30 text-blue-300"}`}>
+            {tgResult.error ? `❌ ${tgResult.error}` : `📬 ${tgResult.message}`}
+          </div>
+        )}
+
+        {/* Настройки цены Standart */}
+        <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-5">
+          <h3 className="text-sm font-bold text-white mb-4">⚙️ Управление ценой Standart</h3>
+          <div className="flex flex-wrap items-end gap-3">
+            <div>
+              <label className="text-xs text-white/40 uppercase tracking-wider block mb-1">Продано билетов</label>
+              <input
+                type="number"
+                value={manualSoldCount}
+                onChange={(e) => setManualSoldCount(Math.max(0, parseInt(e.target.value) || 0))}
+                className="bg-black/50 border border-white/10 rounded px-3 py-2 text-white text-sm w-28"
+              />
+            </div>
+            <div>
+              <label className="text-xs text-white/40 uppercase tracking-wider block mb-1">Текущая цена</label>
+              <input
+                type="number"
+                value={manualCurrentPrice}
+                onChange={(e) => setManualCurrentPrice(Math.max(0, parseInt(e.target.value) || 0))}
+                className="bg-black/50 border border-white/10 rounded px-3 py-2 text-white text-sm w-32"
+              />
+            </div>
+            <div className="bg-primary/10 border border-primary/30 rounded px-3 py-2">
+              <div className="text-xs text-white/40 uppercase tracking-wider">Следующая цена</div>
+              <div className="text-lg font-bold text-primary">{fmtRub(manualCurrentPrice + 100)}</div>
+            </div>
+            <div className="text-xs text-white/40">
+              До повышения: <span className="text-primary font-bold">{Math.max(0, 5 - (manualSoldCount % 5))}</span> шт.
+            </div>
+            <button
+              onClick={savePriceSettings}
+              disabled={savingPrice}
+              className="bg-primary text-black font-bold text-xs px-4 py-2 rounded-full hover:bg-yellow-300 transition-colors disabled:opacity-40"
+            >
+              {savingPrice ? "..." : "💾 Сохранить"}
+            </button>
+            {priceMsg && <span className="text-xs text-white/60">{priceMsg}</span>}
+          </div>
+        </div>
+
+        {/* Пустое состояние */}
+        {!data && !loading && (
+          <div className="flex flex-col items-center justify-center py-32 text-center">
+            <div className="text-6xl mb-6">📊</div>
+            <h2 className="font-display text-2xl font-black uppercase mb-3">Данных нет</h2>
+            <p className="text-white/40 text-sm mb-8 max-w-sm">
+              Нажмите «Выгрузить из Nethouse», чтобы загрузить актуальные данные о продажах
+            </p>
+            <button
+              onClick={syncFromNethouse}
+              disabled={syncing}
+              className="text-sm font-bold text-black bg-primary hover:bg-yellow-300 transition-colors px-6 py-3 rounded-full disabled:opacity-40"
+            >
+              {syncing ? "Синхронизация..." : "⬇️ Выгрузить из Nethouse"}
+            </button>
+          </div>
+        )}
+
+        {loading && (
+          <div className="flex items-center justify-center py-20">
+            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+          </div>
+        )}
+
+        {data && !loading && (
+          <div className="space-y-10">
+            <div>
+              <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Общая касса</h2>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <StatCard label="Выручка" value={fmtRub(summary.totalRevenue)} highlight />
+                <StatCard label="Оплаченных заказов" value={fmt(summary.totalOrders)} />
+                <StatCard label="Билетов продано" value={fmt(summary.totalTickets)} />
+                <StatCard label="Средний чек" value={fmtRub(summary.totalOrders > 0 ? summary.totalRevenue / summary.totalOrders : 0)} />
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Разбивка</h2>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <StatCard label="Платных билетов" value={fmt(mainPaid.reduce((s,t)=>s+t.count,0))} />
+                <StatCard label="Бесплатных" value={fmt(mainFree.reduce((s,t)=>s+t.count,0))} />
+                <StatCard label="Опций продано" value={fmt(totalOptionsCount)} />
+                <StatCard label="Выручка с опций" value={fmtRub(options.reduce((s,t)=>s+t.revenue,0))} />
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Основные билеты — платные</h2>
+              <TicketTable tickets={mainPaid} totalRevenue={summary.totalRevenue} />
+            </div>
+
+            {mainFree.length > 0 && (
+              <div>
+                <h2 className="text-xs tracking-[.18em] uppercase text-white/40 font-semibold mb-5">Основные билеты — бесплатные</h2>
+                <TicketTable tickets={mainFree} totalRevenue={summary.totalRevenue} />
+              </div>
+            )}
+
+            <div>
+              <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Опции и дополнения</h2>
+              <TicketTable tickets={options} totalRevenue={summary.totalRevenue} />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ label, value, highlight }) {
+  return (
+    <div className={`rounded-2xl p-5 border ${highlight ? "bg-primary/10 border-primary/30" : "bg-[#0a0a0a] border-white/10"}`}>
+      <div className="text-xs text-white/40 uppercase tracking-wider mb-2">{label}</div>
+      <div className={`font-display text-2xl md:text-3xl font-black ${highlight ? "text-primary" : "text-white"}`}>{value}</div>
+    </div>
+  );
+}
+
+function TicketTable({ tickets, totalRevenue }) {
+  if (!tickets.length) return <p className="text-white/30 text-sm">Нет данных</p>;
+  return (
+    <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="border-b border-white/10 text-white/35 text-xs uppercase tracking-wider">
+            <th className="text-left px-5 py-3">Тип</th>
+            <th className="text-right px-5 py-3">Цена</th>
+            <th className="text-right px-5 py-3">Кол-во</th>
+            <th className="text-right px-5 py-3">Выручка</th>
+            <th className="text-right px-5 py-3">Доля</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tickets.map((t, i) => {
+            const share = totalRevenue > 0 ? (t.revenue / totalRevenue * 100).toFixed(1) : "0.0";
+            return (
+              <tr key={t.ticket_id} className={`border-b border-white/5 hover:bg-white/5 transition-colors ${i % 2 === 0 ? "" : "bg-white/[0.02]"}`}>
+                <td className="px-5 py-3 font-medium text-white/80">{t.name}</td>
+                <td className="px-5 py-3 text-right text-white/50">
+                  {t.price === 0 ? <span className="text-white/25 text-xs italic">—</span> : fmtRub(t.price)}
+                </td>
+                <td className="px-5 py-3 text-right font-bold text-white">{fmt(t.count)}</td>
+                <td className="px-5 py-3 text-right font-bold text-primary">
+                  {t.revenue === 0 ? <span className="text-white/20">—</span> : fmtRub(t.revenue)}
+                </td>
+                <td className="px-5 py-3 text-right text-white/40 text-xs">
+                  {t.revenue === 0 ? "—" : `${share}%`}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+        <tfoot>
+          <tr className="border-t border-white/20">
+            <td className="px-5 py-3 text-xs uppercase tracking-wider text-white/40">Итого</td>
+            <td />
+            <td className="px-5 py-3 text-right font-bold text-white">{fmt(tickets.reduce((s, t) => s + t.count, 0))}</td>
+            <td className="px-5 py-3 text-right font-bold text-primary">{fmtRub(tickets.reduce((s, t) => s + t.revenue, 0))}</td>
+            <td />
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
+}
