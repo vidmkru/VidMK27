@@ -70,6 +70,16 @@ Deno.serve(async (req) => {
       return Response.json({ events: data.data || [] });
     }
 
+    if (action === 'raw_orders') {
+      const eventId = body.event_id;
+      const [ordersRaw, ticketsRaw, orderTicketsRaw] = await Promise.all([
+        nethouseGet(`/orders?limit=5&event_id=${eventId}`, token),
+        nethouseGet(`/tickets?limit=10&event_id=${eventId}`, token),
+        nethouseGet(`/orderTickets?limit=10&event_id=${eventId}`, token),
+      ]);
+      return Response.json({ orders: ordersRaw, tickets: ticketsRaw, orderTickets: orderTicketsRaw });
+    }
+
     if (action === 'ping') {
       const data = await nethouseGet('/ping', token);
       return Response.json({ ping: data });
@@ -91,9 +101,8 @@ Deno.serve(async (req) => {
       tickets.forEach(t => { ticketMap[t.id] = t; });
 
       // Only count PAID orders
-      // Nethouse API status: 2 = completed (paid). Also check status_name as fallback.
       const paidOrderIds = new Set(
-        orders.filter(o => o.status === 2 || o.status_name === 'Завершён').map(o => o.id)
+        orders.filter(o => o.is_completed === true && o.is_canceled !== true).map(o => o.id)
       );
 
       const byTicketType = {};
@@ -114,7 +123,7 @@ Deno.serve(async (req) => {
         byTicketType[tid].revenue += ticketMap[tid]?.price || 0;
       });
 
-      const paidOrders = orders.filter(o => o.status === 2 || o.status_name === 'Завершён');
+      const paidOrders = orders.filter(o => o.is_completed === true && o.is_canceled !== true);
       const totalOrders = paidOrders.length;
       const totalTickets = Object.values(byTicketType).reduce((s, t) => s + t.count, 0);
       // Revenue from byTicketType (price * count), since orders.total_price may be 0
