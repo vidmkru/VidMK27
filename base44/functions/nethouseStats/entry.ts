@@ -72,6 +72,15 @@ Deno.serve(async (req) => {
 
     if (action === 'raw_orders') {
       const eventId = body.event_id;
+      const orderId = body.order_id;
+      if (orderId) {
+        // Детальный просмотр одного заказа
+        const [orderRaw, orderTicketsRaw] = await Promise.all([
+          nethouseGet(`/orders/${orderId}`, token),
+          nethouseGet(`/orderTickets?limit=100&order_id=${orderId}`, token),
+        ]);
+        return Response.json({ order: orderRaw, orderTickets: orderTicketsRaw });
+      }
       const [ordersRaw, ticketsRaw, orderTicketsRaw] = await Promise.all([
         nethouseGet(`/orders?limit=5&event_id=${eventId}`, token),
         nethouseGet(`/tickets?limit=100&event_id=${eventId}`, token),
