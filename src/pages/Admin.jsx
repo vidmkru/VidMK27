@@ -6,6 +6,7 @@ const EVENT_ID = 135311;
 
 // Основные типы билетов (по названиям из Nethouse)
 const MAIN_TICKET_NAMES = [
+  "ONE DAY",
   "VidMK26 Москва Online",
   "VidMK26 Москва Standart",
   "VidMK26 Москва PRO",
@@ -132,10 +133,8 @@ export default function Admin() {
   const mainTickets = byTicketType.filter(t => MAIN_TICKET_NAMES.includes(t.name));
   const options = byTicketType.filter(t => !MAIN_TICKET_NAMES.includes(t.name));
 
-  const paidTickets = byTicketType.filter(t => t.price > 0);
-  const freeTickets = byTicketType.filter(t => t.price === 0);
-  const totalPaidCount = paidTickets.reduce((s, t) => s + t.count, 0);
-  const totalFreeCount = freeTickets.reduce((s, t) => s + t.count, 0);
+  const totalPaidCount = mainTickets.reduce((s, t) => s + t.count, 0);
+  const totalOptionsCount = options.reduce((s, t) => s + t.count, 0);
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
@@ -272,12 +271,12 @@ export default function Admin() {
           </div>
         </div>
 
-        {/* ПЛАТНЫЕ / БЕСПЛАТНЫЕ */}
+        {/* ОСНОВНЫЕ / ОПЦИИ */}
         <div>
-          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Платные / Бесплатные билеты</h2>
+          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Разбивка по категориям</h2>
           <div className="grid grid-cols-2 gap-4">
-            <StatCard label="Платных билетов" value={fmt(totalPaidCount)} sub={`${paidTickets.length} типов`} />
-            <StatCard label="Бесплатных (цена 0)" value={fmt(totalFreeCount)} sub={`${freeTickets.length} типов`} />
+            <StatCard label="Основных билетов" value={fmt(totalPaidCount)} sub={`${mainTickets.length} типов`} />
+            <StatCard label="Опций продано" value={fmt(totalOptionsCount)} sub={`${options.length} типов`} />
           </div>
         </div>
 
@@ -325,19 +324,18 @@ function TicketTable({ tickets, totalRevenue }) {
         <tbody>
           {tickets.map((t, i) => {
             const share = totalRevenue > 0 ? (t.revenue / totalRevenue * 100).toFixed(1) : "0.0";
-            const isFree = t.price === 0;
             return (
               <tr key={t.ticket_id} className={`border-b border-white/5 hover:bg-white/5 transition-colors ${i % 2 === 0 ? "" : "bg-white/[0.02]"}`}>
                 <td className="px-5 py-3 font-medium text-white/80">{t.name}</td>
                 <td className="px-5 py-3 text-right text-white/50">
-                  {isFree ? <span className="text-white/25 text-xs italic">бесплатно</span> : fmtRub(t.price)}
+                  {t.price === 0 ? <span className="text-white/25 text-xs italic">—</span> : fmtRub(t.price)}
                 </td>
                 <td className="px-5 py-3 text-right font-bold text-white">{fmt(t.count)}</td>
                 <td className="px-5 py-3 text-right font-bold text-primary">
-                  {isFree ? <span className="text-white/20">—</span> : fmtRub(t.revenue)}
+                  {t.revenue === 0 ? <span className="text-white/20">—</span> : fmtRub(t.revenue)}
                 </td>
                 <td className="px-5 py-3 text-right text-white/40 text-xs">
-                  {isFree ? "—" : `${share}%`}
+                  {t.revenue === 0 ? "—" : `${share}%`}
                 </td>
               </tr>
             );

@@ -74,10 +74,16 @@ Deno.serve(async (req) => {
       const eventId = body.event_id;
       const [ordersRaw, ticketsRaw, orderTicketsRaw] = await Promise.all([
         nethouseGet(`/orders?limit=5&event_id=${eventId}`, token),
-        nethouseGet(`/tickets?limit=10&event_id=${eventId}`, token),
+        nethouseGet(`/tickets?limit=100&event_id=${eventId}`, token),
         nethouseGet(`/orderTickets?limit=10&event_id=${eventId}`, token),
       ]);
       return Response.json({ orders: ordersRaw, tickets: ticketsRaw, orderTickets: orderTicketsRaw });
+    }
+
+    if (action === 'tickets_list') {
+      const eventId = body.event_id;
+      const tickets = await fetchAllPages('/tickets', token, `&event_id=${eventId}`);
+      return Response.json({ tickets });
     }
 
     if (action === 'ping') {
