@@ -197,6 +197,40 @@ export default function Admin() {
           </div>
         )}
 
+        {/* Вебхук Nethouse */}
+        <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-5">
+          <h3 className="text-sm font-bold text-white mb-3">🔗 Вебхук Nethouse</h3>
+          <p className="text-xs text-white/40 mb-3">
+            Скопируй URL ниже и вставь в{" "}
+            <a
+              href="https://events.nethouse.ru/edit/135311/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline hover:opacity-70"
+            >
+              настройки события
+            </a>
+            {" "}→ вкладка <b className="text-white/60">«Приложения»</b> → раздел <b className="text-white/60">«Передача данных»</b>
+          </p>
+          <div className="flex items-center gap-2 flex-wrap">
+            <code className="bg-black border border-white/10 rounded px-3 py-2 text-xs text-primary font-mono break-all flex-1">
+              https://api.base44.com/api/apps/69f8e73a2f1a54fb3f38d2aa/functions/nethouseWebhook?secret=<span className="text-white/40">[NETHOUSE_WEBHOOK_SECRET]</span>
+            </code>
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText("https://api.base44.com/api/apps/69f8e73a2f1a54fb3f38d2aa/functions/nethouseWebhook?secret=");
+                alert("Скопировано! Допиши значение секрета в конце.");
+              }}
+              className="text-xs border border-white/10 hover:border-primary/40 text-white/40 hover:text-primary px-3 py-2 rounded transition-colors whitespace-nowrap"
+            >
+              📋 Копировать
+            </button>
+          </div>
+          <p className="text-xs text-white/25 mt-2">
+            Значение секрета — это переменная <code className="text-white/40">NETHOUSE_WEBHOOK_SECRET</code> из настроек приложения.
+          </p>
+        </div>
+
         {/* Настройки цены Standart */}
         <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-5">
           <h3 className="text-sm font-bold text-white mb-4">⚙️ Управление ценой Standart</h3>
