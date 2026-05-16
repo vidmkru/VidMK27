@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import PitchingSpeakers from "../components/pitching/PitchingSpeakers";
 import VenueBlock from "../components/shared/VenueBlock";
+import { base44 } from "@/api/base44Client";
 
 const SECTIONS = [
   ["nominations", "Номинации"],
@@ -71,6 +72,13 @@ const SERIES_REQUIREMENTS = [
 export default function Pitching() {
   const [email, setEmail] = useState("");
   const [showForm, setShowForm] = useState(false);
+  const [partners, setPartners] = useState([]);
+
+  useEffect(() => {
+    base44.entities.Logo.filter({ partner_type: "Pitching", is_active: true }, "order", 100)
+      .then(setPartners)
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
@@ -295,6 +303,34 @@ export default function Pitching() {
           </a>
         </div>
       </section>
+
+      {/* ПАРТНЁРЫ ПИТЧИНГА */}
+      {partners.length > 0 && (
+        <section className="py-16 md:py-20 bg-[#050505]">
+          <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+            <h2 className="font-display text-[clamp(20px,2.5vw,36px)] leading-[1.05] tracking-tight uppercase font-black mb-10 text-center">
+              Партнёры <span className="text-primary">питчинга</span>
+            </h2>
+            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+              {partners.map((p) => (
+                <a
+                  key={p.id}
+                  href={p.website_url || "#"}
+                  target={p.website_url ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="opacity-60 hover:opacity-100 transition-opacity"
+                >
+                  <img
+                    src={p.logo_url}
+                    alt={p.name}
+                    className="h-10 md:h-12 w-auto object-contain filter brightness-0 invert"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* VENUE */}
       <div id="venue">
