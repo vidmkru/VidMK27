@@ -4,13 +4,24 @@ import { useNavigate } from "react-router-dom";
 
 const EVENT_ID = 135311;
 
-// Основные типы билетов (по названиям из Nethouse)
+// Основные типы билетов (по названиям из Nethouse).
+// Всё остальное — опции/дополнения.
 const MAIN_TICKET_NAMES = [
   "ONE DAY",
   "VidMK26 Москва Online",
   "VidMK26 Москва Standart",
   "VidMK26 Москва PRO",
   "VIP",
+];
+
+// Какие слова в названии указывают на опцию (дополнение к основному билету)
+// Используется для выявления опций, которые продаются внутри пакетных заказов
+const OPTION_KEYWORDS = [
+  "AfterParty", "After Party", "Afterparty",
+  "Ротация", "ротация", "QR", "визитк",
+  "Обед", "обед", "lunch", "Lunch",
+  "Запис", "запис", "Recording", "recording",
+  "Шоурил", "шоурил", "showreel",
 ];
 
 function fmt(n) {
@@ -40,9 +51,6 @@ export default function Admin() {
   const [priceUpdating, setPriceUpdating] = useState(false);
   const [tgResult, setTgResult] = useState(null);
   const [tgLoading, setTgLoading] = useState(false);
-  const [syncResult, setSyncResult] = useState(null);
-  const [syncing, setSyncing] = useState(false);
-  const [showWebhookInfo, setShowWebhookInfo] = useState(false);
   const [manualSoldCount, setManualSoldCount] = useState(0);
   const [manualCurrentPrice, setManualCurrentPrice] = useState(8900);
   const [savingPrice, setSavingPrice] = useState(false);
@@ -97,19 +105,6 @@ export default function Admin() {
     setPriceUpdating(false);
   };
 
-  const runFullSync = async (dryRun = false) => {
-    setSyncing(true);
-    setSyncResult(null);
-    try {
-      const res = await base44.functions.invoke("nethouseFullSync", { dry_run: dryRun });
-      setSyncResult(res.data);
-    } catch (e) {
-      setSyncResult({ error: e.message });
-    }
-    setSyncing(false);
-    if (!dryRun) loadStats();
-  };
-
   const runTgNotifier = async (dryRun = false) => {
     setTgLoading(true);
     setTgResult(null);
@@ -146,10 +141,26 @@ export default function Admin() {
 
   const { summary, byTicketType } = data;
 
-  const mainTickets = byTicketType.filter(t => MAIN_TICKET_NAMES.includes(t.name));
-  const options = byTicketType.filter(t => !MAIN_TICKET_NAMES.includes(t.name));
+  // Определяем категорию каждого билета:
+  // 1. Если имя точно в MAIN_TICKET_NAMES — основной билет
+  // 2. Если содержит ключевые слова опций — опция
+  // 3. Иначе — основной билет (неизвестный тип)
+  const isOption = (t) => {
+    if (MAIN_TICKET_NAMES.includes(t.name)) return false;
+    if (OPTION_KEYWORDS.some(kw => t.name.includes(kw))) return true;
+    // Если price=0 И не в main list — скорее всего опция (включена в пакет)
+    if (t.is_free) return true;
+    return false;
+  };
 
-  const totalPaidCount = mainTickets.reduce((s, t) => s + t.count, 0);
+  const mainTickets = byTicketType.filter(t => !isOption(t));
+  const options = byTicketType.filter(t => isOption(t));
+
+  // Платные — у которых price > 0 ИЛИ revenue > 0 (опция могла быть докуплена)
+  const mainPaid = mainTickets.filter(t => t.price > 0 || t.revenue > 0);
+  const mainFree = mainTickets.filter(t => t.price === 0 && t.revenue === 0);
+
+  const totalPaidCount = mainPaid.reduce((s, t) => s + t.count, 0);
   const totalOptionsCount = options.reduce((s, t) => s + t.count, 0);
 
   return (
@@ -176,26 +187,6 @@ export default function Admin() {
             className="text-xs text-primary hover:text-black hover:bg-primary transition-colors border border-primary/40 px-3 py-1.5 rounded-full disabled:opacity-40"
           >
             {priceUpdating ? "..." : "↑ Обновить цену в Nethouse"}
-          </button>
-          <button
-            onClick={() => runFullSync(true)}
-            disabled={syncing}
-            className="text-xs text-white/40 hover:text-green-400 transition-colors border border-white/10 hover:border-green-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
-          >
-            {syncing ? "..." : "🔍 Проверить синхр."}
-          </button>
-          <button
-            onClick={() => runFullSync(false)}
-            disabled={syncing}
-            className="text-xs text-green-400 hover:text-black hover:bg-green-400 transition-colors border border-green-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
-          >
-            {syncing ? "..." : "🔄 Полная синхронизация"}
-          </button>
-          <button
-            onClick={() => setShowWebhookInfo(!showWebhookInfo)}
-            className="text-xs text-white/40 hover:text-white transition-colors border border-white/10 hover:border-white/30 px-3 py-1.5 rounded-full"
-          >
-            🔗 Webhook URL
           </button>
           <button
             onClick={() => runTgNotifier(true)}
@@ -233,32 +224,6 @@ export default function Admin() {
               ? `🚀 ${priceUpdateResult.message} (продано: ${priceUpdateResult.sold} шт.)`
               : JSON.stringify(priceUpdateResult)
             }
-          </div>
-        </div>
-      )}
-
-      {syncResult && (
-        <div className="mx-auto max-w-[1200px] px-5 md:px-10 pt-4">
-          <div className={`rounded-xl px-5 py-3 text-sm border ${syncResult.error ? "bg-red-500/10 border-red-500/30 text-red-400" : "bg-green-500/10 border-green-500/30 text-green-400"}`}>
-            {syncResult.error
-              ? `❌ ${syncResult.error}`
-              : `${syncResult.status === 'dry_run' ? '🔍 Проверка' : '✅ Синхронизация завершена'}: найдено ${syncResult.new_orders_found} новых заказов, сохранено ${syncResult.created_in_db ?? '—'}, уведомлений отправлено ${syncResult.telegram_sent ?? '—'}. Standart продано: ${syncResult.standart_sold} шт., верная цена: ${fmtRub(syncResult.standart_correct_price)}`
-            }
-          </div>
-        </div>
-      )}
-
-      {showWebhookInfo && (
-        <div className="mx-auto max-w-[1200px] px-5 md:px-10 pt-4">
-          <div className="rounded-xl px-5 py-4 text-sm border bg-white/5 border-white/15">
-            <div className="font-bold text-white mb-2">🔗 Настройка Webhook в Nethouse</div>
-            <p className="text-white/50 text-xs mb-3">Добавьте этот URL в Nethouse → Мероприятие → Приложения → Webhook, чтобы получать мгновенные уведомления о новых оплатах:</p>
-            <div className="bg-black/50 rounded-lg px-4 py-2.5 font-mono text-xs text-primary break-all select-all">
-              {`https://api.base44.com/api/apps/${window.location.hostname.split('.')[0]}/functions/nethouseWebhook?secret=`}
-              <span className="text-white/50">[NETHOUSE_WEBHOOK_SECRET]</span>
-            </div>
-            <p className="text-white/35 text-xs mt-2">Замените <span className="text-primary">[NETHOUSE_WEBHOOK_SECRET]</span> на значение секрета, который вы установили.</p>
-            <p className="text-white/35 text-xs mt-1">⚡ Первый раз — сделайте «Полную синхронизацию» чтобы загрузить все существующие заказы.</p>
           </div>
         </div>
       )}
@@ -333,20 +298,30 @@ export default function Admin() {
           </div>
         </div>
 
-        {/* ОСНОВНЫЕ / ОПЦИИ */}
+        {/* РАЗБИВКА */}
         <div>
           <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Разбивка по категориям</h2>
-          <div className="grid grid-cols-2 gap-4">
-            <StatCard label="Основных билетов" value={fmt(totalPaidCount)} sub={`${mainTickets.length} типов`} />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <StatCard label="Платных билетов" value={fmt(totalPaidCount)} sub={`${mainPaid.length} типов`} />
+            <StatCard label="Бесплатных билетов" value={fmt(mainFree.reduce((s,t)=>s+t.count,0))} sub={`${mainFree.length} типов`} />
             <StatCard label="Опций продано" value={fmt(totalOptionsCount)} sub={`${options.length} типов`} />
+            <StatCard label="Опций с выручкой" value={fmtRub(options.reduce((s,t)=>s+t.revenue,0))} />
           </div>
         </div>
 
-        {/* ОСНОВНЫЕ БИЛЕТЫ */}
+        {/* ПЛАТНЫЕ ОСНОВНЫЕ БИЛЕТЫ */}
         <div>
-          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Основные билеты</h2>
-          <TicketTable tickets={mainTickets} totalRevenue={summary.totalRevenue} />
+          <h2 className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">Основные билеты — платные</h2>
+          <TicketTable tickets={mainPaid} totalRevenue={summary.totalRevenue} />
         </div>
+
+        {/* БЕСПЛАТНЫЕ / НУЛЕВЫЕ */}
+        {mainFree.length > 0 && (
+          <div>
+            <h2 className="text-xs tracking-[.18em] uppercase text-white/40 font-semibold mb-5">Основные билеты — бесплатные / нулевые</h2>
+            <TicketTable tickets={mainFree} totalRevenue={summary.totalRevenue} />
+          </div>
+        )}
 
         {/* ОПЦИИ */}
         <div>

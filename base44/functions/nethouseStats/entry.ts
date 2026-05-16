@@ -120,28 +120,72 @@ Deno.serve(async (req) => {
         orders.filter(o => o.is_completed === true && o.is_canceled !== true).map(o => o.id)
       );
 
-      const byTicketType = {};
+      // orderMap: order_id -> order (для total_price)
+      const orderMap = {};
+      orders.forEach(o => { orderMap[o.id] = o; });
+
+      // Для каждого заказа собираем позиции, чтобы распределить total_price
+      // если в заказе несколько позиций с price=0 (включены в пакет)
+      const orderItemsMap = {}; // order_id -> [orderTicket, ...]
       orderTickets.forEach(ot => {
-        if (!paidOrderIds.has(ot.order_id)) return; // skip unpaid
-        const tid = ot.ticket_id;
-        const tname = ticketMap[tid]?.name || `Билет #${tid}`;
-        if (!byTicketType[tid]) {
-          byTicketType[tid] = {
-            ticket_id: tid,
-            name: tname,
-            price: ticketMap[tid]?.price || 0,
-            count: 0,
-            revenue: 0,
-          };
-        }
-        byTicketType[tid].count += 1;
-        byTicketType[tid].revenue += ticketMap[tid]?.price || 0;
+        if (!paidOrderIds.has(ot.order_id)) return;
+        if (!orderItemsMap[ot.order_id]) orderItemsMap[ot.order_id] = [];
+        orderItemsMap[ot.order_id].push(ot);
+      });
+
+      const byTicketType = {};
+
+      // Считаем revenue: сначала пробуем ot.price (цена позиции), иначе ticket.price
+      // Если все позиции заказа имеют price=0 — распределяем total_price пропорционально (или поровну)
+      paidOrderIds.forEach(orderId => {
+        const items = orderItemsMap[orderId] || [];
+        if (!items.length) return;
+
+        // Собираем цены позиций
+        const itemPrices = items.map(ot => {
+          const otPrice = typeof ot.price === 'number' ? ot.price : null;
+          const ticketPrice = ticketMap[ot.ticket_id]?.price || 0;
+          return otPrice !== null ? otPrice : ticketPrice;
+        });
+
+        const sumItemPrices = itemPrices.reduce((s, p) => s + p, 0);
+        const orderTotal = orderMap[orderId]?.total_price || 0;
+
+        // Если цены позиций совпадают с total — используем их напрямую
+        // Если нет — пробуем распределить orderTotal пропорционально ticket.price
+        const useItemPrices = sumItemPrices > 0;
+
+        items.forEach((ot, idx) => {
+          const tid = ot.ticket_id;
+          const tname = ticketMap[tid]?.name || `Билет #${tid}`;
+          const ticketPrice = ticketMap[tid]?.price || 0;
+
+          let itemRevenue = 0;
+          if (useItemPrices) {
+            itemRevenue = itemPrices[idx];
+          } else if (orderTotal > 0 && sumItemPrices === 0) {
+            // Все позиции с нулевой ценой — распределяем orderTotal поровну
+            itemRevenue = Math.round(orderTotal / items.length);
+          }
+
+          if (!byTicketType[tid]) {
+            byTicketType[tid] = {
+              ticket_id: tid,
+              name: tname,
+              price: ticketPrice, // базовая цена билета в Nethouse
+              is_free: ticketPrice === 0, // бесплатный ли билет по прайсу
+              count: 0,
+              revenue: 0,
+            };
+          }
+          byTicketType[tid].count += 1;
+          byTicketType[tid].revenue += itemRevenue;
+        });
       });
 
       const paidOrders = orders.filter(o => o.is_completed === true && o.is_canceled !== true);
       const totalOrders = paidOrders.length;
       const totalTickets = Object.values(byTicketType).reduce((s, t) => s + t.count, 0);
-      // Revenue from byTicketType (price * count), since orders.total_price may be 0
       const totalRevenue = Object.values(byTicketType).reduce((sum, t) => sum + t.revenue, 0);
 
       const byDate = {};
