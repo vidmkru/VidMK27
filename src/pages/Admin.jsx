@@ -250,10 +250,21 @@ export default function Admin() {
         )}
 
         {webhookResult && (
-          <div className={`rounded-xl px-5 py-3 text-sm border ${webhookResult.ok ? "bg-green-500/10 border-green-500/30 text-green-400" : "bg-red-500/10 border-red-500/30 text-red-400"}`}>
-            {webhookResult.ok
-              ? `✅ Вебхук принят (${webhookResult.status}): ${JSON.stringify(webhookResult.data)}`
-              : `❌ Ошибка (${webhookResult.status}): ${JSON.stringify(webhookResult.data)}`}
+          <div className={`rounded-xl px-5 py-4 text-sm border ${webhookResult.ok ? "bg-green-500/10 border-green-500/30" : "bg-red-500/10 border-red-500/30"}`}>
+            <div className={`font-bold mb-3 ${webhookResult.ok ? "text-green-400" : "text-red-400"}`}>
+              {webhookResult.summary}
+            </div>
+            {webhookResult.results && (
+              <div className="space-y-1.5">
+                {Object.entries(webhookResult.results).map(([key, val]) => (
+                  <div key={key} className="flex items-center gap-3 text-xs">
+                    <span className={val.ok ? "text-green-400" : "text-red-400"}>{val.ok ? "✅" : "❌"}</span>
+                    <span className="text-white/40 uppercase tracking-wider w-36">{key.replace(/_/g, " ")}</span>
+                    <span className="text-white/60">{val.event_name || val.note || val.error || (val.message_id ? `msg #${val.message_id}` : "") || (val.cached_orders_exist ? "есть заказы в БД" : "БД пуста")}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
