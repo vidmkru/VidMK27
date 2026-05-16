@@ -40,6 +40,9 @@ export default function Admin() {
   const [priceUpdating, setPriceUpdating] = useState(false);
   const [tgResult, setTgResult] = useState(null);
   const [tgLoading, setTgLoading] = useState(false);
+  const [syncResult, setSyncResult] = useState(null);
+  const [syncing, setSyncing] = useState(false);
+  const [showWebhookInfo, setShowWebhookInfo] = useState(false);
   const [manualSoldCount, setManualSoldCount] = useState(0);
   const [manualCurrentPrice, setManualCurrentPrice] = useState(8900);
   const [savingPrice, setSavingPrice] = useState(false);
@@ -92,6 +95,19 @@ export default function Admin() {
       setPriceUpdateResult({ error: e.message });
     }
     setPriceUpdating(false);
+  };
+
+  const runFullSync = async (dryRun = false) => {
+    setSyncing(true);
+    setSyncResult(null);
+    try {
+      const res = await base44.functions.invoke("nethouseFullSync", { dry_run: dryRun });
+      setSyncResult(res.data);
+    } catch (e) {
+      setSyncResult({ error: e.message });
+    }
+    setSyncing(false);
+    if (!dryRun) loadStats();
   };
 
   const runTgNotifier = async (dryRun = false) => {
@@ -162,6 +178,26 @@ export default function Admin() {
             {priceUpdating ? "..." : "↑ Обновить цену в Nethouse"}
           </button>
           <button
+            onClick={() => runFullSync(true)}
+            disabled={syncing}
+            className="text-xs text-white/40 hover:text-green-400 transition-colors border border-white/10 hover:border-green-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {syncing ? "..." : "🔍 Проверить синхр."}
+          </button>
+          <button
+            onClick={() => runFullSync(false)}
+            disabled={syncing}
+            className="text-xs text-green-400 hover:text-black hover:bg-green-400 transition-colors border border-green-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {syncing ? "..." : "🔄 Полная синхронизация"}
+          </button>
+          <button
+            onClick={() => setShowWebhookInfo(!showWebhookInfo)}
+            className="text-xs text-white/40 hover:text-white transition-colors border border-white/10 hover:border-white/30 px-3 py-1.5 rounded-full"
+          >
+            🔗 Webhook URL
+          </button>
+          <button
             onClick={() => runTgNotifier(true)}
             disabled={tgLoading}
             className="text-xs text-white/40 hover:text-blue-400 transition-colors border border-white/10 hover:border-blue-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
@@ -197,6 +233,32 @@ export default function Admin() {
               ? `🚀 ${priceUpdateResult.message} (продано: ${priceUpdateResult.sold} шт.)`
               : JSON.stringify(priceUpdateResult)
             }
+          </div>
+        </div>
+      )}
+
+      {syncResult && (
+        <div className="mx-auto max-w-[1200px] px-5 md:px-10 pt-4">
+          <div className={`rounded-xl px-5 py-3 text-sm border ${syncResult.error ? "bg-red-500/10 border-red-500/30 text-red-400" : "bg-green-500/10 border-green-500/30 text-green-400"}`}>
+            {syncResult.error
+              ? `❌ ${syncResult.error}`
+              : `${syncResult.status === 'dry_run' ? '🔍 Проверка' : '✅ Синхронизация завершена'}: найдено ${syncResult.new_orders_found} новых заказов, сохранено ${syncResult.created_in_db ?? '—'}, уведомлений отправлено ${syncResult.telegram_sent ?? '—'}. Standart продано: ${syncResult.standart_sold} шт., верная цена: ${fmtRub(syncResult.standart_correct_price)}`
+            }
+          </div>
+        </div>
+      )}
+
+      {showWebhookInfo && (
+        <div className="mx-auto max-w-[1200px] px-5 md:px-10 pt-4">
+          <div className="rounded-xl px-5 py-4 text-sm border bg-white/5 border-white/15">
+            <div className="font-bold text-white mb-2">🔗 Настройка Webhook в Nethouse</div>
+            <p className="text-white/50 text-xs mb-3">Добавьте этот URL в Nethouse → Мероприятие → Приложения → Webhook, чтобы получать мгновенные уведомления о новых оплатах:</p>
+            <div className="bg-black/50 rounded-lg px-4 py-2.5 font-mono text-xs text-primary break-all select-all">
+              {`https://api.base44.com/api/apps/${window.location.hostname.split('.')[0]}/functions/nethouseWebhook?secret=`}
+              <span className="text-white/50">[NETHOUSE_WEBHOOK_SECRET]</span>
+            </div>
+            <p className="text-white/35 text-xs mt-2">Замените <span className="text-primary">[NETHOUSE_WEBHOOK_SECRET]</span> на значение секрета, который вы установили.</p>
+            <p className="text-white/35 text-xs mt-1">⚡ Первый раз — сделайте «Полную синхронизацию» чтобы загрузить все существующие заказы.</p>
           </div>
         </div>
       )}
