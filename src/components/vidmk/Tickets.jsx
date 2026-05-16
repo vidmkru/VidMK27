@@ -43,7 +43,7 @@ function RotationPopup({ onClose }) {
   );
 }
 
-const STANDART_BASE_PRICE = 8900;
+const STANDART_BASE_PRICE = 9900;
 const STANDART_STEP = 5; // каждые N продаж
 const STANDART_INCREMENT = 100; // +100 ₽ за шаг
 const STANDART_TICKET_NAME = "VidMK26 Москва Standart";
