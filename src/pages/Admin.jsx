@@ -42,6 +42,18 @@ export default function Admin() {
   const [webhookTesting, setWebhookTesting] = useState(false);
   const [webhookResult, setWebhookResult] = useState(null);
 
+  const runWebhookTest = async () => {
+    setWebhookTesting(true);
+    setWebhookResult(null);
+    try {
+      const res = await base44.functions.invoke("testWebhook", {});
+      setWebhookResult(res.data);
+    } catch (e) {
+      setWebhookResult({ ok: false, summary: "❌ " + e.message });
+    }
+    setWebhookTesting(false);
+  };
+
   useEffect(() => {
     base44.auth.me().then((user) => {
       if (!user || user.role !== "admin") {
@@ -214,11 +226,11 @@ export default function Admin() {
             {tgLoading ? "..." : "📬 TG отправить"}
           </button>
           <button
-            onClick={testWebhook}
+            onClick={runWebhookTest}
             disabled={webhookTesting}
             className="text-xs text-green-400 hover:text-black hover:bg-green-400 transition-colors border border-green-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
           >
-            {webhookTesting ? "..." : "🧪 Тест вебхука"}
+            {webhookTesting ? "⏳ Проверка..." : "🧪 Тест вебхука"}
           </button>
         </div>
       </div>

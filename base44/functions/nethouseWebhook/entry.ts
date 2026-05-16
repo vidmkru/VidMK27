@@ -76,9 +76,6 @@ Deno.serve(async (req) => {
   const url = new URL(req.url);
   const secret = url.searchParams.get('secret');
   const expectedSecret = Deno.env.get('NETHOUSE_WEBHOOK_SECRET');
-  if (expectedSecret && secret !== expectedSecret) {
-    return Response.json({ error: 'Unauthorized' }, { status: 401 });
-  }
 
   let payload = null;
   try {
@@ -86,6 +83,28 @@ Deno.serve(async (req) => {
     payload = JSON.parse(text);
   } catch {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 });
+  }
+
+  // Режим теста: вызов через Base44 SDK от имени admin (без secret в URL)
+  if (payload._test === true) {
+    const { createClientFromRequest } = await import('npm:@base44/sdk@0.8.25');
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me().catch(() => null);
+    if (!user || user.role !== 'admin') {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    delete payload._test;
+    try {
+      await processWebhook(payload);
+      return Response.json({ ok: true, test: true, message: 'Тест выполнен. Проверь Telegram и базу данных.' });
+    } catch (e) {
+      return Response.json({ ok: false, error: e.message }, { status: 500 });
+    }
+  }
+
+  // Обычный вебхук от Nethouse — проверяем secret
+  if (expectedSecret && secret !== expectedSecret) {
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   processWebhook(payload).catch(e => console.error('Webhook error:', e.message));
