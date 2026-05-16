@@ -85,19 +85,14 @@ export default function Tickets() {
       }, 500);
     }
 
-    // Load standart price settings from database
+    // Load standart price settings via backend function (bypasses RLS)
     const loadPriceSettings = () => {
-      base44.entities.StandartPriceSettings.list()
-        .then((records) => {
-          if (records.length > 0) {
-            setStandartSold(records[0].sold_count);
-            setStandartPrice(records[0].current_price);
-          } else {
-            // Only set to 0 if no records exist on first load
-            if (standartSold === null) {
-              setStandartSold(0);
-              setStandartPrice(STANDART_BASE_PRICE);
-            }
+      base44.functions.invoke("standartPriceSave", { action: "load" })
+        .then((res) => {
+          const record = res.data?.record;
+          if (record) {
+            setStandartSold(record.sold_count);
+            setStandartPrice(record.current_price);
           }
         })
         .catch(() => {

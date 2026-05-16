@@ -3,13 +3,22 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+
+    const body = await req.json().catch(() => ({}));
+    const { sold_count, current_price, action } = body;
+
+    // Public read — no auth required
+    if (action === 'load') {
+      const records = await base44.asServiceRole.entities.StandartPriceSettings.list();
+      const record = records.length > 0 ? records[0] : null;
+      return Response.json({ status: 'ok', record });
+    }
+
+    // All other actions require admin
     const user = await base44.auth.me();
     if (!user || user.role !== 'admin') {
       return Response.json({ error: 'Forbidden' }, { status: 403 });
     }
-
-    const body = await req.json().catch(() => ({}));
-    const { sold_count, current_price } = body;
 
     if (sold_count === undefined || current_price === undefined) {
       return Response.json({ error: 'Missing parameters' }, { status: 400 });
