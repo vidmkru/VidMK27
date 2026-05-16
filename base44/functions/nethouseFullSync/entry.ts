@@ -1,7 +1,7 @@
 /**
  * nethouseFullSync — полная синхронизация всех заказов из Nethouse в CachedOrder.
- * Вызывается вручную из Admin или по расписанию раз в сутки.
- * После синхронизации — обновляет цену Standart и отправляет Telegram-уведомления.
+ * Синхронизирует ВСЕ статусы заказов.
+ * Выручка = total_price только для статуса «Завершён» (is_completed=true, is_canceled=false).
  */
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
@@ -11,6 +11,18 @@ const STANDART_TICKET_NAME = 'VidMK26 Москва Standart';
 const STANDART_BASE_PRICE = 8900;
 const STANDART_STEP = 5;
 const STANDART_INCREMENT = 100;
+
+const OPTION_KEYWORDS = [
+  'AfterParty', 'After Party', 'Afterparty', 'afterparty',
+  'Ротация', 'ротация', 'QR', 'визитк',
+  'Обед', 'обед', 'lunch', 'Lunch',
+  'Запис', 'запис', 'Recording', 'recording',
+  'Шоурил', 'шоурил', 'showreel',
+];
+
+function isOption(name) {
+  return OPTION_KEYWORDS.some(kw => (name || '').includes(kw));
+}
 
 async function getToken() {
   const token = Deno.env.get('NETHOUSE_API_TOKEN');
@@ -55,16 +67,57 @@ async function fetchAllPages(path, token, extra = '') {
 async function sendTelegram(text) {
   const botToken = Deno.env.get('TELEGRAM_BOT_TOKEN');
   const chatId = Deno.env.get('TELEGRAM_CHAT_ID');
-  const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+  await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML' }),
   });
-  if (!res.ok) { const e = await res.text(); throw new Error(`Telegram error: ${e}`); }
 }
 
 function fmtPrice(n) {
   return new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+}
+
+function buildOrderRecord(order, ots, ticketMap) {
+  const isCompleted = order.is_completed === true && order.is_canceled !== true;
+  const isCanceled = order.is_canceled === true;
+
+  const tickets = ots.map(ot => ({
+    ticket_id: ot.ticket_id,
+    ticket_name: ticketMap[ot.ticket_id]?.name || `#${ot.ticket_id}`,
+    price: typeof ot.price === 'number' ? ot.price : (ticketMap[ot.ticket_id]?.price || 0),
+    is_option: isOption(ticketMap[ot.ticket_id]?.name || ''),
+  }));
+
+  // Фактическая выручка — только для завершённых заказов
+  const totalAmount = isCompleted ? (order.total_price || order.total?.amount || 0) : 0;
+
+  return {
+    order_id: order.id,
+    event_id: order.event_id || EVENT_ID,
+    buyer_name: order.buyer_name || '',
+    buyer_last_name: order.buyer_last_name || '',
+    buyer_email: order.buyer_email || '',
+    buyer_phone: order.buyer_phone || '',
+    buyer_telegram: order.buyer_telegram || '',
+    buyer_city: order.buyer_city || '',
+    buyer_position: order.buyer_position || '',
+    buyer_company: order.buyer_company || '',
+    total_amount: totalAmount,
+    payment_method: order.payment_method || '',
+    promo_code: order.promo_code || order.promocode || '',
+    promo_discount: order.promo_discount || order.discount || 0,
+    utm_source: order.utm_source || '',
+    utm_medium: order.utm_medium || '',
+    utm_campaign: order.utm_campaign || '',
+    utm_term: order.utm_term || '',
+    is_completed: isCompleted,
+    is_canceled: isCanceled,
+    tickets,
+    tg_notified: false,
+    completed_at: order.completed_at || null,
+    nethouse_created_at: order.created_at || null,
+  };
 }
 
 Deno.serve(async (req) => {
@@ -75,89 +128,64 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    const body = await req.json().catch(() => ({}));
-    const dryRun = body.dry_run === true;
-
     const token = await getToken();
     const filterParam = `&event_id=${EVENT_ID}`;
 
-    // 1. Загружаем все данные из Nethouse параллельно
+    // 1. Загружаем все данные из Nethouse
     const [tickets, orders, orderTickets] = await Promise.all([
       fetchAllPages('/tickets', token, filterParam),
       fetchAllPages('/orders', token, filterParam),
       fetchAllPages('/orderTickets', token, filterParam),
     ]);
 
-    // Индексы для быстрого доступа
-    const ticketMap = {}; // id -> ticket
+    const ticketMap = {};
     tickets.forEach(t => { ticketMap[t.id] = t; });
 
-    const orderTicketsByOrder = {}; // order_id -> [orderTickets]
+    const orderTicketsByOrder = {};
     orderTickets.forEach(ot => {
       if (!orderTicketsByOrder[ot.order_id]) orderTicketsByOrder[ot.order_id] = [];
       orderTicketsByOrder[ot.order_id].push(ot);
     });
 
-    // 2. Загружаем уже сохранённые заказы из базы
-    const existingCached = await base44.asServiceRole.entities.CachedOrder.list('-nethouse_created_at', 2000);
-    const existingIds = new Set(existingCached.map(c => c.order_id));
-
-    // 3. Определяем новые оплаченные заказы
-    const paidOrders = orders.filter(o => o.is_completed === true && o.is_canceled !== true);
-    const newOrders = paidOrders.filter(o => !existingIds.has(o.id));
-
-    // 4. Также обновляем существующие если статус изменился
-    const updatedOrders = existingCached.filter(cached => {
-      const fresh = orders.find(o => o.id === cached.order_id);
-      if (!fresh) return false;
-      const freshCompleted = fresh.is_completed === true && fresh.is_canceled !== true;
-      return freshCompleted !== cached.is_completed;
-    });
+    // 2. Загружаем уже сохранённые заказы
+    const existingCached = await base44.asServiceRole.entities.CachedOrder.list('-nethouse_created_at', 5000);
+    const existingMap = {};
+    existingCached.forEach(c => { existingMap[c.order_id] = c; });
 
     let created = 0;
     let updated = 0;
 
-    if (!dryRun) {
-      // Создаём новые
-      for (const order of newOrders) {
-        const ots = orderTicketsByOrder[order.id] || [];
-        const ticketIds = ots.map(ot => ot.ticket_id);
-        const ticketNames = ots.map(ot => ticketMap[ot.ticket_id]?.name || `#${ot.ticket_id}`);
+    // 3. Обрабатываем ВСЕ заказы из Nethouse (все статусы)
+    for (const order of orders) {
+      const ots = orderTicketsByOrder[order.id] || [];
+      const record = buildOrderRecord(order, ots, ticketMap);
 
-        await base44.asServiceRole.entities.CachedOrder.create({
-          order_id: order.id,
-          event_id: order.event_id || EVENT_ID,
-          buyer_name: order.buyer_name || '',
-          buyer_email: order.buyer_email || '',
-          total_amount: order.total?.amount || 0,
-          is_completed: true,
-          is_canceled: false,
-          ticket_ids: ticketIds,
-          ticket_names: ticketNames,
-          completed_at: order.completed_at || null,
-          nethouse_created_at: order.created_at || null,
-        });
+      if (!existingMap[order.id]) {
+        // Новый — создаём
+        await base44.asServiceRole.entities.CachedOrder.create(record);
         created++;
-      }
+      } else {
+        // Существующий — обновляем статус и суммы
+        const cached = existingMap[order.id];
+        const changed =
+          cached.is_completed !== record.is_completed ||
+          cached.is_canceled !== record.is_canceled ||
+          cached.total_amount !== record.total_amount;
 
-      // Обновляем изменившиеся
-      for (const cached of updatedOrders) {
-        const fresh = orders.find(o => o.id === cached.order_id);
-        await base44.asServiceRole.entities.CachedOrder.update(cached.id, {
-          is_completed: fresh.is_completed === true && fresh.is_canceled !== true,
-          is_canceled: fresh.is_canceled === true,
-        });
-        updated++;
+        if (changed) {
+          await base44.asServiceRole.entities.CachedOrder.update(cached.id, {
+            is_completed: record.is_completed,
+            is_canceled: record.is_canceled,
+            total_amount: record.total_amount,
+          });
+          updated++;
+        }
       }
+      await sleep(50);
     }
 
-    // 5. Подсчёт статистики из ВСЕХ оплаченных (старых + новых)
-    const allPaidOrders = [
-      ...existingCached.filter(c => c.is_completed && !c.is_canceled),
-      ...(!dryRun ? [] : newOrders.map(o => ({ order_id: o.id, ticket_names: (orderTicketsByOrder[o.id] || []).map(ot => ticketMap[ot.ticket_id]?.name || '') }))),
-    ];
-
-    // 6. Считаем Standart для обновления цены
+    // 4. Обновляем цену Standart (только по оплаченным)
+    const paidOrders = orders.filter(o => o.is_completed === true && o.is_canceled !== true);
     const standartTicket = tickets.find(t => t.name === STANDART_TICKET_NAME);
     const standartSoldCount = orderTickets.filter(ot => {
       const isPaid = paidOrders.some(o => o.id === ot.order_id);
@@ -166,69 +194,61 @@ Deno.serve(async (req) => {
 
     const correctPrice = STANDART_BASE_PRICE + Math.floor(standartSoldCount / STANDART_STEP) * STANDART_INCREMENT;
 
-    // 7. Обновляем настройки цены
-    if (!dryRun && standartTicket) {
+    if (standartTicket) {
       const settings = await base44.asServiceRole.entities.StandartPriceSettings.list();
       if (settings.length > 0) {
         await base44.asServiceRole.entities.StandartPriceSettings.update(settings[0].id, {
-          sold_count: standartSoldCount % STANDART_STEP,
+          sold_count: standartSoldCount,
           current_price: correctPrice,
         });
       }
     }
 
-    // 8. Telegram-уведомления для новых заказов (если не dry_run)
-    const notifiedIds = new Set(
-      (await base44.asServiceRole.entities.SalesNotification.list('-created_date', 2000)).map(n => n.order_id)
-    );
-
-    const toNotify = newOrders.filter(o => !notifiedIds.has(String(o.id)));
+    // 5. Telegram-уведомления для новых оплаченных без уведомления
+    const freshCached = await base44.asServiceRole.entities.CachedOrder.list('-nethouse_created_at', 5000);
+    const toNotify = freshCached.filter(c => c.is_completed && !c.is_canceled && !c.tg_notified);
     let notified = 0;
 
-    if (!dryRun) {
-      for (const order of toNotify) {
-        const ots = orderTicketsByOrder[order.id] || [];
-        const ticketNames = ots.map(ot => ticketMap[ot.ticket_id]?.name || `#${ot.ticket_id}`);
-        const totalPrice = order.total?.amount || ots.reduce((s, ot) => s + (ticketMap[ot.ticket_id]?.price || 0), 0);
-        const buyerName = order.buyer_name || order.buyer_email || 'Неизвестно';
+    for (const cached of toNotify) {
+      const mainTickets = (cached.tickets || []).filter(t => !t.is_option);
+      const mainTicketNames = mainTickets.map(t => t.ticket_name).join(', ');
+      const buyerName = [cached.buyer_name, cached.buyer_last_name].filter(Boolean).join(' ') || cached.buyer_email || 'Неизвестно';
 
-        let orderDate = '—';
-        if (order.created_at) {
-          orderDate = new Date(order.created_at * 1000).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
-        }
-
-        const message =
-          `🎟 <b>Новый билет VidMK26!</b>\n\n` +
-          `👤 <b>Участник:</b> ${buyerName}\n` +
-          `📧 ${order.buyer_email || '—'}\n\n` +
-          `🏷 <b>Тариф:</b> ${ticketNames.join(', ') || '—'}\n` +
-          `💰 <b>Стоимость:</b> ${fmtPrice(totalPrice)}\n` +
-          `📅 <b>Дата:</b> ${orderDate}\n` +
-          `🆔 Заказ #${order.id}`;
-
-        await sendTelegram(message);
-        await base44.asServiceRole.entities.SalesNotification.create({
-          order_id: String(order.id),
-          buyer_name: buyerName,
-          ticket_type: ticketNames.join(', '),
-          price: totalPrice,
-          notified_at: new Date().toISOString(),
-        });
-        notified++;
-        await sleep(300);
+      let orderDate = '—';
+      if (cached.nethouse_created_at) {
+        orderDate = new Date(cached.nethouse_created_at * 1000).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
       }
+
+      const utmInfo = [cached.utm_source, cached.utm_medium, cached.utm_campaign, cached.utm_term]
+        .filter(Boolean).join(' / ');
+
+      const message =
+        `🎟 <b>Новый билет VidMK26!</b>\n\n` +
+        `👤 <b>${buyerName}</b>\n` +
+        `📧 ${cached.buyer_email || '—'}\n` +
+        `🏷 <b>${mainTicketNames || '—'}</b>\n` +
+        `💰 <b>${fmtPrice(cached.total_amount)}</b>\n` +
+        (cached.promo_code ? `🎁 Промокод: <code>${cached.promo_code}</code>\n` : '') +
+        (utmInfo ? `📊 UTM: ${utmInfo}\n` : '') +
+        `📅 ${orderDate}\n` +
+        `🆔 #${cached.order_id}`;
+
+      await sendTelegram(message);
+      await base44.asServiceRole.entities.CachedOrder.update(cached.id, { tg_notified: true });
+      notified++;
+      await sleep(300);
     }
 
     return Response.json({
-      status: dryRun ? 'dry_run' : 'synced',
-      total_orders_in_nethouse: paidOrders.length,
-      new_orders_found: newOrders.length,
+      status: 'synced',
+      total_orders_in_nethouse: orders.length,
+      paid_orders: paidOrders.length,
       created_in_db: created,
       updated_in_db: updated,
       telegram_sent: notified,
       standart_sold: standartSoldCount,
-      standart_correct_price: correctPrice,
-      standart_current_price_in_nethouse: standartTicket?.price,
+      standart_price: correctPrice,
+      message: `Создано: ${created}, обновлено: ${updated}, уведомлений: ${notified}`,
     });
 
   } catch (error) {
