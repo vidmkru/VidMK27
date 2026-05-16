@@ -38,6 +38,10 @@ export default function Admin() {
   const [tgLoading, setTgLoading] = useState(false);
   const [tgResult, setTgResult] = useState(null);
 
+  // Webhook test
+  const [webhookTesting, setWebhookTesting] = useState(false);
+  const [webhookResult, setWebhookResult] = useState(null);
+
   useEffect(() => {
     base44.auth.me().then((user) => {
       if (!user || user.role !== "admin") {
@@ -112,6 +116,41 @@ export default function Admin() {
     setTgLoading(false);
   };
 
+  const testWebhook = async () => {
+    setWebhookTesting(true);
+    setWebhookResult(null);
+    try {
+      // Тестовый payload — имитирует вебхук от Nethouse с фиктивным order_id
+      const testPayload = {
+        id: 9999999,
+        buyer_name: "Тест",
+        buyer_last_name: "Вебхука",
+        buyer_email: "test@vidmk.ru",
+        buyer_phone: "+79001234567",
+        total_price: 1,
+        is_completed: true,
+        is_canceled: false,
+        created_at: Math.floor(Date.now() / 1000),
+        completed_at: Math.floor(Date.now() / 1000),
+      };
+      const secret = prompt("Введи значение NETHOUSE_WEBHOOK_SECRET:");
+      if (!secret) { setWebhookTesting(false); return; }
+      const res = await fetch(
+        `https://api.base44.com/api/apps/69f8e73a2f1a54fb3f38d2aa/functions/nethouseWebhook?secret=${encodeURIComponent(secret)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(testPayload),
+        }
+      );
+      const json = await res.json();
+      setWebhookResult({ ok: res.ok, status: res.status, data: json });
+    } catch (e) {
+      setWebhookResult({ ok: false, data: { error: e.message } });
+    }
+    setWebhookTesting(false);
+  };
+
   if (!authChecked) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
@@ -174,6 +213,13 @@ export default function Admin() {
           >
             {tgLoading ? "..." : "📬 TG отправить"}
           </button>
+          <button
+            onClick={testWebhook}
+            disabled={webhookTesting}
+            className="text-xs text-green-400 hover:text-black hover:bg-green-400 transition-colors border border-green-400/40 px-3 py-1.5 rounded-full disabled:opacity-40"
+          >
+            {webhookTesting ? "..." : "🧪 Тест вебхука"}
+          </button>
         </div>
       </div>
 
@@ -188,6 +234,14 @@ export default function Admin() {
         {error && (
           <div className="rounded-xl px-5 py-3 text-sm border bg-red-500/10 border-red-500/30 text-red-400">
             ❌ {error}
+          </div>
+        )}
+
+        {webhookResult && (
+          <div className={`rounded-xl px-5 py-3 text-sm border ${webhookResult.ok ? "bg-green-500/10 border-green-500/30 text-green-400" : "bg-red-500/10 border-red-500/30 text-red-400"}`}>
+            {webhookResult.ok
+              ? `✅ Вебхук принят (${webhookResult.status}): ${JSON.stringify(webhookResult.data)}`
+              : `❌ Ошибка (${webhookResult.status}): ${JSON.stringify(webhookResult.data)}`}
           </div>
         )}
 
