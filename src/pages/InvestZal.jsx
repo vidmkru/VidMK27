@@ -425,7 +425,7 @@ export default function InvestZal() {
                 <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
                   <span className="w-8 h-px bg-primary" />Куратор инвест-зала
                 </span>
-                <h3 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] font-black uppercase tracking-tight mb-3">Алиса Гамова</h3>
+                <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-3">Алиса Гамова</h3>
                 <p className="text-base text-white/55 mb-6 leading-relaxed">
                   Организатор и куратор инвестиционных программ VidMK. Отвечает за программу зала, подбор спикеров и партнёрства.
                 </p>
