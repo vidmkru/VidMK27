@@ -11,38 +11,58 @@ function shuffle(arr) {
   return a;
 }
 
-const CARD_WIDTH = 276; // 260px + 16px gap
+const CARD_WIDTH = 276; // 260px card + 16px gap
 
 export default function SchoolsCarousel() {
   const [schools, setSchools] = useState([]);
-  const [current, setCurrent] = useState(0);
+  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const intervalRef = useRef(null);
+  const [transitioning, setTransitioning] = useState(true);
+  const trackRef = useRef(null);
 
   useEffect(() => {
     base44.entities.Shkola.filter({ is_active: true }, "order", 100)
       .then((data) => setSchools(shuffle(data)));
   }, []);
 
-  const next = useCallback(() => {
-    setCurrent((c) => (schools.length ? (c + 1) % schools.length : 0));
-  }, [schools.length]);
+  const goNext = useCallback(() => {
+    setTransitioning(true);
+    setIndex((i) => i + 1);
+  }, []);
 
-  const prev = useCallback(() => {
-    setCurrent((c) => (schools.length ? (c - 1 + schools.length) % schools.length : 0));
-  }, [schools.length]);
+  const goPrev = useCallback(() => {
+    setTransitioning(true);
+    setIndex((i) => i - 1);
+  }, []);
 
+  // Auto-play
   useEffect(() => {
     if (!schools.length || paused) return;
-    intervalRef.current = setInterval(next, 3000);
-    return () => clearInterval(intervalRef.current);
-  }, [schools.length, paused, next]);
+    const id = setInterval(goNext, 3000);
+    return () => clearInterval(id);
+  }, [schools.length, paused, goNext]);
+
+  // Infinite loop: when we reach a clone, silently jump
+  const handleTransitionEnd = useCallback(() => {
+    if (!schools.length) return;
+    if (index >= schools.length) {
+      setTransitioning(false);
+      setIndex(0);
+    } else if (index < 0) {
+      setTransitioning(false);
+      setIndex(schools.length - 1);
+    }
+  }, [index, schools.length]);
 
   if (!schools.length) return null;
 
-  // Show ~4 cards on desktop, shift by current index
-  const visibleCount = 4;
-  const offset = current * CARD_WIDTH;
+  // Render: clones at start and end for seamless loop
+  const items = [...schools, ...schools, ...schools];
+  // Real items start at offset = schools.length (middle copy)
+  const realIndex = index + schools.length;
+  const offset = realIndex * CARD_WIDTH;
+
+  const dotIndex = ((index % schools.length) + schools.length) % schools.length;
 
   return (
     <section className="py-16 md:py-24 bg-black">
@@ -62,16 +82,15 @@ export default function SchoolsCarousel() {
               <a href="tel:+79253391714" className="text-primary hover:text-white transition-colors">+7 925 339 1714</a>
             </p>
           </div>
-          {/* Arrows */}
           <div className="flex gap-2 shrink-0">
             <button
-              onClick={prev}
+              onClick={goPrev}
               className="w-10 h-10 rounded-full bg-white/10 hover:bg-primary hover:text-black transition-colors flex items-center justify-center text-white"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
-              onClick={next}
+              onClick={goNext}
               className="w-10 h-10 rounded-full bg-white/10 hover:bg-primary hover:text-black transition-colors flex items-center justify-center text-white"
             >
               <ChevronRight className="w-5 h-5" />
@@ -79,17 +98,21 @@ export default function SchoolsCarousel() {
           </div>
         </div>
 
-        {/* Carousel track */}
         <div
           className="overflow-hidden"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
           <div
-            className="flex gap-4 transition-transform duration-500 ease-in-out"
-            style={{ transform: `translateX(-${offset}px)` }}
+            ref={trackRef}
+            className="flex gap-4"
+            style={{
+              transform: `translateX(-${offset}px)`,
+              transition: transitioning ? "transform 0.5s ease" : "none",
+            }}
+            onTransitionEnd={handleTransitionEnd}
           >
-            {[...schools, ...schools].map((school, i) => (
+            {items.map((school, i) => (
               <div
                 key={`${school.id}-${i}`}
                 className="w-[260px] flex-shrink-0 bg-[#0a0a0a] border border-white/10 rounded-2xl p-5 flex flex-col gap-3 hover:border-primary/40 transition-colors"
@@ -130,13 +153,12 @@ export default function SchoolsCarousel() {
           </div>
         </div>
 
-        {/* Dots */}
         <div className="flex gap-1.5 mt-6 justify-center">
           {schools.map((_, i) => (
             <button
               key={i}
-              onClick={() => setCurrent(i)}
-              className={`h-1.5 rounded-full transition-all ${i === current ? "w-6 bg-primary" : "w-1.5 bg-white/20"}`}
+              onClick={() => { setTransitioning(true); setIndex(i); }}
+              className={`h-1.5 rounded-full transition-all ${i === dotIndex ? "w-6 bg-primary" : "w-1.5 bg-white/20"}`}
             />
           ))}
         </div>
