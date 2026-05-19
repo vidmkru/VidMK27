@@ -14,6 +14,7 @@ import FeedbackSection from "../components/creators/FeedbackSection";
 import InviteSection from "../components/creators/InviteSection";
 import OrganizerWord from "../components/creators/OrganizerWord";
 import EcosystemSection from "../components/creators/EcosystemSection";
+import SchoolsCarousel from "../components/creators/SchoolsCarousel.jsx";
 import PartnerIntegration from "../components/creators/PartnerIntegration";
 import VenueBlock from "../components/shared/VenueBlock";
 import CommunitySection from "../components/creators/CommunitySection";
@@ -289,6 +290,9 @@ export default function VidmkCreators() {
 
       {/* INFO PARTNERS */}
       <InfoPartnersSection />
+
+      {/* SCHOOLS */}
+      <SchoolsCarousel />
 
       {/* ECOSYSTEM */}
       <div id="ecosystem">
