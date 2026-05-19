@@ -277,17 +277,21 @@ export default function Tickets() {
         {/* ДОПОЛНИТЕЛЬНЫЕ ОПЦИИ */}
         <div className="mt-14">
           <div className="mb-6">
-            <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6">
-              <div className="flex-1">
-                <h3 className="font-display text-xl uppercase font-black tracking-tight mb-1 text-white/80">Дополнительные опции</h3>
-                <p className="text-sm text-white/40">Можно докупить к любому билету сразу или отдельно позже.</p>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                <div className="flex-1">
+                  <h3 className="font-display text-xl uppercase font-black tracking-tight mb-1 text-white/80">Дополнительные опции</h3>
+                  <p className="text-sm text-white/40">Можно докупить к любому билету сразу или отдельно позже.</p>
+                </div>
               </div>
-              <button
-                onClick={() => setShowOptions(!showOptions)}
-                className={`text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider transition-all w-full sm:w-auto border-draw-button ${showOptions ? "bg-white hover:bg-white/90" : "bg-primary hover:bg-white neon-flicker"}`}
-              >
-                {showOptions ? "Скрыть опции" : "Показать опции"}
-              </button>
+              <div>
+                <button
+                  onClick={() => setShowOptions(!showOptions)}
+                  className={`text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider transition-all w-full sm:w-auto border-draw-button ${showOptions ? "bg-white hover:bg-white/90" : "bg-primary hover:bg-white neon-flicker"}`}
+                >
+                  {showOptions ? "Скрыть опции" : "Показать опции"}
+                </button>
+              </div>
             </div>
           </div>
           {showOptions && (
