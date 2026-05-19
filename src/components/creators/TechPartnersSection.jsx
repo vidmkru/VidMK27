@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 
-function TiltCard({ partner }) {
+function TiltCard({ partner, isLarge }) {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -26,13 +26,13 @@ function TiltCard({ partner }) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="flex items-center justify-center p-5 rounded-xl bg-white cursor-pointer min-h-[72px]"
+      className={`flex items-center justify-center p-3 sm:p-5 rounded-xl bg-white cursor-pointer ${isLarge ? "min-h-[96px] sm:min-h-[144px]" : "min-h-[56px] sm:min-h-[72px]"}`}
       style={{ transition: "transform 0.15s ease", willChange: "transform" }}
     >
       {partner.logo_url ? (
-        <img src={partner.logo_url} alt={partner.name} className="h-14 max-w-[150px] object-contain" />
+        <img src={partner.logo_url} alt={partner.name} className={`${isLarge ? "h-10 sm:h-20" : "h-8 sm:h-14"} max-w-[85%] sm:max-w-[150px] object-contain`} />
       ) : (
-        <span className="text-black font-bold text-sm text-center leading-tight">{partner.name}</span>
+        <span className="text-black font-bold text-xs sm:text-sm text-center leading-tight line-clamp-2">{partner.name}</span>
       )}
     </div>
   );
@@ -51,24 +51,47 @@ export default function TechPartnersSection() {
       .catch(() => {});
   }, []);
 
+  const techSpecial = logos.filter((p) => p.partner_type === "TechSpecial");
   const tech = logos.filter((p) => p.partner_type === "tech");
 
-  if (tech.length === 0) return null;
+  if (techSpecial.length === 0 && tech.length === 0) return null;
 
   return (
     <section className="py-16 md:py-20 bg-black">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <div className="flex items-center gap-2 mb-6">
-          <span className="text-[10px] tracking-[.15em] uppercase font-bold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">
-            Tech
-          </span>
-          <span className="text-xs text-white/30 uppercase tracking-wider">Технические партнёры</span>
-        </div>
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-          {tech.map((p) => (
-            <TiltCard key={p.id} partner={p} />
-          ))}
-        </div>
+
+        {techSpecial.length > 0 && (
+          <div className="mb-8">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-[10px] tracking-[.15em] uppercase font-bold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">
+                Tech Special
+              </span>
+              <span className="text-xs text-white/30 uppercase tracking-wider">Специальные технические партнёры</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              {techSpecial.map((p) => (
+                <TiltCard key={p.id} partner={p} isLarge={true} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {tech.length > 0 && (
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-[10px] tracking-[.15em] uppercase font-bold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">
+                Tech
+              </span>
+              <span className="text-xs text-white/30 uppercase tracking-wider">Технические партнёры</span>
+            </div>
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+              {tech.map((p) => (
+                <TiltCard key={p.id} partner={p} isLarge={false} />
+              ))}
+            </div>
+          </div>
+        )}
+
       </div>
     </section>
   );
