@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import { base44 } from "@/api/base44Client";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import MagneticButton from "../components/ui/MagneticButton.jsx";
@@ -58,6 +59,22 @@ export default function VidmkCreators() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [showNavbar, setShowNavbar] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const videoMinDelayDone = React.useRef(false);
+  const videoLoaded = React.useRef(false);
+
+  const tryShowVideo = () => {
+    if (videoMinDelayDone.current && videoLoaded.current) {
+      setVideoReady(true);
+    }
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      videoMinDelayDone.current = true;
+      tryShowVideo();
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     base44.auth.me().then((u) => setIsAdmin(u?.role === 'admin')).catch(() => {});
@@ -98,7 +115,7 @@ export default function VidmkCreators() {
             style={{ border: "none", pointerEvents: "none" }}
             allow="autoplay; fullscreen"
             allowFullScreen
-            onLoad={() => setTimeout(() => setVideoReady(true), 5000)}
+            onLoad={() => { videoLoaded.current = true; tryShowVideo(); }}
           />
         </div>
         {/* Dark overlay */}
