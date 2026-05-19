@@ -341,6 +341,7 @@ export default function VidmkCreators() {
                 <a href="/creators#speakers" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Спикеры</a>
                 <a href="https://rasp.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Программа</a>
                 <a href="/creators#faq" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">FAQ</a>
+                <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">@VidMK_support</a>
               </div>
             </div>
 
