@@ -36,16 +36,26 @@ export default function CommunitySection() {
             29–30 мая 2026 · Москва + Онлайн
           </div>
           
-          <a
-            href="#price"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("price")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="inline-block bg-primary text-black font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-          >
-            Билеты
-          </a>
+          <div className="flex flex-wrap gap-4">
+            <a
+              href="#price"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("price")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="inline-block bg-primary text-black font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+            >
+              Билеты
+            </a>
+            <a
+              href="https://t.me/+WR2xOkyY4EbLQ7G6"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block border border-white/30 text-white font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
+            >
+              Чат форума
+            </a>
+          </div>
         </div>
       </div>
     </section>

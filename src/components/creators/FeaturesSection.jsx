@@ -23,7 +23,8 @@ const DEFAULT_FEATURES = [
   title: "Организованный нетворкинг",
   desc: "15-минутные встречи с маркетологами и бизнесом в зоне нетворкинга. Поможет получить новые проекты.",
   icon: Users,
-  image: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b32ae4a2f_image.png"
+  image: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b32ae4a2f_image.png",
+  chatLink: true
 },
 {
   id: "04",
@@ -204,13 +205,23 @@ function FeatureCard({ feature, isFirstRow }) {
           </a>
         )}
       </div>
+      {feature.chatLink && (
+      <a
+        href="https://t.me/+WR2xOkyY4EbLQ7G6"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[10px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-left relative z-10 w-fit"
+      >
+        Чат форума →
+      </a>
+      )}
       {feature.id === "07" && (
-        <button
-          onClick={() => setShowQrPopup(true)}
-          className="text-[10px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-left relative z-10 w-fit"
-        >
-          Подробнее →
-        </button>
+      <button
+        onClick={() => setShowQrPopup(true)}
+        className="text-[10px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-left relative z-10 w-fit"
+      >
+        Подробнее →
+      </button>
       )}
       {feature.badge &&
       <div className="flex justify-end relative z-10">
