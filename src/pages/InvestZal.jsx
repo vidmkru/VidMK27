@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, A
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import VenueBlock from "../components/shared/VenueBlock";
 import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
+import CollaborationSection from "../components/creators/CollaborationSection";
 
 const SECTIONS = [
   ["program", "Программа"],
@@ -466,6 +467,9 @@ export default function InvestZal() {
           </div>
         </div>
       </section>
+
+      {/* COLLABORATION */}
+      <CollaborationSection />
 
       {/* VENUE */}
       <div id="venue">

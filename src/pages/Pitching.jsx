@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
+import CollaborationSection from "../components/creators/CollaborationSection";
 import PitchingSpeakers from "../components/pitching/PitchingSpeakers";
 import VenueBlock from "../components/shared/VenueBlock";
 import { base44 } from "@/api/base44Client";
@@ -331,6 +332,9 @@ export default function Pitching() {
           </div>
         </section>
       )}
+
+      {/* COLLABORATION */}
+      <CollaborationSection />
 
       {/* VENUE */}
       <div id="venue">

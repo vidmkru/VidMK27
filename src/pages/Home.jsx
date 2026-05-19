@@ -23,6 +23,7 @@ import Program from "../components/vidmk/Program";
 import Networking from "../components/vidmk/Networking";
 import InvestHall from "../components/vidmk/InvestHall";
 import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
+import CollaborationSection from "../components/creators/CollaborationSection";
 import Tickets from "../components/vidmk/Tickets";
 import Stats from "../components/vidmk/Stats";
 import FAQ from "../components/vidmk/FAQ";
@@ -111,6 +112,7 @@ export default function Home() {
       <div id="faq">
         <FAQ />
       </div>
+      <CollaborationSection />
       <VenueBlock />
       <FinalCTA />
       <Footer />
