@@ -415,24 +415,31 @@ export default function InvestZal() {
       <section className="py-20 md:py-28 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-              <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-                <span className="w-8 h-px bg-primary" />Куратор инвест-зала
-              </span>
-              <h3 className="font-display text-3xl font-black uppercase tracking-tight mb-3">Татьяна Горбачева</h3>
-              <p className="text-base text-white/55 mb-6 leading-relaxed">
-                Организатор и куратор инвестиционных программ VidMK. Отвечает за программу зала, подбор спикеров и партнёрства.
-              </p>
-              <div className="flex flex-col gap-3">
-                <a href="https://t.me/GorbachewaEvents" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-bold hover:text-white transition-colors">
-                  <Send className="w-4 h-4" /> @GorbachewaEvents
-                </a>
-                <a href="tel:+79265257272" className="inline-flex items-center gap-2 text-primary font-bold hover:text-white transition-colors">
-                  <Phone className="w-4 h-4" /> +7 926 525-72-72
-                </a>
-                <a href="mailto:5257272@mail.ru" className="inline-flex items-center gap-2 text-primary font-bold hover:text-white transition-colors">
-                  <Mail className="w-4 h-4" /> 5257272@mail.ru
-                </a>
+            <div className="flex flex-col sm:flex-row gap-8 items-start">
+              <img
+                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/da7c4194c_image.png"
+                alt="Алиса Гамова"
+                className="w-28 h-28 rounded-2xl object-cover flex-shrink-0 grayscale"
+              />
+              <div>
+                <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+                  <span className="w-8 h-px bg-primary" />Куратор инвест-зала
+                </span>
+                <h3 className="font-display text-3xl font-black uppercase tracking-tight mb-3">Алиса Гамова</h3>
+                <p className="text-base text-white/55 mb-6 leading-relaxed">
+                  Организатор и куратор инвестиционных программ VidMK. Отвечает за программу зала, подбор спикеров и партнёрства.
+                </p>
+                <div className="flex flex-col gap-3">
+                  <a href="https://t.me/Lissysteme" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-bold hover:text-white transition-colors">
+                    <Send className="w-4 h-4" /> @Lissysteme
+                  </a>
+                  <a href="tel:+79154795606" className="inline-flex items-center gap-2 text-primary font-bold hover:text-white transition-colors">
+                    <Phone className="w-4 h-4" /> +7 915 479 5606
+                  </a>
+                  <a href="mailto:info@vidmk.ru" className="inline-flex items-center gap-2 text-primary font-bold hover:text-white transition-colors">
+                    <Mail className="w-4 h-4" /> info@vidmk.ru
+                  </a>
+                </div>
               </div>
             </div>
 
