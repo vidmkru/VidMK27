@@ -22,7 +22,7 @@ import Partners from "../components/vidmk/Partners";
 import Program from "../components/vidmk/Program";
 import Networking from "../components/vidmk/Networking";
 import InvestHall from "../components/vidmk/InvestHall";
-import Speakers from "../components/vidmk/Speakers";
+import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
 import Tickets from "../components/vidmk/Tickets";
 import Stats from "../components/vidmk/Stats";
 import FAQ from "../components/vidmk/FAQ";
@@ -103,7 +103,7 @@ export default function Home() {
       <QuoteBanner {...BANNERS[2]} />
       <Networking />
       <QuoteBanner {...BANNERS[3]} />
-      <Speakers appearance={["Biz"]} />
+      <CreatorsSpeakers appearance={["Biz"]} />
       <QuoteBanner {...BANNERS[4]} />
       <Tickets />
       <CorporateBlock />

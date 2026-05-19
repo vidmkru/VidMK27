@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import VenueBlock from "../components/shared/VenueBlock";
-import Speakers from "../components/vidmk/Speakers";
+import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
 
 const SECTIONS = [
   ["program", "Программа"],
@@ -367,7 +367,7 @@ export default function InvestZal() {
 
       {/* SPEAKERS */}
       <div id="speakers">
-        <Speakers appearance={["Inv"]} />
+        <CreatorsSpeakers appearance={["Inv"]} />
       </div>
 
       {/* ЧТО ПОЛУЧАТ УЧАСТНИКИ */}
