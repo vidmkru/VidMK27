@@ -3,9 +3,11 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import VenueBlock from "../components/shared/VenueBlock";
+import Speakers from "../components/vidmk/Speakers";
 
 const SECTIONS = [
   ["program", "Программа"],
+  ["speakers", "Спикеры"],
   ["benefits", "Преимущества"],
   ["venue", "Место и время"],
 ];
@@ -362,6 +364,11 @@ export default function InvestZal() {
       </section>
 
 
+
+      {/* SPEAKERS */}
+      <div id="speakers">
+        <Speakers appearance={["Inv"]} />
+      </div>
 
       {/* ЧТО ПОЛУЧАТ УЧАСТНИКИ */}
       <section id="benefits" className="py-20 md:py-28 bg-black">
