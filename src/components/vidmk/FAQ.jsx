@@ -1,25 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { base44 } from "@/api/base44Client";
-
-const URL_REGEX = /(https?:\/\/[^\s]+)/g;
-
-function renderAnswer(text) {
-  return text.split("\n").map((line, li) => (
-    <span key={li}>
-      {li > 0 && <br />}
-      {line.split(URL_REGEX).filter(Boolean).map((part, pi) =>
-        URL_REGEX.test(part) ? (
-          <a key={pi} href={part} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity break-all">
-            {part}
-          </a>
-        ) : (
-          <span key={pi}>{part}</span>
-        )
-      )}
-    </span>
-  ));
-}
+import ReactMarkdown from "react-markdown";
 
 export default function FAQ() {
   const [items, setItems] = useState([]);
@@ -49,7 +31,23 @@ export default function FAQ() {
                   {item.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-[14px] text-white/55 leading-relaxed pb-4 pr-8">
-                  {renderAnswer(item.answer)}
+                  <ReactMarkdown
+                    components={{
+                      a: ({ children, href }) => (
+                        <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">
+                          {children}
+                        </a>
+                      ),
+                      strong: ({ children }) => <strong className="text-white font-bold">{children}</strong>,
+                      em: ({ children }) => <em className="italic">{children}</em>,
+                      ul: ({ children }) => <ul className="list-disc pl-5 space-y-1 mt-1">{children}</ul>,
+                      ol: ({ children }) => <ol className="list-decimal pl-5 space-y-1 mt-1">{children}</ol>,
+                      li: ({ children }) => <li>{children}</li>,
+                      p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                    }}
+                  >
+                    {item.answer}
+                  </ReactMarkdown>
                 </AccordionContent>
               </AccordionItem>
             )}
