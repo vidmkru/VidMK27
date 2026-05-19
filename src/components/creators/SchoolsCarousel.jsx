@@ -65,7 +65,11 @@ export default function SchoolsCarousel() {
   const dotIndex = ((index % schools.length) + schools.length) % schools.length;
 
   return (
-    <section className="py-16 md:py-24 bg-black">
+    <section
+      className="py-16 md:py-24 bg-black"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-4">
           <span className="w-8 h-px bg-primary" />Аккредитация
@@ -100,8 +104,6 @@ export default function SchoolsCarousel() {
 
         <div
           className="overflow-hidden"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
         >
           <div
             ref={trackRef}
