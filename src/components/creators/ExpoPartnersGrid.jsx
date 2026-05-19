@@ -101,12 +101,6 @@ export default function ExpoPartnersGrid() {
         badgeColor="bg-primary/20 text-primary"
         partners={expo}
       />
-      <PartnerGroup
-        title="Технические партнёры"
-        badge="Tech"
-        badgeColor="bg-blue-500/20 text-blue-300"
-        partners={tech}
-      />
     </div>
   );
 }
