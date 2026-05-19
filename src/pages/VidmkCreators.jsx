@@ -57,6 +57,7 @@ export default function VidmkCreators() {
   const [countdownDismissed, setCountdownDismissed] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [showNavbar, setShowNavbar] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     base44.auth.me().then((u) => setIsAdmin(u?.role === 'admin')).catch(() => {});
@@ -81,23 +82,24 @@ export default function VidmkCreators() {
       <section className="relative min-h-screen flex flex-col overflow-hidden bg-black">
         {/* Video background */}
         <div className="absolute inset-0 z-0">
-          <iframe
-            src="https://kinescope.io/embed/vjxCnaYYAp8ArGTB38gGwF?autoplay=1&mute=1&loop=1&controls=0&playsinline=1"
-            className="absolute inset-0 w-full h-full"
-            style={{ border: "none", pointerEvents: "none" }}
-            allow="autoplay; fullscreen"
-            allowFullScreen />
-          
-          {/* Fallback photo shown behind iframe if video fails */}
+          {/* Fallback/preload photo — shown for 5s until video is ready */}
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 transition-opacity duration-700"
             style={{
               backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
               backgroundSize: "cover",
               backgroundPosition: "center top",
-              zIndex: -1
+              opacity: videoReady ? 0 : 1,
+              zIndex: 1
             }} />
-          
+          <iframe
+            src="https://kinescope.io/embed/vjxCnaYYAp8ArGTB38gGwF?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&quality=480p"
+            className="absolute inset-0 w-full h-full"
+            style={{ border: "none", pointerEvents: "none" }}
+            allow="autoplay; fullscreen"
+            allowFullScreen
+            onLoad={() => setTimeout(() => setVideoReady(true), 5000)}
+          />
         </div>
         {/* Dark overlay */}
         <div className="absolute inset-0 z-[1] bg-black/60" />
