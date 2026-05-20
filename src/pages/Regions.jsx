@@ -141,7 +141,7 @@ export default function Regions() {
                 </div>
 
                 {/* Список всех городов */}
-                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4" style={{ height: 480, width: 200, minWidth: 0 }}>
+                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4" style={{ height: 480 }}>
                   <h4 className="font-bold uppercase tracking-wider text-xs text-white/40 mb-3">Все города ({cityGroups.length})</h4>
                   <div className="space-y-1 overflow-y-auto" style={{ maxHeight: 'calc(480px - 52px)' }}>
                     {cityGroups.map((group) => (
@@ -163,7 +163,7 @@ export default function Regions() {
 
               {/* Информация о выбранном городе — под картой */}
               {selectedCity ? (
-                <div className="bg-[#0a0a0a] border border-primary/40 rounded-2xl p-6">
+                <div className="bg-[#0a0a0a] border border-primary/40 rounded-2xl p-6 lg:w-3/4">
                   <div className="flex flex-col md:flex-row md:items-start gap-6">
                     {/* Название + администратор (берём из первой записи группы) */}
                     <div className="md:w-64 shrink-0">
@@ -202,7 +202,7 @@ export default function Regions() {
                   </div>
                 </div>
               ) : (
-                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 text-center">
+                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 text-center lg:w-3/4">
                   <MapPin className="w-8 h-8 text-white/30 mx-auto mb-3" />
                   <p className="text-sm text-white/50">
                     Нажмите на город на карте или выберите из списка, чтобы увидеть чаты
