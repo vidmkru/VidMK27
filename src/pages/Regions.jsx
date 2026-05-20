@@ -15,6 +15,7 @@ export default function Regions() {
   const [cities, setCities] = useState([]);
   const [selectedCity, setSelectedCity] = useState(null); // { cityName, records[] }
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
   const mapRef = useRef(null);
   const ymapsRef = useRef(null);
   const markersRef = useRef([]);
@@ -32,6 +33,13 @@ export default function Regions() {
     cityGroupsRef.current = result;
     return result;
   }, [cities]);
+
+  // Фильтрация по поиску
+  const filteredCityGroups = useMemo(() => {
+    if (!searchQuery.trim()) return cityGroups;
+    const query = searchQuery.toLowerCase().trim();
+    return cityGroups.filter(g => g.cityName.toLowerCase().includes(query));
+  }, [cityGroups, searchQuery]);
 
   useEffect(() => {
     base44.entities.City.filter({ is_active: true }, "name", 100)
@@ -143,9 +151,20 @@ export default function Regions() {
 
                 {/* Список всех городов */}
                 <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4" style={{ height: 480 }}>
-                  <h4 className="font-bold uppercase tracking-wider text-xs text-white/40 mb-3">Все города ({cityGroups.length})</h4>
-                  <div className="space-y-1 overflow-y-auto" style={{ maxHeight: 'calc(480px - 52px)' }}>
-                    {cityGroups.map((group) => (
+                  <h4 className="font-bold uppercase tracking-wider text-xs text-white/40 mb-3">Все города ({filteredCityGroups.length})</h4>
+                  {/* Поиск */}
+                  <input
+                    type="text"
+                    placeholder="Найти город..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 mb-3 focus:outline-none focus:border-primary/40 transition-colors"
+                  />
+                  <div className="space-y-1 overflow-y-auto" style={{ maxHeight: 'calc(480px - 100px)' }}>
+                    {filteredCityGroups.length === 0 && searchQuery.trim() ? (
+                      <p className="text-xs text-white/40 text-center py-4">Города не найдены</p>
+                    ) : (
+                      filteredCityGroups.map((group) => (
                       <button
                         key={group.cityName}
                         onClick={() => setSelectedCity(group)}
@@ -157,9 +176,10 @@ export default function Regions() {
                       >
                         {group.cityName}
                       </button>
-                    ))}
-                  </div>
-                </div>
+                    ))
+                    )}
+                    </div>
+                    </div>
               </div>
 
               {/* Информация о выбранном городе — под картой */}
