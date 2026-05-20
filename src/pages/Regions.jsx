@@ -142,7 +142,7 @@ export default function Regions() {
                             : "text-white/70 hover:bg-white/10"
                         }`}
                       >
-                        {city.name}
+                        {city.city || city.name}
                       </button>
                     ))}
                   </div>
@@ -156,7 +156,7 @@ export default function Regions() {
                     {/* Название + администратор */}
                     <div className="md:w-64 shrink-0">
                       <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-3">
-                        {selectedCity.name}
+                        {selectedCity.city || selectedCity.name}
                       </h3>
                       {(selectedCity.admin_name || selectedCity.admin_tg) && (
                         <div>
