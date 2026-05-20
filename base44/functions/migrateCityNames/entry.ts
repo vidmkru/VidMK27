@@ -11,18 +11,14 @@ Deno.serve(async (req) => {
   let updated = 0;
 
   for (const city of cities) {
-    // Skip already migrated (city field already set)
-    if (city.city) continue;
+    const rawName = city.name || '';
+    // Strip "Чат " prefix (case-sensitive) to get clean city name
+    const cityName = rawName.startsWith('Чат ') ? rawName.slice(4).trim() : rawName.trim();
 
-    const originalName = city.name;
-    // Remove "Чат " prefix if already present before setting city
-    const cityName = originalName.startsWith('Чат ') ? originalName.slice(4) : originalName;
-    const newName = originalName.startsWith('Чат ') ? originalName : `Чат ${originalName}`;
+    // Skip if already correct
+    if (city.city === cityName) continue;
 
-    await base44.asServiceRole.entities.City.update(city.id, {
-      city: cityName,
-      name: newName,
-    });
+    await base44.asServiceRole.entities.City.update(city.id, { city: cityName });
     updated++;
   }
 
