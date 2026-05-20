@@ -16,6 +16,7 @@ import OrganizerWord from "../components/creators/OrganizerWord";
 import EcosystemSection from "../components/creators/EcosystemSection";
 import SchoolsCarousel from "../components/creators/SchoolsCarousel.jsx";
 import PartnerIntegration from "../components/creators/PartnerIntegration";
+import RegionsPromoBlock from "../components/creators/RegionsPromoBlock";
 import VenueBlock from "../components/shared/VenueBlock";
 import CommunitySection from "../components/creators/CommunitySection";
 import TechPartnersSection from "../components/creators/TechPartnersSection";
@@ -313,6 +314,9 @@ export default function VidmkCreators() {
       <div id="faq">
         <FAQ />
       </div>
+
+      {/* REGIONS PROMO */}
+      <RegionsPromoBlock />
 
       {/* CTA */}
       <section className="py-20 md:py-28 bg-black relative overflow-hidden">
