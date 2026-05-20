@@ -73,13 +73,14 @@ export default function CommunitySection() {
         </div>
 
         {/* Clubs grid */}
-        {clubs.length > 0 && (
-          <>
-            <div className="text-[10px] tracking-[.16em] uppercase text-white/30 font-bold mb-5">
-              Участники встречи
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {clubs.map((club) => (
+        <div className="text-[10px] tracking-[.16em] uppercase text-white/30 font-bold mb-5">
+          Участники встречи
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          {clubs.length === 0 && (
+            <div className="col-span-5 text-white/20 text-sm py-4">Загрузка...</div>
+          )}
+          {clubs.map((club) => (
                 <div
                   key={club.id}
                   className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 flex flex-col gap-3 hover:border-primary/30 transition-colors"
@@ -121,10 +122,8 @@ export default function CommunitySection() {
                     </a>
                   )}
                 </div>
-              ))}
-            </div>
-          </>
-        )}
+          ))}
+        </div>
       </div>
     </section>
   );
