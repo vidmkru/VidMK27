@@ -272,20 +272,20 @@ export default function Regions() {
           </p>
           
           {/* Гриша - админ */}
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 max-w-[400px] mx-auto mb-8">
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary overflow-hidden">
-                <User className="w-8 h-8" />
+          <div className="bg-gradient-to-b from-white/10 to-white/5 border border-white/20 rounded-2xl p-6 max-w-[360px] mx-auto mb-8 backdrop-blur-sm hover:border-white/30 transition-colors">
+            <div className="flex flex-col items-center gap-4">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary/40 to-primary/10 border-2 border-primary/30 flex items-center justify-center overflow-hidden">
+                <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/ffbf04bd3_image.png" alt="Григорий Назаров" className="w-full h-full object-cover" />
               </div>
               <div className="text-center">
-                <p className="font-bold text-white text-sm">Гриша</p>
-                <p className="text-xs text-white/40 uppercase tracking-wider">Администратор проекта</p>
+                <p className="font-bold text-white text-lg">Григорий Назаров</p>
+                <p className="text-xs text-primary uppercase tracking-widest font-semibold mt-1">Координатор проекта</p>
               </div>
               <a
                 href="https://t.me/thanksshift"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-xs px-4 py-2 rounded-full hover:bg-white transition-colors"
+                className="inline-flex items-center gap-2 bg-primary text-black font-bold text-xs px-5 py-2.5 rounded-full hover:bg-yellow-300 transition-colors mt-1 uppercase tracking-wide"
               >
                 <Send className="w-3.5 h-3.5" /> Написать
               </a>
