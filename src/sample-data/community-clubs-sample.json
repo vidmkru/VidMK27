@@ -1,0 +1,20 @@
+[
+  {
+    "leader_name": "Владимир Зотов",
+    "leader_photo_url": "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/8a0811380_photo_2026-05-14_19-44-161.jpg",
+    "club_name": "Ассоциация Утилизаторов «Клевер»",
+    "description": "Объединение лидеров в сфере утилизации и переработки",
+    "website_url": "https://clever-recycling.ru",
+    "order": 1,
+    "is_active": true
+  },
+  {
+    "leader_name": "Владимир Зотов",
+    "leader_photo_url": "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/8a0811380_photo_2026-05-14_19-44-161.jpg",
+    "club_name": "Бюро Индустриальных Путешествий",
+    "description": "Экспертное сообщество промышленного туризма",
+    "website_url": "https://industrial.travel",
+    "order": 2,
+    "is_active": true
+  }
+]
