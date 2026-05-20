@@ -13,9 +13,14 @@ const SECTIONS = [
 export default function Regions() {
   const [cities, setCities] = useState([]);
   const [selectedCity, setSelectedCity] = useState(null); // { cityName, records[] }
+  const [loading, setLoading] = useState(true);
+  const mapRef = useRef(null);
+  const ymapsRef = useRef(null);
+  const markersRef = useRef([]);
+  const cityGroupsRef = useRef([]);
 
   // Группируем записи City по полю city (чистое название)
-  const cityGroups = React.useMemo(() => {
+  const cityGroups = useMemo(() => {
     const map = {};
     cities.forEach((c) => {
       const key = c.city || c.name;
@@ -26,11 +31,6 @@ export default function Regions() {
     cityGroupsRef.current = result;
     return result;
   }, [cities]);
-  const [loading, setLoading] = useState(true);
-  const mapRef = useRef(null);
-  const ymapsRef = useRef(null);
-  const markersRef = useRef([]);
-  const cityGroupsRef = useRef([]);
 
   useEffect(() => {
     base44.entities.City.filter({ is_active: true }, "name", 100)
