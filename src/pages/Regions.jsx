@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { MapPin, MessageSquare, User } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
@@ -13,12 +13,57 @@ export default function Regions() {
   const [cities, setCities] = useState([]);
   const [selectedCity, setSelectedCity] = useState(null);
   const [loading, setLoading] = useState(true);
+  const mapRef = useRef(null);
+  const ymapsRef = useRef(null);
+  const markersRef = useRef([]);
 
   useEffect(() => {
     base44.entities.City.filter({ is_active: true }, "name", 100)
       .then(setCities)
       .finally(() => setLoading(false));
   }, []);
+
+  // Загружаем Яндекс Карты после получения городов
+  useEffect(() => {
+    if (loading || cities.length === 0) return;
+
+    base44.functions.invoke("getYandexMapsKey", {}).then(({ data }) => {
+      const apiKey = data.apiKey;
+      if (!apiKey || window.ymaps) {
+        initMap();
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = `https://api-maps.yandex.ru/2.1/?apikey=${apiKey}&lang=ru_RU`;
+      script.onload = () => window.ymaps.ready(initMap);
+      document.head.appendChild(script);
+    });
+  }, [loading, cities]);
+
+  function initMap() {
+    if (!window.ymaps || !mapRef.current) return;
+    const map = new window.ymaps.Map(mapRef.current, {
+      center: [62, 95],
+      zoom: 3,
+      controls: ["zoomControl"],
+    }, {
+      suppressMapOpenBlock: true,
+    });
+    ymapsRef.current = map;
+
+    cities.forEach((city) => {
+      const placemark = new window.ymaps.Placemark(
+        [city.latitude, city.longitude],
+        { balloonContent: city.name, hintContent: city.name },
+        {
+          preset: "islands#yellowCircleDotIcon",
+        }
+      );
+      placemark.events.add("click", () => setSelectedCity(city));
+      map.geoObjects.add(placemark);
+      markersRef.current.push({ city, placemark });
+    });
+  }
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
@@ -72,15 +117,7 @@ export default function Regions() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Карта */}
               <div className="lg:col-span-2 rounded-2xl overflow-hidden border border-white/10" style={{ height: 480 }}>
-                <iframe
-                  src={`https://yandex.ru/map-widget/v1/?ll=95%2C62&z=3&l=map${cities.map(c => `&pt=${c.longitude}%2C${c.latitude}%2Cpm2gm`).join('')}`}
-                  width="100%"
-                  height="100%"
-                  frameBorder="0"
-                  allowFullScreen
-                  style={{ border: 0 }}
-                  title="Яндекс Карта городов"
-                />
+                <div ref={mapRef} style={{ height: "100%", width: "100%" }} />
               </div>
 
               {/* Информация о выбранном городе */}
