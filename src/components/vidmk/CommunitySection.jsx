@@ -85,18 +85,18 @@ export default function CommunitySection() {
                   key={club.id}
                   className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 flex flex-col gap-3 hover:border-primary/30 transition-colors"
                 >
-                  <div className="w-12 h-12 rounded-full overflow-hidden bg-white/5 shrink-0 flex items-center justify-center">
-                    {club.leader_photo_url ? (
-                      <img
-                        src={club.leader_photo_url}
-                        alt={club.leader_name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span className="text-sm font-bold text-white/30">
-                        {club.leader_name.charAt(0)}
-                      </span>
-                    )}
+                  <div className="w-16 h-16 rounded-full overflow-hidden bg-white/5 shrink-0 flex items-center justify-center">
+                   {club.leader_photo_url ? (
+                     <img
+                       src={club.leader_photo_url}
+                       alt={club.leader_name}
+                       className="w-full h-full object-cover"
+                     />
+                   ) : (
+                     <span className="text-sm font-bold text-white/30">
+                       {club.leader_name.charAt(0)}
+                     </span>
+                   )}
                   </div>
                   <div>
                    <div className="font-display text-[12px] font-black uppercase tracking-tight text-white leading-tight mb-0.5">
@@ -109,19 +109,20 @@ export default function CommunitySection() {
                    )}
                   </div>
                   <div className="mt-auto flex flex-col gap-2">
-                   <div className="text-[11px] text-primary font-semibold leading-tight">
-                     {club.club_name}
-                   </div>
-                   {club.website_url && (
-                     <a
-                       href={club.website_url}
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       className="text-[11px] text-primary font-bold hover:text-white transition-colors flex items-center gap-1"
-                     >
-                       <Globe className="w-3 h-3" /> Сайт
-                     </a>
-                   )}
+                    {club.website_url ? (
+                      <a
+                        href={club.website_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] text-primary font-semibold leading-tight hover:text-white transition-colors"
+                      >
+                        {club.club_name}
+                      </a>
+                    ) : (
+                      <div className="text-[11px] text-primary font-semibold leading-tight">
+                        {club.club_name}
+                      </div>
+                    )}
                   </div>
                 </div>
           ))}
