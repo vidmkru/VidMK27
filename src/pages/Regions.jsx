@@ -291,15 +291,6 @@ export default function Regions() {
               </a>
             </div>
           </div>
-
-          <a
-            href="https://t.me/thanksshift"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-          >
-            <MessageSquare className="w-4 h-4" /> Написать в Telegram
-          </a>
         </div>
       </section>
 
