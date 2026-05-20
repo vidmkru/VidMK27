@@ -1,9 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
-import { MessageSquare, ExternalLink, Info } from "lucide-react";
+import { MessageSquare, ExternalLink, Info, AlertTriangle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
+const BROKEN_THRESHOLD = 3;
+
 export default function CityChats({ records = [] }) {
-  const [brokenMap, setBrokenMap] = useState({});
+  const [stateMap, setStateMap] = useState({});
   const [openTooltip, setOpenTooltip] = useState(null);
   const tooltipRef = useRef(null);
 
@@ -12,16 +14,17 @@ export default function CityChats({ records = [] }) {
     title: r.name,
     url: r.chat_url,
     link_broken: r.link_broken || false,
+    broken_reports: r.broken_reports || 0,
   }));
 
-  // Init brokenMap from records
   useEffect(() => {
     const map = {};
-    chats.forEach(c => { map[c.id] = c.link_broken; });
-    setBrokenMap(map);
+    chats.forEach(c => {
+      map[c.id] = { broken: c.link_broken, reports: c.broken_reports };
+    });
+    setStateMap(map);
   }, [records]);
 
-  // Close tooltip on outside click
   useEffect(() => {
     const handler = (e) => {
       if (tooltipRef.current && !tooltipRef.current.contains(e.target)) {
@@ -32,11 +35,13 @@ export default function CityChats({ records = [] }) {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const toggleBroken = async (id) => {
-    const newVal = !brokenMap[id];
-    setBrokenMap(prev => ({ ...prev, [id]: newVal }));
+  const markBroken = async (id) => {
+    const current = stateMap[id] || { broken: false, reports: 0 };
+    const newReports = current.broken ? Math.max(0, current.reports - 1) : current.reports + 1;
+    const newBroken = !current.broken;
+    setStateMap(prev => ({ ...prev, [id]: { broken: newBroken, reports: newReports } }));
     setOpenTooltip(null);
-    await base44.entities.City.update(id, { link_broken: newVal });
+    await base44.entities.City.update(id, { link_broken: newBroken, broken_reports: newReports });
   };
 
   if (chats.length === 0) return null;
@@ -45,17 +50,24 @@ export default function CityChats({ records = [] }) {
     <div className="flex flex-col gap-2">
       <p className="text-xs uppercase tracking-wider text-white/40 mb-1">Чаты города</p>
       {chats.map((chat) => {
-        const isBroken = brokenMap[chat.id];
+        const s = stateMap[chat.id] || { broken: chat.link_broken, reports: chat.broken_reports };
+        const isBroken = s.broken;
+        const reports = s.reports;
+        const warnOnly = !isBroken && reports >= BROKEN_THRESHOLD;
         const isOpen = openTooltip === chat.id;
 
         return (
           <div
             key={chat.id}
             className={`flex items-center gap-2 rounded-xl px-4 py-3 border transition-colors ${
-              isBroken ? "border-red-500/40 bg-red-500/5" : "border-white/10 bg-white/5"
+              isBroken
+                ? "border-red-500/40 bg-red-500/5"
+                : warnOnly
+                ? "border-yellow-500/30 bg-yellow-500/5"
+                : "border-white/10 bg-white/5"
             }`}
           >
-            <MessageSquare className={`w-4 h-4 shrink-0 ${isBroken ? "text-red-400" : "text-primary"}`} />
+            <MessageSquare className={`w-4 h-4 shrink-0 ${isBroken ? "text-red-400" : warnOnly ? "text-yellow-400" : "text-primary"}`} />
             <a
               href={chat.url}
               target="_blank"
@@ -69,6 +81,12 @@ export default function CityChats({ records = [] }) {
             {isBroken && (
               <span className="text-xs text-red-400 font-medium shrink-0">Не работает</span>
             )}
+            {warnOnly && (
+              <span className="flex items-center gap-1 text-xs text-yellow-400/80 font-medium shrink-0">
+                <AlertTriangle className="w-3 h-3" />
+                Может не работать
+              </span>
+            )}
 
             {/* Info button with tooltip */}
             <div className="relative shrink-0" ref={isOpen ? tooltipRef : null}>
@@ -78,6 +96,8 @@ export default function CityChats({ records = [] }) {
                 className={`w-6 h-6 flex items-center justify-center rounded-full transition-colors ${
                   isBroken
                     ? "bg-red-500/20 text-red-400 hover:bg-red-500/30"
+                    : warnOnly
+                    ? "bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30"
                     : "bg-white/10 text-white/40 hover:text-white/70 hover:bg-white/20"
                 }`}
               >
@@ -89,7 +109,7 @@ export default function CityChats({ records = [] }) {
                   <p className="text-xs text-white/60 mb-2 text-center">Ссылка работает?</p>
                   <div className="flex gap-2">
                     <button
-                      onClick={() => isBroken && toggleBroken(chat.id)}
+                      onClick={() => isBroken && markBroken(chat.id)}
                       className={`flex-1 text-xs font-bold py-1.5 rounded-lg transition-colors ${
                         !isBroken
                           ? "bg-green-500 text-white"
@@ -99,7 +119,7 @@ export default function CityChats({ records = [] }) {
                       Да
                     </button>
                     <button
-                      onClick={() => !isBroken && toggleBroken(chat.id)}
+                      onClick={() => !isBroken && markBroken(chat.id)}
                       className={`flex-1 text-xs font-bold py-1.5 rounded-lg transition-colors ${
                         isBroken
                           ? "bg-red-500 text-white"
@@ -109,6 +129,9 @@ export default function CityChats({ records = [] }) {
                       Нет
                     </button>
                   </div>
+                  {reports > 0 && (
+                    <p className="text-[10px] text-white/25 text-center mt-2">{reports} жалоб</p>
+                  )}
                 </div>
               )}
             </div>
