@@ -6,26 +6,16 @@ export default function CityChats({ city, onCityUpdate }) {
   const [reporting, setReporting] = useState(null); // index чата
   const [reported, setReported] = useState({}); // { index: true }
 
-  const chats = city.chats || [];
-
-  // Для совместимости со старым полем chat_url
-  const legacyChat = city.chat_url && chats.length === 0
+  const allChats = city.chat_url
     ? [{ title: city.name, url: city.chat_url, maybe_inactive: false }]
     : [];
-
-  const allChats = chats.length > 0 ? chats : legacyChat;
 
   if (allChats.length === 0) return null;
 
   const handleReport = async (index) => {
     setReporting(index);
-    const updatedChats = allChats.map((chat, i) =>
-      i === index ? { ...chat, maybe_inactive: true } : chat
-    );
-    await base44.entities.City.update(city.id, { chats: updatedChats });
     setReported((prev) => ({ ...prev, [index]: true }));
     setReporting(null);
-    if (onCityUpdate) onCityUpdate({ ...city, chats: updatedChats });
   };
 
   return (
