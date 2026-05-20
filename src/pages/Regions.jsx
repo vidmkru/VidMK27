@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
-import { MapPin, MessageSquare, User } from "lucide-react";
+import { MapPin, MessageSquare, User, Send } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
+import CityChats from "../components/regions/CityChats";
 
 
 const SECTIONS = [
@@ -12,6 +13,11 @@ const SECTIONS = [
 export default function Regions() {
   const [cities, setCities] = useState([]);
   const [selectedCity, setSelectedCity] = useState(null);
+
+  const handleCityUpdate = (updatedCity) => {
+    setCities(prev => prev.map(c => c.id === updatedCity.id ? updatedCity : c));
+    setSelectedCity(updatedCity);
+  };
   const [loading, setLoading] = useState(true);
   const mapRef = useRef(null);
   const ymapsRef = useRef(null);
@@ -124,34 +130,32 @@ export default function Regions() {
               <div className="flex flex-col gap-4">
                 {selectedCity ? (
                   <>
-                    <div className="bg-[#0a0a0a] border border-primary/40 rounded-2xl p-6">
-                      <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-4">
+                    <div className="bg-[#0a0a0a] border border-primary/40 rounded-2xl p-6 flex flex-col gap-4">
+                      <h3 className="font-display text-2xl font-black uppercase tracking-tight">
                         {selectedCity.name}
                       </h3>
 
-                      {selectedCity.admin_name && (
-                        <div className="mb-4 pb-4 border-b border-white/10">
-                          <p className="text-xs uppercase tracking-wider text-white/40 mb-1">Администратор</p>
-                          <p className="font-bold text-white/90">{selectedCity.admin_name}</p>
+                      {(selectedCity.admin_name || selectedCity.admin_tg) && (
+                        <div className="pb-4 border-b border-white/10">
+                          <p className="text-xs uppercase tracking-wider text-white/40 mb-2">Администратор</p>
+                          {selectedCity.admin_name && (
+                            <p className="font-bold text-white/90 text-sm mb-1">{selectedCity.admin_name}</p>
+                          )}
+                          {selectedCity.admin_tg && (
+                            <a
+                              href={`https://t.me/${selectedCity.admin_tg.replace("@", "")}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-white transition-colors"
+                            >
+                              <Send className="w-3 h-3" />
+                              {selectedCity.admin_tg.startsWith("@") ? selectedCity.admin_tg : `@${selectedCity.admin_tg}`}
+                            </a>
+                          )}
                         </div>
                       )}
 
-                      {selectedCity.chat_url && (
-                        <a
-                          href={selectedCity.chat_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors mb-3 w-full justify-center"
-                        >
-                          <MessageSquare className="w-4 h-4" /> Перейти в чат
-                        </a>
-                      )}
-
-                      {selectedCity.admin_contact && (
-                        <div className="text-xs text-white/50 break-all">
-                          {selectedCity.admin_contact}
-                        </div>
-                      )}
+                      <CityChats city={selectedCity} onCityUpdate={handleCityUpdate} />
                     </div>
                   </>
                 ) : (
