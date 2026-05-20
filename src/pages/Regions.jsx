@@ -120,23 +120,46 @@ export default function Regions() {
               <div className="w-8 h-8 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Карта */}
-              <div className="lg:col-span-2 rounded-2xl overflow-hidden border border-white/10" style={{ height: 480 }}>
-                <div ref={mapRef} style={{ height: "100%", width: "100%" }} />
+            <div className="flex flex-col gap-8">
+              {/* Карта + список городов */}
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                {/* Карта */}
+                <div className="lg:col-span-3 rounded-2xl overflow-hidden border border-white/10" style={{ height: 480 }}>
+                  <div ref={mapRef} style={{ height: "100%", width: "100%" }} />
+                </div>
+
+                {/* Список всех городов */}
+                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5">
+                  <h4 className="font-bold uppercase tracking-wider text-xs text-white/40 mb-3">Все города ({cities.length})</h4>
+                  <div className="space-y-1 max-h-[430px] overflow-y-auto">
+                    {cities.map((city) => (
+                      <button
+                        key={city.id}
+                        onClick={() => setSelectedCity(city)}
+                        className={`w-full text-left px-3 py-2 rounded-lg transition-colors text-sm ${
+                          selectedCity?.id === city.id
+                            ? "bg-primary text-black font-bold"
+                            : "text-white/70 hover:bg-white/10"
+                        }`}
+                      >
+                        {city.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {/* Информация о выбранном городе */}
-              <div className="flex flex-col gap-4">
-                {selectedCity ? (
-                  <>
-                    <div className="bg-[#0a0a0a] border border-primary/40 rounded-2xl p-6 flex flex-col gap-4">
-                      <h3 className="font-display text-2xl font-black uppercase tracking-tight">
+              {/* Информация о выбранном городе — под картой */}
+              {selectedCity ? (
+                <div className="bg-[#0a0a0a] border border-primary/40 rounded-2xl p-6">
+                  <div className="flex flex-col md:flex-row md:items-start gap-6">
+                    {/* Название + администратор */}
+                    <div className="md:w-64 shrink-0">
+                      <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-3">
                         {selectedCity.name}
                       </h3>
-
                       {(selectedCity.admin_name || selectedCity.admin_tg) && (
-                        <div className="pb-4 border-b border-white/10">
+                        <div>
                           <p className="text-xs uppercase tracking-wider text-white/40 mb-2">Администратор</p>
                           {selectedCity.admin_name && (
                             <p className="font-bold text-white/90 text-sm mb-1">{selectedCity.admin_name}</p>
@@ -154,39 +177,22 @@ export default function Regions() {
                           )}
                         </div>
                       )}
+                    </div>
 
+                    {/* Чаты */}
+                    <div className="flex-1">
                       <CityChats city={selectedCity} onCityUpdate={handleCityUpdate} />
                     </div>
-                  </>
-                ) : (
-                  <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 text-center">
-                    <MapPin className="w-8 h-8 text-white/30 mx-auto mb-3" />
-                    <p className="text-sm text-white/50">
-                      Нажмите на город на карте, чтобы узнать больше информации
-                    </p>
-                  </div>
-                )}
-
-                {/* Список всех городов */}
-                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6">
-                  <h4 className="font-bold uppercase tracking-wider text-sm mb-4">Все города ({cities.length})</h4>
-                  <div className="space-y-2 max-h-[400px] overflow-y-auto">
-                    {cities.map((city) => (
-                      <button
-                        key={city.id}
-                        onClick={() => setSelectedCity(city)}
-                        className={`w-full text-left px-3 py-2 rounded-lg transition-colors text-sm ${
-                          selectedCity?.id === city.id
-                            ? "bg-primary text-black font-bold"
-                            : "text-white/70 hover:bg-white/10"
-                        }`}
-                      >
-                        {city.name}
-                      </button>
-                    ))}
                   </div>
                 </div>
-              </div>
+              ) : (
+                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 text-center">
+                  <MapPin className="w-8 h-8 text-white/30 mx-auto mb-3" />
+                  <p className="text-sm text-white/50">
+                    Нажмите на город на карте или выберите из списка, чтобы увидеть чаты
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
