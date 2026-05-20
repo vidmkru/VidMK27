@@ -34,7 +34,7 @@ export default function Regions() {
         return;
       }
       const script = document.createElement("script");
-      script.src = `https://api-maps.yandex.ru/2.1/?apikey=${apiKey}&lang=ru_RU`;
+      script.src = `https://api-maps.yandex.ru/2.1/?apikey=${apiKey}&lang=ru_RU&theme=dark`;
       script.onload = () => window.ymaps.ready(initMap);
       document.head.appendChild(script);
     });
