@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import { MapPin, MessageSquare, User, Send } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
@@ -12,16 +12,25 @@ const SECTIONS = [
 
 export default function Regions() {
   const [cities, setCities] = useState([]);
-  const [selectedCity, setSelectedCity] = useState(null);
+  const [selectedCity, setSelectedCity] = useState(null); // { cityName, records[] }
 
-  const handleCityUpdate = (updatedCity) => {
-    setCities(prev => prev.map(c => c.id === updatedCity.id ? updatedCity : c));
-    setSelectedCity(updatedCity);
-  };
+  // Группируем записи City по полю city (чистое название)
+  const cityGroups = React.useMemo(() => {
+    const map = {};
+    cities.forEach((c) => {
+      const key = c.city || c.name;
+      if (!map[key]) map[key] = { cityName: key, records: [] };
+      map[key].records.push(c);
+    });
+    const result = Object.values(map).sort((a, b) => a.cityName.localeCompare(b.cityName, "ru"));
+    cityGroupsRef.current = result;
+    return result;
+  }, [cities]);
   const [loading, setLoading] = useState(true);
   const mapRef = useRef(null);
   const ymapsRef = useRef(null);
   const markersRef = useRef([]);
+  const cityGroupsRef = useRef([]);
 
   useEffect(() => {
     base44.entities.City.filter({ is_active: true }, "name", 100)
@@ -58,14 +67,17 @@ export default function Regions() {
     ymapsRef.current = map;
 
     cities.forEach((city) => {
+      const cityName = city.city || city.name;
       const placemark = new window.ymaps.Placemark(
         [city.latitude, city.longitude],
-        { balloonContent: city.name, hintContent: city.name },
-        {
-          preset: "islands#yellowCircleDotIcon",
-        }
+        { balloonContent: cityName, hintContent: cityName },
+        { preset: "islands#yellowCircleDotIcon" }
       );
-      placemark.events.add("click", () => setSelectedCity(city));
+      placemark.events.add("click", () => {
+        const key = city.city || city.name;
+        const group = cityGroupsRef.current.find(g => g.cityName === key);
+        if (group) setSelectedCity(group);
+      });
       map.geoObjects.add(placemark);
       markersRef.current.push({ city, placemark });
     });
@@ -130,19 +142,19 @@ export default function Regions() {
 
                 {/* Список всех городов */}
                 <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5" style={{ height: 480 }}>
-                  <h4 className="font-bold uppercase tracking-wider text-xs text-white/40 mb-3">Все города ({cities.length})</h4>
+                  <h4 className="font-bold uppercase tracking-wider text-xs text-white/40 mb-3">Все города ({cityGroups.length})</h4>
                   <div className="space-y-1 overflow-y-auto" style={{ maxHeight: 'calc(480px - 52px)' }}>
-                    {cities.map((city) => (
+                    {cityGroups.map((group) => (
                       <button
-                        key={city.id}
-                        onClick={() => setSelectedCity(city)}
+                        key={group.cityName}
+                        onClick={() => setSelectedCity(group)}
                         className={`w-full text-left px-3 py-2 rounded-lg transition-colors text-sm ${
-                          selectedCity?.id === city.id
+                          selectedCity?.cityName === group.cityName
                             ? "bg-primary text-black font-bold"
                             : "text-white/70 hover:bg-white/10"
                         }`}
                       >
-                        {city.city || city.name}
+                        {group.cityName}
                       </button>
                     ))}
                   </div>
@@ -153,35 +165,39 @@ export default function Regions() {
               {selectedCity ? (
                 <div className="bg-[#0a0a0a] border border-primary/40 rounded-2xl p-6">
                   <div className="flex flex-col md:flex-row md:items-start gap-6">
-                    {/* Название + администратор */}
+                    {/* Название + администратор (берём из первой записи группы) */}
                     <div className="md:w-64 shrink-0">
                       <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-3">
-                        {selectedCity.city || selectedCity.name}
+                        {selectedCity.cityName}
                       </h3>
-                      {(selectedCity.admin_name || selectedCity.admin_tg) && (
-                        <div>
-                          <p className="text-xs uppercase tracking-wider text-white/40 mb-2">Администратор</p>
-                          {selectedCity.admin_name && (
-                            <p className="font-bold text-white/90 text-sm mb-1">{selectedCity.admin_name}</p>
-                          )}
-                          {selectedCity.admin_tg && (
-                            <a
-                              href={`https://t.me/${selectedCity.admin_tg.replace("@", "")}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-white transition-colors"
-                            >
-                              <Send className="w-3 h-3" />
-                              {selectedCity.admin_tg.startsWith("@") ? selectedCity.admin_tg : `@${selectedCity.admin_tg}`}
-                            </a>
-                          )}
-                        </div>
-                      )}
+                      {(() => {
+                        const rec = selectedCity.records.find(r => r.admin_name || r.admin_tg);
+                        if (!rec) return null;
+                        return (
+                          <div>
+                            <p className="text-xs uppercase tracking-wider text-white/40 mb-2">Администратор</p>
+                            {rec.admin_name && (
+                              <p className="font-bold text-white/90 text-sm mb-1">{rec.admin_name}</p>
+                            )}
+                            {rec.admin_tg && (
+                              <a
+                                href={`https://t.me/${rec.admin_tg.replace("@", "")}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-white transition-colors"
+                              >
+                                <Send className="w-3 h-3" />
+                                {rec.admin_tg.startsWith("@") ? rec.admin_tg : `@${rec.admin_tg}`}
+                              </a>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* Чаты */}
                     <div className="flex-1">
-                      <CityChats city={selectedCity} onCityUpdate={handleCityUpdate} />
+                      <CityChats records={selectedCity.records} />
                     </div>
                   </div>
                 </div>
