@@ -267,9 +267,31 @@ export default function Regions() {
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-6">
             Хочешь попасть в <span className="text-primary">список?</span>
           </h2>
-          <p className="text-base text-white/50 max-w-[600px] mx-auto mb-10">
+          <p className="text-base text-white/50 max-w-[600px] mx-auto mb-6">
             Напишите администратору чата вашего города или свяжитесь с координатором проекта
           </p>
+          
+          {/* Гриша - админ */}
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 max-w-[400px] mx-auto mb-8">
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary overflow-hidden">
+                <User className="w-8 h-8" />
+              </div>
+              <div className="text-center">
+                <p className="font-bold text-white text-sm">Гриша</p>
+                <p className="text-xs text-white/40 uppercase tracking-wider">Администратор проекта</p>
+              </div>
+              <a
+                href="https://t.me/thanksshift"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-xs px-4 py-2 rounded-full hover:bg-white transition-colors"
+              >
+                <Send className="w-3.5 h-3.5" /> Написать
+              </a>
+            </div>
+          </div>
+
           <a
             href="https://t.me/thanksshift"
             target="_blank"
