@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import { MapPin, MessageSquare, User } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
-import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
+
 
 const SECTIONS = [
   ["map", "Карта"],
@@ -73,39 +72,15 @@ export default function Regions() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Карта */}
               <div className="lg:col-span-2 rounded-2xl overflow-hidden border border-white/10" style={{ height: 480 }}>
-                <MapContainer
-                  center={[62, 95]}
-                  zoom={3}
-                  style={{ height: "100%", width: "100%", background: "#050505" }}
-                  zoomControl={true}
-                  attributionControl={false}
-                >
-                  <TileLayer
-                    url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-                    attribution=""
-                  />
-                  {cities.map((city) => {
-                    const isSelected = selectedCity?.id === city.id;
-                    return (
-                      <CircleMarker
-                        key={city.id}
-                        center={[city.latitude, city.longitude]}
-                        radius={isSelected ? 12 : 8}
-                        pathOptions={{
-                          color: "#f9d148",
-                          fillColor: isSelected ? "#f9d148" : "#fff",
-                          fillOpacity: 1,
-                          weight: 2,
-                        }}
-                        eventHandlers={{ click: () => setSelectedCity(city) }}
-                      >
-                        <Tooltip direction="top" offset={[0, -8]} opacity={0.95} sticky={false}>
-                          {city.name}
-                        </Tooltip>
-                      </CircleMarker>
-                    );
-                  })}
-                </MapContainer>
+                <iframe
+                  src={`https://yandex.ru/map-widget/v1/?ll=95%2C62&z=3&l=map${cities.map(c => `&pt=${c.longitude}%2C${c.latitude}%2Cpm2gm`).join('')}`}
+                  width="100%"
+                  height="100%"
+                  frameBorder="0"
+                  allowFullScreen
+                  style={{ border: 0 }}
+                  title="Яндекс Карта городов"
+                />
               </div>
 
               {/* Информация о выбранном городе */}
