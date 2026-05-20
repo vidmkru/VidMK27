@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
+import Footer from "../components/vidmk/Footer";
 import CollaborationSection from "../components/creators/CollaborationSection";
 import PitchingSpeakers from "../components/pitching/PitchingSpeakers";
 import VenueBlock from "../components/shared/VenueBlock";
@@ -341,47 +342,17 @@ export default function Pitching() {
         <VenueBlock />
       </div>
 
-      {/* FOOTER */}
-      <footer className="bg-black pt-14 pb-8 border-t border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
-            <div>
-              <a href="/creators">
-                <img
-                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
-                  alt="VidMK26"
-                  className="h-8 w-auto mb-4" />
-                
-              </a>
-              <p className="text-sm text-white/55 mb-4 leading-relaxed max-w-[400px]">
-                Питчинг VidMK26 — возможность реализовать свои идеи на ведущих телеканалах и платформах.
-              </p>
-              <div className="flex gap-6 text-sm">
-                <a href="/creators" className="text-white/50 hover:text-primary transition-colors">Форум</a>
-                <a href="/investzal" className="text-white/50 hover:text-primary transition-colors">Инвест-зал</a>
-                <a href="/biz" className="text-white/50 hover:text-primary transition-colors">Для бизнеса</a>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <h4 className="text-xs tracking-[.14em] uppercase text-white/35 font-semibold mb-3">Навигация</h4>
-                <a href="/creators" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">VidMK26</a>
-                <a href="/investzal" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">Инвест-зал</a>
-                <a href="/biz" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">Для бизнеса</a>
-              </div>
-              <div>
-                <h4 className="text-xs tracking-[.14em] uppercase text-white/35 font-semibold mb-3">Контакты</h4>
-                <a href="mailto:pitching@vidmk.ru" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">Питчинг</a>
-                <a href="mailto:info@vidmk.ru" className="block text-sm text-white/50 py-1 hover:text-primary transition-colors">Основной контакт</a>
-              </div>
-            </div>
-          </div>
-          <div className="border-t border-white/10 pt-8 flex flex-wrap justify-between text-white/35 text-xs gap-3">
-            <span>© 2026 VidMK. Все права защищены.</span>
-            <span>Питчинг проводится 30 мая в рамках форума VidMK26</span>
-          </div>
-        </div>
-      </footer>
+      <Footer
+        pageDescription="Питчинг VidMK26 — возможность реализовать свои идеи на ведущих телеканалах и платформах."
+        pageLinks={[
+          { label: "Номинации", href: "/pitching#nominations" },
+          { label: "Жюри", href: "/pitching#jury" },
+          { label: "Этапы проведения", href: "/pitching#jury" },
+          { label: "Требования к заявкам", href: "/pitching#jury" },
+          { label: "Место и время", href: "/pitching#venue" },
+          { label: "Форум VidMK26", href: "/creators" },
+        ]}
+      />
     </div>);
 
 }

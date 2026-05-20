@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
+import Footer from "../components/vidmk/Footer";
 import VenueBlock from "../components/shared/VenueBlock";
 import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
 import CollaborationSection from "../components/creators/CollaborationSection";
@@ -476,24 +477,17 @@ export default function InvestZal() {
         <VenueBlock />
       </div>
 
-      {/* FOOTER */}
-      <footer className="bg-black pt-10 pb-8 border-t border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-wrap items-center justify-between gap-4">
-          <a href="/creators">
-            <img
-              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
-              alt="VidMK26"
-              className="h-7 w-auto" />
-          </a>
-          <div className="flex flex-wrap gap-6 text-sm text-white/40">
-            <a href="/creators#price" className="hover:text-primary transition-colors">Билеты</a>
-            <a href="/investzal" className="text-primary">Зал инвестиций</a>
-            <a href="https://vidmk.ru/pitching" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Питчинг</a>
-            <a href="/politics" className="hover:text-primary transition-colors">Конфиденциальность</a>
-          </div>
-          <span className="text-white/25 text-xs">© 2026 VidMK. Все права защищены.</span>
-        </div>
-      </footer>
+      <Footer
+        pageDescription="Закрытый диалог инвесторов, лидеров киноиндустрии и AI-компаний о будущем креативного рынка России."
+        pageLinks={[
+          { label: "Для кого", href: "/investzal#program" },
+          { label: "Программа зала", href: "/investzal#program" },
+          { label: "Спикеры", href: "/investzal#speakers" },
+          { label: "Преимущества", href: "/investzal#benefits" },
+          { label: "Место и время", href: "/investzal#venue" },
+          { label: "Купить билет", href: "/creators#price" },
+        ]}
+      />
 
       {showModal && <PartnerModal onClose={() => setShowModal(false)} />}
     </div>

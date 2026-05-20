@@ -1,31 +1,35 @@
 import React from "react";
 
-export default function Footer() {
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 72, behavior: "smooth" });
-  };
+const DEFAULT_LINKS = [
+  { label: "Боли", href: "/creators#pains" },
+  { label: "Что получите", href: "/creators#solutions" },
+  { label: "Программа", href: "/creators#program" },
+  { label: "Спикеры", href: "/creators#speakers" },
+  { label: "Билеты", href: "/creators#price" },
+  { label: "FAQ", href: "/creators#faq" },
+];
+
+export default function Footer({ pageLinks, pageDescription }) {
+  const links = pageLinks || DEFAULT_LINKS;
+  const description = pageDescription || "Ежегодный форум создателей кино и видео. Главная B2B-площадка для брендов, блогеров и продакшенов.";
 
   return (
     <footer className="bg-black pt-14 pb-8 border-t border-white/10">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1.5fr_1.5fr_1.5fr] gap-10">
 
-          {/* Logo + description + nav links */}
+          {/* Logo + description + page-specific nav links */}
           <div>
             <div className="font-display text-[22px] font-black tracking-tight text-white mb-3">
               VidMK<span className="text-primary">26</span>
             </div>
-            <p className="text-sm text-white/55 mb-6 leading-relaxed">
-              Ежегодный форум создателей кино и видео. Главная B2B-площадка для брендов, блогеров и продакшенов.
-            </p>
+            <p className="text-sm text-white/55 mb-6 leading-relaxed">{description}</p>
             <div className="flex flex-col gap-0.5">
-              <button onClick={() => scrollTo("pains")} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Боли</button>
-              <button onClick={() => scrollTo("solutions")} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Что получите</button>
-              <button onClick={() => scrollTo("program")} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Программа</button>
-              <button onClick={() => scrollTo("speakers")} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Спикеры</button>
-              <button onClick={() => scrollTo("price")} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Билеты</button>
-              <button onClick={() => scrollTo("faq")} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">FAQ</button>
+              {links.map((link) => (
+                <a key={link.href} href={link.href} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
 

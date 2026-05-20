@@ -117,7 +117,17 @@ export default function Home() {
       <CollaborationSection />
       <VenueBlock />
       <FinalCTA />
-      <Footer />
+      <Footer
+        pageDescription="Ежегодный форум создателей кино и видео. Главная B2B-площадка для брендов, блогеров и продакшенов."
+        pageLinks={[
+          { label: "Боли бизнеса", href: "/biz#pains2" },
+          { label: "Что будет", href: "/biz#solutions" },
+          { label: "Участники", href: "/biz#partners" },
+          { label: "Спикеры", href: "/biz#speakers" },
+          { label: "Билеты", href: "/biz#price" },
+          { label: "FAQ", href: "/biz#faq" },
+        ]}
+      />
       {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
     </div>
   );

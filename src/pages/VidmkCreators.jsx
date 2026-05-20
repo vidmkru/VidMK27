@@ -17,6 +17,7 @@ import EcosystemSection from "../components/creators/EcosystemSection";
 import SchoolsCarousel from "../components/creators/SchoolsCarousel.jsx";
 import PartnerIntegration from "../components/creators/PartnerIntegration";
 import RegionsPromoBlock from "../components/creators/RegionsPromoBlock";
+import Footer from "../components/vidmk/Footer";
 import VenueBlock from "../components/shared/VenueBlock";
 import CommunitySection from "../components/creators/CommunitySection";
 import TechPartnersSection from "../components/creators/TechPartnersSection";
@@ -348,71 +349,17 @@ export default function VidmkCreators() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-black pt-14 pb-8 border-t border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1.5fr_1.5fr_1.5fr] gap-10">
-
-            {/* Logo + description + nav links */}
-            <div>
-              <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
-                alt="VidMK26"
-                className="h-8 w-auto mb-4" />
-              <p className="text-sm text-white/55 mb-6 leading-relaxed">
-                Ежегодный форум создателей кино и видео. Главная площадка для продюсеров, режиссеров, монтажеров и AI-креаторов.
-              </p>
-              <div className="flex flex-col gap-0.5">
-                <a href="/creators#features" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Что есть на форуме</a>
-                <a href="/creators#price" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Билеты</a>
-                <a href="/creators#speakers" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Спикеры</a>
-                <a href="https://rasp.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">Программа</a>
-                <a href="/creators#faq" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">FAQ</a>
-                <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">@VidMK_support</a>
-              </div>
-            </div>
-
-            {/* Страницы */}
-            <div>
-              <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Страницы</h5>
-              <a href="/creators" className="block text-sm font-bold text-white/70 py-1.5 hover:text-primary transition-colors">VidMK26 для креаторов</a>
-              <a href="/biz" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">VidMK26 для бизнеса</a>
-              <a href="https://rasp.vidmk.ru" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Программа VidMK26</a>
-              <a href="https://vidmk.ru/investzal" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Зал инвесторов VidMK26</a>
-              <a href="https://vidmk.ru/pitching" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Питчинг VidMK26</a>
-              <a href="https://t.me/vidmk_promo_bot" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Дискаунт приложение</a>
-              <a href="http://partner.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Партнёрская программа</a>
-              <a href="/regions" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Чаты городов 🗺️</a>
-            </div>
-
-            {/* Экосистема */}
-            <div>
-              <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Экосистема VidMK</h5>
-              <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Образовательная платформа</a>
-              <a href="https://hov.pro" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Клуб продакшенов HoV</a>
-              <a href="https://skillout.pro" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">SKILLOUT хакатон</a>
-              <a href="https://hub.skillout.pro" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Хаб AI креаторов</a>
-              <a href="https://vidmk.ru/reset" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Вечеринки RESET</a>
-              <a href="https://t.me/+VKvlGzSqlHowZWI6" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Чат RESET</a>
-            </div>
-
-            {/* Контакты */}
-            <div>
-              <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Контакты</h5>
-              <a href="tel:+79933433411" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">+7 993 343 3411</a>
-              <a href="mailto:info@vidmk.ru" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">info@vidmk.ru</a>
-              <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Анна — партнёры</a>
-              <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Диана — поддержка</a>
-              <a href="mailto:anabot@internet.ru" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Анастасия Ботова (PR) — anabot@internet.ru</a>
-            </div>
-
-          </div>
-          <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between text-white/35 text-xs gap-3">
-            <span>© 2026 VidMK. Все права защищены.</span>
-            <span>Форум проводится в Soluxe Hotel Moscow, 29–30 мая 2026</span>
-          </div>
-        </div>
-      </footer>
+      <Footer
+        pageDescription="Ежегодный форум создателей кино и видео. Главная площадка для продюсеров, режиссеров, монтажеров и AI-креаторов."
+        pageLinks={[
+          { label: "Что есть на форуме", href: "/creators#features" },
+          { label: "Спикеры", href: "/creators#speakers" },
+          { label: "Билеты", href: "/creators#price" },
+          { label: "Скидки", href: "/creators#discounts" },
+          { label: "Программа", href: "https://rasp.vidmk.ru" },
+          { label: "FAQ", href: "/creators#faq" },
+        ]}
+      />
       {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
 
       </div>);

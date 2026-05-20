@@ -261,7 +261,16 @@ export default function Regions() {
         </div>
       </section>
 
-      <Footer />
+      <Footer
+        pageDescription="База городских чатов и сообществ специалистов кино- и видеоиндустрии по всей России."
+        pageLinks={[
+          { label: "Карта городов", href: "/regions#map" },
+          { label: "Найти свой город", href: "/regions#map" },
+          { label: "Зачем это нужно", href: "/regions#benefits" },
+          { label: "Написать координатору", href: "https://t.me/thanksshift" },
+          { label: "Форум VidMK26", href: "/creators" },
+        ]}
+      />
     </div>
   );
 }
