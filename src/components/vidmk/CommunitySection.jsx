@@ -6,8 +6,8 @@ export default function CommunitySection() {
   const [clubs, setClubs] = useState([]);
 
   useEffect(() => {
-    base44.entities.CommunityClub.filter({ is_active: true }, "order", 100)
-      .then(setClubs);
+    base44.entities.CommunityClub.list("order", 100)
+      .then(data => setClubs(data.filter(c => c.is_active)));
   }, []);
 
   return (
