@@ -32,6 +32,7 @@ import VenueBlock from "../components/shared/VenueBlock";
 import Footer from "../components/vidmk/Footer";
 import PriceCountdown from "../components/vidmk/PriceCountdown";
 import CorporateBlock from "../components/vidmk/CorporateBlock";
+import CommunitySection from "../components/vidmk/CommunitySection";
 import AudienceToggle from "../components/vidmk/AudienceToggle";
 import AIPersonalizer from "../components/vidmk/AIPersonalizer";
 
@@ -112,6 +113,7 @@ export default function Home() {
       <div id="faq">
         <FAQ />
       </div>
+      <CommunitySection />
       <CollaborationSection />
       <VenueBlock />
       <FinalCTA />
