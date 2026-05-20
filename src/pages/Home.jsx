@@ -101,6 +101,7 @@ export default function Home() {
       </div>
       <QuoteBanner {...BANNERS[1]} />
       <Partners />
+      <CommunitySection />
       <PhotoGallery2 />
       <QuoteBanner {...BANNERS[2]} />
       <Networking />
@@ -113,7 +114,6 @@ export default function Home() {
       <div id="faq">
         <FAQ />
       </div>
-      <CommunitySection />
       <CollaborationSection />
       <VenueBlock />
       <FinalCTA />
