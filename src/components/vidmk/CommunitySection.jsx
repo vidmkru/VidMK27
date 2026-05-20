@@ -99,28 +99,30 @@ export default function CommunitySection() {
                     )}
                   </div>
                   <div>
-                    <div className="font-display text-[12px] font-black uppercase tracking-tight text-white leading-tight mb-0.5">
-                      {club.leader_name}
-                    </div>
-                    <div className="text-[11px] text-primary font-semibold leading-tight mb-1">
-                      {club.club_name}
-                    </div>
-                    {club.description && (
-                      <p className="text-[11px] text-white/40 leading-relaxed line-clamp-3">
-                        {club.description}
-                      </p>
-                    )}
+                   <div className="font-display text-[12px] font-black uppercase tracking-tight text-white leading-tight mb-0.5">
+                     {club.leader_name}
+                   </div>
+                   {club.description && (
+                     <p className="text-[11px] text-white/40 leading-relaxed line-clamp-3">
+                       {club.description}
+                     </p>
+                   )}
                   </div>
-                  {club.website_url && (
-                    <a
-                      href={club.website_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-auto text-[11px] text-primary font-bold hover:text-white transition-colors flex items-center gap-1"
-                    >
-                      <Globe className="w-3 h-3" /> Сайт
-                    </a>
-                  )}
+                  <div className="mt-auto flex flex-col gap-2">
+                   <div className="text-[11px] text-primary font-semibold leading-tight">
+                     {club.club_name}
+                   </div>
+                   {club.website_url && (
+                     <a
+                       href={club.website_url}
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       className="text-[11px] text-primary font-bold hover:text-white transition-colors flex items-center gap-1"
+                     >
+                       <Globe className="w-3 h-3" /> Сайт
+                     </a>
+                   )}
+                  </div>
                 </div>
           ))}
         </div>
