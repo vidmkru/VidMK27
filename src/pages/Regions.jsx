@@ -3,6 +3,7 @@ import { MapPin, MessageSquare, User, Send } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import CityChats from "../components/regions/CityChats";
+import Footer from "../components/vidmk/Footer";
 
 
 const SECTIONS = [
@@ -260,64 +261,7 @@ export default function Regions() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-[#050505] border-t border-white/10 pt-16 pb-8">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-14">
-
-            {/* Бренд */}
-            <div className="flex flex-col gap-4">
-              <a href="/creators">
-                <img
-                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
-                  alt="VidMK26"
-                  className="h-8 w-auto"
-                />
-              </a>
-              <p className="text-sm text-white/45 leading-relaxed">
-                База городских чатов и сообществ специалистов кино- и видеоиндустрии по всей России.
-              </p>
-              <div className="flex flex-col gap-1 text-sm text-white/40">
-                <a href="/creators" className="hover:text-primary transition-colors">VidMK26 — главная</a>
-                <a href="/investzal" className="hover:text-primary transition-colors">Инвест-зал</a>
-                <a href="/regions" className="hover:text-primary transition-colors">Регионы</a>
-              </div>
-            </div>
-
-            {/* Пустая колонка для баланса */}
-            <div />
-
-            {/* Карточка администратора */}
-            <div className="bg-black border border-white/10 rounded-2xl p-6 flex flex-col gap-5">
-              <p className="text-[10px] tracking-[.16em] uppercase text-white/30 font-bold">Администратор проекта</p>
-              <div className="flex items-center gap-4">
-                <img
-                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/f385462bf_image.png"
-                  alt="Назаров Григорий"
-                  className="w-16 h-16 rounded-full object-cover object-top shrink-0 grayscale"
-                />
-                <div>
-                  <p className="font-bold text-white text-sm leading-tight">Назаров Григорий</p>
-                  <p className="text-xs text-white/45 mt-1 leading-snug">Администратор городских сообществ vidmk.ru</p>
-                </div>
-              </div>
-              <a
-                href="https://t.me/thanksshift"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-primary text-black font-bold text-xs px-5 py-2.5 rounded-full hover:bg-white transition-colors w-fit"
-              >
-                <Send className="w-3.5 h-3.5" /> @thanksshift
-              </a>
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 pt-6 flex flex-wrap justify-between text-white/25 text-xs gap-3">
-            <span>© 2026 VidMK. Все права защищены.</span>
-            <span>vidmk.ru</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
