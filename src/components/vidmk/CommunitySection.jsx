@@ -14,7 +14,7 @@ export default function CommunitySection() {
     <section className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-          <span className="w-8 h-px bg-primary" />Комьюнити
+          <span className="w-8 h-px bg-primary" />Закрытая встреча
         </span>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-14">
@@ -44,7 +44,7 @@ export default function CommunitySection() {
               />
               <div>
                 <div className="font-bold text-white text-sm">Ираклий Цезаров</div>
-                <div className="text-xs text-white/45 mt-0.5">Куратор встречи сообществ</div>
+                <div className="text-xs text-white/45 mt-0.5">Продюсер встречи сообществ</div>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
