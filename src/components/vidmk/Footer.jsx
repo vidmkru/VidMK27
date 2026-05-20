@@ -39,6 +39,7 @@ export default function Footer() {
             <a href="https://vidmk.ru/pitching" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Питчинг VidMK26</a>
             <a href="https://t.me/vidmk_promo_bot" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Дискаунт приложение</a>
             <a href="http://partner.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Партнёрская программа</a>
+            <a href="/regions" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Чаты городов 🗺️</a>
           </div>
 
           {/* Экосистема */}
