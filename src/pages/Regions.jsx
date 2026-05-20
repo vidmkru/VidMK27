@@ -129,9 +129,9 @@ export default function Regions() {
                 </div>
 
                 {/* Список всех городов */}
-                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5">
+                <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5" style={{ height: 480 }}>
                   <h4 className="font-bold uppercase tracking-wider text-xs text-white/40 mb-3">Все города ({cities.length})</h4>
-                  <div className="space-y-1 max-h-[430px] overflow-y-auto">
+                  <div className="space-y-1 overflow-y-auto" style={{ maxHeight: 'calc(480px - 52px)' }}>
                     {cities.map((city) => (
                       <button
                         key={city.id}
