@@ -211,13 +211,13 @@ export default function Pitching() {
 
 
       {/* ШОР-ЛИСТ */}
-      <section className="py-20 md:py-28 bg-black">
+      <section className="py-12 md:py-16 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-8">
             Шорт-<span className="text-primary">лист</span>
           </h2>
           
-          <div className="space-y-16">
+          <div className="space-y-10">
             {/* Сериалы */}
             <div>
               <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8 text-primary">
