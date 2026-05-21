@@ -20,9 +20,9 @@ export default function Footer({ pageLinks, pageDescription }) {
 
           {/* Logo + description + page-specific nav links */}
           <div>
-            <div className="font-display text-[22px] font-black tracking-tight text-white mb-3">
+            <a href="/" className="inline-block font-display text-[22px] font-black tracking-tight text-white mb-3 hover:text-primary transition-colors">
               VidMK<span className="text-primary">26</span>
-            </div>
+            </a>
             <p className="text-sm text-white/55 mb-6 leading-relaxed">{description}</p>
             <div className="flex flex-col gap-0.5">
               {links.map((link) => (
@@ -41,6 +41,7 @@ export default function Footer({ pageLinks, pageDescription }) {
             <a href="https://rasp.vidmk.ru" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Программа VidMK26</a>
             <a href="https://vidmk.ru/investzal" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Зал инвесторов VidMK26</a>
             <a href="https://vidmk.ru/pitching" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Питчинг VidMK26</a>
+            <a href="/community" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Развитие комьюнити</a>
             <a href="https://t.me/vidmk_promo_bot" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Дискаунт приложение</a>
             <a href="http://partner.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Партнёрская программа</a>
             <a href="/regions" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Чаты городов 🗺️</a>

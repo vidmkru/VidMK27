@@ -40,6 +40,7 @@ export default function UniversalNavbar({ sections = [] }) {
     { label: "Для бизнеса", href: "/biz" },
     { label: "Питчинг", href: "/pitching" },
     { label: "Инвестзал", href: "/investzal" },
+    { label: "Развитие комьюнити", href: "/community" },
     { label: "Чаты городов", href: "/regions" },
     { label: "Полное расписание", href: "https://rasp.vidmk.ru", external: true, color: "text-purple-400" },
   ];
