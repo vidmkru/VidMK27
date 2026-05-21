@@ -5,18 +5,18 @@ import UniversalNavbar from "../components/shared/UniversalNavbar";
 import Footer from "../components/vidmk/Footer";
 
 const SECTIONS = [
-  ["story", "История"],
-  ["members", "Участники"],
-  ["actions", "Шаги"],
-  ["join", "Вступить"],
-];
+["story", "История"],
+["members", "Участники"],
+["actions", "Шаги"],
+["join", "Вступить"]];
+
 
 export default function Community() {
   const [clubs, setClubs] = useState([]);
 
   useEffect(() => {
-    base44.entities.CommunityClub.list("order", 100)
-      .then(data => setClubs(data.filter(c => c.is_active)));
+    base44.entities.CommunityClub.list("order", 100).
+    then((data) => setClubs(data.filter((c) => c.is_active)));
   }, []);
 
   return (
@@ -38,8 +38,8 @@ export default function Community() {
             <img
               src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
               alt="VidMK26"
-              className="h-12 md:h-16 w-auto mb-8"
-            />
+              className="h-12 md:h-16 w-auto mb-8" />
+            
           </a>
 
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-6">
@@ -57,16 +57,16 @@ export default function Community() {
           <div className="flex flex-wrap gap-3">
             <a
               href="#join"
-              onClick={e => { e.preventDefault(); document.getElementById("join")?.scrollIntoView({ behavior: "smooth" }); }}
-              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-            >
+              onClick={(e) => {e.preventDefault();document.getElementById("join")?.scrollIntoView({ behavior: "smooth" });}}
+              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
+              
               Вступить в пул <ArrowRight className="w-4 h-4" />
             </a>
             <a
               href="#members"
-              onClick={e => { e.preventDefault(); document.getElementById("members")?.scrollIntoView({ behavior: "smooth" }); }}
-              className="inline-flex items-center gap-2 border border-white/25 text-white/70 text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
-            >
+              onClick={(e) => {e.preventDefault();document.getElementById("members")?.scrollIntoView({ behavior: "smooth" });}}
+              className="inline-flex items-center gap-2 border border-white/25 text-white/70 text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:border-primary hover:text-primary transition-colors">
+              
               Участники
             </a>
           </div>
@@ -108,8 +108,8 @@ export default function Community() {
                 <img
                   src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
                   alt="Ираклий Цезаров"
-                  className="w-10 h-10 rounded-full object-cover"
-                />
+                  className="w-10 h-10 rounded-full object-cover" />
+                
                 <div>
                   <div className="font-bold text-white text-sm">Ираклий Цезаров</div>
                   <div className="text-xs text-primary">Организатор круглого стола</div>
@@ -152,8 +152,8 @@ export default function Community() {
               <img
                 src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
                 alt="Зал заседаний — Soluxe Hotel Moscow"
-                className="w-full max-w-md h-auto object-contain rounded-2xl"
-              />
+                className="w-full max-w-md h-auto object-contain rounded-2xl" />
+              
             </div>
           </div>
         </div>
@@ -171,8 +171,8 @@ export default function Community() {
             </h2>
 
             <div className="bg-black border border-primary/30 rounded-2xl p-8">
-              <p className="text-white font-bold text-xl leading-snug mb-4">
-                Будет создан координационный пул лидеров отраслевых объединений.
+              <p className="text-white font-bold text-xl leading-snug mb-4">Будет создан координационный пул лидеров отраслевых объединений.
+
               </p>
               <p className="text-base text-white/45 leading-relaxed">
                 Это не ассоциация. Не союз. Не юридическое лицо.<br />
@@ -195,25 +195,25 @@ export default function Community() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              {
-                icon: Megaphone,
-                num: "01",
-                title: "Единый репост-пул",
-                desc: "12 лидеров делятся лучшим контентом друг друга, мгновенно увеличивая охваты каждого в разы."
-              },
-              {
-                icon: Globe,
-                num: "02",
-                title: "Совместный пресс-релиз",
-                desc: "В федеральные СМИ — одна новость, 12 голосов, вся страна узнаёт, что отрасли объединяются."
-              },
-              {
-                icon: Video,
-                num: "03",
-                title: "Видеопроект «Голос лидеров»",
-                desc: "12 откровенных ответов на вопрос «Что душит вашу отрасль?». Общий ролик, единый хештег, рекордный охват."
-              },
-            ].map((item, i) => {
+            {
+              icon: Megaphone,
+              num: "01",
+              title: "Единый репост-пул",
+              desc: "12 лидеров делятся лучшим контентом друг друга, мгновенно увеличивая охваты каждого в разы."
+            },
+            {
+              icon: Globe,
+              num: "02",
+              title: "Совместный пресс-релиз",
+              desc: "В федеральные СМИ — одна новость, 12 голосов, вся страна узнаёт, что отрасли объединяются."
+            },
+            {
+              icon: Video,
+              num: "03",
+              title: "Видеопроект «Голос лидеров»",
+              desc: "12 откровенных ответов на вопрос «Что душит вашу отрасль?». Общий ролик, единый хештег, рекордный охват."
+            }].
+            map((item, i) => {
               const Icon = item.icon;
               return (
                 <div key={i} className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors">
@@ -225,8 +225,8 @@ export default function Community() {
                   </div>
                   <h3 className="font-bold text-white text-base mb-2">{item.title}</h3>
                   <p className="text-sm text-white/45 leading-relaxed">{item.desc}</p>
-                </div>
-              );
+                </div>);
+
             })}
           </div>
 
@@ -254,45 +254,45 @@ export default function Community() {
             Кто войдёт <span className="text-primary">в пул</span>
           </h2>
 
-          {clubs.length === 0 ? (
-            <div className="flex items-center justify-center py-20">
+          {clubs.length === 0 ?
+          <div className="flex items-center justify-center py-20">
               <div className="w-8 h-8 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {clubs.map((club) => (
-                <div
-                  key={club.id}
-                  className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 flex flex-col gap-3 hover:border-primary/30 transition-colors"
-                >
+            </div> :
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              {clubs.map((club) =>
+            <div
+              key={club.id}
+              className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 flex flex-col gap-3 hover:border-primary/30 transition-colors">
+              
                   <div className="w-16 h-16 rounded-full overflow-hidden bg-white/5 shrink-0 flex items-center justify-center">
-                    {club.leader_photo_url ? (
-                      <img src={club.leader_photo_url} alt={club.leader_name} className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="text-sm font-bold text-white/30">{club.leader_name.charAt(0)}</span>
-                    )}
+                    {club.leader_photo_url ?
+                <img src={club.leader_photo_url} alt={club.leader_name} className="w-full h-full object-cover" /> :
+
+                <span className="text-sm font-bold text-white/30">{club.leader_name.charAt(0)}</span>
+                }
                   </div>
                   <div>
                     <div className="font-display text-[12px] font-black uppercase tracking-tight text-white leading-tight mb-0.5">
                       {club.leader_name}
                     </div>
-                    {club.description && (
-                      <p className="text-[11px] text-white/40 leading-relaxed line-clamp-3">{club.description}</p>
-                    )}
+                    {club.description &&
+                <p className="text-[11px] text-white/40 leading-relaxed line-clamp-3">{club.description}</p>
+                }
                   </div>
                   <div className="mt-auto">
-                    {club.website_url ? (
-                      <a href={club.website_url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary font-semibold leading-tight hover:text-white transition-colors">
+                    {club.website_url ?
+                <a href={club.website_url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary font-semibold leading-tight hover:text-white transition-colors">
                         {club.club_name}
-                      </a>
-                    ) : (
-                      <div className="text-[11px] text-primary font-semibold leading-tight">{club.club_name}</div>
-                    )}
+                      </a> :
+
+                <div className="text-[11px] text-primary font-semibold leading-tight">{club.club_name}</div>
+                }
                   </div>
                 </div>
-              ))}
+            )}
             </div>
-          )}
+          }
 
           <p className="mt-8 text-sm text-white/35 text-center">
             Пул будет открыт для присоединения других лидеров, которые готовы не говорить, а делать.
@@ -351,8 +351,8 @@ export default function Community() {
                 <img
                   src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
                   alt="Ираклий Цезаров"
-                  className="w-20 h-20 rounded-full object-cover border-2 border-primary/30"
-                />
+                  className="w-20 h-20 rounded-full object-cover border-2 border-primary/30" />
+                
                 <div className="text-center">
                   <div className="font-bold text-white text-lg">Ираклий Цезаров</div>
                   <div className="text-xs text-primary uppercase tracking-widest font-semibold mt-1">Организатор круглого стола</div>
@@ -362,20 +362,20 @@ export default function Community() {
                     href="https://t.me/IrakliCezarov"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-xs px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide"
-                  >
+                    className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-xs px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide">
+                    
                     <Send className="w-3.5 h-3.5" /> Telegram
                   </a>
                   <a
                     href="mailto:MediaAlliance@vidmk.ru"
-                    className="inline-flex items-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors"
-                  >
+                    className="inline-flex items-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors">
+                    
                     <Mail className="w-3.5 h-3.5" /> MediaAlliance@vidmk.ru
                   </a>
                   <a
                     href="tel:+79261654162"
-                    className="inline-flex items-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors"
-                  >
+                    className="inline-flex items-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors">
+                    
                     <Phone className="w-3.5 h-3.5" /> +7 926 165 4162
                   </a>
                 </div>
@@ -388,13 +388,13 @@ export default function Community() {
       <Footer
         pageDescription="Закрытая встреча лидеров отраслевых объединений на форуме VidMK26. Координационный пул для совместного продвижения."
         pageLinks={[
-          { label: "История встречи", href: "/community#story" },
-          { label: "Участники пула", href: "/community#members" },
-          { label: "Первые шаги", href: "/community#actions" },
-          { label: "Вступить в пул", href: "/community#join" },
-          { label: "Форум VidMK26", href: "/creators" },
-        ]}
-      />
-    </div>
-  );
+        { label: "История встречи", href: "/community#story" },
+        { label: "Участники пула", href: "/community#members" },
+        { label: "Первые шаги", href: "/community#actions" },
+        { label: "Вступить в пул", href: "/community#join" },
+        { label: "Форум VidMK26", href: "/creators" }]
+        } />
+      
+    </div>);
+
 }
