@@ -128,19 +128,16 @@ export default function Community() {
               <span className="w-8 h-px bg-primary" />Результат встречи
             </span>
             <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-8">
-              Итогом круглого <span className="text-primary">стола</span>
+              Итог круглого <span className="text-primary">стола</span>
             </h2>
 
             <div className="bg-black border border-primary/30 rounded-2xl p-8">
-              <p className="text-white/50 text-base mb-6 leading-relaxed">
-                Станет не очередная «дорожная карта», которую положат на полку.
-              </p>
               <p className="text-white font-bold text-xl leading-snug mb-4">
                 Будет создан координационный пул лидеров отраслевых объединений.
               </p>
               <p className="text-base text-white/45 leading-relaxed">
                 Это не ассоциация. Не союз. Не юридическое лицо.<br />
-                Это живой механизм совместного продвижения, который начнёт работать немедленно.
+                Это живой механизм совместного взаимного продвижения, который начнёт работать немедленно.
               </p>
             </div>
           </div>
