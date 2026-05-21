@@ -327,10 +327,10 @@ export default function Pitching() {
       </section>
 
       {/* ПРИЁМ ЗАВЕРШЁН */}
-      <section className="py-20 md:py-28 bg-[#050505] relative overflow-hidden">
+      <section className="py-10 md:py-14 bg-[#050505] relative overflow-hidden">
         <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="bg-black border-2 border-primary/50 rounded-3xl p-12 md:p-16 text-center">
+          <div className="bg-black border-2 border-primary/50 rounded-3xl p-8 md:p-10 text-center">
             <div className="mb-6 text-5xl md:text-6xl">🎬</div>
             <h2 className="font-display text-[clamp(32px,5vw,64px)] leading-[1.1] tracking-tight uppercase font-black mb-4">
               Приём заявок <span className="text-primary">завершён</span>
