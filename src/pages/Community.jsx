@@ -154,18 +154,18 @@ export default function Community() {
             Первые <span className="text-primary">шаги</span>
           </h2>
 
-          <div className="flex flex-col sm:flex-row items-start gap-5 mb-10 bg-[#0a0a0a] border border-white/10 rounded-2xl p-4">
-            <div className="flex flex-col justify-center gap-1">
-              <p className="text-xs text-primary uppercase tracking-widest font-bold">Локация</p>
-              <p className="font-bold text-white text-base">Soluxe Hotel Moscow</p>
-              <p className="text-sm text-white/50">29 мая 2026 · 13:00</p>
-              <p className="text-sm text-white/35 leading-relaxed mt-1">Закрытый зал переговоров для лидеров отраслевых объединений.</p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            <div className="lg:col-span-2 bg-[#0a0a0a] border border-white/10 rounded-2xl p-8">
+              <p className="text-xs text-primary uppercase tracking-widest font-bold mb-3">Локация события</p>
+              <h3 className="font-display text-[26px] font-black text-white mb-2">Soluxe Hotel Moscow</h3>
+              <p className="text-sm text-white/50 mb-4">29 мая 2026 · 13:00</p>
+              <p className="text-base text-white/45 leading-relaxed">Закрытый зал переговоров для лидеров отраслевых объединений. Историческая встреча, которая определит новый формат взаимодействия между отраслями.</p>
             </div>
-            <div className="relative rounded-xl overflow-hidden shrink-0 w-full sm:w-52 sm:ml-auto">
+            <div className="relative rounded-xl overflow-hidden border border-white/10 bg-[#0a0a0a] flex items-center justify-center p-4">
               <img
                 src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
                 alt="Зал заседаний — Soluxe Hotel Moscow"
-                className="w-full object-contain"
+                className="w-full h-full object-contain"
               />
             </div>
           </div>
