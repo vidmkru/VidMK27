@@ -89,47 +89,59 @@ export default function Community() {
                 <span className="text-white font-semibold">Москва, 29–30 мая 2026 года. Форум VidMK.</span> Событие, которого ещё не было за всю новейшую историю России.
               </p>
               <p>
-                Впервые за одним столом соберутся лидеры <span className="text-primary font-bold">12 отраслевых объединений</span> — от строительства до IT, от атомной промышленности до женского предпринимательства, от производственного сектора до сообществ «сильных людей».
+                Впервые за одним столом соберутся лидеры <span className="text-primary font-bold">12 отраслевых объединений</span> — от строительства до IT, от атомной промышленности до креативных индустрий, от производственного сектора до туризма.
               </p>
               <p>
-                Их объединяет <span className="text-white font-semibold">общая угроза:</span> поодиночке отрасли задыхаются. Алгоритмы душат охваты. Санкции, налоги, кадровый голод, нестабильность — барьеров становится всё больше, а общих инструментов продвижения не существует.
+                Их объединяет <span className="text-white font-semibold">общая угроза:</span> поодиночке некоторые отрасли деградируют. Алгоритмы душат охваты. Санкции, налоги, кадровый голод, нейросети — барьеров становится всё больше, а общих инструментов продвижения нет.
               </p>
               <p>
-                Каждый лидер пытается пробить стену в одиночку. И каждый признаёт: это невозможно.
+                Каждое сообщества решает это в своей замкнутой системе. И каждый признаёт: это невозможно.
               </p>
             </div>
 
-            <div className="space-y-4">
-              <div className="bg-black border border-primary/30 rounded-2xl p-6">
-                <p className="text-white/50 text-sm mb-4 leading-relaxed">
-                  Итогом круглого стола станет не очередная «дорожная карта», которую положат на полку.
-                </p>
-                <p className="text-white font-bold text-lg leading-snug mb-3">
-                  Будет создан координационный пул лидеров отраслевых объединений.
-                </p>
-                <p className="text-sm text-white/45">
-                  Это не ассоциация. Не союз. Не юридическое лицо.<br />
-                  Это живой механизм совместного продвижения, который начнёт работать немедленно.
-                </p>
-              </div>
-
-              {/* Цитата */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                <p className="text-white/70 text-sm leading-relaxed italic mb-4">
-                  «Мы не будем создавать альянс на бумаге. Мы не будем писать устав. Мы просто возьмём и сделаем первый шаг. Это не громкие слова. Это конкретные действия, которые начнутся сразу после форума.»
-                </p>
-                <div className="flex items-center gap-3">
-                  <img
-                    src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
-                    alt="Ираклий Цезаров"
-                    className="w-10 h-10 rounded-full object-cover"
-                  />
-                  <div>
-                    <div className="font-bold text-white text-sm">Ираклий Цезаров</div>
-                    <div className="text-xs text-primary">Организатор круглого стола</div>
-                  </div>
+            {/* Цитата */}
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
+              <p className="text-white/70 text-sm leading-relaxed italic mb-4">
+                «Мы не будем создавать альянс на бумаге. Мы не будем писать устав. Мы просто возьмём и сделаем первый шаг. Это не громкие слова. Это конкретные действия, которые начнутся сразу после форума.»
+              </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
+                  alt="Ираклий Цезаров"
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <div>
+                  <div className="font-bold text-white text-sm">Ираклий Цезаров</div>
+                  <div className="text-xs text-primary">Организатор круглого стола</div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ИТОГИ ВСТРЕЧИ */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="max-w-[700px]">
+            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+              <span className="w-8 h-px bg-primary" />Результат встречи
+            </span>
+            <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-8">
+              Итогом круглого <span className="text-primary">стола</span>
+            </h2>
+
+            <div className="bg-black border border-primary/30 rounded-2xl p-8">
+              <p className="text-white/50 text-base mb-6 leading-relaxed">
+                Станет не очередная «дорожная карта», которую положат на полку.
+              </p>
+              <p className="text-white font-bold text-xl leading-snug mb-4">
+                Будет создан координационный пул лидеров отраслевых объединений.
+              </p>
+              <p className="text-base text-white/45 leading-relaxed">
+                Это не ассоциация. Не союз. Не юридическое лицо.<br />
+                Это живой механизм совместного продвижения, который начнёт работать немедленно.
+              </p>
             </div>
           </div>
         </div>
