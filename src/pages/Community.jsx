@@ -145,6 +145,17 @@ export default function Community() {
             Первые <span className="text-primary">шаги</span>
           </h2>
 
+          <div className="mb-10 rounded-2xl overflow-hidden border border-white/10 relative">
+            <img
+              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
+              alt="Зал заседаний — Soluxe Hotel Moscow"
+              className="w-full object-cover max-h-[420px]"
+            />
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-6 py-4">
+              <p className="text-xs text-white/50 uppercase tracking-widest font-semibold">Soluxe Hotel Moscow · 29–30 мая 2026</p>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
