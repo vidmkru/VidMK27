@@ -154,41 +154,6 @@ export default function Community() {
             Первые <span className="text-primary">шаги</span>
           </h2>
 
-          {/* Основная инфо */}
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8 mb-8">
-            <p className="text-xs text-primary uppercase tracking-widest font-bold mb-4">Где и когда</p>
-            <h3 className="font-display text-[40px] font-black text-white mb-6 leading-tight">Soluxe Hotel Moscow</h3>
-            <div className="flex flex-col sm:flex-row gap-8">
-              <div>
-                <p className="text-xs text-white/40 uppercase tracking-widest font-bold mb-2">Дата</p>
-                <p className="text-lg font-bold text-white">29 мая 2026</p>
-              </div>
-              <div>
-                <p className="text-xs text-white/40 uppercase tracking-widest font-bold mb-2">Время</p>
-                <p className="text-lg font-bold text-white">13:00 МСК</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Фото и локация блок */}
-          <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0a0a0a] mb-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2">
-              {/* Фото слева */}
-              <div className="relative h-64 lg:h-auto min-h-[380px] flex items-center justify-center p-6 bg-[#050505]">
-                <img
-                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
-                  alt="Зал заседаний — Soluxe Hotel Moscow"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              {/* Локация справа */}
-              <div className="flex flex-col justify-center p-8 lg:p-10">
-                <p className="text-xs text-primary uppercase tracking-widest font-bold mb-4">Локация</p>
-                <p className="text-sm text-white/45 leading-relaxed">Закрытый зал переговоров для лидеров отраслевых объединений. Историческая встреча, которая определит новый формат взаимодействия между отраслями.</p>
-              </div>
-            </div>
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
@@ -322,6 +287,46 @@ export default function Community() {
               <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 text-xs text-primary hover:text-white transition-colors font-semibold">
                 vidmk.ru <ArrowRight className="w-3 h-3" />
               </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* МЕСТО И ВРЕМЯ */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          {/* Основная инфо */}
+          <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8 mb-8">
+            <p className="text-xs text-primary uppercase tracking-widest font-bold mb-4">Где и когда</p>
+            <h3 className="font-display text-[40px] font-black text-white mb-6 leading-tight">Soluxe Hotel Moscow</h3>
+            <div className="flex flex-col sm:flex-row gap-8">
+              <div>
+                <p className="text-xs text-white/40 uppercase tracking-widest font-bold mb-2">Дата</p>
+                <p className="text-lg font-bold text-white">29 мая 2026</p>
+              </div>
+              <div>
+                <p className="text-xs text-white/40 uppercase tracking-widest font-bold mb-2">Время</p>
+                <p className="text-lg font-bold text-white">13:00 МСК</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Фото и локация блок */}
+          <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0a0a0a]">
+            <div className="grid grid-cols-1 lg:grid-cols-2">
+              {/* Фото слева */}
+              <div className="relative h-64 lg:h-auto min-h-[380px] flex items-center justify-center p-6 bg-[#050505]">
+                <img
+                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
+                  alt="Зал заседаний — Soluxe Hotel Moscow"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              {/* Локация справа */}
+              <div className="flex flex-col justify-center p-8 lg:p-10">
+                <p className="text-xs text-primary uppercase tracking-widest font-bold mb-4">Локация</p>
+                <p className="text-sm text-white/45 leading-relaxed">Закрытый зал переговоров для лидеров отраслевых объединений. Историческая встреча, которая определит новый формат взаимодействия между отраслями.</p>
+              </div>
             </div>
           </div>
         </div>
