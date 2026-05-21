@@ -236,7 +236,7 @@ export default function Pitching() {
                 { title: '"Рой"', author: 'Евгений Ведров' },
                 { title: '"Сироты 1812 Адамов"', author: 'Алексей Адамов' },
                 { title: '"Дураки, дороги, волны"', author: 'Сергей Рой' },
-                { title: '"Градский. Голос бунта"', author: 'Дмитрий Овчинников' }].
+                { title: '"Градский. Голос бунта"', author: 'Дмитрий Овчинников, Николай Шишкин' }].
                 map((item, i) =>
                 <li key={i} className="flex items-start gap-3 text-base text-white/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
