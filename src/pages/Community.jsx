@@ -158,18 +158,18 @@ export default function Community() {
           </h2>
 
           <div className="flex flex-col sm:flex-row items-start gap-5 mb-10 bg-[#0a0a0a] border border-white/10 rounded-2xl p-4">
-            <div className="relative rounded-xl overflow-hidden shrink-0 w-full sm:w-52">
-              <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
-                alt="Зал заседаний — Soluxe Hotel Moscow"
-                className="w-full object-contain"
-              />
-            </div>
             <div className="flex flex-col justify-center gap-1">
               <p className="text-xs text-primary uppercase tracking-widest font-bold">Локация</p>
               <p className="font-bold text-white text-base">Soluxe Hotel Moscow</p>
               <p className="text-sm text-white/50">29 мая 2026 · 13:00</p>
               <p className="text-sm text-white/35 leading-relaxed mt-1">Закрытый зал переговоров для лидеров отраслевых объединений.</p>
+            </div>
+            <div className="relative rounded-xl overflow-hidden shrink-0 w-full sm:w-52 sm:ml-auto">
+              <img
+                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
+                alt="Зал заседаний — Soluxe Hotel Moscow"
+                className="w-full object-contain"
+              />
             </div>
           </div>
 
