@@ -149,7 +149,7 @@ export default function Community() {
             <img
               src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
               alt="Зал заседаний — Soluxe Hotel Moscow"
-              className="w-full object-cover max-h-[420px]"
+              className="w-full object-contain"
             />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-6 py-4">
               <p className="text-xs text-white/50 uppercase tracking-widest font-semibold">Soluxe Hotel Moscow · 29 мая 2026 · 13:00</p>
