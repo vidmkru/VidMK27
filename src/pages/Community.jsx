@@ -50,7 +50,7 @@ export default function Community() {
             Развитие<br /><span className="text-primary">Комьюнити</span>
           </h1>
 
-          <p className="text-base md:text-lg text-white/55 max-w-[680px] leading-relaxed mb-8">29 мая в рамках форума VidMK26 в Москве пройдет закрытый круглый стол для руководителей бизнес-клубов, союзов, ассоциаций и профессиональных сообществ
+          <p className="text-base md:text-lg text-white/55 max-w-[680px] leading-relaxed mb-8">29 мая в рамках форума VidMK26 в Москве пройдет закрытый круглый стол для руководителей бизнес-клубов, союзов, ассоциаций и профессиональных сообществ.
 
           </p>
 
