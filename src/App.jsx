@@ -13,6 +13,7 @@ import Pitching from './pages/Pitching';
 import Regions from './pages/Regions';
 import Admin from './pages/Admin';
 import Reset from './pages/Reset';
+import Community from './pages/Community';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -50,6 +51,7 @@ const AuthenticatedApp = () => {
       <Route path="/politics" element={<Politics />} />
       <Route path="/admin" element={<Admin />} />
       <Route path="/reset" element={<Reset />} />
+      <Route path="/community" element={<Community />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

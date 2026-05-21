@@ -72,6 +72,16 @@ export default function CommunitySection() {
           </div>
         </div>
 
+        {/* CTA кнопка */}
+        <div className="mb-10">
+          <a
+            href="/community"
+            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+          >
+            Подробнее о встрече →
+          </a>
+        </div>
+
         {/* Clubs grid */}
         <div className="text-[10px] tracking-[.16em] uppercase text-white/30 font-bold mb-5">
           Участники встречи
