@@ -204,14 +204,82 @@ export default function Pitching() {
               </div>
             )}
           </div>
-          <div className="mt-12 p-8 bg-primary text-black rounded-2xl text-center">
-            <div className="font-display text-2xl font-black uppercase mb-2">21 мая</div>
-            <p className="font-bold">Объявление шорт-листа</p>
-          </div>
+
         </div>
       </section>
 
 
+
+      {/* ШОР-ЛИСТ */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
+            Шорт-<span className="text-primary">лист</span>
+          </h2>
+          
+          <div className="space-y-16">
+            {/* Сериалы */}
+            <div>
+              <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8 text-primary">
+                Номинация "Сериалы"
+              </h3>
+              <ul className="space-y-3">
+                {[
+                  { title: '"Футбоголик"', author: 'Алексей Бормаш' },
+                  { title: '"Червь"', author: 'Алексей Зегаль' },
+                  { title: '"Малолетка. Судьба под вопросом"', author: 'Михаил Бородкин' },
+                  { title: '"Вперед и с песней"', author: 'Ирина Давыдова' },
+                  { title: '"Множитель"', author: 'Владимир Соломонов' },
+                  { title: '"ПШ"', author: 'Ряшенцев Евгений, Васильцов Вадим' },
+                  { title: '"Хулиган. Облако в штанах"', author: 'Артем Биркле, Максим Вакин' },
+                  { title: '"АВТОРАЗБОРКА"', author: 'Эдуард Павленко' },
+                  { title: '"Рой"', author: 'Евгений Ведров' },
+                  { title: '"Сироты 1812 Адамов"', author: 'Алексей Адамов' },
+                  { title: '"Дураки, дороги, волны"', author: 'Сергей Рой' },
+                  { title: '"Градский. Голос бунта"', author: 'Дмитрий Овчинников' },
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-base text-white/70">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                    <div>
+                      <span className="font-semibold">{item.title}</span>
+                      <span className="text-white/50"> {item.author}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Шоу для телеканалов */}
+            <div>
+              <h3 className="font-display text-2xl font-black uppercase tracking-tight mb-8 text-primary">
+                Номинация "Шоу для телеканалов и платформ"
+              </h3>
+              <ul className="space-y-3">
+                {[
+                  { title: '"Битва за Реальность"', author: 'Марат Хасаншин, Лилиана Гиниятова' },
+                  { title: '"Не бита не крашена"', author: 'Максим Решетников' },
+                  { title: '"И снова "Да"', author: 'Елень Пантелеева' },
+                  { title: '"Гонка по жизни"', author: 'Наталия Микрюкова' },
+                  { title: '"Сам такой"', author: 'Анатолий Ню' },
+                  { title: '"Пойми меня если сможешь"', author: 'Мария Алексеева' },
+                  { title: '"Питчинг"', author: 'Сергей Соколов' },
+                  { title: '"Земля открытий, Россия"', author: 'Елизавета Киселева' },
+                  { title: '"Атланты грядок"', author: 'Андрей Миклашевич' },
+                  { title: '"Бег за счастьем"', author: 'Элина Муратова' },
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-base text-white/70">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                    <div>
+                      <span className="font-semibold">{item.title}</span>
+                      <span className="text-white/50"> {item.author}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* СПИКЕРЫ */}
       <div id="jury">
