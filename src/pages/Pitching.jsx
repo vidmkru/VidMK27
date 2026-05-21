@@ -8,10 +8,10 @@ import VenueBlock from "../components/shared/VenueBlock";
 import { base44 } from "@/api/base44Client";
 
 const SECTIONS = [
-  ["nominations", "Номинации"],
-  ["jury", "Жюри"],
-  ["venue", "Место и время"],
-];
+["nominations", "Номинации"],
+["jury", "Жюри"],
+["venue", "Место и время"]];
+
 
 const NOMINATIONS = [
 {
@@ -77,9 +77,9 @@ export default function Pitching() {
   const [partners, setPartners] = useState([]);
 
   useEffect(() => {
-    base44.entities.Logo.filter({ partner_type: "Pitching", is_active: true }, "order", 100)
-      .then(setPartners)
-      .catch(() => {});
+    base44.entities.Logo.filter({ partner_type: "Pitching", is_active: true }, "order", 100).
+    then(setPartners).
+    catch(() => {});
   }, []);
 
   return (
@@ -125,13 +125,13 @@ export default function Pitching() {
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center flex-wrap">
             <a
               href="#jury"
-              onClick={(e) => { e.preventDefault(); document.getElementById("jury")?.scrollIntoView({ behavior: "smooth" }); }}
+              onClick={(e) => {e.preventDefault();document.getElementById("jury")?.scrollIntoView({ behavior: "smooth" });}}
               className="border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors">
               Жюри питчинга
             </a>
             <a
               href="#venue"
-              onClick={(e) => { e.preventDefault(); document.getElementById("venue")?.scrollIntoView({ behavior: "smooth" }); }}
+              onClick={(e) => {e.preventDefault();document.getElementById("venue")?.scrollIntoView({ behavior: "smooth" });}}
               className="border border-white/20 text-white/60 font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:border-primary hover:text-primary transition-colors">
               Soluxe Hotel Moscow →
             </a>
@@ -225,27 +225,27 @@ export default function Pitching() {
               </h3>
               <ul className="space-y-3">
                 {[
-                  { title: '"Футбоголик"', author: 'Алексей Бормаш' },
-                  { title: '"Червь"', author: 'Алексей Зегаль' },
-                  { title: '"Малолетка. Судьба под вопросом"', author: 'Михаил Бородкин' },
-                  { title: '"Вперед и с песней"', author: 'Ирина Давыдова' },
-                  { title: '"Множитель"', author: 'Владимир Соломонов' },
-                  { title: '"ПШ"', author: 'Ряшенцев Евгений, Васильцов Вадим' },
-                  { title: '"Хулиган. Облако в штанах"', author: 'Артем Биркле, Максим Вакин' },
-                  { title: '"АВТОРАЗБОРКА"', author: 'Эдуард Павленко' },
-                  { title: '"Рой"', author: 'Евгений Ведров' },
-                  { title: '"Сироты 1812 Адамов"', author: 'Алексей Адамов' },
-                  { title: '"Дураки, дороги, волны"', author: 'Сергей Рой' },
-                  { title: '"Градский. Голос бунта"', author: 'Дмитрий Овчинников' },
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-base text-white/70">
+                { title: '"Футбоголик"', author: 'Алексей Бормаш' },
+                { title: '"Червь"', author: 'Алексей Зегаль' },
+                { title: '"Малолетка. Судьба под вопросом"', author: 'Михаил Бородкин' },
+                { title: '"Вперед и с песней"', author: 'Ирина Давыдова' },
+                { title: '"Множитель"', author: 'Владимир Соломонов' },
+                { title: '"ПШ"', author: 'Ряшенцев Евгений, Васильцов Вадим' },
+                { title: '"Хулиган. Облако в штанах"', author: 'Артем Биркле, Максим Вакин' },
+                { title: '"АВТОРАЗБОРКА"', author: 'Эдуард Павленко' },
+                { title: '"Рой"', author: 'Евгений Ведров' },
+                { title: '"Сироты 1812 Адамов"', author: 'Алексей Адамов' },
+                { title: '"Дураки, дороги, волны"', author: 'Сергей Рой' },
+                { title: '"Градский. Голос бунта"', author: 'Дмитрий Овчинников' }].
+                map((item, i) =>
+                <li key={i} className="flex items-start gap-3 text-base text-white/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
                     <div>
                       <span className="font-semibold">{item.title}</span>
                       <span className="text-white/50"> {item.author}</span>
                     </div>
                   </li>
-                ))}
+                )}
               </ul>
             </div>
 
@@ -256,25 +256,25 @@ export default function Pitching() {
               </h3>
               <ul className="space-y-3">
                 {[
-                  { title: '"Битва за Реальность"', author: 'Марат Хасаншин, Лилиана Гиниятова' },
-                  { title: '"Не бита не крашена"', author: 'Максим Решетников' },
-                  { title: '"И снова "Да"', author: 'Елень Пантелеева' },
-                  { title: '"Гонка по жизни"', author: 'Наталия Микрюкова' },
-                  { title: '"Сам такой"', author: 'Анатолий Ню' },
-                  { title: '"Пойми меня если сможешь"', author: 'Мария Алексеева' },
-                  { title: '"Питчинг"', author: 'Сергей Соколов' },
-                  { title: '"Земля открытий, Россия"', author: 'Елизавета Киселева' },
-                  { title: '"Атланты грядок"', author: 'Андрей Миклашевич' },
-                  { title: '"Бег за счастьем"', author: 'Элина Муратова' },
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-base text-white/70">
+                { title: '"Битва за Реальность"', author: 'Марат Хасаншин, Лилиана Гиниятова' },
+                { title: '"Не бита не крашена"', author: 'Максим Решетников' },
+                { title: '"И снова "Да"', author: 'Елень Пантелеева' },
+                { title: '"Гонка по жизни"', author: 'Наталия Микрюкова' },
+                { title: '"Сам такой"', author: 'Анатолий Ню' },
+                { title: '"Пойми меня если сможешь"', author: 'Мария Алексеева' },
+                { title: '"Питчинг"', author: 'Сергей Соколов' },
+                { title: '"Земля открытий, Россия"', author: 'Елизавета Киселева' },
+                { title: '"Атланты грядок"', author: 'Андрей Миклашевич' },
+                { title: '"Бег за счастьем"', author: 'Элина Муратова' }].
+                map((item, i) =>
+                <li key={i} className="flex items-start gap-3 text-base text-white/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
                     <div>
                       <span className="font-semibold">{item.title}</span>
                       <span className="text-white/50"> {item.author}</span>
                     </div>
                   </li>
-                ))}
+                )}
               </ul>
             </div>
           </div>
@@ -338,7 +338,7 @@ export default function Pitching() {
             <p className="text-lg text-white/60 mb-4 max-w-[600px] mx-auto leading-relaxed">
               Спасибо всем, кто подал заявку на питчинг VidMK26! Жюри рассматривает все проекты.
             </p>
-            <p className="text-base text-primary font-semibold">
+            <p className="text-base text-primary font-semibold hidden">
               Результаты будут объявлены <span className="text-primary">21 мая</span>
             </p>
           </div>
@@ -375,32 +375,32 @@ export default function Pitching() {
       </section>
 
       {/* ПАРТНЁРЫ ПИТЧИНГА */}
-      {partners.length > 0 && (
-        <section className="py-16 md:py-20 bg-[#050505]">
+      {partners.length > 0 &&
+      <section className="py-16 md:py-20 bg-[#050505]">
           <div className="max-w-[1280px] mx-auto px-5 md:px-10">
             <h2 className="font-display text-[clamp(20px,2.5vw,36px)] leading-[1.05] tracking-tight uppercase font-black mb-10 text-center">
               Партнёры <span className="text-primary">питчинга</span>
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-              {partners.map((p) => (
-                <a
-                  key={p.id}
-                  href={p.website_url || "#"}
-                  target={p.website_url ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className="opacity-60 hover:opacity-100 transition-opacity"
-                >
+              {partners.map((p) =>
+            <a
+              key={p.id}
+              href={p.website_url || "#"}
+              target={p.website_url ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              className="opacity-60 hover:opacity-100 transition-opacity">
+              
                   <img
-                    src={p.logo_url}
-                    alt={p.name}
-                    className="h-10 md:h-12 w-auto object-contain filter brightness-0 invert"
-                  />
+                src={p.logo_url}
+                alt={p.name}
+                className="h-10 md:h-12 w-auto object-contain filter brightness-0 invert" />
+              
                 </a>
-              ))}
+            )}
             </div>
           </div>
         </section>
-      )}
+      }
 
       {/* COLLABORATION */}
       <CollaborationSection />
@@ -413,14 +413,14 @@ export default function Pitching() {
       <Footer
         pageDescription="Питчинг VidMK26 — возможность реализовать свои идеи на ведущих телеканалах и платформах."
         pageLinks={[
-          { label: "Номинации", href: "/pitching#nominations" },
-          { label: "Жюри", href: "/pitching#jury" },
-          { label: "Этапы проведения", href: "/pitching#jury" },
-          { label: "Требования к заявкам", href: "/pitching#jury" },
-          { label: "Место и время", href: "/pitching#venue" },
-          { label: "Форум VidMK26", href: "/creators" },
-        ]}
-      />
+        { label: "Номинации", href: "/pitching#nominations" },
+        { label: "Жюри", href: "/pitching#jury" },
+        { label: "Этапы проведения", href: "/pitching#jury" },
+        { label: "Требования к заявкам", href: "/pitching#jury" },
+        { label: "Место и время", href: "/pitching#venue" },
+        { label: "Форум VidMK26", href: "/creators" }]
+        } />
+      
     </div>);
 
 }
