@@ -72,6 +72,7 @@ export default function Regions() {
       controls: ["zoomControl"],
     }, {
       suppressMapOpenBlock: true,
+      scheme: "dark",
     });
     ymapsRef.current = map;
 
