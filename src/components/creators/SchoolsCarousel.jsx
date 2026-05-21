@@ -119,15 +119,15 @@ export default function SchoolsCarousel() {
                 key={`${school.id}-${i}`}
                 className="w-[260px] flex-shrink-0 bg-[#0a0a0a] border border-white/10 rounded-2xl p-5 flex flex-col gap-3 hover:border-primary/40 transition-colors"
               >
-                <div className="w-full h-16 rounded-xl bg-white/5 flex items-center justify-center overflow-hidden">
+                <div className="w-full h-24 rounded-xl bg-white flex items-center justify-center overflow-hidden">
                   {school.logo_url ? (
                     <img
                       src={school.logo_url}
                       alt={school.name}
-                      className="max-h-12 max-w-[200px] object-contain"
+                      className="max-h-20 max-w-[220px] object-contain"
                     />
                   ) : (
-                    <span className="text-[10px] text-white/20 uppercase tracking-wider font-bold text-center px-2 leading-tight">
+                    <span className="text-[10px] text-gray-400 uppercase tracking-wider font-bold text-center px-2 leading-tight">
                       {school.name.slice(0, 2).toUpperCase()}
                     </span>
                   )}
