@@ -346,38 +346,72 @@ export default function Community() {
               Пул открыт для лидеров отраслевых объединений. Если вы готовы не говорить, а делать — свяжитесь с организатором.
             </p>
 
-            <div className="bg-white/5 border border-white/15 rounded-2xl p-6">
-              <div className="flex flex-col items-center gap-4">
-                <img
-                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
-                  alt="Ираклий Цезаров"
-                  className="w-20 h-20 rounded-full object-cover border-2 border-primary/30" />
-                
-                <div className="text-center">
-                  <div className="font-bold text-white text-lg">Ираклий Цезаров</div>
-                  <div className="text-xs text-primary uppercase tracking-widest font-semibold mt-1">Организатор круглого стола</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[700px] mx-auto">
+              {/* Ираклий Цезаров */}
+              <div className="bg-white/5 border border-white/15 rounded-2xl p-6">
+                <div className="flex flex-col items-center gap-4">
+                  <img
+                    src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
+                    alt="Ираклий Цезаров"
+                    className="w-20 h-20 rounded-full object-cover border-2 border-primary/30" />
+                  
+                  <div className="text-center">
+                    <div className="font-bold text-white text-lg">Ираклий Цезаров</div>
+                    <div className="text-xs text-primary uppercase tracking-widest font-semibold mt-1">Организатор круглого стола</div>
+                  </div>
+                  <div className="flex flex-col gap-2 w-full">
+                    <a
+                      href="https://t.me/IrakliCezarov"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 bg-primary text-black font-bold text-xs px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide">
+                      
+                      <Send className="w-3.5 h-3.5" /> Telegram
+                    </a>
+                    <a
+                      href="mailto:MediaAlliance@vidmk.ru"
+                      className="inline-flex items-center justify-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors">
+                      
+                      <Mail className="w-3.5 h-3.5" /> Email
+                    </a>
+                    <a
+                      href="tel:+79261654162"
+                      className="inline-flex items-center justify-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors">
+                      
+                      <Phone className="w-3.5 h-3.5" /> Телефон
+                    </a>
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-2 justify-center">
-                  <a
-                    href="https://t.me/IrakliCezarov"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-xs px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide">
-                    
-                    <Send className="w-3.5 h-3.5" /> Telegram
-                  </a>
-                  <a
-                    href="mailto:MediaAlliance@vidmk.ru"
-                    className="inline-flex items-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors">
-                    
-                    <Mail className="w-3.5 h-3.5" /> MediaAlliance@vidmk.ru
-                  </a>
-                  <a
-                    href="tel:+79261654162"
-                    className="inline-flex items-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors">
-                    
-                    <Phone className="w-3.5 h-3.5" /> +7 926 165 4162
-                  </a>
+              </div>
+
+              {/* Денис Мищенко */}
+              <div className="bg-white/5 border border-white/15 rounded-2xl p-6">
+                <div className="flex flex-col items-center gap-4">
+                  <img
+                    src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/edda20cb9_2026-05-21182527.png"
+                    alt="Денис Мищенко"
+                    className="w-20 h-20 rounded-full object-cover border-2 border-primary/30" />
+                  
+                  <div className="text-center">
+                    <div className="font-bold text-white text-lg">Денис Мищенко</div>
+                    <div className="text-xs text-primary uppercase tracking-widest font-semibold mt-1">Основатель VidMK</div>
+                  </div>
+                  <div className="flex flex-col gap-2 w-full">
+                    <a
+                      href="https://t.me/lv_denis"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 bg-primary text-black font-bold text-xs px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide">
+                      
+                      <Send className="w-3.5 h-3.5" /> Telegram
+                    </a>
+                    <a
+                      href="mailto:info@vidmk.ru"
+                      className="inline-flex items-center justify-center gap-1.5 border border-white/20 text-white/60 text-xs px-4 py-2.5 rounded-full hover:border-white/40 hover:text-white transition-colors">
+                      
+                      <Mail className="w-3.5 h-3.5" /> Email
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
