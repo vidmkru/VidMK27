@@ -152,7 +152,7 @@ export default function Community() {
               className="w-full object-cover max-h-[420px]"
             />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-6 py-4">
-              <p className="text-xs text-white/50 uppercase tracking-widest font-semibold">Soluxe Hotel Moscow · 29–30 мая 2026</p>
+              <p className="text-xs text-white/50 uppercase tracking-widest font-semibold">Soluxe Hotel Moscow · 29 мая 2026 · 13:00</p>
             </div>
           </div>
 
