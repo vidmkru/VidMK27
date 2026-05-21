@@ -313,19 +313,19 @@ export default function Community() {
 
           {/* Фото и локация блок */}
           <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0a0a0a]">
-            <div className="grid grid-cols-1 lg:grid-cols-2">
-              {/* Фото слева */}
-              <div className="relative h-64 lg:h-auto min-h-[380px] flex items-center justify-center p-6 bg-[#050505]">
-                <img
-                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
-                  alt="Зал заседаний — Soluxe Hotel Moscow"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              {/* Локация справа */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              {/* Локация слева */}
               <div className="flex flex-col justify-center p-8 lg:p-10">
                 <p className="text-xs text-primary uppercase tracking-widest font-bold mb-4">Локация</p>
                 <p className="text-sm text-white/45 leading-relaxed">Закрытый зал переговоров для лидеров отраслевых объединений. Историческая встреча, которая определит новый формат взаимодействия между отраслями.</p>
+              </div>
+              {/* Фото справа */}
+              <div className="flex items-center justify-center">
+                <img
+                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
+                  alt="Зал заседаний — Soluxe Hotel Moscow"
+                  className="w-full max-w-sm h-auto object-contain rounded-lg"
+                />
               </div>
             </div>
           </div>
