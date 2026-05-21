@@ -14,6 +14,7 @@ import Regions from './pages/Regions';
 import Admin from './pages/Admin';
 import Reset from './pages/Reset';
 import Community from './pages/Community';
+import X from './pages/X';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -52,6 +53,7 @@ const AuthenticatedApp = () => {
       <Route path="/admin" element={<Admin />} />
       <Route path="/reset" element={<Reset />} />
       <Route path="/community" element={<Community />} />
+      <Route path="/x" element={<X />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
