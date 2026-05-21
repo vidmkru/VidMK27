@@ -51,7 +51,7 @@ export default function Community() {
           </h1>
 
           <p className="text-base md:text-lg text-white/55 max-w-[680px] leading-relaxed mb-8">
-            Впервые за одним столом собрались лидеры&nbsp;12 отраслевых объединений. Не для галочки — для реальных совместных действий.
+            Впервые за одним столом соберутся лидеры&nbsp;12 отраслевых объединений. Не для галочки — для реальных совместных действий.
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -77,7 +77,7 @@ export default function Community() {
       <section id="story" className="py-20 md:py-28 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />Событие, которого не было
+            <span className="w-8 h-px bg-primary" />Событие, которого ещё не было
           </span>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-10">
             Историческая <span className="text-primary">встреча</span>
@@ -86,37 +86,37 @@ export default function Community() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div className="space-y-5 text-base text-white/65 leading-relaxed">
               <p>
-                <span className="text-white font-semibold">Москва, 29–30 мая 2026 года. Форум VidMK.</span> Событие, которого не было за всю новейшую историю России.
+                <span className="text-white font-semibold">Москва, 29–30 мая 2026 года. Форум VidMK.</span> Событие, которого ещё не было за всю новейшую историю России.
               </p>
               <p>
-                Впервые за одним столом собрались лидеры <span className="text-primary font-bold">12 отраслевых объединений</span> — от строительства до IT, от атомной промышленности до женского предпринимательства, от производственного сектора до сообществ «сильных людей».
+                Впервые за одним столом соберутся лидеры <span className="text-primary font-bold">12 отраслевых объединений</span> — от строительства до IT, от атомной промышленности до женского предпринимательства, от производственного сектора до сообществ «сильных людей».
               </p>
               <p>
-                Их объединила <span className="text-white font-semibold">общая угроза:</span> поодиночке отрасли задыхаются. Алгоритмы душат охваты. Санкции, налоги, кадровый голод, нестабильность — барьеров становится всё больше, а общих инструментов продвижения не существует.
+                Их объединяет <span className="text-white font-semibold">общая угроза:</span> поодиночке отрасли задыхаются. Алгоритмы душат охваты. Санкции, налоги, кадровый голод, нестабильность — барьеров становится всё больше, а общих инструментов продвижения не существует.
               </p>
               <p>
-                Каждый лидер пытался пробить стену в одиночку. И каждый признал: это невозможно.
+                Каждый лидер пытается пробить стену в одиночку. И каждый признаёт: это невозможно.
               </p>
             </div>
 
             <div className="space-y-4">
               <div className="bg-black border border-primary/30 rounded-2xl p-6">
                 <p className="text-white/50 text-sm mb-4 leading-relaxed">
-                  Итогом круглого стола стала не очередная «дорожная карта», которую положат на полку.
+                  Итогом круглого стола станет не очередная «дорожная карта», которую положат на полку.
                 </p>
                 <p className="text-white font-bold text-lg leading-snug mb-3">
-                  Создан координационный пул лидеров отраслевых объединений.
+                  Будет создан координационный пул лидеров отраслевых объединений.
                 </p>
                 <p className="text-sm text-white/45">
                   Это не ассоциация. Не союз. Не юридическое лицо.<br />
-                  Это живой механизм совместного продвижения, который начинает работать немедленно.
+                  Это живой механизм совместного продвижения, который начнёт работать немедленно.
                 </p>
               </div>
 
               {/* Цитата */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <p className="text-white/70 text-sm leading-relaxed italic mb-4">
-                  «Мы не создали альянс на бумаге. Мы не писали устав. Мы просто взяли и сделали первый шаг. Это не громкие слова. Это конкретные действия, которые начинаются завтра утром.»
+                  «Мы не будем создавать альянс на бумаге. Мы не будем писать устав. Мы просто возьмём и сделаем первый шаг. Это не громкие слова. Это конкретные действия, которые начнутся сразу после форума.»
                 </p>
                 <div className="flex items-center gap-3">
                   <img
@@ -188,7 +188,7 @@ export default function Community() {
               <div>
                 <p className="font-bold text-white mb-1">Уже в июне — первый тест в действии</p>
                 <p className="text-sm text-white/50 leading-relaxed">
-                  Если первые шаги дадут результат — пул получит постоянный статус, а его участники — реальный инструмент федерального продвижения, не уступающий по эффективности бюджетам крупных корпораций.
+                  Если первые шаги дадут результат — пул получит постоянный статус, а его участники получат реальный инструмент федерального продвижения, не уступающий по эффективности бюджетам крупных корпораций.
                 </p>
               </div>
             </div>
@@ -200,10 +200,10 @@ export default function Community() {
       <section id="members" className="py-20 md:py-28 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />Исторический состав первой волны
+            <span className="w-8 h-px bg-primary" />Состав первой волны
           </span>
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
-            Кто вошёл <span className="text-primary">в пул</span>
+            Кто войдёт <span className="text-primary">в пул</span>
           </h2>
 
           {clubs.length === 0 ? (
@@ -247,7 +247,7 @@ export default function Community() {
           )}
 
           <p className="mt-8 text-sm text-white/35 text-center">
-            Пул открыт для присоединения других лидеров, которые готовы не говорить, а делать.
+            Пул будет открыт для присоединения других лидеров, которые готовы не говорить, а делать.
           </p>
         </div>
       </section>
@@ -263,7 +263,7 @@ export default function Community() {
               Прецедент, которого<br /><span className="text-primary">не было</span>
             </h2>
             <p className="text-base text-white/55 leading-relaxed mb-6">
-              В современной России ещё не было прецедента, когда лидеры совершенно разных отраслей — не конкуренты, не смежные цепочки, а именно представители разных экономических вселенных — садятся за один стол и договариваются о совместной информационной стратегии.
+              В современной России ещё не было прецедента, когда лидеры совершенно разных отраслей — не конкуренты, не смежные цепочки, а именно представители разных экономических вселенных — сядут за один стол и договорятся о совместной информационной стратегии.
             </p>
             <p className="text-base text-white/70 font-semibold">
               Это не про «лоббизм».<br />
@@ -273,7 +273,7 @@ export default function Community() {
             <div className="mt-10 bg-white/5 border border-white/10 rounded-2xl p-6 text-left">
               <p className="text-[11px] uppercase tracking-widest text-primary font-bold mb-3">Форум VidMK — точка сборки</p>
               <p className="text-sm text-white/55 leading-relaxed">
-                Мероприятие, которое изначально задумывалось как профессиональная площадка для видеопродакшена, фактически выполнило роль исторической платформы для межотраслевого объединения.
+                Мероприятие, которое изначально задумывалось как профессиональная площадка для видеопродакшена, станет исторической платформой для межотраслевого объединения.
               </p>
               <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 text-xs text-primary hover:text-white transition-colors font-semibold">
                 vidmk.ru <ArrowRight className="w-3 h-3" />
