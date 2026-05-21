@@ -335,8 +335,8 @@ export default function Pitching() {
             <h2 className="font-display text-[clamp(32px,5vw,64px)] leading-[1.1] tracking-tight uppercase font-black mb-4">
               Приём заявок <span className="text-primary">завершён</span>
             </h2>
-            <p className="text-lg text-white/60 mb-4 max-w-[600px] mx-auto leading-relaxed">
-              Спасибо всем, кто подал заявку на питчинг VidMK26! Жюри рассматривает все проекты.
+            <p className="text-lg text-white/60 mb-4 max-w-[600px] mx-auto leading-relaxed">Спасибо всем, кто подал заявку на питчинг VidMK26!
+
             </p>
             
 
