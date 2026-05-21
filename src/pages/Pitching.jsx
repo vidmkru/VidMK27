@@ -338,9 +338,9 @@ export default function Pitching() {
             <p className="text-lg text-white/60 mb-4 max-w-[600px] mx-auto leading-relaxed">
               Спасибо всем, кто подал заявку на питчинг VidMK26! Жюри рассматривает все проекты.
             </p>
-            <p className="text-base text-primary font-semibold hidden">
-              Результаты будут объявлены <span className="text-primary">21 мая</span>
-            </p>
+            
+
+            
           </div>
         </div>
       </section>
