@@ -25,6 +25,7 @@ import InfoPartnersSection from "../components/creators/InfoPartnersSection";
 import Tickets from "../components/vidmk/Tickets";
 import FAQ from "../components/vidmk/FAQ";
 import PriceCountdown from "../components/vidmk/PriceCountdown";
+import ClosedPartySection from "../components/vidmk/ClosedPartySection";
 
 const STATS = [
 { val: "5000+", label: "зрителей онлайн" },
@@ -320,6 +321,9 @@ export default function VidmkCreators() {
       <div id="faq">
         <FAQ />
       </div>
+
+      {/* CLOSED PARTY */}
+      <ClosedPartySection />
 
       {/* REGIONS PROMO */}
       <RegionsPromoBlock />
