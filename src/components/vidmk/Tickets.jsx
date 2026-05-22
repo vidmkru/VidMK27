@@ -231,8 +231,8 @@ export default function Tickets() {
                     </>
                   )}
                 </div>
-                <a href="#discounts" onClick={(e) => { e.preventDefault(); document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth" }); }} className="text-[12px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-center relative z-10 block">Хочу цену ниже</a>
-                <button onClick={() => setModalTicket("Standart")} className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</button>
+                <a href="#discounts" onClick={(e) => { e.preventDefault(); document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth" }); }} className="text-[12px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-center relative z-10 block mt-4">Хочу цену ниже</a>
+                <button onClick={() => setModalTicket("Standart")} className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-2 relative z-10">Купить билет</button>
               </div>
             );
           })()}
