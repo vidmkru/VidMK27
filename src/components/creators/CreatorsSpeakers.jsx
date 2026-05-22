@@ -132,14 +132,16 @@ export default function CreatorsSpeakers({ appearance = ["Main"] }) {
 
         {/* SPECIAL GUESTS */}
         {specialGuests.length > 0 && (
-          <div className="mb-16">
-            <div className="mb-8">
-              <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-3">
-                <span className="w-8 h-px bg-primary" />Специальные гости форума
-              </span>
-              <h2 className="font-display text-[clamp(22px,3vw,44px)] leading-[1.05] tracking-tight uppercase font-black">
-                Специальные <span className="text-primary">гости</span>
-              </h2>
+          <div className="mb-16 rounded-3xl border border-purple-500/40 bg-purple-950/20 p-6 md:p-10">
+            <div className="mb-8 flex flex-wrap items-end gap-4">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs tracking-[.18em] uppercase text-purple-400 font-semibold mb-3">
+                  <span className="w-8 h-px bg-purple-400" />Особые гости форума
+                </span>
+                <h2 className="font-display text-[clamp(22px,3vw,44px)] leading-[1.05] tracking-tight uppercase font-black">
+                  Специальные <span className="text-purple-400">гости</span>
+                </h2>
+              </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {specialGuests.map((s) => (
