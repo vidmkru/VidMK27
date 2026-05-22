@@ -130,7 +130,7 @@ function QrCardPopup({ onClose }) {
               <div className="text-xs text-white/40 mt-1 uppercase tracking-wider">оформление после оплаты</div>
             </div>
             <a
-              href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
+              href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap"

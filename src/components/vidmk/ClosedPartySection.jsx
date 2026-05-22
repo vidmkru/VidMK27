@@ -82,7 +82,7 @@ export default function ClosedPartySection() {
             <div className="mt-6 md:mt-8 flex flex-col gap-2">
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
+                  href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
