@@ -35,7 +35,6 @@ const STATS = [
 { val: "2", label: "дня" }];
 
 const SECTIONS = [
-  ["key-themes", "Темы"],
   ["speakers", "Спикеры"],
   ["afterparty", "Afterparty"],
   ["features", "Что будет"],

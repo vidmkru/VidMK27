@@ -18,8 +18,8 @@ export default function ClosedPartySection() {
       
       {/* Контент */}
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 w-full">
-        {/* Правый верхний угол - список */}
-        <div className="absolute top-8 md:top-12 right-6 md:right-12 max-w-sm text-right">
+        {/* Правый верхний угол - список (скрыто на мобайле) */}
+        <div className="hidden md:block absolute top-8 md:top-12 right-6 md:right-12 max-w-sm text-right">
           <div className="space-y-2.5">
             <p className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-4">Что вас ждёт</p>
             <p className="text-sm text-white/80 leading-relaxed">Барбекю формат</p>
@@ -32,7 +32,7 @@ export default function ClosedPartySection() {
           </div>
         </div>
 
-        <div className="max-w-[600px]">
+        <div className="max-w-[600px] md:max-w-[600px]">
           <div>
             <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
               <span className="w-8 h-px bg-primary" />ЭКСКЛЮЗИВ
@@ -42,24 +42,34 @@ export default function ClosedPartySection() {
               </h2>
             </div>
 
-            <div className="space-y-5">
+            {/* Опции на мобайле */}
+            <div className="md:hidden space-y-1.5 mb-6">
+              <p className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-3">Что вас ждёт</p>
+              <p className="text-sm text-white/80">Барбекю формат</p>
+              <p className="text-sm text-white/80">Вкусная еда</p>
+              <p className="text-sm text-white/80">Разные напитки</p>
+              <p className="text-sm text-white/80">Негромкая музыка</p>
+              <p className="text-sm text-white/80">Все для общения</p>
+              <p className="text-sm text-white/80">Спикеры и партнеры форума</p>
+              <p className="text-sm font-bold text-white mt-2 pt-2 border-t border-white/10">500 гостей эксклюзивно</p>
+            </div>
+
+            <div className="space-y-3">
               {/* Время, место и дни */}
-              <div className="flex items-center gap-2 flex-wrap">
-                <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-primary shrink-0" />
-                  <p className="text-lg font-bold text-white">29 мая • 20:00 • 1 день</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-primary shrink-0" />
-                  <a
-                    href="https://yandex.ru/maps/-/CPwkZR~Z"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-lg font-bold text-primary hover:text-white transition-colors"
-                  >
-                    New Media
-                  </a>
-                </div>
+              <div className="flex items-center gap-3">
+                <Clock className="w-5 h-5 text-primary shrink-0" />
+                <p className="text-base md:text-lg font-bold text-white">29 мая • 20:00 • 1 день</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 text-primary shrink-0" />
+                <a
+                  href="https://yandex.ru/maps/-/CPwkZR~Z"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-base md:text-lg font-bold text-primary hover:text-white transition-colors"
+                >
+                  New Media
+                </a>
               </div>
 
               {/* Вход по приглашениям */}
@@ -69,7 +79,7 @@ export default function ClosedPartySection() {
             </div>
 
             {/* Кнопка */}
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 md:mt-8 flex flex-wrap gap-3">
               <a
                 href="/creators#price"
                 className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
