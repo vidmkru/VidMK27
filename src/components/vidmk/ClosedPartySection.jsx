@@ -14,10 +14,23 @@ export default function ClosedPartySection() {
         }}
       />
       {/* Оверлей */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/30 rounded-3xl" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/40 to-black/20 rounded-3xl" />
       
       {/* Контент */}
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 w-full">
+        {/* Правый верхний угол - список */}
+        <div className="absolute top-6 md:top-10 right-5 md:right-10 max-w-xs bg-black/60 backdrop-blur rounded-xl p-4 md:p-6 border border-white/10">
+          <ul className="text-sm text-white/70 space-y-2">
+            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Барбекю формат</li>
+            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Вкусная еда</li>
+            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Разные напитки</li>
+            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Негромкая музыка</li>
+            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Все для общения</li>
+            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Спикеры и партнеры форума</li>
+            <li className="flex items-start gap-2 font-bold text-white"><span className="text-primary font-bold">•</span> 500 гостей эксклюзивно</li>
+          </ul>
+        </div>
+
         <div className="max-w-[600px]">
           <div>
             <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
@@ -32,7 +45,7 @@ export default function ClosedPartySection() {
               {/* Время и место */}
               <div className="flex items-center gap-3">
                 <Clock className="w-5 h-5 text-primary shrink-0" />
-                <p className="text-lg font-bold text-white">29 мая • 20:00</p>
+                <p className="text-lg font-bold text-white">29 мая • 20:00 • 1 день</p>
               </div>
 
               <div className="flex items-center gap-3">
@@ -48,11 +61,9 @@ export default function ClosedPartySection() {
               </div>
 
               {/* Вход по приглашениям */}
-              <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-                <p className="text-sm text-white/70 leading-relaxed">
-                  <span className="text-primary font-semibold">Вход по пригласительным</span>
-                </p>
-              </div>
+              <p className="text-sm text-white/70">
+                <span className="text-primary font-semibold">Вход по пригласительным</span>
+              </p>
             </div>
 
             {/* Кнопка */}
