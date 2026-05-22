@@ -2,7 +2,7 @@ import React from "react";
 
 export default function DiscountsSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#050505]">
+    <section id="discounts" className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
           <span className="w-8 h-px bg-primary" />Специальная цена
