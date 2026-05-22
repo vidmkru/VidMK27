@@ -35,6 +35,7 @@ import CorporateBlock from "../components/vidmk/CorporateBlock";
 import CommunitySection from "../components/vidmk/CommunitySection";
 import AudienceToggle from "../components/vidmk/AudienceToggle";
 import AIPersonalizer from "../components/vidmk/AIPersonalizer";
+import SecretVideoModal from "../components/vidmk/SecretVideoModal";
 
 const BANNERS = [
   {
@@ -91,6 +92,14 @@ export default function Home() {
       <Ticker />
       <AudienceToggle />
       <Pains />
+      
+      {/* Secret video button */}
+      <section className="py-8 md:py-12 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-center">
+          <SecretVideoModal />
+        </div>
+      </section>
+      
       <AIPersonalizer />
       <PhotoGallery />
       <PainsNiches />
