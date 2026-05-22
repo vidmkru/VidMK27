@@ -14,7 +14,7 @@ export default function ClosedPartySection() {
         }}
       />
       {/* Оверлей */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/85 to-black/50 rounded-3xl" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/30 rounded-3xl" />
       
       {/* Контент */}
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 w-full">
@@ -24,33 +24,27 @@ export default function ClosedPartySection() {
               <span className="w-8 h-px bg-primary" />ЭКСКЛЮЗИВ
             </span>
               <h2 className="font-display text-[clamp(28px,3.5vw,48px)] leading-[1.05] tracking-tight uppercase font-black mb-6">
-                Закрытая<br />вечеринка<br />со спикерами
+                Закрытая вечеринка<br />со спикерами
               </h2>
             </div>
 
             <div className="space-y-5">
               {/* Время и место */}
-              <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm text-white/50 mb-1">Дата и время</p>
-                  <p className="text-lg font-bold text-white">29 мая • 20:00</p>
-                </div>
+              <div className="flex items-center gap-3">
+                <Clock className="w-5 h-5 text-primary shrink-0" />
+                <p className="text-lg font-bold text-white">29 мая • 20:00</p>
               </div>
 
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm text-white/50 mb-1">Локация</p>
-                  <a
-                    href="https://yandex.ru/maps/-/CPwkZR~Z"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-lg font-bold text-primary hover:text-white transition-colors"
-                  >
-                    New Media
-                  </a>
-                </div>
+              <div className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 text-primary shrink-0" />
+                <a
+                  href="https://yandex.ru/maps/-/CPwkZR~Z"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-lg font-bold text-primary hover:text-white transition-colors"
+                >
+                  New Media
+                </a>
               </div>
 
               {/* Вход по приглашениям */}
@@ -62,7 +56,7 @@ export default function ClosedPartySection() {
             </div>
 
             {/* Кнопка */}
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="/creators#price"
                 className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
