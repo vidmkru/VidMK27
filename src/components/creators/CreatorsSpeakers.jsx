@@ -108,21 +108,48 @@ const MOBILE_STEP = 12;
 
 export default function CreatorsSpeakers({ appearance = ["Main"] }) {
   const [speakers, setSpeakers] = useState([]);
+  const [specialGuests, setSpecialGuests] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
   const [mobileVisible, setMobileVisible] = useState(MOBILE_INITIAL);
 
   useEffect(() => {
-    base44.entities.Speaker.filter({ is_active: true, appearance: { $in: appearance } }, "order", 200).then(setSpeakers);
+    base44.entities.Speaker.filter({ is_active: true }, "order", 300).then((all) => {
+      const special = all.filter((s) => s.appearance?.includes("Special"));
+      const main = all.filter((s) => s.appearance?.some((a) => appearance.includes(a)) && !s.appearance?.includes("Special"));
+      setSpecialGuests(special);
+      setSpeakers(main);
+    });
     base44.auth.me().then((user) => {
       if (user?.role === "admin") setIsAdmin(true);
     }).catch(() => {});
-  }, [appearance]);
+  }, []);
 
   const hasMore = mobileVisible < speakers.length;
 
   return (
     <section id="speakers" className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+
+        {/* SPECIAL GUESTS */}
+        {specialGuests.length > 0 && (
+          <div className="mb-16">
+            <div className="mb-8">
+              <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-3">
+                <span className="w-8 h-px bg-primary" />Специальные гости форума
+              </span>
+              <h2 className="font-display text-[clamp(22px,3vw,44px)] leading-[1.05] tracking-tight uppercase font-black">
+                Специальные <span className="text-primary">гости</span>
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              {specialGuests.map((s) => (
+                <SpeakerCard key={s.id} speaker={s} isAdmin={isAdmin} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* MAIN SPEAKERS */}
         <div className="mb-10">
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
             <span className="text-primary">200+</span> спикеров
