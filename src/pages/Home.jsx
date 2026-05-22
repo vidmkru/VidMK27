@@ -36,6 +36,7 @@ import CommunitySection from "../components/vidmk/CommunitySection";
 import AudienceToggle from "../components/vidmk/AudienceToggle";
 import AIPersonalizer from "../components/vidmk/AIPersonalizer";
 import SecretVideoModal from "../components/vidmk/SecretVideoModal";
+import ClosedPartySection from "../components/vidmk/ClosedPartySection";
 
 const BANNERS = [
   {
@@ -117,6 +118,7 @@ export default function Home() {
       <QuoteBanner {...BANNERS[3]} />
       <CreatorsSpeakers appearance={["Biz"]} />
       <QuoteBanner {...BANNERS[4]} />
+      <ClosedPartySection />
       <Tickets />
       <CorporateBlock />
       <Stats />

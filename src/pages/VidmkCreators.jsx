@@ -268,6 +268,9 @@ export default function VidmkCreators() {
         <CreatorsSpeakers appearance={["Main"]} />
       </div>
 
+      {/* CLOSED PARTY */}
+      <ClosedPartySection />
+
       {/* 10 FEATURES */}
       <div id="features">
         <FeaturesSection />
@@ -289,6 +292,9 @@ export default function VidmkCreators() {
 
       {/* FEEDBACK */}
       <FeedbackSection />
+
+      {/* CLOSED PARTY (end of page) */}
+      <ClosedPartySection />
 
       {/* ORGANIZER WORD */}
       <OrganizerWord />
@@ -321,9 +327,6 @@ export default function VidmkCreators() {
       <div id="faq">
         <FAQ />
       </div>
-
-      {/* CLOSED PARTY */}
-      <ClosedPartySection />
 
       {/* REGIONS PROMO */}
       <RegionsPromoBlock />
