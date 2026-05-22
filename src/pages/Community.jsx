@@ -143,7 +143,7 @@ export default function Community() {
 
               <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8">
                 <p className="text-xs text-primary uppercase tracking-widest font-bold mb-4">Локация</p>
-                <p className="text-sm text-white/45 leading-relaxed">Закрытый зал переговоров для лидеров отраслевых объединений. Историческая встреча, которая определит новый формат взаимодействия между отраслями.</p>
+                <p className="text-sm text-white/45 leading-relaxed">Закрытый зал переговоров для лидеров отраслевых объединений. Встреча, которая определит новый формат взаимодействия между отраслями.</p>
               </div>
             </div>
 
