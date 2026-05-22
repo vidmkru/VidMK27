@@ -19,16 +19,17 @@ export default function ClosedPartySection() {
       {/* Контент */}
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 w-full">
         {/* Правый верхний угол - список */}
-        <div className="absolute top-6 md:top-10 right-5 md:right-10 max-w-xs bg-black/60 backdrop-blur rounded-xl p-4 md:p-6 border border-white/10">
-          <ul className="text-sm text-white/70 space-y-2">
-            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Барбекю формат</li>
-            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Вкусная еда</li>
-            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Разные напитки</li>
-            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Негромкая музыка</li>
-            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Все для общения</li>
-            <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span> Спикеры и партнеры форума</li>
-            <li className="flex items-start gap-2 font-bold text-white"><span className="text-primary font-bold">•</span> 500 гостей эксклюзивно</li>
-          </ul>
+        <div className="absolute top-8 md:top-12 right-6 md:right-12 max-w-sm text-right">
+          <div className="space-y-2.5">
+            <p className="text-xs tracking-[.18em] uppercase text-primary font-semibold mb-4">Что вас ждёт</p>
+            <p className="text-sm text-white/80 leading-relaxed">Барбекю формат</p>
+            <p className="text-sm text-white/80 leading-relaxed">Вкусная еда</p>
+            <p className="text-sm text-white/80 leading-relaxed">Разные напитки</p>
+            <p className="text-sm text-white/80 leading-relaxed">Негромкая музыка</p>
+            <p className="text-sm text-white/80 leading-relaxed">Все для общения</p>
+            <p className="text-sm text-white/80 leading-relaxed">Спикеры и партнеры форума</p>
+            <p className="text-sm font-bold text-white mt-3 pt-3 border-t border-white/10">500 гостей эксклюзивно</p>
+          </div>
         </div>
 
         <div className="max-w-[600px]">
@@ -42,22 +43,23 @@ export default function ClosedPartySection() {
             </div>
 
             <div className="space-y-5">
-              {/* Время и место */}
-              <div className="flex items-center gap-3">
-                <Clock className="w-5 h-5 text-primary shrink-0" />
-                <p className="text-lg font-bold text-white">29 мая • 20:00 • 1 день</p>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <MapPin className="w-5 h-5 text-primary shrink-0" />
-                <a
-                  href="https://yandex.ru/maps/-/CPwkZR~Z"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-lg font-bold text-primary hover:text-white transition-colors"
-                >
-                  New Media
-                </a>
+              {/* Время, место и дни */}
+              <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center gap-3">
+                  <Clock className="w-5 h-5 text-primary shrink-0" />
+                  <p className="text-lg font-bold text-white">29 мая • 20:00 • 1 день</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-primary shrink-0" />
+                  <a
+                    href="https://yandex.ru/maps/-/CPwkZR~Z"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-lg font-bold text-primary hover:text-white transition-colors"
+                  >
+                    New Media
+                  </a>
+                </div>
               </div>
 
               {/* Вход по приглашениям */}
