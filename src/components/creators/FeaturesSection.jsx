@@ -215,6 +215,14 @@ function FeatureCard({ feature, isFirstRow }) {
         Чат форума →
       </a>
       )}
+      {feature.id === "06" && (
+      <a
+        href="#afterparty"
+        className="text-[10px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-left relative z-10 w-fit"
+      >
+        Подробнее →
+      </a>
+      )}
       {feature.id === "07" && (
       <button
         onClick={() => setShowQrPopup(true)}

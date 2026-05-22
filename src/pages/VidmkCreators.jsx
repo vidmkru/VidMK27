@@ -37,6 +37,7 @@ const STATS = [
 const SECTIONS = [
   ["key-themes", "Темы"],
   ["speakers", "Спикеры"],
+  ["afterparty", "Afterparty"],
   ["features", "Что будет"],
   ["price", "Билеты"],
   ["discounts", "Скидки"],
@@ -268,8 +269,10 @@ export default function VidmkCreators() {
         <CreatorsSpeakers appearance={["Main"]} />
       </div>
 
-      {/* CLOSED PARTY */}
-      <ClosedPartySection />
+      {/* CLOSED PARTY / AFTERPARTY */}
+      <div id="afterparty">
+        <ClosedPartySection />
+      </div>
 
       {/* 10 FEATURES */}
       <div id="features">
@@ -366,6 +369,7 @@ export default function VidmkCreators() {
         pageLinks={[
           { label: "Что есть на форуме", href: "/creators#features" },
           { label: "Спикеры", href: "/creators#speakers" },
+          { label: "Afterparty", href: "/creators#afterparty" },
           { label: "Билеты", href: "/creators#price" },
           { label: "Скидки", href: "/creators#discounts" },
           { label: "Программа", href: "https://rasp.vidmk.ru" },
