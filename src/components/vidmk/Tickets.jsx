@@ -284,8 +284,7 @@ export default function Tickets() {
                   <p className="text-sm text-white/40">Можно докупить к любому билету сразу или отдельно позже.</p>
                 </div>
               </div>
-              <div className="flex flex-col gap-3">
-                <a href="#discounts" className="text-sm text-primary hover:text-white transition-colors font-semibold">← Хочу цену ниже</a>
+              <div>
                 <button
                   onClick={() => setShowOptions(!showOptions)}
                   className={`text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider transition-all w-full sm:w-auto border-draw-button ${showOptions ? "bg-white hover:bg-white/90" : "bg-primary hover:bg-white neon-flicker"}`}
