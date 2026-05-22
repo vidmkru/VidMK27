@@ -260,9 +260,13 @@ export default function Tickets() {
             <div className="absolute -top-3 right-6 bg-[#7c3aed] text-white px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">VIP</div>
             <div className="font-display text-3xl font-black uppercase tracking-tight text-[#c4b5fd]">VIP</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
-              {["Приоритетный доступ ко ВСЕМ залам 2 дня", "Записи всех лекций, 6 месяцев доступа", "AfterParty", "Доступ в спикерскую", "Клуб продакшнов — 3 месяца", "Горячие обеды оба дня", "Такси бизнес-класса 2 дня", "Личный менеджер 24/7"].map((f) =>
+              {["Приоритетный доступ ко ВСЕМ залам 2 дня", "Записи всех лекций, 6 месяцев доступа", "Доступ в спикерскую", "Клуб продакшнов — 3 месяца", "Горячие обеды оба дня", "Такси бизнес-класса 2 дня", "Личный менеджер 24/7"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-[#c4b5fd] before:font-bold">{f}</li>
               )}
+              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-[#c4b5fd] before:font-bold">
+                AfterParty{" "}
+                <a href="#afterparty" onClick={(e) => { e.preventDefault(); document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" }); }} className="text-[#c4b5fd] underline underline-offset-2 hover:opacity-70 transition-opacity text-xs">Подробнее</a>
+              </li>
             </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
@@ -306,7 +310,9 @@ export default function Tickets() {
               className="rounded-2xl p-5 bg-[#0a0a0a] border border-white/10 hover:border-white/20 transition-colors flex flex-col gap-3">
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">AfterParty</div>
-                <p className="text-xs text-white/45 leading-relaxed mt-1">Закрытая вечеринка со спикерами в 1 день — 29 мая</p>
+                <p className="text-xs text-white/45 leading-relaxed mt-1">Закрытая вечеринка со спикерами в 1 день — 29 мая{" "}
+                  <a href="#afterparty" onClick={(e) => { e.preventDefault(); document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" }); }} className="text-primary underline underline-offset-2 hover:opacity-70 transition-opacity">Подробнее</a>
+                </p>
               </div>
               <div className="mt-auto flex items-center justify-between gap-3">
                 <span className="font-display text-xl font-black text-primary">4 500 ₽</span>

@@ -79,14 +79,21 @@ export default function ClosedPartySection() {
             </div>
 
             {/* Кнопка */}
-            <div className="mt-6 md:mt-8 flex flex-wrap gap-3">
-              <a
-                href="/creators#price"
-                className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-              >
-                <Ticket className="w-4 h-4" />
-                Докупить опцию
-              </a>
+            <div className="mt-6 md:mt-8 flex flex-col gap-2">
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+                >
+                  <Ticket className="w-4 h-4" />
+                  Докупить опцию
+                </a>
+              </div>
+              <p className="text-xs text-white/50 leading-relaxed">
+                Входит в билет <span className="text-white/80 font-semibold">VIP</span>. В билетах <span className="text-white/80 font-semibold">Standart</span> и <span className="text-white/80 font-semibold">PRO</span> можно докупить за <span className="text-primary font-semibold">4 500 ₽</span>
+              </p>
             </div>
         </div>
       </div>
