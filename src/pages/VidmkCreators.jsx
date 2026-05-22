@@ -17,6 +17,7 @@ import SchoolsCarousel from "../components/creators/SchoolsCarousel.jsx";
 import PartnerIntegration from "../components/creators/PartnerIntegration";
 import RegionsPromoBlock from "../components/creators/RegionsPromoBlock";
 import Footer from "../components/vidmk/Footer";
+import SecretVideoModal from "../components/vidmk/SecretVideoModal";
 import VenueBlock from "../components/shared/VenueBlock";
 import CommunitySection from "../components/creators/CommunitySection";
 import TechPartnersSection from "../components/creators/TechPartnersSection";
@@ -256,31 +257,10 @@ export default function VidmkCreators() {
         <KeyThemeSection />
       </div>
 
-      {/* EASTER EGG — WHAT'S HAPPENING IN MOSCOW NOW */}
-      <section className="py-16 md:py-20 bg-black relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20" style={{
-          backgroundImage: "linear-gradient(rgba(249,209,72,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,209,72,0.05) 1px, transparent 1px)",
-          backgroundSize: "80px 80px"
-        }} />
-        <div className="relative max-w-[1280px] mx-auto px-5 md:px-10">
-          <a
-            href="https://kinescope.io/fJqEPNdu4BBW3n2t4QnQMH"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block w-full md:max-w-md mx-auto bg-gradient-to-br from-primary/20 via-primary/10 to-transparent border border-primary/40 hover:border-primary/80 rounded-2xl p-6 md:p-8 transition-all duration-300 hover:shadow-[0_0_30px_rgba(249,209,72,0.2)]">
-            
-            <div className="text-sm text-primary uppercase tracking-widest font-semibold mb-2 group-hover:text-white transition-colors">
-              🔍 Пасхалка
-            </div>
-            <h3 className="font-display text-2xl md:text-3xl font-black text-white group-hover:text-primary transition-colors leading-tight">
-              Что происходит в Москве сейчас
-            </h3>
-            <div className="mt-4 text-white/60 group-hover:text-white/80 transition-colors text-sm">
-              Нажми, чтобы узнать →
-            </div>
-          </a>
-        </div>
-      </section>
+      {/* EASTER EGG */}
+      <div className="flex justify-center py-6 bg-black">
+        <SecretVideoModal />
+      </div>
 
       {/* SPEAKERS */}
       <div id="speakers">
