@@ -37,6 +37,7 @@ import AudienceToggle from "../components/vidmk/AudienceToggle";
 import AIPersonalizer from "../components/vidmk/AIPersonalizer";
 import SecretVideoModal from "../components/vidmk/SecretVideoModal";
 import ClosedPartySection from "../components/vidmk/ClosedPartySection";
+import VideoBlock from "../components/vidmk/VideoBlock";
 
 const BANNERS = [
   {
@@ -91,6 +92,7 @@ export default function Home() {
       <UniversalNavbar sections={SECTIONS} />
       <Hero />
       <Ticker />
+      <VideoBlock videoUrl="https://kinescope.io/bYDwGsgr1yX4Z7vHZ4tG4S" />
       <AudienceToggle />
       <Pains />
       
