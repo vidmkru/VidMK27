@@ -176,21 +176,12 @@ export default function Tickets() {
                 </div>
                 <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
               </div>
-              <div className="flex items-center gap-2">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">0 ₽</div>
-                    <div className="relative group">
-                      <button className="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-white/50 hover:text-white/70 hover:border-white/50 transition-colors flex-shrink-0">
-                        <span className="text-[10px] font-bold">i</span>
-                      </button>
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-black/90 border border-white/40 rounded-lg p-2.5 w-52 text-[11px] text-white/90 leading-relaxed z-10 whitespace-normal">
-                        Зал 7 Бренды: доступен онлайн бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистам.
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">ЗАЛ 7 БРЕНДЫ</p>
+              <div>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">2 900 ₽</span>
+                  <span className="text-xs text-white/40">/мес</span>
                 </div>
+                <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">первые 3 месяца, далее 900 ₽/мес</p>
               </div>
             </div>
             <a href="https://platform.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Перейти и выбрать</a>
