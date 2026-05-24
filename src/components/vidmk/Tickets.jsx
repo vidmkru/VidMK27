@@ -157,7 +157,7 @@ export default function Tickets() {
           }
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mt-14">
 
           {/* ONLINE */}
           <div id="online" className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/15 hover:-translate-y-1 transition-all relative">
@@ -176,6 +176,35 @@ export default function Tickets() {
               <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
             <button onClick={() => setModalTicket("Online")} className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</button>
+          </div>
+
+          {/* ONE DAY */}
+          <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/15 hover:-translate-y-1 transition-all relative">
+            <div className="absolute -top-3 right-6 bg-white/10 border border-white/20 text-white/70 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">1 день</div>
+            <div className="font-display text-3xl font-black uppercase tracking-tight text-white/80">One Day</div>
+            <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
+              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">
+                <strong>Офлайн 29 или 30 мая</strong>
+              </li>
+              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">
+                Записи не включены
+                <span className="block text-[11px] text-white/35 mt-0.5">
+                  * доступны отдельно за 2 900 ₽/мес —{" "}
+                  <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary/70 underline underline-offset-2 hover:text-primary">platform.vidmk.ru</a>
+                </span>
+              </li>
+              {["Без онлайн-трансляции", "Без доступа на Питчинг и Зал Инвестиций", "Без презентаций спикеров", "Нетворкинг-чат форума"].map((f) =>
+              <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
+              )}
+            </ul>
+            <div className="mt-2">
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">4 900 ₽</span>
+                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">5 900 ₽</span>
+              </div>
+              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
+            </div>
+            <button onClick={() => setModalTicket("One Day")} className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</button>
           </div>
 
           {/* STANDART */}
