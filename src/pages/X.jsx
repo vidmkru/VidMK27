@@ -249,7 +249,7 @@ export default function X() {
             <SecLabel text="Каналы и ресурсы" />
             <Group>
               <Row emoji="✈️" title="Чат форума" sub="Нетворкинг участников" href="https://t.me/+WR2xOkyY4EbLQ7G6" />
-              <Row emoji="✈️" title="Канал VidMK" sub="@vidmkru" href="https://t.me/vidmkru" />
+              <Row emoji="✈️" title="Канал VidMK" sub="Здесь самые свежие новости" href="https://t.me/vidmkru" />
               <Row emoji="✈️" title="Денис Мищенко" sub="@lv_denis_book" href="https://t.me/lv_denis_book" />
               <Row emoji="⭐" title="Проекты VidMK" sub="Экосистема" href="https://2026.vidmk.ru#ecosystem" />
             </Group>
