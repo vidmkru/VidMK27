@@ -178,8 +178,9 @@ export default function Tickets() {
               </div>
               <div className="flex items-center gap-2">
                 <div>
-                  <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">0 ₽</div>
+                  <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">0 ₽<sup className="text-xs text-white/50 ml-1">*</sup></div>
                   <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">зал 8 Бренды</p>
+                  <p className="text-[10px] text-white/35 mt-1">* только зал 8 для видео как инструмента продвижения</p>
                 </div>
                 <button 
                   className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/50 hover:text-white/70 hover:border-white/50 transition-colors flex-shrink-0 group relative"
