@@ -185,7 +185,7 @@ export default function Tickets() {
                         <span className="text-[10px] font-bold">i</span>
                       </button>
                       <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-black/90 border border-white/40 rounded-lg p-2.5 w-52 text-[11px] text-white/90 leading-relaxed z-10 whitespace-normal">
-                        Зал 7 Бренды: доступен бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистам.
+                        Зал 7 Бренды: доступен онлайн бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистам.
                       </div>
                     </div>
                   </div>
