@@ -256,18 +256,12 @@ export default function X() {
           </div>
 
           {/* NEXT FORUM */}
-          <div>
-            <SecLabel text="Следующий форум" />
-            <Group>
-              <Row emoji="⚡" title="VidMK27 — уже в разработке" sub="Заявка на участие · спикеры · партнёры">
-                <ExpandBody
-                  text="Хотите участвовать со стендом, выступить или стать партнёром? Оставьте заявку сейчас."
-                  btnText="Заявка на VidMK27"
-                  btnHref="https://vidmk.ru"
-                />
-              </Row>
-            </Group>
-          </div>
+           <div>
+             <SecLabel text="Следующий форум" />
+             <Group>
+               <Row emoji="⚡" title="VidMK27 — предпродажа открыта" sub="Билеты по самой низкой цене" href="https://events.nethouse.ru/buy_tickets/164738" />
+             </Group>
+           </div>
 
           {/* SUPPORT */}
           <div>
