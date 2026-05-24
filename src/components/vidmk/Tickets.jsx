@@ -178,7 +178,7 @@ export default function Tickets() {
               </div>
               <div className="flex items-center gap-2">
                 <div>
-                  <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">БЕСПЛАТНО</div>
+                  <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">0 рублей</div>
                   <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">зал 8 Бренды</p>
                 </div>
                 <button 
@@ -192,7 +192,7 @@ export default function Tickets() {
                 </button>
               </div>
             </div>
-            <button onClick={() => setModalTicket("Online")} className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</button>
+            <a href="https://platform.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Перейти на платформу</a>
           </div>
 
           {/* ONE DAY */}
