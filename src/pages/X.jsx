@@ -158,7 +158,6 @@ export default function X() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-[.12em] uppercase opacity-60">Расписание · 29–30 мая</span>
-                  <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-black text-primary">NEW</span>
                 </div>
                 <div>
                   <div className="font-display font-black text-[22px] leading-none uppercase tracking-tight mt-2">Программа форума</div>
