@@ -193,9 +193,10 @@ export default function Tickets() {
                   <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary/70 underline underline-offset-2 hover:text-primary">platform.vidmk.ru</a>
                 </span>
               </li>
-              {["Без онлайн-трансляции", "Без доступа на Питчинг и Зал Инвестиций", "Без презентаций спикеров", "Нетворкинг-чат форума"].map((f) =>
-              <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
+              {["Без онлайн-трансляции", "Без доступа на Питчинг и Зал Инвестиций", "Без презентаций спикеров"].map((f) =>
+              <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-red-400/60 before:font-bold text-red-400/60">{f}</li>
               )}
+              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">Нетворкинг-чат форума</li>
             </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
