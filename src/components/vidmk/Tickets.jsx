@@ -223,7 +223,7 @@ export default function Tickets() {
               </div>
               <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
-            <a href="#" onClick={(e) => { e.preventDefault(); if (window.showEventsNhForm) { window.showEventsNhForm('https://events.nethouse.ru/buy_tickets/135311'); } else { window.open('https://events.nethouse.ru/buy_tickets/135311', '_blank'); } }} data-preloaded-form className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</a>
+            <a href="https://events.nethouse.ru/buy_tickets/135311" onClick={(e) => { e.preventDefault(); window.showEventsNhForm('https://events.nethouse.ru/buy_tickets/135311'); }} data-preloaded-form className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</a>
           </div>
 
           {/* STANDART */}
@@ -280,7 +280,7 @@ export default function Tickets() {
                   )}
                 </div>
                 <a href="#discounts" onClick={(e) => { e.preventDefault(); document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth" }); }} className="text-[12px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-center relative z-10 block mt-4">Хочу цену ниже</a>
-                <a href="#" onClick={(e) => { e.preventDefault(); if (window.showEventsNhForm) { window.showEventsNhForm('https://events.nethouse.ru/buy_tickets/135311'); } else { window.open('https://events.nethouse.ru/buy_tickets/135311', '_blank'); } }} data-preloaded-form className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</a>
+                <a href="https://events.nethouse.ru/buy_tickets/135311" onClick={(e) => { e.preventDefault(); window.showEventsNhForm('https://events.nethouse.ru/buy_tickets/135311'); }} data-preloaded-form className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</a>
               </div>
             );
           })()}
@@ -300,7 +300,7 @@ export default function Tickets() {
               </div>
               <p className="text-[11px] opacity-50 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
-            <a href="#" onClick={(e) => { e.preventDefault(); if (window.showEventsNhForm) { window.showEventsNhForm('https://events.nethouse.ru/buy_tickets/135311'); } else { window.open('https://events.nethouse.ru/buy_tickets/135311', '_blank'); } }} data-preloaded-form className="w-full block text-center bg-black text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
+            <a href="https://events.nethouse.ru/buy_tickets/135311" onClick={(e) => { e.preventDefault(); window.showEventsNhForm('https://events.nethouse.ru/buy_tickets/135311'); }} data-preloaded-form className="w-full block text-center bg-black text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
           </div>
 
           {/* VIP */}
@@ -323,7 +323,7 @@ export default function Tickets() {
               </div>
               <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
-            <a href="#" onClick={(e) => { e.preventDefault(); if (window.showEventsNhForm) { window.showEventsNhForm('https://events.nethouse.ru/buy_tickets/135311'); } else { window.open('https://events.nethouse.ru/buy_tickets/135311', '_blank'); } }} data-preloaded-form className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
+            <a href="https://events.nethouse.ru/buy_tickets/135311" onClick={(e) => { e.preventDefault(); window.showEventsNhForm('https://events.nethouse.ru/buy_tickets/135311'); }} data-preloaded-form className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
           </div>
         </div>
 
