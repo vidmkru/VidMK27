@@ -240,7 +240,7 @@ export default function VidmkCreators() {
               {/* Mobile video */}
               <iframe
                 src="https://kinescope.io/embed/6YuwXgY7oDiL6pymHtxhi9"
-                className="w-full h-full block md:hidden"
+                className="w-full h-full md:hidden"
                 style={{ border: "none" }}
                 allow="autoplay; fullscreen"
                 allowFullScreen />
