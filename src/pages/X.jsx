@@ -110,36 +110,7 @@ export default function X() {
     <div className="min-h-screen flex flex-col items-center font-text" style={{ background: "#0b0b0b" }}>
       <div className="w-full max-w-[480px]">
 
-        {/* TOP */}
-        <div className="px-4 pt-14 pb-0">
-          {/* HERO */}
-          <div
-            className="rounded-3xl p-[18px] border border-primary/18 mb-0"
-            style={{
-              background: "radial-gradient(120% 80% at 0% 0%, rgba(255,204,36,.22), transparent 60%), radial-gradient(140% 100% at 100% 100%, rgba(255,204,36,.10), transparent 60%), linear-gradient(160deg, #1a1605, #0e0e0e 60%)",
-              borderColor: "rgba(255,204,36,.18)"
-            }}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <div className="font-display font-black text-[22px] tracking-tight leading-none text-white">
-                VidMK<span className="text-primary">26</span>
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-primary rounded-full text-[10px] tracking-[.12em] uppercase text-primary font-bold" style={{ background: "rgba(255,204,36,.08)" }}>
-                <span
-                  className="w-1.5 h-1.5 rounded-full bg-primary"
-                  style={{ boxShadow: "0 0 8px #FFCC24", animation: "pulse-dot 1.6s infinite" }}
-                />
-                идёт сейчас
-              </div>
-            </div>
-            <div className="font-display font-extrabold text-[18px] leading-[1.15] mt-3.5 mb-1 uppercase tracking-tight text-white">
-              29–30 мая · <span className="text-primary">Soluxe Hotel</span><br />Москва
-            </div>
-            <div className="text-[12px] text-white/55 leading-[1.4]">
-              Главная страница участника. Всё, что нужно на форуме — в одном месте.
-            </div>
-          </div>
-        </div>
+
 
         {/* SCROLL CONTENT */}
         <div className="px-4 pb-10 flex flex-col gap-[18px] mt-[18px]">
