@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 function ChevronRight() {
   return (
@@ -16,14 +16,6 @@ function ArrowRight({ size = 12 }) {
   );
 }
 
-function StarIcon({ filled }) {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill={filled ? "#FFCC24" : "none"} stroke={filled ? "#FFCC24" : "rgba(255,255,255,0.3)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-    </svg>
-  );
-}
-
 function SecLabel({ text }) {
   return (
     <div className="flex items-center gap-2.5 px-1 my-1.5">
@@ -33,24 +25,14 @@ function SecLabel({ text }) {
   );
 }
 
-function Row({ id, emoji, title, sub, badge, badgeTime, href, highlight, children, favorites, onToggleFav }) {
+function Row({ emoji, title, sub, badge, badgeTime, href, highlight, children }) {
   const [open, setOpen] = useState(false);
   const isLink = !!href && !children;
   const isExternal = href && (href.startsWith("http") || href.startsWith("tg"));
-  const isFav = favorites?.includes(id);
-
-  const favBtn = id && onToggleFav ? (
-    <button
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); onToggleFav(id); }}
-      className="flex-shrink-0 p-1 -mr-1 opacity-60 hover:opacity-100 transition-opacity"
-    >
-      <StarIcon filled={isFav} />
-    </button>
-  ) : null;
 
   const inner = (
     <>
-      <div className={`w-[34px] h-[34px] rounded-[10px] flex items-center justify-center text-base flex-shrink-0 ${highlight ? "bg-primary" : "bg-[#1f1f1f]"}`}>
+      <div className={`w-[34px] h-[34px] rounded-[10px] flex items-center justify-center text-base flex-shrink-0 ${highlight ? "bg-primary" : "bg-[#1f1f1f]"} ${emoji === "⚡" && highlight ? "" : ""}`}>
         {emoji}
       </div>
       <div className="flex-1 min-w-0">
@@ -61,7 +43,6 @@ function Row({ id, emoji, title, sub, badge, badgeTime, href, highlight, childre
         </div>
         {sub && <div className="text-[11px] text-white/55 mt-0.5 truncate">{sub}</div>}
       </div>
-      {favBtn}
       <div className="text-white/35 flex-shrink-0" style={{ transition: "transform .2s", transform: children && open ? "rotate(90deg)" : "rotate(0deg)" }}>
         <ChevronRight />
       </div>
@@ -124,62 +105,15 @@ function Group({ children, accent }) {
   );
 }
 
-// All rows data for favorites lookup
-const ALL_ROWS = [
-  { id: "schedule", emoji: null, title: "Программа форума", sub: "8 залов · 200+ спикеров · по минутам", href: "https://rasp.vidmk.ru" },
-  { id: "chat", emoji: null, title: "Чат форума", sub: "Нетворкинг 24/7", href: "https://t.me/+WR2xOkyY4EbLQ7G6" },
-  { id: "afterparty-card", emoji: null, title: "Afterparty", sub: "Закрытая вечеринка", href: "https://2026.vidmk.ru#afterparty" },
-  { id: "pitching", emoji: "⚡", title: "Питчинг VidMK26", sub: "Зал питчинга · подать проект", href: "/pitching" },
-  { id: "map", emoji: "🗺", title: "Карта форума", sub: "Soluxe Hotel · несколько этажей" },
-  { id: "networking", emoji: "👥", title: "Нетворкинг", sub: "Зона знакомств между сессиями" },
-  { id: "afterparty-row", emoji: "🎉", title: "Afterparty · 29 мая", sub: "Барбекю · спикеры · 500 гостей" },
-  { id: "food", emoji: "🍽", title: "Где поесть", sub: "Кейтеринг и зона питания · 1 этаж" },
-  { id: "prozharka", emoji: "🎥", title: "Прожарка видео", sub: "Разбор ваших роликов в прямом эфире" },
-  { id: "prizes", emoji: "🎁", title: "Розыгрыш призов", sub: "В финале каждого дня" },
-  { id: "challenge", emoji: "🏆", title: "Челлендж «Плати по миру»", sub: "Видео о необычных способах оплаты" },
-  { id: "online", emoji: "📺", title: "Смотреть онлайн-эфир", sub: "platform.vidmk.ru", href: "https://platform.vidmk.ru" },
-  { id: "photos", emoji: "⭐", title: "Ваши фото с форума", sub: "Фотоальбом", href: "https://vidmk.ru" },
-  { id: "ch-chat", emoji: "✈️", title: "Чат форума", sub: "Нетворкинг участников", href: "https://t.me/+WR2xOkyY4EbLQ7G6" },
-  { id: "ch-vidmk", emoji: "✈️", title: "Канал VidMK", sub: "@vidmkru", href: "https://t.me/vidmkru" },
-  { id: "ch-denis", emoji: "✈️", title: "Денис Мищенко", sub: "@lv_denis_book", href: "https://t.me/lv_denis_book" },
-  { id: "ch-eco", emoji: "⭐", title: "Проекты VidMK", sub: "Экосистема", href: "https://2026.vidmk.ru#ecosystem" },
-  { id: "vidmk27", emoji: "⚡", title: "VidMK27 — уже в разработке", sub: "Заявка на участие · спикеры · партнёры" },
-  { id: "support", emoji: "📞", title: "Поддержка форума", sub: "@VidMK_support · круглосуточно", href: "https://t.me/VidMK_support" },
-];
-
 export default function X() {
-  const [favorites, setFavorites] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("vidmk_fav") || "[]"); } catch { return []; }
-  });
-
-  useEffect(() => {
-    localStorage.setItem("vidmk_fav", JSON.stringify(favorites));
-  }, [favorites]);
-
-  const toggleFav = (id) => {
-    setFavorites(prev => prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]);
-  };
-
-  const favRows = ALL_ROWS.filter(r => favorites.includes(r.id));
-
-  const p = { favorites, onToggleFav: toggleFav };
-
   return (
     <div className="min-h-screen flex flex-col items-center font-text" style={{ background: "#0b0b0b" }}>
       <div className="w-full max-w-[480px]">
-        <div className="px-4 pb-10 flex flex-col gap-[18px] mt-[18px]">
 
-          {/* FAVORITES */}
-          {favRows.length > 0 && (
-            <div>
-              <SecLabel text="⭐ Избранное" />
-              <Group>
-                {favRows.map(r => (
-                  <Row key={r.id} id={r.id} emoji={r.emoji || "⭐"} title={r.title} sub={r.sub} href={r.href} {...p} />
-                ))}
-              </Group>
-            </div>
-          )}
+
+
+        {/* SCROLL CONTENT */}
+        <div className="px-4 pb-10 flex flex-col gap-[18px] mt-[18px]">
 
           {/* QUICK ACCESS */}
           <div>
@@ -195,12 +129,6 @@ export default function X() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-[.12em] uppercase opacity-60">Расписание · 29–30 мая</span>
-                  <button
-                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFav("schedule"); }}
-                    className="opacity-60 hover:opacity-100 transition-opacity"
-                  >
-                    <StarIcon filled={favorites.includes("schedule")} />
-                  </button>
                 </div>
                 <div>
                   <div className="font-display font-black text-[22px] leading-none uppercase tracking-tight mt-2">Программа форума</div>
@@ -218,12 +146,7 @@ export default function X() {
                 className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-white border border-white/[0.08] active:scale-[.98] transition-transform"
                 style={{ background: "#161616" }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">Telegram</span>
-                  <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFav("chat"); }} className="opacity-50 hover:opacity-100 transition-opacity">
-                    <StarIcon filled={favorites.includes("chat")} />
-                  </button>
-                </div>
+                <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">Telegram</span>
                 <div>
                   <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Чат форума</div>
                   <div className="text-[11px] text-white/45 mt-1">Нетворкинг 24/7</div>
@@ -242,12 +165,7 @@ export default function X() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">29 мая</span>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-primary text-black">20:00</span>
-                    <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFav("afterparty-card"); }} className="opacity-50 hover:opacity-100 transition-opacity">
-                      <StarIcon filled={favorites.includes("afterparty-card")} />
-                    </button>
-                  </div>
+                  <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-primary text-black">20:00</span>
                 </div>
                 <div>
                   <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Afterparty</div>
@@ -264,7 +182,7 @@ export default function X() {
           <div>
             <SecLabel text="Питчинг" />
             <Group accent>
-              <Row id="pitching" emoji="⚡" title="Питчинг VidMK26" sub="Зал питчинга · подать проект" badge="NEW" href="/pitching" highlight {...p} />
+              <Row emoji="⚡" title="Питчинг VidMK26" sub="Зал питчинга · подать проект" badge="NEW" href="/pitching" highlight />
             </Group>
           </div>
 
@@ -272,16 +190,28 @@ export default function X() {
           <div>
             <SecLabel text="На форуме" />
             <Group>
-              <Row id="map" emoji="🗺" title="Карта форума" sub="Soluxe Hotel · несколько этажей" {...p}>
-                <ExpandBody text="Soluxe Hotel Moscow, ул. Вильгельма Пика, 16. Форум занимает несколько этажей." btnText="Открыть в картах" btnHref="https://yandex.ru/maps/-/CPgYyAkr" />
+              <Row emoji="🗺" title="Карта форума" sub="Soluxe Hotel · несколько этажей">
+                <ExpandBody
+                  text="Soluxe Hotel Moscow, ул. Вильгельма Пика, 16. Форум занимает несколько этажей."
+                  btnText="Открыть в картах"
+                  btnHref="https://yandex.ru/maps/-/CPgYyAkr"
+                />
               </Row>
-              <Row id="networking" emoji="👥" title="Нетворкинг" sub="Зона знакомств между сессиями" {...p}>
-                <ExpandBody text="Специальная зона нетворкинга — знакомьтесь с продакшнами, брендами, блогерами и инвесторами между сессиями." btnText="Подробнее" btnHref="https://2026.vidmk.ru" />
+              <Row emoji="👥" title="Нетворкинг" sub="Зона знакомств между сессиями">
+                <ExpandBody
+                  text="Специальная зона нетворкинга — знакомьтесь с продакшнами, брендами, блогерами и инвесторами между сессиями."
+                  btnText="Подробнее"
+                  btnHref="https://2026.vidmk.ru"
+                />
               </Row>
-              <Row id="afterparty-row" emoji="🎉" title="Afterparty · 29 мая" sub="Барбекю · спикеры · 500 гостей" badgeTime="20:00" {...p}>
-                <ExpandBody text="Закрытая вечеринка после первого дня форума. Барбекю-формат, спикеры, партнёры, 500 гостей. New Media." btnText="Докупить билет" btnHref="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176" />
+              <Row emoji="🎉" title="Afterparty · 29 мая" sub="Барбекю · спикеры · 500 гостей" badgeTime="20:00">
+                <ExpandBody
+                  text="Закрытая вечеринка после первого дня форума. Барбекю-формат, спикеры, партнёры, 500 гостей. New Media."
+                  btnText="Докупить билет"
+                  btnHref="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
+                />
               </Row>
-              <Row id="food" emoji="🍽" title="Где поесть" sub="Кейтеринг и зона питания · 1 этаж" {...p}>
+              <Row emoji="🍽" title="Где поесть" sub="Кейтеринг и зона питания · 1 этаж">
                 <ExpandBody text="Кейтеринг: кофе, перекусы и обеды. Зона питания на первом этаже. PRO и VIP — отдельная зона с расширенным меню." />
               </Row>
             </Group>
@@ -291,14 +221,18 @@ export default function X() {
           <div>
             <SecLabel text="Опции форума" />
             <Group>
-              <Row id="prozharka" emoji="🎥" title="Прожарка видео" sub="Разбор ваших роликов в прямом эфире" {...p}>
+              <Row emoji="🎥" title="Прожарка видео" sub="Разбор ваших роликов в прямом эфире">
                 <ExpandBody text="Топовые эксперты разбирают ваши ролики в прямом эфире. Жёстко, честно, полезно." />
               </Row>
-              <Row id="prizes" emoji="🎁" title="Розыгрыш призов" sub="В финале каждого дня" {...p}>
+              <Row emoji="🎁" title="Розыгрыш призов" sub="В финале каждого дня">
                 <ExpandBody text="В финале каждого дня — розыгрыш призов от партнёров VidMK26. Обязательное условие — присутствие в зале." />
               </Row>
-              <Row id="challenge" emoji="🏆" title="Челлендж «Плати по миру»" sub="Видео о необычных способах оплаты" {...p}>
-                <ExpandBody text="Снимите видео о необычном способе оплаты за рубежом. Лучшие выйдут в эфир на VidMK26." btnText="Участвовать" btnHref="https://vidmk.ru" />
+              <Row emoji="🏆" title="Челлендж «Плати по миру»" sub="Видео о необычных способах оплаты">
+                <ExpandBody
+                  text="Снимите видео о необычном способе оплаты за рубежом. Лучшие выйдут в эфир на VidMK26."
+                  btnText="Участвовать"
+                  btnHref="https://vidmk.ru"
+                />
               </Row>
             </Group>
           </div>
@@ -307,8 +241,8 @@ export default function X() {
           <div>
             <SecLabel text="Онлайн и записи" />
             <Group>
-              <Row id="online" emoji="📺" title="Смотреть онлайн-эфир" sub="platform.vidmk.ru" href="https://platform.vidmk.ru" {...p} />
-              <Row id="photos" emoji="⭐" title="Ваши фото с форума" sub="Фотоальбом" href="https://vidmk.ru" {...p} />
+              <Row emoji="📺" title="Смотреть онлайн-эфир" sub="platform.vidmk.ru" href="https://platform.vidmk.ru" />
+              <Row emoji="⭐" title="Ваши фото с форума" sub="Фотоальбом" href="https://vidmk.ru" />
             </Group>
           </div>
 
@@ -316,10 +250,10 @@ export default function X() {
           <div>
             <SecLabel text="Каналы и ресурсы" />
             <Group>
-              <Row id="ch-chat" emoji="✈️" title="Чат форума" sub="Нетворкинг участников" href="https://t.me/+WR2xOkyY4EbLQ7G6" {...p} />
-              <Row id="ch-vidmk" emoji="✈️" title="Канал VidMK" sub="@vidmkru" href="https://t.me/vidmkru" {...p} />
-              <Row id="ch-denis" emoji="✈️" title="Денис Мищенко" sub="@lv_denis_book" href="https://t.me/lv_denis_book" {...p} />
-              <Row id="ch-eco" emoji="⭐" title="Проекты VidMK" sub="Экосистема" href="https://2026.vidmk.ru#ecosystem" {...p} />
+              <Row emoji="✈️" title="Чат форума" sub="Нетворкинг участников" href="https://t.me/+WR2xOkyY4EbLQ7G6" />
+              <Row emoji="✈️" title="Канал VidMK" sub="@vidmkru" href="https://t.me/vidmkru" />
+              <Row emoji="✈️" title="Денис Мищенко" sub="@lv_denis_book" href="https://t.me/lv_denis_book" />
+              <Row emoji="⭐" title="Проекты VidMK" sub="Экосистема" href="https://2026.vidmk.ru#ecosystem" />
             </Group>
           </div>
 
@@ -327,8 +261,12 @@ export default function X() {
           <div>
             <SecLabel text="Следующий форум" />
             <Group>
-              <Row id="vidmk27" emoji="⚡" title="VidMK27 — уже в разработке" sub="Заявка на участие · спикеры · партнёры" {...p}>
-                <ExpandBody text="Хотите участвовать со стендом, выступить или стать партнёром? Оставьте заявку сейчас." btnText="Заявка на VidMK27" btnHref="https://vidmk.ru" />
+              <Row emoji="⚡" title="VidMK27 — уже в разработке" sub="Заявка на участие · спикеры · партнёры">
+                <ExpandBody
+                  text="Хотите участвовать со стендом, выступить или стать партнёром? Оставьте заявку сейчас."
+                  btnText="Заявка на VidMK27"
+                  btnHref="https://vidmk.ru"
+                />
               </Row>
             </Group>
           </div>
@@ -337,7 +275,7 @@ export default function X() {
           <div>
             <SecLabel text="Поддержка" />
             <Group>
-              <Row id="support" emoji="📞" title="Поддержка форума" sub="@VidMK_support · круглосуточно" href="https://t.me/VidMK_support" {...p} />
+              <Row emoji="📞" title="Поддержка форума" sub="@VidMK_support · круглосуточно" href="https://t.me/VidMK_support" />
             </Group>
           </div>
 
