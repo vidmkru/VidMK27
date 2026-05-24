@@ -32,15 +32,15 @@ function RotationPopup({ onClose }) {
               href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap"
-            >
+              className="bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors whitespace-nowrap">
+              
               Докупить
             </a>
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 }
 
 const STANDART_BASE_PRICE = 8900;
@@ -87,18 +87,18 @@ export default function Tickets() {
 
     // Load standart price settings via backend function (bypasses RLS)
     const loadPriceSettings = () => {
-      base44.functions.invoke("standartPriceSave", { action: "load" })
-        .then((res) => {
-          const record = res.data?.record;
-          if (record) {
-            setStandartSold(record.sold_count);
-            setStandartPrice(record.current_price);
-          }
-        })
-        .catch(() => {
-          // On error, keep existing values (don't reset to 0)
-        });
-    };
+      base44.functions.invoke("standartPriceSave", { action: "load" }).
+      then((res) => {
+        const record = res.data?.record;
+        if (record) {
+          setStandartSold(record.sold_count);
+          setStandartPrice(record.current_price);
+        }
+      }).
+      catch(() => {
+
+        // On error, keep existing values (don't reset to 0)
+      });};
 
     loadPriceSettings();
 
@@ -189,7 +189,7 @@ export default function Tickets() {
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">зал 8 Бренды</p>
+                  <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">ЗАЛ 7 БРЕНДЫ</p>
                 </div>
               </div>
             </div>
@@ -232,33 +232,33 @@ export default function Tickets() {
             const currentPrice = standartPrice === null ? STANDART_BASE_PRICE : standartPrice;
             const nextPrice = currentPrice + STANDART_INCREMENT;
             const soldInCurrentStep = sold % STANDART_STEP;
-            const toNextIncrease = soldInCurrentStep === 0 ? STANDART_STEP : (STANDART_STEP - soldInCurrentStep);
-            const progressPercent = soldInCurrentStep === 0 ? 0 : (soldInCurrentStep / STANDART_STEP) * 100;
+            const toNextIncrease = soldInCurrentStep === 0 ? STANDART_STEP : STANDART_STEP - soldInCurrentStep;
+            const progressPercent = soldInCurrentStep === 0 ? 0 : soldInCurrentStep / STANDART_STEP * 100;
             const isLoading = standartSold === null || standartPrice === null;
-            
+
             return (
               <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/20 hover:-translate-y-1 transition-all relative overflow-hidden">
                 <div
                   className="absolute inset-0 bg-cover bg-center opacity-40"
                   style={{
                     backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9635209a_image.png')"
-                  }}
-                />
+                  }} />
+                
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
                 <div className="font-display text-3xl font-black uppercase tracking-tight relative z-10">Standart</div>
                 <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5] relative z-10">
                   {["Офлайн-участие 2 дня", "Онлайн-трансляция", "Записи VidMK26, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
-                    <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
+                  <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
                   )}
                 </ul>
                 <div className="mt-2 relative z-10">
-                  {isLoading ? (
-                    <div className="space-y-2">
+                  {isLoading ?
+                  <div className="space-y-2">
                       <div className="h-8 w-40 bg-white/10 rounded-lg animate-pulse" />
                       <div className="h-1 w-full bg-white/10 rounded-full animate-pulse" />
-                    </div>
-                  ) : (
-                    <>
+                    </div> :
+
+                  <>
                       <div className="flex items-baseline gap-2 flex-wrap">
                         <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">{fmtRub(currentPrice)}</span>
                       </div>
@@ -270,19 +270,19 @@ export default function Tickets() {
                        </div>
                         <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-primary rounded-full transition-all duration-500"
-                            style={{ width: `${progressPercent}%` }}
-                          />
+                          className="h-full bg-primary rounded-full transition-all duration-500"
+                          style={{ width: `${progressPercent}%` }} />
+                        
                         </div>
                         <p className="text-[10px] text-primary/60 mt-1.5">⚡ Цена в формате аукциона. Каждые 5 купленных билетов цена растёт на 100 ₽</p>
                       </div>
                     </>
-                  )}
+                  }
                 </div>
-                <a href="#discounts" onClick={(e) => { e.preventDefault(); document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth" }); }} className="text-[12px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-center relative z-10 block mt-4">Хочу цену ниже</a>
+                <a href="#discounts" onClick={(e) => {e.preventDefault();document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth" });}} className="text-[12px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-center relative z-10 block mt-4">Хочу цену ниже</a>
                 <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</a>
-              </div>
-            );
+              </div>);
+
           })()}
 
           {/* PRO */}
@@ -313,7 +313,7 @@ export default function Tickets() {
               )}
               <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-[#c4b5fd] before:font-bold">
                 AfterParty{" "}
-                <a href="#afterparty" onClick={(e) => { e.preventDefault(); document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" }); }} className="text-[#c4b5fd] underline underline-offset-2 hover:opacity-70 transition-opacity text-xs">Подробнее</a>
+                <a href="#afterparty" onClick={(e) => {e.preventDefault();document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" });}} className="text-[#c4b5fd] underline underline-offset-2 hover:opacity-70 transition-opacity text-xs">Подробнее</a>
               </li>
             </ul>
             <div className="mt-2">
@@ -340,14 +340,14 @@ export default function Tickets() {
               <div>
                 <button
                   onClick={() => setShowOptions(!showOptions)}
-                  className={`text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider transition-all w-full sm:w-auto border-draw-button ${showOptions ? "bg-white hover:bg-white/90" : "bg-primary hover:bg-white neon-flicker"}`}
-                >
+                  className={`text-black font-bold text-sm px-6 py-2.5 rounded-full uppercase tracking-wider transition-all w-full sm:w-auto border-draw-button ${showOptions ? "bg-white hover:bg-white/90" : "bg-primary hover:bg-white neon-flicker"}`}>
+                  
                   {showOptions ? "Скрыть опции" : "Показать опции"}
                 </button>
               </div>
             </div>
           </div>
-          {showOptions && (
+          {showOptions &&
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 
             {/* AfterParty */}
@@ -359,7 +359,7 @@ export default function Tickets() {
               <div>
                 <div className="font-display text-base font-bold uppercase tracking-tight">AfterParty</div>
                 <p className="text-xs text-white/45 leading-relaxed mt-1">Закрытая вечеринка со спикерами в 1 день — 29 мая{" "}
-                  <a href="#afterparty" onClick={(e) => { e.preventDefault(); document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" }); }} className="text-primary underline underline-offset-2 hover:opacity-70 transition-opacity">Подробнее</a>
+                  <a href="#afterparty" onClick={(e) => {e.preventDefault();document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" });}} className="text-primary underline underline-offset-2 hover:opacity-70 transition-opacity">Подробнее</a>
                 </p>
               </div>
               <div className="mt-auto flex items-center justify-between gap-3">
@@ -368,8 +368,8 @@ export default function Tickets() {
                   href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
-                >
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap">
+                  
                   Докупить
                 </a>
               </div>
@@ -394,8 +394,8 @@ export default function Tickets() {
                   href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
-                >
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap">
+                  
                   Докупить
                 </a>
               </div>
@@ -417,8 +417,8 @@ export default function Tickets() {
                   href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
-                >
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap">
+                  
                   Докупить
                 </a>
               </div>
@@ -440,8 +440,8 @@ export default function Tickets() {
                   href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
-                >
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap">
+                  
                   Докупить
                 </a>
               </div>
@@ -463,15 +463,15 @@ export default function Tickets() {
                   href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap"
-                >
+                  className="text-[12px] font-bold px-4 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-black transition-colors uppercase tracking-wider whitespace-nowrap">
+                  
                   Докупить
                 </a>
               </div>
             </motion.div>
 
           </div>
-          )}
+          }
         </div>
 
       </div>
