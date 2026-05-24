@@ -168,12 +168,29 @@ export default function Tickets() {
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
             </ul>
-            <div className="mt-2">
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">7 900 ₽</span>
-                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">8 900 ₽</span>
+            <div className="mt-2 space-y-3">
+              <div>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">7 900 ₽</span>
+                  <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">8 900 ₽</span>
+                </div>
+                <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
               </div>
-              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
+              <div className="flex items-center gap-2">
+                <div>
+                  <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">БЕСПЛАТНО</div>
+                  <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">зал 8 Бренды</p>
+                </div>
+                <button 
+                  className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/50 hover:text-white/70 hover:border-white/50 transition-colors flex-shrink-0 group relative"
+                  title="Зал 8 Бренды: доступен бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистам."
+                >
+                  <span className="text-xs font-bold">i</span>
+                  <div className="absolute bottom-full right-0 mb-2 hidden group-hover:block bg-white/10 border border-white/20 rounded-lg p-2.5 w-48 text-[11px] text-white/70 leading-relaxed z-10">
+                    Зал 8 Бренды: доступен бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистами.
+                  </div>
+                </button>
+              </div>
             </div>
             <button onClick={() => setModalTicket("Online")} className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</button>
           </div>
