@@ -1,24 +1,83 @@
 import React, { useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, Send, Map, Calendar, Users, Utensils, PartyPopper, Video, Gift, Trophy, Tv, Zap, Phone, Star } from "lucide-react";
+import { Search, Sparkles, Map, Calendar, Users, Utensils, PartyPopper, Video, Gift, Trophy, Tv, Zap, Phone, Star, Send, ExternalLink, ChevronRight, ChevronDown, ChevronUp } from "lucide-react";
 
-const LOGO = "VidMK\u00A026";
+const QUICK_FILTERS = ["Всё", "Расписание", "Нетворкинг", "Поддержка"];
 
-function ExpandableItem({ icon: Icon, label, color = "text-white", children }) {
+const SMART_CARDS = [
+  {
+    label: "Расписание",
+    sub: "29–30 мая",
+    bg: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80",
+    href: "https://rasp.vidmk.ru",
+    badge: "NEW",
+  },
+  {
+    label: "Чат форума",
+    sub: "Telegram",
+    bg: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400&q=80",
+    href: "https://t.me/+WR2xOkyY4EbLQ7G6",
+  },
+  {
+    label: "Afterparty",
+    sub: "29 мая · 20:00",
+    bg: "https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?w=400&q=80",
+    href: "https://2026.vidmk.ru#afterparty",
+  },
+];
+
+function SmartCard({ label, sub, bg, href, badge }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative rounded-2xl overflow-hidden flex-shrink-0 w-[130px] h-[160px] cursor-pointer"
+    >
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${bg})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+      {badge && (
+        <div className="absolute top-2 left-2 bg-primary text-black text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wide">
+          {badge}
+        </div>
+      )}
+      <div className="absolute bottom-0 left-0 right-0 p-3">
+        <div className="font-bold text-white text-sm leading-tight">{label}</div>
+        <div className="text-white/60 text-[11px] mt-0.5">{sub}</div>
+      </div>
+    </a>
+  );
+}
+
+function ExpandableItem({ icon: Icon, label, color = "text-white", badge, children }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-2xl overflow-hidden border border-white/10">
+    <div className="rounded-2xl overflow-hidden" style={{ background: "rgba(255,255,255,0.05)" }}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between px-5 py-4 bg-white/5 hover:bg-white/10 transition-colors text-left"
+        className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-white/5 transition-colors text-left"
       >
         <div className="flex items-center gap-3">
-          <Icon className={`w-5 h-5 ${color}`} />
-          <span className="font-bold text-base text-white">{label}</span>
+          <div className={`w-8 h-8 rounded-xl flex items-center justify-center bg-white/10`}>
+            <Icon className={`w-4 h-4 ${color}`} />
+          </div>
+          <span className="font-semibold text-[15px] text-white">{label}</span>
+          {badge && (
+            <span className="text-[9px] bg-primary text-black font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wide">
+              {badge}
+            </span>
+          )}
         </div>
-        {open ? <ChevronUp className="w-4 h-4 text-white/40" /> : <ChevronDown className="w-4 h-4 text-white/40" />}
+        {open ? (
+          <ChevronUp className="w-4 h-4 text-white/30 flex-shrink-0" />
+        ) : (
+          <ChevronRight className="w-4 h-4 text-white/30 flex-shrink-0" />
+        )}
       </button>
       {open && (
-        <div className="px-5 pb-5 pt-3 bg-white/[0.03] border-t border-white/10">
+        <div className="px-4 pb-4 pt-1 border-t border-white/5">
           {children}
         </div>
       )}
@@ -26,221 +85,281 @@ function ExpandableItem({ icon: Icon, label, color = "text-white", children }) {
   );
 }
 
-function LinkItem({ icon: Icon, label, href, color = "text-primary", badge }) {
+function LinkRow({ icon: Icon, label, href, color = "text-primary", badge, sub }) {
   return (
     <a
       href={href}
-      target={href.startsWith("http") || href.startsWith("https") || href.startsWith("tg") ? "_blank" : undefined}
+      target={href?.startsWith("http") || href?.startsWith("tg") ? "_blank" : undefined}
       rel="noopener noreferrer"
-      className="w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left"
+      className="flex items-center gap-3 px-4 py-3.5 rounded-2xl hover:bg-white/5 transition-colors"
+      style={{ background: "rgba(255,255,255,0.05)" }}
     >
-      <div className="flex items-center gap-3">
-        <Icon className={`w-5 h-5 ${color}`} />
-        <span className="font-bold text-base text-white">{label}</span>
-        {badge && <span className="text-[10px] bg-primary text-black font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">{badge}</span>}
+      <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-white/10 flex-shrink-0">
+        <Icon className={`w-4 h-4 ${color}`} />
       </div>
-      <ExternalLink className="w-4 h-4 text-white/30" />
+      <div className="flex-1 min-w-0">
+        <div className="font-semibold text-[15px] text-white leading-tight">{label}</div>
+        {sub && <div className="text-[11px] text-white/40 mt-0.5">{sub}</div>}
+      </div>
+      {badge && (
+        <span className="text-[9px] bg-primary text-black font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wide flex-shrink-0">
+          {badge}
+        </span>
+      )}
+      <ChevronRight className="w-4 h-4 text-white/25 flex-shrink-0" />
     </a>
   );
 }
 
-function SectionLabel({ label }) {
+function SectionHeader({ title, action }) {
   return (
-    <div className="px-1 pt-2 pb-1">
-      <span className="text-[10px] tracking-[.18em] uppercase text-white/30 font-semibold">{label}</span>
+    <div className="flex items-center justify-between px-1 pt-5 pb-2">
+      <span className="font-bold text-base text-white">{title}</span>
+      {action && (
+        <span className="text-[11px] text-primary font-semibold flex items-center gap-1">
+          {action}
+        </span>
+      )}
     </div>
   );
 }
 
 export default function X() {
+  const [activeFilter, setActiveFilter] = useState("Всё");
+  const [search, setSearch] = useState("");
+
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center">
-      <div className="w-full max-w-[420px] px-4 pb-12">
+    <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center">
+      <div className="w-full max-w-[420px] px-4 pb-16">
+
         {/* Header */}
-        <div className="text-center pt-10 pb-8">
-          <div className="font-display text-3xl font-black tracking-tight text-white mb-1">
+        <div className="pt-10 pb-2">
+          <div className="text-white/50 text-sm mb-1">29–30 мая · Москва</div>
+          <div className="font-display text-[28px] font-black text-white leading-tight">
             VidMK<span className="text-primary">26</span>
           </div>
-          <p className="text-sm text-white/40">Всё необходимое на форуме</p>
+          <div className="text-white/40 text-sm mt-0.5">Всё необходимое на форуме</div>
         </div>
 
-        {/* Items */}
-        <div className="flex flex-col gap-3">
-
-          {/* Расписание - прямая ссылка */}
-          <LinkItem
-            icon={Calendar}
-            label="Расписание форума"
-            href="https://rasp.vidmk.ru"
-            color="text-primary"
-            badge="NEW"
+        {/* Search bar */}
+        <div className="mt-4 relative">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30">
+            <Search className="w-4 h-4" />
+          </div>
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Найти: расписание, нетворкинг..."
+            className="w-full bg-white/8 border border-white/10 rounded-2xl pl-10 pr-12 py-3.5 text-sm text-white placeholder-white/30 outline-none focus:border-primary/50 transition-colors"
+            style={{ background: "rgba(255,255,255,0.06)" }}
           />
+          <button className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
+            <Sparkles className="w-4 h-4 text-black" />
+          </button>
+        </div>
 
-          {/* Чат форума - прямая ссылка */}
-          <LinkItem
-            icon={Send}
-            label="Чат форума"
-            href="https://t.me/+WR2xOkyY4EbLQ7G6"
-            color="text-blue-400"
-          />
+        {/* Quick filters */}
+        <div className="flex gap-2 mt-3 overflow-x-auto pb-1 scrollbar-hide">
+          {QUICK_FILTERS.map((f) => (
+            <button
+              key={f}
+              onClick={() => setActiveFilter(f)}
+              className={`flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+                activeFilter === f
+                  ? "bg-primary text-black"
+                  : "bg-white/8 text-white/60 hover:bg-white/12"
+              }`}
+              style={{ background: activeFilter === f ? undefined : "rgba(255,255,255,0.07)" }}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
 
-          <SectionLabel label="На форуме" />
+        {/* Smart Cards */}
+        <SectionHeader title="Быстрый доступ" />
+        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide -mx-1 px-1">
+          {SMART_CARDS.map((c) => (
+            <SmartCard key={c.label} {...c} />
+          ))}
+        </div>
 
-          {/* Нетворкинг - раскрытие */}
-          <ExpandableItem icon={Users} label="Нетворкинг" color="text-green-400">
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              Нетворкинг — главная ценность VidMK26. В специальной зоне нетворкинга вы можете познакомиться с продакшенами, брендами, блогерами и инвесторами. Используйте время между сессиями — именно здесь рождаются коллаборации и сделки.
-            </p>
-            <p className="text-xs text-white/40 mb-3">Хотите назначить встречу или найти партнёра? Оставьте заявку:</p>
-            <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide">
-              Оставить заявку <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </ExpandableItem>
-
-          {/* Карта - раскрытие с картинкой */}
+        {/* На форуме */}
+        <SectionHeader title="На форуме" />
+        <div className="flex flex-col gap-2">
           <ExpandableItem icon={Map} label="Карта форума" color="text-yellow-400">
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              Soluxe Hotel Moscow, ул. Вильгельма Пика, 16. Форум занимает несколько этажей. Ниже — схема залов.
+            <p className="text-sm text-white/55 leading-relaxed mb-3 mt-2">
+              Soluxe Hotel Moscow, ул. Вильгельма Пика, 16. Форум занимает несколько этажей.
             </p>
-            <div className="rounded-xl overflow-hidden border border-white/10 bg-white/5 flex items-center justify-center h-48">
-              <p className="text-white/30 text-sm">Карта залов — скоро</p>
-            </div>
-            <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 border border-white/20 text-white/70 font-semibold text-sm px-5 py-2.5 rounded-full hover:border-primary hover:text-primary transition-colors">
+            <a
+              href="https://yandex.ru/maps/-/CPgYyAkr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-white/20 text-white/70 font-semibold text-sm px-4 py-2 rounded-full hover:border-primary hover:text-primary transition-colors"
+            >
               Открыть в картах <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </ExpandableItem>
 
-          {/* Вечеринка - раскрытие */}
-          <ExpandableItem icon={PartyPopper} label="Вечеринка RESET" color="text-pink-400">
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              После первого дня форума пройдёт закрытая вечеринка RESET для участников. Живая музыка, нетворкинг в неформальной обстановке и эксклюзивные сюрпризы. Место и время сообщим участникам дополнительно.
+          <ExpandableItem icon={Users} label="Нетворкинг" color="text-green-400">
+            <p className="text-sm text-white/55 leading-relaxed mb-3 mt-2">
+              Специальная зона нетворкинга — знакомьтесь с продакшнами, брендами, блогерами и инвесторами между сессиями.
             </p>
-            <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide">
-              Узнать детали <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </ExpandableItem>
-
-          {/* Где еда */}
-          <ExpandableItem icon={Utensils} label="Где еда" color="text-orange-400">
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              На форуме работает кейтеринг: кофе, перекусы и обеды. Зона питания находится на первом этаже рядом с регистрацией. Для обладателей билета PRO и VIP — отдельная зона с расширенным меню.
-            </p>
-            <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/20 text-white/70 font-semibold text-sm px-5 py-2.5 rounded-full hover:border-primary hover:text-primary transition-colors">
+            <a
+              href="https://2026.vidmk.ru"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-4 py-2 rounded-full hover:bg-white transition-colors uppercase tracking-wide"
+            >
               Подробнее <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </ExpandableItem>
 
-          <SectionLabel label="Опции" />
+          <ExpandableItem icon={PartyPopper} label="Afterparty — 29 мая" color="text-pink-400" badge="20:00">
+            <p className="text-sm text-white/55 leading-relaxed mb-3 mt-2">
+              Закрытая вечеринка после первого дня форума. Барбекю-формат, спикеры, партнёры, 500 гостей. New Media.
+            </p>
+            <a
+              href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-4 py-2 rounded-full hover:bg-white transition-colors uppercase tracking-wide"
+            >
+              Докупить билет <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </ExpandableItem>
 
-          {/* Прожарка видео */}
+          <ExpandableItem icon={Utensils} label="Где поесть" color="text-orange-400">
+            <p className="text-sm text-white/55 leading-relaxed mt-2">
+              Кейтеринг: кофе, перекусы и обеды. Зона питания на первом этаже. PRO и VIP — отдельная зона с расширенным меню.
+            </p>
+          </ExpandableItem>
+        </div>
+
+        {/* Опции */}
+        <SectionHeader title="Опции форума" />
+        <div className="flex flex-col gap-2">
           <ExpandableItem icon={Video} label="Прожарка видео" color="text-red-400">
-            <p className="text-sm text-white/60 leading-relaxed mb-3">
-              Специальная сессия, на которой топовые эксперты в прямом эфире разбирают ваши ролики и видеопроекты. Жёстко, честно, полезно. Подайте свою работу — попадёте под прицел профессионального взгляда.
+            <p className="text-sm text-white/55 leading-relaxed mt-2">
+              Топовые эксперты разбирают ваши ролики в прямом эфире. Жёстко, честно, полезно.
             </p>
           </ExpandableItem>
 
-          {/* Розыгрыш призов */}
           <ExpandableItem icon={Gift} label="Розыгрыш призов" color="text-purple-400">
-            <p className="text-sm text-white/60 leading-relaxed mb-3">
-              В финале каждого дня форума — розыгрыш ценных призов среди участников. Гаджеты, подписки, курсы и сюрпризы от партнёров VidMK26. Обязательное условие участия — присутствие в зале во время розыгрыша.
+            <p className="text-sm text-white/55 leading-relaxed mt-2">
+              В финале каждого дня — розыгрыш призов от партнёров VidMK26. Обязательное условие — присутствие в зале.
             </p>
           </ExpandableItem>
 
-          {/* Ваши фото - прямая ссылка */}
-          <LinkItem
-            icon={Star}
-            label="Ваши фото"
-            href="https://vidmk.ru"
-            color="text-yellow-400"
-          />
-
-          <SectionLabel label="Подписаться" />
-
-          {/* VidMK27 */}
-          <ExpandableItem icon={Zap} label="VidMK27 — следующий форум" color="text-primary">
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              VidMK27 уже в разработке. Ещё больше залов, спикеров и форматов. Хотите участвовать со стендом, выступить или стать партнёром? Оставьте заявку сейчас — и получите приоритетный доступ к условиям следующего года.
-            </p>
-            <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide">
-              Заявка на VidMK27 <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </ExpandableItem>
-
-          {/* Online-эфир */}
-          <ExpandableItem icon={Tv} label="Online-эфир / записи" color="text-cyan-400">
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              Все сессии форума транслируются онлайн и записываются. Не успели на лекцию? Получите доступ к записям — все выступления будут доступны участникам после форума в личном кабинете.
-            </p>
-            <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/20 text-white/70 font-semibold text-sm px-5 py-2.5 rounded-full hover:border-primary hover:text-primary transition-colors">
-              Смотреть эфир <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </ExpandableItem>
-
-          {/* Челлендж */}
           <ExpandableItem icon={Trophy} label='Челлендж "Плати по миру"' color="text-green-400">
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              Специальный челлендж форума: снимите видео о том, как вы платите за рубежом — необычный способ, нестандартная история. Лучшие работы выйдут в эфир прямо на VidMK26, а авторы получат призы от партнёров.
+            <p className="text-sm text-white/55 leading-relaxed mb-3 mt-2">
+              Снимите видео о необычном способе оплаты за рубежом. Лучшие выйдут в эфир на VidMK26.
             </p>
-            <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-5 py-2.5 rounded-full hover:bg-white transition-colors uppercase tracking-wide">
+            <a
+              href="https://vidmk.ru"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-4 py-2 rounded-full hover:bg-white transition-colors uppercase tracking-wide"
+            >
               Участвовать <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </ExpandableItem>
+        </div>
 
-          <SectionLabel label="Каналы и ресурсы" />
+        {/* Эфир и записи */}
+        <SectionHeader title="Онлайн и записи" />
+        <div className="flex flex-col gap-2">
+          <LinkRow
+            icon={Tv}
+            label="Смотреть онлайн-эфир"
+            sub="platform.vidmk.ru"
+            href="https://platform.vidmk.ru"
+            color="text-cyan-400"
+          />
+          <LinkRow
+            icon={Star}
+            label="Ваши фото с форума"
+            sub="Фотоальбом"
+            href="https://vidmk.ru"
+            color="text-yellow-400"
+          />
+        </div>
 
-          <LinkItem
+        {/* Питчинг */}
+        <SectionHeader title="Питчинг" />
+        <div className="flex flex-col gap-2">
+          <LinkRow
+            icon={Zap}
+            label="Питчинг VidMK26"
+            sub="Зал питчинга"
+            href="/pitching"
+            color="text-primary"
+            badge="NEW"
+          />
+        </div>
+
+        {/* Каналы */}
+        <SectionHeader title="Каналы и ресурсы" />
+        <div className="flex flex-col gap-2">
+          <LinkRow
+            icon={Send}
+            label="Чат форума"
+            sub="Нетворкинг участников"
+            href="https://t.me/+WR2xOkyY4EbLQ7G6"
+            color="text-blue-400"
+          />
+          <LinkRow
             icon={Send}
             label="Канал VidMK"
+            sub="@vidmkru"
             href="https://t.me/vidmkru"
             color="text-blue-400"
           />
-
-          <LinkItem
+          <LinkRow
             icon={Send}
-            label="Канал Денис Мищенко"
+            label="Денис Мищенко"
+            sub="@lv_denis_book"
             href="https://t.me/lv_denis_book"
             color="text-blue-400"
           />
-
-          <LinkItem
+          <LinkRow
             icon={Star}
             label="Проекты VidMK"
-            href="https://vidmk.ru/creators#ecosystem"
+            sub="Экосистема"
+            href="https://2026.vidmk.ru#ecosystem"
             color="text-primary"
           />
+        </div>
 
-          <SectionLabel label="Питчинг" />
+        {/* VidMK27 */}
+        <SectionHeader title="Следующий форум" />
+        <div className="flex flex-col gap-2">
+          <ExpandableItem icon={Zap} label="VidMK27 — уже в разработке" color="text-primary">
+            <p className="text-sm text-white/55 leading-relaxed mb-3 mt-2">
+              Хотите участвовать со стендом, выступить или стать партнёром? Оставьте заявку сейчас.
+            </p>
+            <a
+              href="https://vidmk.ru"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-4 py-2 rounded-full hover:bg-white transition-colors uppercase tracking-wide"
+            >
+              Заявка на VidMK27 <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </ExpandableItem>
+        </div>
 
-          <LinkItem
-            icon={Zap}
-            label="Питчинг VidMK26"
-            href="/pitching"
-            color="text-primary"
-          />
-
-          <SectionLabel label="Поддержка" />
-
-          <LinkItem
+        {/* Support */}
+        <SectionHeader title="Поддержка" />
+        <div className="flex flex-col gap-2">
+          <LinkRow
             icon={Phone}
-            label="Поддержка TG"
+            label="Поддержка форума"
+            sub="@VidMK_support"
             href="https://t.me/VidMK_support"
             color="text-green-400"
           />
-
-          <LinkItem
-            icon={Phone}
-            label="Поддержка — МАКС"
-            href="https://t.me/VidMK_support"
-            color="text-green-400"
-          />
-
         </div>
 
         {/* Footer */}
