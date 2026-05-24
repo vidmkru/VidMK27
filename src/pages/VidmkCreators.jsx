@@ -285,7 +285,7 @@ export default function VidmkCreators() {
               <span className="w-8 h-px bg-primary" />Отзывы
             </span>
             <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
-              Что говорят о <span className="text-primary">VidMK</span>
+              Как это <span className="text-primary">будет</span>
             </h2>
           </div>
           <div className="max-w-[900px] mx-auto">
