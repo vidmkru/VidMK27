@@ -178,19 +178,19 @@ export default function Tickets() {
               </div>
               <div className="flex items-center gap-2">
                 <div>
-                  <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">0 ₽<sup className="text-xs text-white/50 ml-1">*</sup></div>
-                  <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">зал 8 Бренды</p>
-                  <p className="text-[10px] text-white/35 mt-1">* только зал 8 для видео как инструмента продвижения</p>
-                </div>
-                <button 
-                  className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/50 hover:text-white/70 hover:border-white/50 transition-colors flex-shrink-0 group relative"
-                  title="Зал 8 Бренды: доступен бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистам."
-                >
-                  <span className="text-xs font-bold">i</span>
-                  <div className="absolute bottom-full right-0 mb-2 hidden group-hover:block bg-black/80 border border-white/40 rounded-lg p-2.5 w-48 text-[11px] text-white/90 leading-relaxed z-10">
-                    Зал 8 Бренды: доступен бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистами.
+                  <div className="flex items-center gap-2">
+                    <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">0 ₽</div>
+                    <div className="relative group">
+                      <button className="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-white/50 hover:text-white/70 hover:border-white/50 transition-colors flex-shrink-0">
+                        <span className="text-[10px] font-bold">i</span>
+                      </button>
+                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-black/90 border border-white/40 rounded-lg p-2.5 w-52 text-[11px] text-white/90 leading-relaxed z-10 whitespace-normal">
+                        Зал 8 Бренды: доступен бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистам.
+                      </div>
+                    </div>
                   </div>
-                </button>
+                  <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">зал 8 Бренды</p>
+                </div>
               </div>
             </div>
             <a href="https://platform.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Перейти на платформу</a>
