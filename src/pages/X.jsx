@@ -132,7 +132,7 @@ export default function X() {
                 </div>
                 <div>
                   <div className="font-display font-black text-[22px] leading-none uppercase tracking-tight mt-2">Программа форума</div>
-                  <div className="text-[11px] opacity-65 mt-1">8 залов · 200+ спикеров · по минутам</div>
+                  <div className="text-[11px] opacity-65 mt-1">Можно составлять свое избранное</div>
                 </div>
                 <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(0,0,0,.18)" }}>
                   <ArrowRight size={12} />
