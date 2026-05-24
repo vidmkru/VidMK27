@@ -206,7 +206,7 @@ export default function X() {
                 <ExpandBody
                   text="Закрытая вечеринка после первого дня форума. Барбекю-формат, спикеры, партнёры, 500 гостей. New Media."
                   btnText="Докупить билет"
-                  btnHref="https://events.nethouse.ru/buy_tickets/164738"
+                  btnHref="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
                 />
               </Row>
               <Row emoji="🍽" title="Где поесть" sub="Кейтеринг и зона питания · 1 этаж">
