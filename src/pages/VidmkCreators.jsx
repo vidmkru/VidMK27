@@ -277,6 +277,39 @@ export default function VidmkCreators() {
         <CreatorsSpeakers appearance={["Main"]} />
       </div>
 
+      {/* TESTIMONIALS VIDEO */}
+      <section className="py-20 md:py-28 bg-black">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="text-center mb-12">
+            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+              <span className="w-8 h-px bg-primary" />Отзывы
+            </span>
+            <h2 className="font-display text-[clamp(28px,4vw,64px)] leading-[1.05] tracking-tight uppercase font-black mb-3">
+              Что говорят о <span className="text-primary">VidMK</span>
+            </h2>
+          </div>
+          <div className="max-w-[900px] mx-auto">
+            <div className="rounded-2xl overflow-hidden aspect-video border border-white/10 mb-8">
+              <iframe
+                src="https://kinescope.io/embed/hKvbEZfkJnwaxTxweQ99b4"
+                className="w-full h-full"
+                style={{ border: "none" }}
+                allow="autoplay; fullscreen"
+                allowFullScreen />
+            </div>
+            <div className="text-center">
+              <a
+                href="#price"
+                onClick={(e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth" }); }}
+                className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+              >
+                Купить билеты
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CLOSED PARTY / AFTERPARTY */}
       <div id="afterparty">
         <ClosedPartySection />
