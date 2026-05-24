@@ -229,18 +229,20 @@ export default function VidmkCreators() {
                 → Перейти на страницу для бизнеса
               </a>
             </div>
-            <div className="relative rounded-2xl overflow-hidden aspect-video md:mt-12">
-              {/* Desktop video */}
+            {/* Desktop video */}
+            <div className="relative rounded-2xl overflow-hidden aspect-video md:mt-12 hidden md:block">
               <iframe
                 src="https://kinescope.io/embed/reKktFUVvnHGarQi8kSbCP"
-                className="w-full h-full hidden md:block"
+                className="w-full h-full"
                 style={{ border: "none" }}
                 allow="autoplay; fullscreen"
                 allowFullScreen />
-              {/* Mobile video */}
+            </div>
+            {/* Mobile video */}
+            <div className="relative rounded-2xl overflow-hidden aspect-video md:hidden mt-6">
               <iframe
                 src="https://kinescope.io/embed/6YuwXgY7oDiL6pymHtxhi9"
-                className="w-full h-full md:hidden"
+                className="w-full h-full"
                 style={{ border: "none" }}
                 allow="autoplay; fullscreen"
                 allowFullScreen />
