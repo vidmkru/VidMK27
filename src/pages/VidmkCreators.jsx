@@ -275,35 +275,6 @@ export default function VidmkCreators() {
         <CreatorsSpeakers appearance={["Main"]} />
       </div>
 
-      {/* VIDEO AFTER SPEAKERS */}
-      <section className="py-12 md:py-20 bg-black">
-        <div className="max-w-[900px] mx-auto px-5 md:px-10 flex flex-col items-center gap-8">
-          <div className="w-full rounded-2xl overflow-hidden aspect-video border border-white/10">
-            {/* Desktop video */}
-            <iframe
-              src="https://kinescope.io/embed/reKktFUVvnHGarQi8kSbCP"
-              className="w-full h-full hidden md:block"
-              style={{ border: "none" }}
-              allow="autoplay; fullscreen"
-              allowFullScreen />
-            {/* Mobile video */}
-            <iframe
-              src="https://kinescope.io/embed/6YuwXgY7oDiL6pymHtxhi9"
-              className="w-full h-full md:hidden"
-              style={{ border: "none" }}
-              allow="autoplay; fullscreen"
-              allowFullScreen />
-          </div>
-          <a
-            href="#price"
-            onClick={(e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth" }); }}
-            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-          >
-            Купить билет
-          </a>
-        </div>
-      </section>
-
       {/* CLOSED PARTY / AFTERPARTY */}
       <div id="afterparty">
         <ClosedPartySection />
