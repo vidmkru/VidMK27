@@ -174,7 +174,7 @@ export default function Tickets() {
                   <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">2 900 ₽</span>
                   <span className="text-xs text-white/40">/ мес</span>
                 </div>
-                <p className="text-[11px] text-white/40 leading-relaxed mt-1">первые 3 месяца, далее 900 ₽/мес</p>
+                <p className="text-[11px] text-white/40 leading-relaxed mt-1">первые 3 месяца,<br />далее 900 ₽/мес</p>
               </div>
               <div className="flex items-center gap-2">
                 <div>
