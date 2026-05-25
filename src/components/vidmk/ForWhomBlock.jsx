@@ -46,7 +46,7 @@ export default function ForWhomBlock() {
 
         {/* Header */}
         <div className="mb-12 max-w-[800px]">
-          <h2 className="font-display text-[clamp(32px,5vw,72px)] leading-[1] tracking-tight uppercase font-black mb-5">
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
             Форум для тех, кто{" "}
             <span className="text-primary">принимает решения</span>{" "}
             о контенте.
