@@ -95,9 +95,9 @@ export default function Home() {
       <AudienceToggle />
       <VideoBlock videoUrl="https://kinescope.io/bYDwGsgr1yX4Z7vHZ4tG4S" />
       <Pains />
-      <VideoBlock videoUrl="https://kinescope.io/fJqEPNdu4BBW3n2t4QnQMH" />
       <ForWhomBlock />
       <AIPersonalizer />
+      <VideoBlock videoUrl="https://kinescope.io/fJqEPNdu4BBW3n2t4QnQMH" />
       <PainsNiches />
       <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
