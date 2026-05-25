@@ -48,7 +48,7 @@ export default function ForWhomBlock() {
         <div className="mb-12 max-w-[800px]">
           <h2 className="font-display text-[clamp(32px,5vw,72px)] leading-[1] tracking-tight uppercase font-black mb-5">
             Форум для тех, кто{" "}
-            <span className="text-primary italic">принимает решения</span>{" "}
+            <span className="text-primary">принимает решения</span>{" "}
             о контенте.
           </h2>
           <p className="text-lg text-white/55 leading-relaxed">
@@ -69,7 +69,7 @@ export default function ForWhomBlock() {
               className="bg-[#0d0d0d] border border-white/10 rounded-[18px] p-5 flex flex-col gap-3 transition-colors group"
             >
               <div className="font-display text-3xl font-black text-primary leading-none">{r.ico}</div>
-              <h4 className="font-display text-[11px] uppercase font-black tracking-wider leading-snug text-white/80">{r.title}</h4>
+              <h4 className="font-display text-sm uppercase font-bold leading-tight tracking-tight">{r.title}</h4>
               <p className="text-xs text-white/50 leading-relaxed">{r.desc}</p>
             </motion.div>
           ))}
