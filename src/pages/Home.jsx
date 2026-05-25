@@ -11,8 +11,7 @@ const SECTIONS = [
 ];
 import Hero from "../components/vidmk/Hero";
 import Ticker from "../components/vidmk/Ticker";
-import PhotoGallery from "../components/vidmk/PhotoGallery";
-import PhotoGallery2 from "../components/vidmk/PhotoGallery2";
+
 import Pains from "../components/vidmk/Pains";
 import PainsNiches from "../components/vidmk/PainsNiches";
 import Pains2 from "../components/vidmk/Pains2";
@@ -104,7 +103,6 @@ export default function Home() {
       </section>
       
       <AIPersonalizer />
-      <PhotoGallery />
       <PainsNiches />
       <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
@@ -114,7 +112,6 @@ export default function Home() {
       <QuoteBanner {...BANNERS[1]} />
       <Partners />
       <CommunitySection />
-      <PhotoGallery2 />
       <QuoteBanner {...BANNERS[2]} />
       <Networking />
       <QuoteBanner {...BANNERS[3]} />
