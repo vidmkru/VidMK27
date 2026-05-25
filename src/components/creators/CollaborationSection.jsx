@@ -87,7 +87,7 @@ const TABS = [
 ];
 
 export default function CollaborationSection() {
-  const [active, setActive] = useState("partner");
+  const [active, setActive] = useState("blogger");
   const tab = TABS.find((t) => t.id === active);
 
   return (
