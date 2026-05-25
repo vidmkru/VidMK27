@@ -33,6 +33,7 @@ import PriceCountdown from "../components/vidmk/PriceCountdown";
 import CorporateBlock from "../components/vidmk/CorporateBlock";
 import CommunitySection from "../components/vidmk/CommunitySection";
 import AudienceToggle from "../components/vidmk/AudienceToggle";
+import AudienceToggleBusiness from "../components/vidmk/AudienceToggleBusiness";
 import AIPersonalizer from "../components/vidmk/AIPersonalizer";
 import ForWhomBlock from "../components/vidmk/ForWhomBlock";
 import SecretVideoModal from "../components/vidmk/SecretVideoModal";
@@ -92,7 +93,7 @@ export default function Home() {
       <UniversalNavbar sections={SECTIONS} />
       <Hero />
       <Ticker />
-      <AudienceToggle />
+      <AudienceToggleBusiness />
       <VideoBlock videoUrl="https://kinescope.io/bYDwGsgr1yX4Z7vHZ4tG4S" />
       <Pains />
       <ForWhomBlock />
