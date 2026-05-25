@@ -297,7 +297,11 @@ export default function VidmkCreators() {
                 allow="autoplay; fullscreen"
                 allowFullScreen />
             </div>
-            <div className="text-center">
+            <div className="text-center space-y-6">
+              <div className="text-sm text-white/70 leading-relaxed max-w-[600px] mx-auto">
+                <div>Для поддержки индустрии мы уменьшили цену Онлайн эфира до <span className="text-primary font-semibold">900 рублей</span>.</div>
+                <div className="mt-1">7й зал кейсов для Брендов доступен <span className="text-primary font-semibold">бесплатно онлайн</span>.</div>
+              </div>
               <a
                 href="#price"
                 onClick={(e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth" }); }}

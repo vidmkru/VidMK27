@@ -37,7 +37,8 @@ export default function CrisisTransition() {
           </div>
 
           <div className="text-sm text-white/70 leading-relaxed mb-8 max-w-[600px]">
-            Для поддержки индустрии мы уменьшили цену Онлайн эфира до <span className="text-primary font-semibold">900 рублей</span>. 7й зал кейсов для Брендов доступен <span className="text-primary font-semibold">бесплатно онлайн</span>.
+            <div>Для поддержки индустрии мы уменьшили цену Онлайн эфира до <span className="text-primary font-semibold">900 рублей</span>.</div>
+            <div className="mt-1">7й зал кейсов для Брендов доступен <span className="text-primary font-semibold">бесплатно онлайн</span>.</div>
           </div>
           
           <a
