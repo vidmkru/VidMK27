@@ -388,13 +388,13 @@ export default function Pitching() {
               href={p.website_url || "#"}
               target={p.website_url ? "_blank" : undefined}
               rel="noopener noreferrer"
-              className="opacity-60 hover:opacity-100 transition-opacity">
-              
+              className={`opacity-60 hover:opacity-100 transition-opacity ${p.name === "АНО 'ИРИ'" ? "scale-80" : ""}`}>
+
                   <img
                 src={p.logo_url}
                 alt={p.name}
                 className="h-10 md:h-12 w-auto object-contain filter brightness-0 invert" />
-              
+
                 </a>
             )}
             </div>
