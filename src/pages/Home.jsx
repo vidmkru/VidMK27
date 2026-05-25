@@ -34,6 +34,7 @@ import CorporateBlock from "../components/vidmk/CorporateBlock";
 import CommunitySection from "../components/vidmk/CommunitySection";
 import AudienceToggle from "../components/vidmk/AudienceToggle";
 import AIPersonalizer from "../components/vidmk/AIPersonalizer";
+import ForWhomBlock from "../components/vidmk/ForWhomBlock";
 import SecretVideoModal from "../components/vidmk/SecretVideoModal";
 import ClosedPartySection from "../components/vidmk/ClosedPartySection";
 import VideoBlock from "../components/vidmk/VideoBlock";
@@ -101,9 +102,10 @@ export default function Home() {
           <SecretVideoModal />
         </div>
       </section>
-      
-      <AIPersonalizer />
+
+      <ForWhomBlock />
       <PainsNiches />
+      <AIPersonalizer />
       <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
       <div id="solutions">
