@@ -92,8 +92,8 @@ export default function Home() {
       <UniversalNavbar sections={SECTIONS} />
       <Hero />
       <Ticker />
-      <VideoBlock videoUrl="https://kinescope.io/bYDwGsgr1yX4Z7vHZ4tG4S" />
       <AudienceToggle />
+      <VideoBlock videoUrl="https://kinescope.io/bYDwGsgr1yX4Z7vHZ4tG4S" />
       <Pains />
       
       {/* Secret video button */}
