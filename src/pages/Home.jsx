@@ -95,14 +95,7 @@ export default function Home() {
       <AudienceToggle />
       <VideoBlock videoUrl="https://kinescope.io/bYDwGsgr1yX4Z7vHZ4tG4S" />
       <Pains />
-      
-      {/* Secret video button */}
-      <section className="py-8 md:py-12 bg-black">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex items-center justify-center">
-          <SecretVideoModal />
-        </div>
-      </section>
-
+      <VideoBlock videoUrl="https://kinescope.io/fJqEPNdu4BBW3n2t4QnQMH" />
       <ForWhomBlock />
       <AIPersonalizer />
       <PainsNiches />

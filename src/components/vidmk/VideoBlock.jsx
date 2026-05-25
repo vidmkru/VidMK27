@@ -1,7 +1,7 @@
 import React from "react";
 
 export default function VideoBlock({ videoUrl = "https://kinescope.io/bYDwGsgr1yX4Z7vHZ4tG4S" }) {
-  const urlWithParams = videoUrl.includes("?") ? `${videoUrl}&autoplay=false&volume=50&captions=false` : `${videoUrl}?autoplay=false&volume=50&captions=false`;
+  const urlWithParams = videoUrl.includes("?") ? `${videoUrl}&autoplay=false&volume=100&captions=false` : `${videoUrl}?autoplay=false&volume=100&captions=false`;
 
   return (
     <section className="py-8 md:py-12 bg-black">
