@@ -104,8 +104,8 @@ export default function Home() {
       </section>
 
       <ForWhomBlock />
-      <PainsNiches />
       <AIPersonalizer />
+      <PainsNiches />
       <QuoteBanner {...BANNERS[0]} />
       <Pains2 />
       <div id="solutions">
