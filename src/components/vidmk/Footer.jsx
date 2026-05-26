@@ -39,7 +39,6 @@ export default function Footer({ pageLinks, pageDescription }) {
             <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer" className="block text-sm font-bold text-white/70 py-1.5 hover:text-primary transition-colors">VidMK26 для креаторов</a>
             <a href="https://biz.vidmk.ru" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">VidMK26 для бизнеса</a>
             <a href="https://rasp.vidmk.ru" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Программа VidMK26</a>
-            <a href="https://vidmk.ru/investzal" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Зал инвесторов VidMK26</a>
             <a href="https://vidmk.ru/pitching" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Питчинг VidMK26</a>
             <a href="/community" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Развитие комьюнити</a>
             <a href="https://t.me/vidmk_promo_bot" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Дискаунт приложение</a>

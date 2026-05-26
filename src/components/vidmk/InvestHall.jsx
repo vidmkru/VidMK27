@@ -39,10 +39,7 @@ export default function InvestHall() {
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-primary font-bold text-sm uppercase tracking-widest">29–30 мая · Soluxe Hotel</span>
             </div>
-            <a href="https://vidmk.ru/investzal" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-primary text-black font-bold text-sm px-6 py-3 rounded-full tracking-wider uppercase hover:bg-white transition-colors">
-              Сайт зала →
-            </a>
+
           </div>
         </div>
 

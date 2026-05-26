@@ -49,7 +49,6 @@ const HALLS = [
     tag: "PRO / VIP",
     highlight: true,
     links: [
-      { label: "Инвест-зал →", href: "https://vidmk.ru/investzal" },
       { label: "Питчинг →", href: "https://vidmk.ru/pitching" },
     ],
   },
