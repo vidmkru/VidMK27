@@ -46,7 +46,7 @@ const HALLS = [
     name: "Зал для инвесторов / Питчинг",
     desc: null,
     color: "border-[#7c3aed]/60",
-    tag: "PRO / VIP",
+    tag: null,
     highlight: true,
     links: [
       { label: "Питчинг →", href: "https://vidmk.ru/pitching" },
