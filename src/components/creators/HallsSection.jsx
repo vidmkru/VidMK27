@@ -43,7 +43,7 @@ const HALLS = [
   },
   {
     num: "6",
-    name: "Зал для инвесторов / Питчинг",
+    name: "Питчинг",
     desc: null,
     color: "border-[#7c3aed]/60",
     tag: null,
