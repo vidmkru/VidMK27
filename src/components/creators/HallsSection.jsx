@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import ExpoPartnersGrid from "./ExpoPartnersGrid";
+import { X } from "lucide-react";
 
 const HALLS = [
   {
@@ -58,10 +59,8 @@ const HALLS = [
     desc: "Продвижение с помощью видео. Кейсы от продакшнов и крупных компаний.",
     color: "border-white/20",
     tag: "БЕСПЛАТНО ОНЛАЙН",
+    freeOnline: true,
     bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/804e1ad61_image.png",
-    links: [
-      { label: "Подробнее →", href: "#price" },
-    ],
   },
   {
     num: "8",
@@ -73,47 +72,96 @@ const HALLS = [
   },
 ];
 
-function HallCard({ hall, className = "" }) {
+function FreeOnlinePopup({ onClose }) {
   return (
-    <div
-      className={`rounded-2xl border-2 p-6 flex flex-col gap-3 relative overflow-hidden ${
-        hall.highlight ? "bg-[#1a0a2e]" : "bg-[#0a0a0a]"
-      } ${hall.color} transition-colors hover:border-primary/50 ${className}`}
-    >
-      {hall.bg && (
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-15"
-          style={{ backgroundImage: `url('${hall.bg}')` }}
-        />
-      )}
-      <div className="relative z-10 flex items-start justify-between gap-2">
-        <div className="font-display text-4xl font-black text-primary leading-none">{hall.num}</div>
-        {hall.tag && (
-          <span className={`text-[10px] tracking-[.12em] uppercase font-bold px-2.5 py-1 rounded-full ${
-            hall.highlight ? "bg-[#7c3aed] text-white" : "border border-primary/40 text-primary"
-          }`}>
-            {hall.tag}
-          </span>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm px-4" onClick={onClose}>
+      <div className="relative bg-black border border-primary/30 rounded-3xl w-full max-w-[500px] overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        <div className="absolute w-64 h-64 rounded-full bg-primary/15 blur-[80px] -bottom-10 right-0 pointer-events-none" />
+        <button onClick={onClose} className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-10">
+          <X className="w-4 h-4 text-white" />
+        </button>
+        <div className="relative z-10 p-8 md:p-10">
+          <div className="inline-block border border-primary/40 text-primary text-[10px] tracking-[.12em] uppercase font-bold px-2.5 py-1 rounded-full mb-4">
+            БЕСПЛАТНО ОНЛАЙН
+          </div>
+          <h2 className="font-display text-[clamp(22px,3vw,32px)] font-black uppercase leading-[1.1] tracking-tight mb-4">
+            Зал 7 — <span className="text-primary">Для брендов</span>
+          </h2>
+          <p className="text-[15px] text-white/75 leading-relaxed mb-4">
+            Зал «Для брендов» транслируется онлайн бесплатно. Здесь выступают продакшны и крупные компании с кейсами по продвижению с помощью видео.
+          </p>
+          <p className="text-[13px] text-white/45 leading-relaxed mb-8">
+            Зал интересен как бизнесу, так и специалистам. Трансляция доступна на образовательной платформе VidMK без необходимости покупки билета.
+          </p>
+          <a
+            href="https://platform.vidmk.ru/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-primary text-black font-bold text-sm px-8 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+          >
+            Перейти на платформу →
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HallCard({ hall, className = "" }) {
+  const [showPopup, setShowPopup] = useState(false);
+  return (
+    <>
+      {showPopup && <FreeOnlinePopup onClose={() => setShowPopup(false)} />}
+      <div
+        className={`rounded-2xl border-2 p-6 flex flex-col gap-3 relative overflow-hidden ${
+          hall.highlight ? "bg-[#1a0a2e]" : "bg-[#0a0a0a]"
+        } ${hall.color} transition-colors hover:border-primary/50 ${className}`}
+      >
+        {hall.bg && (
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-15"
+            style={{ backgroundImage: `url('${hall.bg}')` }}
+          />
+        )}
+        <div className="relative z-10 flex items-start justify-between gap-2">
+          <div className="font-display text-4xl font-black text-primary leading-none">{hall.num}</div>
+          {hall.tag && (
+            <div className="flex items-center gap-1.5">
+              <span className={`text-[10px] tracking-[.12em] uppercase font-bold px-2.5 py-1 rounded-full ${
+                hall.highlight ? "bg-[#7c3aed] text-white" : "border border-primary/40 text-primary"
+              }`}>
+                {hall.tag}
+              </span>
+              {hall.freeOnline && (
+                <button
+                  onClick={() => setShowPopup(true)}
+                  className="text-[10px] font-bold text-white/50 hover:text-primary transition-colors underline underline-offset-2 whitespace-nowrap"
+                >
+                  Подробнее
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="relative z-10 font-display text-base font-bold uppercase tracking-tight text-white">{hall.name}</div>
+        {hall.desc && <p className="relative z-10 text-xs text-white/45 leading-relaxed flex-1">{hall.desc}</p>}
+        {hall.links && (
+          <div className="relative z-10 flex flex-wrap gap-2 mt-1">
+            {hall.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-bold text-[#c4b5fd] hover:text-white transition-colors underline underline-offset-2"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         )}
       </div>
-      <div className="relative z-10 font-display text-base font-bold uppercase tracking-tight text-white">{hall.name}</div>
-      {hall.desc && <p className="relative z-10 text-xs text-white/45 leading-relaxed flex-1">{hall.desc}</p>}
-      {hall.links && (
-        <div className="relative z-10 flex flex-wrap gap-2 mt-1">
-          {hall.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[11px] font-bold text-[#c4b5fd] hover:text-white transition-colors underline underline-offset-2"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
+    </>
   );
 }
 
