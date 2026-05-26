@@ -210,9 +210,9 @@ export default function Tickets() {
                   <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary/70 underline underline-offset-2 hover:text-primary">platform.vidmk.ru</a>
                 </span>
               </li>
-              {["Без онлайн-трансляции", "Без доступа на Питчинг и Зал Инвестиций", "Без презентаций спикеров"].map((f) =>
-              <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-red-400/60 before:font-bold text-red-400/60">{f}</li>
-              )}
+              {["Без онлайн-трансляции", "Без презентаций спикеров"].map((f) =>
+               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-red-400/60 before:font-bold text-red-400/60">{f}</li>
+               )}
               <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">Нетворкинг-чат форума</li>
             </ul>
             <div className="mt-2">
@@ -288,10 +288,10 @@ export default function Tickets() {
           <div className="rounded-3xl p-7 flex flex-col gap-4 bg-primary text-black hover:-translate-y-1 transition-all">
             <div className="font-display text-3xl font-black uppercase tracking-tight">PRO</div>
             <ul className="flex flex-col gap-2 text-[13px] text-black">
-              {["Офлайн-участие 2 дня", "Онлайн-трансляция", "Записи VidMK26 и VidMK25, 3 месяца доступа", "Приоритетный доступ в зал инвестиций", "Зал менторов с консультациями от спикеров", "Ротация вашей визитки на экранах"].map((f) =>
-              <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">{f}</li>
-              )}
-            </ul>
+              {["Офлайн-участие 2 дня", "Онлайн-трансляция", "Записи VidMK26 и VidMK25, 3 месяца доступа", "Зал менторов с консультациями от спикеров", "Ротация вашей визитки на экранах"].map((f) =>
+                  <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">{f}</li>
+                  )}
+                </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">18 900 ₽</span>
