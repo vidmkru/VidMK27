@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
 
-const DEADLINE = "2026-05-15T23:59:59";
+const DEADLINE = "2026-05-27T23:59:59";
 const LABEL = "До повышения цен осталось:";
 const CTA_TEXT = "К билетам";
 
