@@ -57,8 +57,11 @@ const HALLS = [
     name: "Для брендов",
     desc: "Продвижение с помощью видео. Кейсы от продакшнов и крупных компаний.",
     color: "border-white/20",
-    tag: null,
+    tag: "БЕСПЛАТНО ОНЛАЙН",
     bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/804e1ad61_image.png",
+    links: [
+      { label: "Подробнее →", href: "#price" },
+    ],
   },
   {
     num: "8",
