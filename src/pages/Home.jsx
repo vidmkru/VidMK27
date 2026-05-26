@@ -36,6 +36,7 @@ import AudienceToggle from "../components/vidmk/AudienceToggle";
 import AudienceToggleBusiness from "../components/vidmk/AudienceToggleBusiness";
 import AIPersonalizer from "../components/vidmk/AIPersonalizer";
 import ForWhomBlock from "../components/vidmk/ForWhomBlock";
+import PriceWarning from "../components/vidmk/PriceWarning";
 import SecretVideoModal from "../components/vidmk/SecretVideoModal";
 import ClosedPartySection from "../components/vidmk/ClosedPartySection";
 import VideoBlock from "../components/vidmk/VideoBlock";
@@ -123,6 +124,7 @@ export default function Home() {
       <CollaborationSection />
       <VenueBlock />
       <FinalCTA />
+      <PriceWarning />
       <Footer
         pageDescription="Ежегодный форум создателей кино и видео. Главная B2B-площадка для брендов, блогеров и продакшенов."
         pageLinks={[
