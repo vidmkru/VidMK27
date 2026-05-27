@@ -121,7 +121,7 @@ export default function Tickets() {
               <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-red-400/60 before:font-bold text-red-400/60">
                 Записи не включены
                 <span className="block text-[11px] text-white/35 mt-0.5">
-                  * доступны отдельно<br />за 2 900 ₽/мес —{" "}
+                  * доступны отдельно<br />за 900 ₽/мес —{" "}
                   <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary/70 underline underline-offset-2 hover:text-primary">platform.vidmk.ru</a>
                 </span>
               </li>
