@@ -169,10 +169,16 @@ export default function VidmkCreators() {
                 <div className="flex gap-3 justify-center sm:justify-start mt-1.5 items-center flex-wrap">
                   <a href="https://yandex.ru/maps/?text=Soluxe+Hotel+Moscow" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70">Яндекс карты</a>
                   <a href="https://2gis.ru/search/Soluxe%20Hotel%20Moscow" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70">2GIS</a>
-                  <button onClick={() => setShowParking(true)} className="flex items-center gap-1 text-xs text-white/50 hover:text-white/80 transition-colors">
-                    <span>Парковка/Каршеринг</span>
-                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[10px] font-bold hover:border-white/60 flex-shrink-0">i</span>
-                  </button>
+                  <div className="relative group">
+                    <button className="flex items-center gap-1 text-xs text-white/50 hover:text-white/80 transition-colors">
+                      <span>Парковка/Каршеринг</span>
+                      <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[10px] font-bold flex-shrink-0">i</span>
+                    </button>
+                    <div className="absolute bottom-full left-0 mb-2 hidden group-hover:block bg-black/95 border border-white/20 rounded-xl p-3 w-60 text-[11px] leading-relaxed z-50 shadow-xl">
+                      <p className="text-white/80 mb-1.5">Парковка на территории отеля — <span className="text-primary">150 ₽/час</span>, <span className="text-primary">1 500 ₽/сутки</span>.</p>
+                      <p className="text-red-400/80">Каршеринг не рекомендуем. Ближайшая городская парковка в 15 мин от отеля.</p>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div className="w-px h-10 bg-white/15 hidden sm:block" />
