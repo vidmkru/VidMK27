@@ -173,6 +173,12 @@ export default function VidmkCreators() {
                 <div className="text-xs text-white/50 mt-1">29 мая · после 20:00</div>
                 <a href="#afterparty" onClick={(e) => { e.preventDefault(); document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" }); }} className="text-xs text-white/40 underline underline-offset-2 hover:text-primary transition-colors">Подробнее</a>
               </div>
+              <div className="w-px h-10 bg-white/15 hidden sm:block" />
+              <div className="text-center sm:text-left">
+                <div className="font-display text-base font-black uppercase text-primary tracking-tight">Online</div>
+                <div className="text-xs text-white/50 mt-1">900 ₽</div>
+                <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-xs text-white/40 underline underline-offset-2 hover:text-primary transition-colors">Подробнее</a>
+              </div>
             </div>
           </div>
 
