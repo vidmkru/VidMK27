@@ -79,7 +79,7 @@ export default function Tickets() {
             <div className="absolute -top-3 right-6 bg-white/10 border border-white/20 text-white/70 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">Online</div>
             <div className="font-display text-3xl font-black uppercase tracking-tight text-white/80">Online</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
-              {["Онлайн-трансляция 2 дней", "Записи VidMK26", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
+              {["Онлайн-трансляция 29-30 мая", "Записи VidMK26", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
             </ul>
