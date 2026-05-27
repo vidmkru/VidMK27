@@ -151,6 +151,29 @@ export default function VidmkCreators() {
                 className="inline-flex items-center px-5 py-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-sm text-white/90 font-semibold hover:border-primary hover:text-primary transition-colors cursor-pointer"
               >Soluxe Hotel Moscow</a>
             </div>
+
+            {/* Venue & schedule info block */}
+            <div className="mt-6 flex flex-col sm:flex-row gap-6 sm:gap-10 items-center justify-center">
+              <div className="text-center sm:text-left">
+                <div className="font-display text-base font-black uppercase text-white tracking-tight">Soluxe Hotel Moscow</div>
+                <div className="text-xs text-white/50 mt-1">ул. Вильгельма Пика, д.16 · м. Ботанический сад</div>
+                <div className="flex gap-3 justify-center sm:justify-start mt-1.5">
+                  <a href="https://yandex.ru/maps/?text=Soluxe+Hotel+Moscow" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70">Яндекс карты</a>
+                  <a href="https://2gis.ru/search/Soluxe%20Hotel%20Moscow" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70">2GIS</a>
+                </div>
+              </div>
+              <div className="w-px h-10 bg-white/15 hidden sm:block" />
+              <div className="text-center sm:text-left">
+                <div className="font-display text-base font-black uppercase text-white tracking-tight">29–30 мая 2026</div>
+                <div className="text-xs text-white/50 mt-1">10:00 — 20:00</div>
+              </div>
+              <div className="w-px h-10 bg-white/15 hidden sm:block" />
+              <div className="text-center sm:text-left">
+                <div className="font-display text-base font-black uppercase text-primary tracking-tight">AfterParty</div>
+                <div className="text-xs text-white/50 mt-1">29 мая · после 20:00</div>
+                <a href="#afterparty" onClick={(e) => { e.preventDefault(); document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" }); }} className="text-xs text-white/40 underline underline-offset-2 hover:text-primary transition-colors">Подробнее</a>
+              </div>
+            </div>
           </div>
 
           {/* MIDDLE: spacer */}
@@ -170,11 +193,11 @@ export default function VidmkCreators() {
                 Купить билет
               </MagneticButton>
               <MagneticButton
-                onClick={() => document.getElementById("speakers")?.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => window.open("https://rasp.vidmk.ru/", "_blank")}
                 variant="secondary"
                 className="w-full sm:w-auto">
                 
-                Спикеры
+                Расписание
               </MagneticButton>
             </div>
             <a
