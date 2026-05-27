@@ -166,9 +166,13 @@ export default function VidmkCreators() {
               <div className="text-center sm:text-left">
                 <div className="font-display text-base font-black uppercase text-white tracking-tight">Soluxe Hotel Moscow</div>
                 <div className="text-xs text-white/50 mt-1">ул. Вильгельма Пика, д.16 · м. Ботанический сад</div>
-                <div className="flex gap-3 justify-center sm:justify-start mt-1.5">
+                <div className="flex gap-3 justify-center sm:justify-start mt-1.5 items-center flex-wrap">
                   <a href="https://yandex.ru/maps/?text=Soluxe+Hotel+Moscow" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70">Яндекс карты</a>
                   <a href="https://2gis.ru/search/Soluxe%20Hotel%20Moscow" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70">2GIS</a>
+                  <button onClick={() => setShowParking(true)} className="flex items-center gap-1 text-xs text-white/50 hover:text-white/80 transition-colors">
+                    <span>Парковка/Каршеринг</span>
+                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[10px] font-bold hover:border-white/60 flex-shrink-0">i</span>
+                  </button>
                 </div>
               </div>
               <div className="w-px h-10 bg-white/15 hidden sm:block" />
@@ -460,6 +464,7 @@ export default function VidmkCreators() {
         ]}
       />
       {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
+      {showParking && <ParkingPopup onClose={() => setShowParking(false)} />}
 
       </div>);
 
