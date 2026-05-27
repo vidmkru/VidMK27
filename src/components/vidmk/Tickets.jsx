@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
 import TicketFormModal from "./TicketFormModal";
 import { X } from "lucide-react";
 import { motion } from "framer-motion";
@@ -43,40 +42,14 @@ function RotationPopup({ onClose }) {
 
 }
 
-const STANDART_BASE_PRICE = 8900;
-const STANDART_STEP = 5; // каждые N продаж
-const STANDART_INCREMENT = 100; // +100 ₽ за шаг
-const STANDART_TICKET_NAME = "VidMK26 Москва Standart";
-const EVENT_ID = 135311;
 
-function calcStandartPrice(soldCount) {
-  return STANDART_BASE_PRICE + Math.floor(soldCount / STANDART_STEP) * STANDART_INCREMENT;
-}
-
-function fmtRub(n) {
-  return new Intl.NumberFormat("ru-RU").format(n) + " ₽";
-}
 
 export default function Tickets() {
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [deadline, setDeadline] = useState("2026-05-15T23:59:59");
-  const [showAdmin, setShowAdmin] = useState(false);
   const [modalTicket, setModalTicket] = useState(null);
   const [showRotationPopup, setShowRotationPopup] = useState(false);
   const [showOptions, setShowOptions] = useState(false);
 
-  // Standart dynamic pricing
-  const [standartSold, setStandartSold] = useState(null); // null = loading
-  const [standartPrice, setStandartPrice] = useState(null); // null = loading
-
   useEffect(() => {
-    base44.auth.me().then((user) => {
-      if (user?.role === "admin") setIsAdmin(true);
-    }).catch(() => {});
-
-    const stored = localStorage.getItem("vidmk_price_deadline");
-    if (stored) setDeadline(stored);
-
     // Scroll to online ticket if hash is #online
     if (window.location.hash === "#online") {
       setTimeout(() => {
@@ -84,36 +57,7 @@ export default function Tickets() {
         if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 500);
     }
-
-    // Load standart price settings via backend function (bypasses RLS)
-    const loadPriceSettings = () => {
-      base44.functions.invoke("standartPriceSave", { action: "load" }).
-      then((res) => {
-        const record = res.data?.record;
-        if (record) {
-          setStandartSold(record.sold_count);
-          setStandartPrice(record.current_price);
-        }
-      }).
-      catch(() => {
-
-        // On error, keep existing values (don't reset to 0)
-      });};
-
-    loadPriceSettings();
-
-    // Sync every 10 minutes
-    const syncInterval = setInterval(loadPriceSettings, 10 * 60 * 1000);
-
-    return () => {
-      clearInterval(syncInterval);
-    };
   }, []);
-
-  const handleSaveDeadline = () => {
-    localStorage.setItem("vidmk_price_deadline", deadline);
-    window.location.reload();
-  };
   return (
     <section id="price" className="py-20 md:py-28 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
@@ -125,36 +69,7 @@ export default function Tickets() {
             <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
               Выберите <span className="text-primary">свой формат</span>
             </h2>
-            <div className="inline-block bg-primary/10 border border-dashed border-primary rounded-[10px] px-3.5 py-2.5 text-xs text-primary font-semibold tracking-wider mt-2">
-              ⚡ Текущие цены действуют до 27 мая 2026.
-            </div>
           </div>
-          {isAdmin &&
-          <div className="bg-primary/10 border border-primary/30 rounded-xl p-4 text-sm">
-              <button onClick={() => setShowAdmin(!showAdmin)} className="font-bold text-primary hover:text-white transition-colors">
-                ⚙️ Админка билетов
-              </button>
-              {showAdmin &&
-            <div className="mt-3 flex flex-col gap-3">
-                  <div>
-                    <label className="text-xs text-white/55 block mb-1">Дедлайн подорожания:</label>
-                    <input
-                  type="datetime-local"
-                  value={deadline}
-                  onChange={(e) => setDeadline(e.target.value)}
-                  className="bg-black/50 border border-primary/30 rounded px-2 py-1 text-xs text-white w-full" />
-                
-                  </div>
-                  <button
-                onClick={handleSaveDeadline}
-                className="bg-primary text-black font-bold text-xs px-3 py-1 rounded hover:bg-white transition-colors">
-                
-                    Сохранить
-                  </button>
-                </div>
-            }
-            </div>
-          }
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mt-14">
@@ -218,71 +133,29 @@ export default function Tickets() {
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">4 900 ₽</span>
-                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">5 900 ₽</span>
               </div>
-              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</a>
           </div>
 
           {/* STANDART */}
-           {(() => {
-            const sold = standartSold === null ? 0 : standartSold;
-            const currentPrice = standartPrice === null ? STANDART_BASE_PRICE : standartPrice;
-            const nextPrice = currentPrice + STANDART_INCREMENT;
-            const soldInCurrentStep = sold % STANDART_STEP;
-            const toNextIncrease = soldInCurrentStep === 0 ? STANDART_STEP : STANDART_STEP - soldInCurrentStep;
-            const progressPercent = soldInCurrentStep === 0 ? 0 : soldInCurrentStep / STANDART_STEP * 100;
-            const isLoading = standartSold === null || standartPrice === null;
-
-            return (
-              <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/20 hover:-translate-y-1 transition-all relative overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-cover bg-center opacity-40"
-                  style={{
-                    backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9635209a_image.png')"
-                  }} />
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
-                <div className="font-display text-3xl font-black uppercase tracking-tight relative z-10">Standart</div>
-                <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5] relative z-10">
-                  {["Офлайн-участие 2 дня", "Онлайн-трансляция", "Записи VidMK26, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
-                  <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
-                  )}
-                </ul>
-                <div className="mt-2 relative z-10">
-                  {isLoading ?
-                  <div className="space-y-2">
-                      <div className="h-8 w-40 bg-white/10 rounded-lg animate-pulse" />
-                      <div className="h-1 w-full bg-white/10 rounded-full animate-pulse" />
-                    </div> :
-
-                  <>
-                      <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">{fmtRub(currentPrice)}</span>
-                      </div>
-                      {/* Прогресс до следующего повышения */}
-                      <div className="mt-2">
-                       <div className="flex items-center justify-between mb-1">
-                         <span className="text-[10px] text-white/40 uppercase tracking-wider">До повышения до {fmtRub(nextPrice)}</span>
-                         <span className="text-[10px] text-primary font-bold">{toNextIncrease} шт.</span>
-                       </div>
-                        <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-                          <div
-                          className="h-full bg-primary rounded-full transition-all duration-500"
-                          style={{ width: `${progressPercent}%` }} />
-                        
-                        </div>
-                        <p className="text-[10px] text-primary/60 mt-1.5">⚡ Цена в формате аукциона. Каждые 5 купленных билетов цена растёт на 100 ₽</p>
-                      </div>
-                    </>
-                  }
-                </div>
-                <a href="#discounts" onClick={(e) => {e.preventDefault();document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth" });}} className="text-[12px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-center relative z-10 block mt-4">Хочу цену ниже</a>
-                <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</a>
-              </div>);
-
-          })()}
+          <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/20 hover:-translate-y-1 transition-all relative overflow-hidden">
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-40"
+              style={{ backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9635209a_image.png')" }} />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
+            <div className="font-display text-3xl font-black uppercase tracking-tight relative z-10">Standart</div>
+            <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5] relative z-10">
+              {["Офлайн-участие 2 дня", "Онлайн-трансляция", "Записи VidMK26, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
+              <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
+              )}
+            </ul>
+            <div className="mt-2 relative z-10">
+              <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">9 700 ₽</span>
+            </div>
+            <a href="#discounts" onClick={(e) => {e.preventDefault();document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth" });}} className="text-[12px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-center relative z-10 block mt-4">Хочу цену ниже</a>
+            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</a>
+          </div>
 
           {/* PRO */}
           <div className="rounded-3xl p-7 flex flex-col gap-4 bg-primary text-black hover:-translate-y-1 transition-all">
@@ -294,10 +167,8 @@ export default function Tickets() {
                 </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">18 900 ₽</span>
-                <span className="text-sm font-bold opacity-40 line-through whitespace-nowrap">20 900 ₽</span>
+                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">19 900 ₽</span>
               </div>
-              <p className="text-[11px] opacity-50 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-black text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
           </div>
@@ -317,10 +188,8 @@ export default function Tickets() {
             </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap leading-none">64 900 ₽</span>
-                <span className="text-sm font-bold text-white/35 line-through whitespace-nowrap">69 900 ₽</span>
+                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap leading-none">69 900 ₽</span>
               </div>
-              <p className="text-[11px] text-white/40 uppercase tracking-wider mt-1">до 27 мая 2026</p>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
           </div>
