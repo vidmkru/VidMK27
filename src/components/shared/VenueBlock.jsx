@@ -1,27 +1,7 @@
-import React, { useState } from "react";
-import { ArrowRight, X } from "lucide-react";
-
-function ParkingPopup({ onClose }) {
-  return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4" onClick={onClose}>
-      <div className="relative bg-[#0a0a0a] border border-white/15 rounded-2xl w-full max-w-sm p-6" onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
-          <X className="w-4 h-4 text-white" />
-        </button>
-        <h3 className="font-display text-base font-black uppercase tracking-tight text-white mb-3">Парковка / Каршеринг</h3>
-        <p className="text-sm text-white/75 leading-relaxed mb-2">
-          Парковка на территории отеля — <span className="text-primary font-semibold">150 ₽/час</span>, <span className="text-primary font-semibold">1 500 ₽/сутки</span>.
-        </p>
-        <p className="text-sm text-red-400/80 leading-relaxed">
-          Каршеринг не рекомендуем. Ближайшая городская парковка находится в 15 мин от отеля.
-        </p>
-      </div>
-    </div>
-  );
-}
+import React from "react";
+import { ArrowRight } from "lucide-react";
 
 export default function VenueBlock() {
-  const [showParking, setShowParking] = useState(false);
   return (
     <section id="venue" className="relative overflow-hidden">
       {/* Background */}
