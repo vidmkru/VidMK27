@@ -1,7 +1,27 @@
-import React from "react";
-import { MapPin, ArrowRight } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowRight, X } from "lucide-react";
+
+function ParkingPopup({ onClose }) {
+  return (
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4" onClick={onClose}>
+      <div className="relative bg-[#0a0a0a] border border-white/15 rounded-2xl w-full max-w-sm p-6" onClick={(e) => e.stopPropagation()}>
+        <button onClick={onClose} className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+          <X className="w-4 h-4 text-white" />
+        </button>
+        <h3 className="font-display text-base font-black uppercase tracking-tight text-white mb-3">Парковка / Каршеринг</h3>
+        <p className="text-sm text-white/75 leading-relaxed mb-2">
+          Парковка на территории отеля — <span className="text-primary font-semibold">150 ₽/час</span>, <span className="text-primary font-semibold">1 500 ₽/сутки</span>.
+        </p>
+        <p className="text-sm text-red-400/80 leading-relaxed">
+          Каршеринг не рекомендуем. Ближайшая городская парковка находится в 15 мин от отеля.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function VenueBlock() {
+  const [showParking, setShowParking] = useState(false);
   return (
     <section id="venue" className="relative overflow-hidden">
       {/* Background */}
@@ -31,10 +51,15 @@ export default function VenueBlock() {
                   ул. Вильгельма Пика, д.16
                 </a>
                 <p className="text-sm text-white/50">м. Ботанический сад</p>
-                <div className="flex gap-3 mt-1">
+                <div className="flex gap-3 mt-1 items-center flex-wrap">
                   <a href="https://yandex.ru/maps/-/CPgYyAkr" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:text-white transition-colors underline underline-offset-2">Яндекс карты</a>
                   <a href="https://2gis.ru/moscow/firm/70000001050202311" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:text-white transition-colors underline underline-offset-2">2GIS</a>
+                  <button onClick={() => setShowParking(true)} className="flex items-center gap-1 text-xs text-white/50 hover:text-white/80 transition-colors">
+                    <span>Парковка/Каршеринг</span>
+                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[10px] font-bold hover:border-white/60 flex-shrink-0">i</span>
+                  </button>
                 </div>
+                {showParking && <ParkingPopup onClose={() => setShowParking(false)} />}
               </div>
 
               <div className="w-px bg-white/10 hidden sm:block" />

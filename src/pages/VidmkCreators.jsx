@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { base44 } from "@/api/base44Client";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import MagneticButton from "../components/ui/MagneticButton.jsx";
+import { X } from "lucide-react";
 import HallsSection from "../components/creators/HallsSection.jsx";
 import CrisisTransition from "../components/creators/CreisisTransition";
 import KeyThemeSection from "../components/creators/KeyThemeSection";
@@ -46,6 +47,25 @@ const SECTIONS = [
 
 const TICKER_TEXT = "КИНО · ВИДЕО · AI · REELS · SHORTS · ПРОДАКШН · НЕЙРОСЕТИ · МОНТАЖ · VFX · РЕЖИССУРА · СЦЕНАРИЙ · АНИМАЦИЯ · ";
 
+function ParkingPopup({ onClose }) {
+  return (
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4" onClick={onClose}>
+      <div className="relative bg-[#0a0a0a] border border-white/15 rounded-2xl w-full max-w-sm p-6" onClick={(e) => e.stopPropagation()}>
+        <button onClick={onClose} className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+          <X className="w-4 h-4 text-white" />
+        </button>
+        <h3 className="font-display text-base font-black uppercase tracking-tight text-white mb-3">Парковка / Каршеринг</h3>
+        <p className="text-sm text-white/75 leading-relaxed mb-2">
+          Парковка на территории отеля — <span className="text-primary font-semibold">150 ₽/час</span>, <span className="text-primary font-semibold">1 500 ₽/сутки</span>.
+        </p>
+        <p className="text-sm text-red-400/80 leading-relaxed">
+          Каршеринг не рекомендуем. Ближайшая городская парковка находится в 15 мин от отеля.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function Ticker() {
   return (
     <div className="border-y border-white/10 py-3 overflow-hidden bg-black">
@@ -63,6 +83,7 @@ export default function VidmkCreators() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [showNavbar, setShowNavbar] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const [showParking, setShowParking] = useState(false);
   const videoMinDelayDone = React.useRef(false);
   const videoLoaded = React.useRef(false);
 
