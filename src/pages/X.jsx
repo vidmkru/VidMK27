@@ -200,8 +200,10 @@ export default function X() {
                   <ArrowRight size={12} />
                 </div>
               </a>
-              {/* Afterparty */}
-              <AfterpartyCard />
+              {/* Afterparty — full width below */}
+              <div className="col-span-2">
+                <AfterpartyCard />
+              </div>
             </div>
           </div>
 
