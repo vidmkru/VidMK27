@@ -251,25 +251,33 @@ export default function VidmkCreators() {
               />
             </div>
             {/* Online stream options */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
-              <div className="text-sm text-white/60 shrink-0">Онлайн эфир форума:</div>
-              <div className="flex flex-wrap gap-3 items-center">
-                <div className="border border-white/20 rounded-full px-4 py-2 text-sm text-white/80 font-semibold whitespace-nowrap">
-                  Бесплатно · Зал 7
-                </div>
-                <div className="border border-primary/50 rounded-full px-4 py-2 text-sm text-primary font-semibold whitespace-nowrap">
-                  Все залы · 900 ₽
-                </div>
-              </div>
+            <div className="text-sm text-white/60 mb-4">Онлайн эфир форума:</div>
+            <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+              <a
+                href="https://platform.vidmk.ru"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-white/20 rounded-full px-4 py-2 text-sm text-white/80 font-semibold whitespace-nowrap text-center hover:border-white/40 hover:text-white transition-colors"
+              >
+                Бесплатно · Зал 7
+              </a>
+              <a
+                href="https://platform.vidmk.ru"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-primary/50 rounded-full px-4 py-2 text-sm text-primary font-semibold whitespace-nowrap text-center hover:border-primary hover:bg-primary hover:text-black transition-colors"
+              >
+                Все залы · 900 ₽
+              </a>
+              <a
+                href="https://rasp.vidmk.ru"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-white/20 rounded-full px-4 py-2 text-sm text-white/80 font-semibold whitespace-nowrap text-center hover:border-white/40 hover:text-white transition-colors"
+              >
+                Расписание форума
+              </a>
             </div>
-            <a
-              href="https://platform.vidmk.ru"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-8 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-            >
-              Перейти на платформу
-            </a>
           </div>
         </div>
       </section>
