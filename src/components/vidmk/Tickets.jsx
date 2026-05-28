@@ -83,27 +83,24 @@ export default function Tickets() {
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
             </ul>
-            <div className="mt-2 space-y-2">
-              <div className="flex items-baseline justify-between">
-                <div>
-                  <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight leading-none">900 ₽</span>
-                  <span className="text-xs text-white/40 ml-1">/ мес</span>
+            <div className="mt-4 space-y-3">
+              <div className="bg-[#2a2a2a] rounded-lg px-6 py-3.5 flex items-center justify-between">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display text-[28px] font-black tracking-tight text-white">900 ₽</span>
+                  <span className="text-xs text-white/50">/ мес</span>
                 </div>
-                <span className="text-xs text-white/40 uppercase tracking-wider">Все залы</span>
+                <span className="text-xs text-white/70 font-semibold uppercase tracking-wider">Все залы</span>
               </div>
-              <div className="flex items-baseline justify-between pt-1 border-t border-white/10">
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-lg font-black tracking-tight text-primary">0 ₽</span>
-                  <div className="relative group">
-                    <button className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-white/50 hover:text-white/70 hover:border-white/50 transition-colors flex-shrink-0">
-                      <span className="text-[9px] font-bold">i</span>
-                    </button>
-                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-black/90 border border-white/40 rounded-lg p-2.5 w-52 text-[11px] text-white/90 leading-relaxed z-10 whitespace-normal">
-                      Зал 7 Бренды: доступен онлайн бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистам.
-                    </div>
-                  </div>
+              
+              <div className="border border-white/10 rounded-lg overflow-visible flex items-stretch bg-white/1">
+                <div className="bg-gradient-to-r from-[#d4a574] to-[#b8860b] px-8 py-3.5 flex items-center justify-center shrink-0 relative">
+                  <span className="font-display text-[28px] font-black text-black">0 ₽</span>
+                  <div className="absolute -right-3 top-0 bottom-0 w-5 pointer-events-none" style={{clipPath: 'polygon(0 0, 100% 50%, 0 100%)', background: 'inherit'}} />
                 </div>
-                <span className="text-xs text-white/40 uppercase tracking-wider">Зал 7 бренды</span>
+                <div className="flex-1 px-6 py-3.5 flex flex-col justify-center">
+                  <div className="text-xs text-white/40 uppercase tracking-wider font-semibold">Бесплатный доступ</div>
+                  <div className="text-sm text-white/90 mt-0.5">Зал 7 <span className="font-black">Бренды</span></div>
+                </div>
               </div>
             </div>
             <a href="https://platform.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Перейти и выбрать</a>
