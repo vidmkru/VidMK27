@@ -189,8 +189,8 @@ export default function X() {
             <SecLabel text="На форуме" />
             <Group>
               <Row emoji="🗺" title="Карта форума" sub="Soluxe Hotel · несколько этажей">
-                <div className="mt-1 -ml-[76px] -mr-3.5 -mb-3.5">
-                  <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ed2cd3b2_image.png" alt="Карта форума" className="w-full" />
+                <div className="mt-1 -mx-3.5 -mb-3.5">
+                  <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ed2cd3b2_image.png" alt="Карта форума" className="w-full block" />
                 </div>
               </Row>
               <Row emoji="👥" title="Нетворкинг" sub="Зона знакомств между сессиями">
