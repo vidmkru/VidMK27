@@ -25,7 +25,7 @@ function SecLabel({ text }) {
   );
 }
 
-function Row({ emoji, title, sub, badge, badgeTime, href, highlight, children }) {
+function Row({ emoji, title, sub, badge, badgeTime, href, highlight, onClick, children }) {
   const [open, setOpen] = useState(false);
   const isLink = !!href && !children;
   const isExternal = href && (href.startsWith("http") || href.startsWith("tg"));
@@ -55,6 +55,7 @@ function Row({ emoji, title, sub, badge, badgeTime, href, highlight, children })
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel="noopener noreferrer"
+        onClick={onClick}
         className={`flex items-center gap-3 px-3.5 py-3 text-white no-underline border-t border-white/[0.08] first:border-t-0 transition-colors active:bg-white/[0.03] ${highlight ? "bg-gradient-to-r from-primary/10 to-transparent" : ""}`}
       >
         {inner}
@@ -148,10 +149,37 @@ function Group({ children, accent }) {
   );
 }
 
+function MapModal({ onClose }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={onClose}>
+      <div
+        className="w-full max-w-[480px] rounded-t-[24px] overflow-hidden pb-safe"
+        style={{ background: "#161616" }}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/[0.08]">
+          <span className="font-display font-black text-[15px] uppercase tracking-tight text-white">Карта форума</span>
+          <button onClick={onClose} className="w-7 h-7 rounded-full flex items-center justify-center text-white/50 hover:text-white" style={{ background: "rgba(255,255,255,.08)" }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>
+          </button>
+        </div>
+        <div className="text-[11px] text-white/40 px-4 py-2">Soluxe Hotel Moscow · несколько этажей</div>
+        <img
+          src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ed2cd3b2_image.png"
+          alt="Карта форума"
+          className="w-full block"
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function X() {
   const [afterpartyOpen, setAfterpartyOpen] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   return (
     <div className="min-h-screen flex flex-col items-center font-text" style={{ background: "#0b0b0b" }}>
+      {mapOpen && <MapModal onClose={() => setMapOpen(false)} />}
       <div className="w-full max-w-[480px]">
 
 
@@ -218,11 +246,7 @@ export default function X() {
           <div>
             <SecLabel text="На форуме" />
             <Group>
-              <Row emoji="🗺" title="Карта форума" sub="Soluxe Hotel · несколько этажей">
-                <div className="mt-1 -mx-3.5 -mb-3.5">
-                  <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ed2cd3b2_image.png" alt="Карта форума" className="w-full block" />
-                </div>
-              </Row>
+              <Row emoji="🗺" title="Карта форума" sub="Soluxe Hotel · несколько этажей" href="#" onClick={e => { e.preventDefault(); setMapOpen(true); }} />
 
               <Row emoji="🍽" title="Где поесть" sub="Кейтеринг и зона питания">
                 <ExpandBody text="Для тех, кто купил заранее Обед в отеле — время обеда с 14:00 до 16:00. Расположение: 2 этаж по центру.
