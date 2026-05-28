@@ -239,7 +239,7 @@ export default function VidmkCreators() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <div className="max-w-[900px] mx-auto">
             <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-              <span className="w-8 h-px bg-primary" />Студия форума
+              <span className="w-8 h-px bg-primary" />Онлайн студия. Кризис. Индустрия Кино Видео AI.
             </span>
             <div className="rounded-2xl overflow-hidden aspect-video border border-white/10 mb-6">
               <iframe
