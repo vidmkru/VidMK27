@@ -196,6 +196,17 @@ export default function X() {
                   <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ed2cd3b2_image.png" alt="Карта форума" className="w-full block" />
                 </div>
               </Row>
+              <Row emoji="🎉" title="Afterparty · 29 мая" sub="Закрытая вечеринка со спикерами · 20:00" badgeTime="20:00">
+                <ExpandBody
+                  text="Закрытая вечеринка со спикерами после первого дня форума. Барбекю формат, вкусная еда, разные напитки, негромкая музыка. Спикеры и партнёры форума. 500 гостей эксклюзивно.
+
+29 мая · 20:00 · New Media
+
+Вход по пригласительным. Входит в билет VIP. В билетах Standart и PRO можно докупить за 4 500 ₽."
+                  btnText="Докупить опцию"
+                  btnHref="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
+                />
+              </Row>
               <Row emoji="🍽" title="Где поесть" sub="Кейтеринг и зона питания">
                 <ExpandBody text="Для тех, кто купил заранее Обед в отеле — время обеда с 14:00 до 16:00. Расположение: 2 этаж по центру.
 
