@@ -80,9 +80,12 @@ function Row({ emoji, title, sub, badge, badgeTime, href, highlight, children })
 }
 
 function ExpandBody({ text, btnText, btnHref }) {
+  const paragraphs = text.split('\n\n').filter(Boolean);
   return (
     <div className="mt-1">
-      <p className="mb-2.5">{text}</p>
+      {paragraphs.map((p, i) => (
+        <p key={i} className="mb-2.5">{p}</p>
+      ))}
       {btnText && (
         <a
           href={btnHref}
