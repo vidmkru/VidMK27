@@ -331,7 +331,30 @@ export default function X() {
               <Row emoji="✈️" title="Чат форума" sub="Нетворкинг участников" href="https://t.me/+WR2xOkyY4EbLQ7G6" />
               <Row emoji="✈️" title="Канал VidMK" sub="Здесь самые свежие новости" href="https://t.me/vidmkru" />
               <Row emoji="✈️" title="Денис Мищенко" sub="@lv_denis_book" href="https://t.me/lv_denis_book" />
-              <Row emoji="⭐" title="Проекты VidMK" sub="Экосистема" href="https://2026.vidmk.ru#ecosystem" />
+              <Row emoji="⭐" title="Проекты VidMK" sub="Экосистема">
+                <div className="mt-1 flex flex-col gap-2">
+                  {[
+                    { name: "Клуб продакшенов HoV", desc: "Закрытый клуб для продакшн-компаний", url: "https://hov.pro" },
+                    { name: "SKILLOUT хакатон", desc: "Турнир генеративного контента", url: "https://skillout.pro" },
+                    { name: "НРАВКИ", desc: "Честная премия медиа", url: null },
+                    { name: "Хаб AI креаторов", desc: "Профессиональная сеть AI-креаторов", url: "https://hub.skillout.pro" },
+                    { name: "Вечеринки RESET", desc: "Серия индустриальных вечеринок", url: "https://vidmk.ru/reset" },
+                    { name: "Образовательная платформа", desc: "Архив записей всех лекций VidMK", url: "https://platform.vidmk.ru" },
+                  ].map((p) => (
+                    <div key={p.name} className="flex items-center justify-between gap-2 py-1.5 border-b border-white/[0.06] last:border-b-0">
+                      <div>
+                        <div className="text-[12px] font-semibold text-white/80">{p.name}</div>
+                        <div className="text-[11px] text-white/40">{p.desc}</div>
+                      </div>
+                      {p.url && (
+                        <a href={p.url} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 text-primary">
+                          <ArrowRight size={12} />
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </Row>
             </Group>
           </div>
 
