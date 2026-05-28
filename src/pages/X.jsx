@@ -268,7 +268,7 @@ export default function X() {
                 <ExpandBody
                   text="30 мая возле Зала 4 в левом крыле 2 этажа будет организованный нетворкинг. Записаться важно заранее."
                   btnText="Записаться"
-                  btnHref="#"
+                  btnHref="https://forms.yandex.ru/u/6a18425002848f777e5677b1/"
                 />
               </Row>
               <Row emoji="🎥" title="Прожарка видео" sub="Разбор ваших роликов в прямом эфире">
