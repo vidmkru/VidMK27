@@ -298,7 +298,29 @@ export default function X() {
             <SecLabel text="Онлайн и записи" />
             <Group>
               <Row emoji="📺" title="Смотреть онлайн-эфир" sub="platform.vidmk.ru" href="https://platform.vidmk.ru" />
-              <Row emoji="⭐" title="Ваши фото с форума" sub="Фотоальбом" href="https://vidmk.ru" />
+              <Row emoji="⭐" title="Ваши фото с форума" sub="Фотоальбом">
+                <div className="mt-1 text-[12px] text-white/60 leading-relaxed">
+                  <p className="mb-3">Вы можете найти себя через функцию "Люди на фото"</p>
+                  <div className="flex flex-col gap-2">
+                    <a
+                      href="https://foto.vidmk.ru/disk/vidmk26-1-den-0j52hq"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-[11px] px-3 py-1.5 rounded-full no-underline"
+                    >
+                      1 день <ArrowRight size={10} />
+                    </a>
+                    <a
+                      href="https://foto.vidmk.ru/disk/vidmk26-2-den-qdrtnx"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-[11px] px-3 py-1.5 rounded-full no-underline"
+                    >
+                      2 день <ArrowRight size={10} />
+                    </a>
+                  </div>
+                </div>
+              </Row>
             </Group>
           </div>
 
