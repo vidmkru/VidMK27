@@ -84,7 +84,7 @@ export default function Tickets() {
               )}
             </ul>
             <div className="mt-2 space-y-3">
-              <div className="border border-primary/40 rounded-xl px-4 py-3 inline-flex flex-col gap-1">
+              <div className="border border-primary/40 rounded-xl px-4 py-3 flex flex-col gap-1 w-full">
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">900 ₽</span>
                   <span className="text-xs text-white/40">/ мес</span>
@@ -92,7 +92,7 @@ export default function Tickets() {
                 <span className="text-xs text-primary font-bold uppercase tracking-wider">Все залы</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="border border-primary/40 rounded-xl px-4 py-3 inline-flex flex-col gap-1">
+                <div className="border border-primary/40 rounded-xl px-4 py-3 flex flex-col gap-1 w-full">
                   <div className="flex items-center gap-2">
                     <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">0 ₽</div>
                     <div className="relative group">
@@ -104,7 +104,7 @@ export default function Tickets() {
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11px] text-white/40 uppercase tracking-wider">ЗАЛ 7 БРЕНДЫ</p>
+                  <span className="text-xs text-primary font-bold uppercase tracking-wider">ЗАЛ 7 БРЕНДЫ</span>
                 </div>
               </div>
             </div>
