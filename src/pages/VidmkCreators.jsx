@@ -234,6 +234,46 @@ export default function VidmkCreators() {
         </div>
       </section>
 
+      {/* STUDIO PLAYER */}
+      <section className="py-20 md:py-28 bg-[#050505]">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="max-w-[900px] mx-auto">
+            <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+              <span className="w-8 h-px bg-primary" />Студия форума
+            </span>
+            <div className="rounded-2xl overflow-hidden aspect-video border border-white/10 mb-6">
+              <iframe
+                src="https://kinescope.io/embed/0cAmyP7Z3wBqMnmowYtNB7"
+                className="w-full h-full"
+                style={{ border: "none" }}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+              />
+            </div>
+            {/* Online stream options */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
+              <div className="text-sm text-white/60 shrink-0">Онлайн эфир форума:</div>
+              <div className="flex flex-wrap gap-3 items-center">
+                <div className="border border-white/20 rounded-full px-4 py-2 text-sm text-white/80 font-semibold whitespace-nowrap">
+                  Бесплатно · Зал 7
+                </div>
+                <div className="border border-primary/50 rounded-full px-4 py-2 text-sm text-primary font-semibold whitespace-nowrap">
+                  Все залы · 900 ₽
+                </div>
+              </div>
+            </div>
+            <a
+              href="https://platform.vidmk.ru"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-8 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
+            >
+              Перейти на платформу
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* WHO WILL BE THERE */}
       <section className="py-20 md:py-28 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
