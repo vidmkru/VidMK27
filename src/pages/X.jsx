@@ -100,6 +100,50 @@ function ExpandBody({ text, btnText, btnHref }) {
   );
 }
 
+function AfterpartyCard() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="relative rounded-[18px] overflow-hidden border border-white/[0.08] active:scale-[.98] transition-transform"
+      style={{ background: "#161616" }}
+    >
+      <button
+        onClick={() => setOpen(v => !v)}
+        className="w-full relative p-3.5 min-h-[108px] flex flex-col justify-between text-white text-left"
+      >
+        <div className="flex items-center justify-between">
+          <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">29 мая</span>
+          <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-primary text-black">20:00</span>
+        </div>
+        <div>
+          <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Afterparty</div>
+          <div className="text-[11px] text-white/45 mt-1">Закрытая вечеринка</div>
+        </div>
+        <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
+          <ArrowRight size={12} />
+        </div>
+      </button>
+      {open && (
+        <div className="px-3.5 pb-3.5 text-[12px] text-white/55 leading-relaxed border-t border-white/[0.05]">
+          <div className="mt-2.5 space-y-2">
+            <p>Закрытая вечеринка со спикерами после первого дня форума. Барбекю формат, вкусная еда, разные напитки, негромкая музыка. Спикеры и партнёры форума. 500 гостей эксклюзивно.</p>
+            <p>29 мая · 20:00 · <a href="https://yandex.ru/maps/-/CPwkZR~Z" target="_blank" rel="noopener noreferrer" className="text-primary underline">New Media</a></p>
+            <p>Вход по пригласительным. Входит в билет <span className="text-white/80 font-semibold">VIP</span>. В билетах <span className="text-white/80 font-semibold">Standart</span> и <span className="text-white/80 font-semibold">PRO</span> можно докупить за <span className="text-primary font-semibold">4 500 ₽</span>.</p>
+            <a
+              href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-[12px] px-3.5 py-2 rounded-full no-underline mt-1"
+            >
+              Докупить опцию <ArrowRight size={11} />
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Group({ children, accent }) {
   return (
     <div className={`rounded-[18px] overflow-hidden border ${accent ? "border-primary/20" : "border-white/[0.08]"}`} style={{ background: "#161616" }}>
@@ -157,25 +201,7 @@ export default function X() {
                 </div>
               </a>
               {/* Afterparty */}
-              <a
-                href="https://2026.vidmk.ru#afterparty"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-white border border-white/[0.08] active:scale-[.98] transition-transform"
-                style={{ background: "#161616" }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">29 мая</span>
-                  <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-primary text-black">20:00</span>
-                </div>
-                <div>
-                  <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Afterparty</div>
-                  <div className="text-[11px] text-white/45 mt-1">Закрытая вечеринка</div>
-                </div>
-                <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
-                  <ArrowRight size={12} />
-                </div>
-              </a>
+              <AfterpartyCard />
             </div>
           </div>
 
@@ -196,17 +222,7 @@ export default function X() {
                   <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ed2cd3b2_image.png" alt="Карта форума" className="w-full block" />
                 </div>
               </Row>
-              <Row emoji="🎉" title="Afterparty · 29 мая" sub="Закрытая вечеринка со спикерами · 20:00" badgeTime="20:00">
-                <ExpandBody
-                  text="Закрытая вечеринка со спикерами после первого дня форума. Барбекю формат, вкусная еда, разные напитки, негромкая музыка. Спикеры и партнёры форума. 500 гостей эксклюзивно.
 
-29 мая · 20:00 · New Media
-
-Вход по пригласительным. Входит в билет VIP. В билетах Standart и PRO можно докупить за 4 500 ₽."
-                  btnText="Докупить опцию"
-                  btnHref="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
-                />
-              </Row>
               <Row emoji="🍽" title="Где поесть" sub="Кейтеринг и зона питания">
                 <ExpandBody text="Для тех, кто купил заранее Обед в отеле — время обеда с 14:00 до 16:00. Расположение: 2 этаж по центру.
 
