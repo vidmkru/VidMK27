@@ -100,46 +100,42 @@ function ExpandBody({ text, btnText, btnHref }) {
   );
 }
 
-function AfterpartyCard() {
-  const [open, setOpen] = useState(false);
+function AfterpartyCard({ open, onToggle }) {
   return (
-    <div
-      className="relative rounded-[18px] overflow-hidden border border-white/[0.08] active:scale-[.98] transition-transform"
+    <button
+      onClick={onToggle}
+      className="relative rounded-[18px] p-3.5 min-h-[108px] w-full flex flex-col justify-between text-white border border-white/[0.08] active:scale-[.98] transition-transform text-left"
       style={{ background: "#161616" }}
     >
-      <button
-        onClick={() => setOpen(v => !v)}
-        className="w-full relative p-3.5 min-h-[108px] flex flex-col justify-between text-white text-left"
+      <div className="flex items-center justify-between">
+        <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">29 мая</span>
+        <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-primary text-black">20:00</span>
+      </div>
+      <div>
+        <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Afterparty</div>
+        <div className="text-[11px] text-white/45 mt-1">Закрытая вечеринка</div>
+      </div>
+      <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
+        <ArrowRight size={12} style={{ transform: open ? "rotate(90deg)" : "none", transition: "transform .2s" }} />
+      </div>
+    </button>
+  );
+}
+
+function AfterpartyExpanded() {
+  return (
+    <div className="rounded-[18px] border border-white/[0.08] px-4 py-4 text-[12px] text-white/60 leading-relaxed flex flex-col gap-3" style={{ background: "#161616" }}>
+      <p className="text-white/80">Закрытая вечеринка со спикерами после первого дня форума. Барбекю формат, вкусная еда, разные напитки, негромкая музыка. Спикеры и партнёры форума. 500 гостей эксклюзивно.</p>
+      <p>29 мая · 20:00 · <a href="https://yandex.ru/maps/-/CPwkZR~Z" target="_blank" rel="noopener noreferrer" className="text-primary underline">New Media</a></p>
+      <p>Вход по пригласительным. Входит в билет <span className="text-white/80 font-semibold">VIP</span>. В билетах <span className="text-white/80 font-semibold">Standart</span> и <span className="text-white/80 font-semibold">PRO</span> можно докупить за <span className="text-primary font-semibold">4 500 ₽</span>.</p>
+      <a
+        href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-[12px] px-4 py-2.5 rounded-full no-underline self-start"
       >
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">29 мая</span>
-          <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-primary text-black">20:00</span>
-        </div>
-        <div>
-          <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Afterparty</div>
-          <div className="text-[11px] text-white/45 mt-1">Закрытая вечеринка</div>
-        </div>
-        <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
-          <ArrowRight size={12} />
-        </div>
-      </button>
-      {open && (
-        <div className="px-3.5 pb-3.5 text-[12px] text-white/55 leading-relaxed border-t border-white/[0.05]">
-          <div className="mt-2.5 space-y-2">
-            <p>Закрытая вечеринка со спикерами после первого дня форума. Барбекю формат, вкусная еда, разные напитки, негромкая музыка. Спикеры и партнёры форума. 500 гостей эксклюзивно.</p>
-            <p>29 мая · 20:00 · <a href="https://yandex.ru/maps/-/CPwkZR~Z" target="_blank" rel="noopener noreferrer" className="text-primary underline">New Media</a></p>
-            <p>Вход по пригласительным. Входит в билет <span className="text-white/80 font-semibold">VIP</span>. В билетах <span className="text-white/80 font-semibold">Standart</span> и <span className="text-white/80 font-semibold">PRO</span> можно докупить за <span className="text-primary font-semibold">4 500 ₽</span>.</p>
-            <a
-              href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-[12px] px-3.5 py-2 rounded-full no-underline mt-1"
-            >
-              Докупить опцию <ArrowRight size={11} />
-            </a>
-          </div>
-        </div>
-      )}
+        Докупить опцию <ArrowRight size={11} />
+      </a>
     </div>
   );
 }
@@ -153,6 +149,7 @@ function Group({ children, accent }) {
 }
 
 export default function X() {
+  const [afterpartyOpen, setAfterpartyOpen] = useState(false);
   return (
     <div className="min-h-screen flex flex-col items-center font-text" style={{ background: "#0b0b0b" }}>
       <div className="w-full max-w-[480px]">
@@ -165,13 +162,13 @@ export default function X() {
           {/* QUICK ACCESS */}
           <div>
             <SecLabel text="Быстрый доступ" />
-            <div className="grid grid-cols-2 gap-2.5 mt-1">
+            <div className="flex flex-col gap-2.5 mt-1">
               {/* Full-width yellow card */}
               <a
                 href="https://rasp.vidmk.ru"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="col-span-2 relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-black active:scale-[.98] transition-transform"
+                className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-black active:scale-[.98] transition-transform"
                 style={{ background: "linear-gradient(135deg, #FFCC24 0%, #f0a500 100%)" }}
               >
                 <div className="flex items-center justify-between">
@@ -185,41 +182,27 @@ export default function X() {
                   <ArrowRight size={12} />
                 </div>
               </a>
-              {/* Оценить спикера */}
-              <a
-                href="#"
-                className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-white border border-white/[0.08] active:scale-[.98] transition-transform"
-                style={{ background: "#161616" }}
-              >
-                <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">Форум</span>
-                <div>
-                  <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Оценить спикера</div>
-                  <div className="text-[11px] text-white/45 mt-1">Ссылка будет позже</div>
-                </div>
-                <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
-                  <ArrowRight size={12} />
-                </div>
-              </a>
-              {/* Afterparty */}
-              <a
-                href="https://2026.vidmk.ru#afterparty"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-white border border-white/[0.08] active:scale-[.98] transition-transform"
-                style={{ background: "#161616" }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">29 мая</span>
-                  <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-primary text-black">20:00</span>
-                </div>
-                <div>
-                  <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Afterparty</div>
-                  <div className="text-[11px] text-white/45 mt-1">Закрытая вечеринка</div>
-                </div>
-                <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
-                  <ArrowRight size={12} />
-                </div>
-              </a>
+              {/* 2-column row */}
+              <div className="grid grid-cols-2 gap-2.5">
+                {/* Оценить спикера */}
+                <a
+                  href="#"
+                  className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-white border border-white/[0.08] active:scale-[.98] transition-transform"
+                  style={{ background: "#161616" }}
+                >
+                  <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">Форум</span>
+                  <div>
+                    <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Оценить спикера</div>
+                    <div className="text-[11px] text-white/45 mt-1">Ссылка будет позже</div>
+                  </div>
+                  <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+                {/* Afterparty */}
+                <AfterpartyCard open={afterpartyOpen} onToggle={() => setAfterpartyOpen(v => !v)} />
+              </div>
+              {afterpartyOpen && <AfterpartyExpanded />}
             </div>
           </div>
 
