@@ -71,7 +71,7 @@ function Row({ emoji, title, sub, badge, badgeTime, href, highlight, children })
         {inner}
       </button>
       {open && children && (
-        <div className="px-3.5 pb-3.5 pl-[60px] text-[12px] text-white/55 leading-relaxed border-t border-white/[0.05]">
+        <div className="px-3.5 pb-3.5 pl-[30px] text-[12px] text-white/55 leading-relaxed border-t border-white/[0.05]">
           {children}
         </div>
       )}
