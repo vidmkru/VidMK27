@@ -84,14 +84,12 @@ export default function Tickets() {
               )}
             </ul>
             <div className="mt-2 space-y-3">
-              <div>
+              <div className="border border-primary/40 rounded-xl px-4 py-3 inline-flex flex-col gap-1">
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">900 ₽</span>
                   <span className="text-xs text-white/40">/ мес</span>
                 </div>
-                <div className="border border-primary/40 rounded-lg px-3 py-1.5 inline-block mt-2">
-                  <span className="text-xs text-primary font-bold uppercase tracking-wider">Все залы</span>
-                </div>
+                <span className="text-xs text-primary font-bold uppercase tracking-wider">Все залы</span>
               </div>
               <div className="flex items-center gap-2">
                 <div>
