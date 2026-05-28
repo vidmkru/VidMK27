@@ -156,7 +156,7 @@ export default function VidmkCreators() {
                       <span>Парковка/Каршеринг</span>
                       <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[10px] font-bold flex-shrink-0">i</span>
                     </button>
-                    <div className="absolute bottom-full left-0 mb-2 hidden group-hover:block bg-black/95 border border-white/20 rounded-xl p-3 w-60 text-[11px] leading-relaxed z-50 shadow-xl">
+                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 mb-2 hidden group-hover:block bg-black/95 border border-white/20 rounded-xl p-3 w-[calc(100vw-40px)] max-w-[240px] text-[11px] leading-relaxed z-50 shadow-xl">
                       <p className="text-white/80 mb-1.5">Парковка на территории отеля — <span className="text-primary">150 ₽/час</span>, <span className="text-primary">1 500 ₽/сутки</span>.</p>
                       <p className="text-red-400/80">Каршеринг не рекомендуем. Ближайшая городская парковка в 15 мин от отеля.</p>
                     </div>
