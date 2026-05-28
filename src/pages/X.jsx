@@ -127,7 +127,7 @@ function AfterpartyExpanded() {
   return (
     <div className="rounded-[18px] border border-white/[0.08] px-4 py-4 text-[12px] text-white/60 leading-relaxed flex flex-col gap-3" style={{ background: "#161616" }}>
       <p className="text-white/80">Закрытая вечеринка со спикерами после первого дня форума. Барбекю формат, вкусная еда, разные напитки, негромкая музыка. Спикеры и партнёры форума. 500 гостей эксклюзивно.</p>
-      <p>29 мая · 20:00 · <a href="https://yandex.ru/maps/-/CPwkZR~Z" target="_blank" rel="noopener noreferrer" className="text-primary underline">New Media</a></p>
+      <p>29 мая · 20:00 · <a href="https://yandex.ru/maps/-/CPwkZR~Z" target="_blank" rel="noopener noreferrer" className="text-primary underline">New Media</a> (15 мин пешком)</p>
       <p>Вход по пригласительным. Входит в билет <span className="text-white/80 font-semibold">VIP</span>. В билетах <span className="text-white/80 font-semibold">Standart</span> и <span className="text-white/80 font-semibold">PRO</span> можно докупить за <span className="text-primary font-semibold">4 500 ₽</span>.</p>
       <a
         href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
