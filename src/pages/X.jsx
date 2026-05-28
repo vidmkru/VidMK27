@@ -189,11 +189,9 @@ export default function X() {
             <SecLabel text="На форуме" />
             <Group>
               <Row emoji="🗺" title="Карта форума" sub="Soluxe Hotel · несколько этажей">
-                <ExpandBody
-                  text="Soluxe Hotel Moscow, ул. Вильгельма Пика, 16. Форум занимает несколько этажей."
-                  btnText="Открыть в картах"
-                  btnHref="https://yandex.ru/maps/-/CPgYyAkr"
-                />
+                <div className="mt-1">
+                  <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ed2cd3b2_image.png" alt="Карта форума" className="w-full rounded-lg" />
+                </div>
               </Row>
               <Row emoji="👥" title="Нетворкинг" sub="Зона знакомств между сессиями">
                 <ExpandBody
