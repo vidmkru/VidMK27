@@ -236,14 +236,6 @@ export default function X() {
             </div>
           </div>
 
-          {/* PITCHING */}
-          <div>
-            <SecLabel text="Питчинг" />
-            <Group accent>
-              <Row emoji="⚡" title="Питчинг VidMK26" sub="Зал питчинга · подать проект" badge="NEW" href="/pitching" highlight />
-            </Group>
-          </div>
-
           {/* ON FORUM */}
           <div>
             <SecLabel text="На форуме" />
