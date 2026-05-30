@@ -103,6 +103,47 @@ function ExpandBody({ text, btnText, btnHref }) {
 
 
 
+function Vidmk27Card() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="col-span-2 flex flex-col gap-2.5">
+      <button
+        onClick={() => setOpen(v => !v)}
+        className="relative rounded-[18px] p-3.5 min-h-[108px] w-full flex flex-col justify-between text-black active:scale-[.98] transition-transform text-left"
+        style={{ background: "linear-gradient(135deg, #FFCC24 0%, #f0a500 100%)" }}
+      >
+        <div className="flex items-center justify-between">
+          <span className="text-[10px] font-bold tracking-[.12em] uppercase opacity-60">Предпродажа</span>
+          <span className="text-[9px] font-black tracking-[.08em] uppercase px-1.5 py-0.5 rounded-[5px] bg-black/15">Подробнее</span>
+        </div>
+        <div>
+          <div className="font-display font-black text-[22px] leading-none uppercase tracking-tight mt-2">VidMK27</div>
+          <div className="text-[11px] opacity-65 mt-1">Билеты по самой низкой цене · 100% возврат</div>
+        </div>
+        <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(0,0,0,.18)", transition: "transform .2s", transform: open ? "rotate(90deg)" : "rotate(0deg)" }}>
+          <ArrowRight size={12} />
+        </div>
+      </button>
+      {open && (
+        <div className="rounded-[18px] border border-primary/20 px-4 py-4 flex flex-col gap-3 text-[12px] text-white/60 leading-relaxed" style={{ background: "#161616" }}>
+          <p className="text-white/85 text-[13px] font-semibold">VidMK27 — следующий ежегодный форум создателей кино и видео.</p>
+          <p>Покупая билет сейчас на предпродаже, вы получаете самую низкую цену. Если формат или дата не подойдут — полный возврат без вопросов.</p>
+          <p>🎟 <span className="text-white/80 font-semibold">100% возврат</span> по запросу на этапе предпродажи.</p>
+          <p>💛 <span className="text-white/80 font-semibold">Цена только растёт</span> — сейчас самый выгодный момент.</p>
+          <a
+            href="https://events.nethouse.ru/buy_tickets/164738"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-[13px] px-4 py-2.5 rounded-full no-underline self-start mt-1"
+          >
+            Билеты <ArrowRight size={11} />
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Group({ children, accent }) {
   return (
     <div className={`rounded-[18px] overflow-hidden border ${accent ? "border-primary/20" : "border-white/[0.08]"}`} style={{ background: "#161616" }}>
@@ -171,45 +212,25 @@ export default function X() {
                   <ArrowRight size={12} />
                 </div>
               </a>
-              {/* 2-column row */}
-              <div className="grid grid-cols-2 gap-2.5">
-                {/* Оценить спикера */}
-                <a
-                  href="https://platform.vidmk.ru/forum-vote"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-white border border-white/[0.08] active:scale-[.98] transition-transform"
-                  style={{ background: "#161616" }}
-                >
-                  <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">Форум</span>
-                  <div>
-                    <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Оценить спикера</div>
-                    <div className="text-[11px] text-white/45 mt-1">Честно оцените выступление, нам важно ваше мнение</div>
-                  </div>
-                  <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
-                    <ArrowRight size={12} />
-                  </div>
-                </a>
-                {/* VidMK27 */}
+              {/* Оценить спикера */}
               <a
-                href="https://events.nethouse.ru/buy_tickets/164738"
+                href="https://platform.vidmk.ru/forum-vote"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-black active:scale-[.98] transition-transform"
-                style={{ background: "linear-gradient(135deg, #FFCC24 0%, #f0a500 100%)" }}
+                className="relative rounded-[18px] p-3.5 min-h-[88px] flex flex-col justify-between no-underline text-white border border-white/[0.08] active:scale-[.98] transition-transform"
+                style={{ background: "#161616" }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold tracking-[.12em] uppercase opacity-60">Предпродажа</span>
-                </div>
+                <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">Форум</span>
                 <div>
-                  <div className="font-display font-black text-[22px] leading-none uppercase tracking-tight mt-2">VidMK27</div>
-                  <div className="text-[11px] opacity-65 mt-1">Билеты по низкой цене</div>
+                  <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Оценить спикера</div>
+                  <div className="text-[11px] text-white/45 mt-1">Честно оцените выступление, нам важно ваше мнение</div>
                 </div>
-                <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(0,0,0,.18)" }}>
+                <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
                   <ArrowRight size={12} />
                 </div>
               </a>
-              </div>
+              {/* VidMK27 expandable — full width */}
+              <Vidmk27Card />
             </div>
           </div>
 
