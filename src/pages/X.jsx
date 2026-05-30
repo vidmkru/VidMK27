@@ -229,10 +229,24 @@ export default function X() {
                     <ArrowRight size={12} />
                   </div>
                 </a>
-                {/* Afterparty */}
-                <AfterpartyCard open={afterpartyOpen} onToggle={() => setAfterpartyOpen(v => !v)} />
+                {/* VidMK27 */}
+                <a
+                  href="https://events.nethouse.ru/buy_tickets/164738"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-white border border-white/[0.08] active:scale-[.98] transition-transform"
+                  style={{ background: "#161616" }}
+                >
+                  <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">Следующий форум</span>
+                  <div>
+                    <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">VidMK27</div>
+                    <div className="text-[11px] text-white/45 mt-1">Предпродажа · 100% возврат</div>
+                  </div>
+                  <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
               </div>
-              {afterpartyOpen && <AfterpartyExpanded />}
             </div>
           </div>
 
