@@ -101,45 +101,7 @@ function ExpandBody({ text, btnText, btnHref }) {
   );
 }
 
-function AfterpartyCard({ open, onToggle }) {
-  return (
-    <button
-      onClick={onToggle}
-      className="relative rounded-[18px] p-3.5 min-h-[108px] w-full flex flex-col justify-between text-white border border-white/[0.08] active:scale-[.98] transition-transform text-left"
-      style={{ background: "#161616" }}
-    >
-      <div className="flex items-center justify-between">
-        <span className="text-[10px] font-bold tracking-[.12em] uppercase text-white/40">29 мая</span>
-        <span className="text-[9px] font-black tracking-[.1em] uppercase px-1.5 py-0.5 rounded-[6px] bg-primary text-black">20:00</span>
-      </div>
-      <div>
-        <div className="font-display font-black text-[17px] leading-none uppercase tracking-tight mt-2">Afterparty</div>
-        <div className="text-[11px] text-white/45 mt-1">Закрытая вечеринка</div>
-      </div>
-      <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,.08)" }}>
-        <ArrowRight size={12} style={{ transform: open ? "rotate(90deg)" : "none", transition: "transform .2s" }} />
-      </div>
-    </button>
-  );
-}
 
-function AfterpartyExpanded() {
-  return (
-    <div className="rounded-[18px] border border-white/[0.08] px-4 py-4 text-[12px] text-white/60 leading-relaxed flex flex-col gap-3" style={{ background: "#161616" }}>
-      <p className="text-white/80">Закрытая вечеринка со спикерами после первого дня форума. Барбекю формат, вкусная еда, разные напитки, негромкая музыка. Спикеры и партнёры форума. 500 гостей эксклюзивно.</p>
-      <p>29 мая · 20:00 · <a href="https://yandex.ru/maps/-/CPwkZR~Z" target="_blank" rel="noopener noreferrer" className="text-primary underline">New Media</a> (15 мин пешком)</p>
-      <p>Вход по пригласительным. Входит в билет <span className="text-white/80 font-semibold">VIP</span>. В билетах <span className="text-white/80 font-semibold">Standart</span> и <span className="text-white/80 font-semibold">PRO</span> можно докупить за <span className="text-primary font-semibold">4 500 ₽</span>.</p>
-      <a
-        href="https://events.nethouse.ru/buy_tickets/135311/258506.258509.258512.317195.318176"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 bg-primary text-black font-bold text-[12px] px-4 py-2.5 rounded-full no-underline self-start"
-      >
-        Докупить опцию <ArrowRight size={11} />
-      </a>
-    </div>
-  );
-}
 
 function Group({ children, accent }) {
   return (
@@ -175,7 +137,6 @@ function MapModal({ onClose }) {
 }
 
 export default function X() {
-  const [afterpartyOpen, setAfterpartyOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   return (
     <div className="min-h-screen flex flex-col items-center font-text" style={{ background: "#0b0b0b" }}>
@@ -229,10 +190,26 @@ export default function X() {
                     <ArrowRight size={12} />
                   </div>
                 </a>
-                {/* Afterparty */}
-                <AfterpartyCard open={afterpartyOpen} onToggle={() => setAfterpartyOpen(v => !v)} />
+                {/* VidMK27 */}
+              <a
+                href="https://events.nethouse.ru/buy_tickets/164738"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative rounded-[18px] p-3.5 min-h-[108px] flex flex-col justify-between no-underline text-black active:scale-[.98] transition-transform"
+                style={{ background: "linear-gradient(135deg, #FFCC24 0%, #f0a500 100%)" }}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold tracking-[.12em] uppercase opacity-60">Предпродажа</span>
+                </div>
+                <div>
+                  <div className="font-display font-black text-[22px] leading-none uppercase tracking-tight mt-2">VidMK27</div>
+                  <div className="text-[11px] opacity-65 mt-1">Билеты по низкой цене</div>
+                </div>
+                <div className="absolute right-3 bottom-3 w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: "rgba(0,0,0,.18)" }}>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
               </div>
-              {afterpartyOpen && <AfterpartyExpanded />}
             </div>
           </div>
 
