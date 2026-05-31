@@ -79,7 +79,7 @@ export default function Tickets() {
             <div className="absolute -top-3 right-6 bg-white/10 border border-white/20 text-white/70 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">Online</div>
             <div className="font-display text-3xl font-black uppercase tracking-tight text-white/80">Online</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
-              {["Онлайн-трансляция 29-30 мая", "Записи VidMK26", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
+              {["Записи VidMK26", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
             </ul>
@@ -126,7 +126,7 @@ export default function Tickets() {
                   <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary/70 underline underline-offset-2 hover:text-primary">platform.vidmk.ru</a>
                 </span>
               </li>
-              {["Без онлайн-трансляции", "Без презентаций спикеров"].map((f) =>
+              {["Без презентаций спикеров"].map((f) =>
                <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-red-400/60 before:font-bold text-red-400/60">{f}</li>
                )}
               <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">Нетворкинг-чат форума</li>
@@ -147,7 +147,7 @@ export default function Tickets() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
             <div className="font-display text-3xl font-black uppercase tracking-tight relative z-10">Standart</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5] relative z-10">
-              {["Офлайн-участие 2 дня", "Онлайн-трансляция", "Записи VidMK26, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
+              {["Офлайн-участие 2 дня", "Записи VidMK26, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
             </ul>
@@ -162,7 +162,7 @@ export default function Tickets() {
           <div className="rounded-3xl p-7 flex flex-col gap-4 bg-primary text-black hover:-translate-y-1 transition-all">
             <div className="font-display text-3xl font-black uppercase tracking-tight">PRO</div>
             <ul className="flex flex-col gap-2 text-[13px] text-black">
-              {["Офлайн-участие 2 дня", "Онлайн-трансляция", "Записи VidMK26 и VidMK25, 3 месяца доступа", "Зал менторов с консультациями от спикеров", "Ротация вашей визитки на экранах"].map((f) =>
+              {["Офлайн-участие 2 дня", "Записи VidMK26 и VidMK25, 3 месяца доступа", "Зал менторов с консультациями от спикеров", "Ротация вашей визитки на экранах"].map((f) =>
                   <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">{f}</li>
                   )}
                 </ul>

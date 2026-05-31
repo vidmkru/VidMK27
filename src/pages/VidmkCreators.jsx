@@ -146,39 +146,9 @@ export default function VidmkCreators() {
             {/* Venue & schedule info block */}
             <div className="mt-6 flex flex-col sm:flex-row gap-6 sm:gap-10 items-center justify-center">
               <div className="text-center sm:text-left">
-                <div className="font-display text-base font-black uppercase text-white tracking-tight">Soluxe Hotel Moscow</div>
-                <div className="text-xs text-white/50 mt-1">ул. Вильгельма Пика, д.16 · м. Ботанический сад</div>
-                <div className="flex gap-3 justify-center sm:justify-start mt-1.5 items-center flex-wrap">
-                  <a href="https://yandex.ru/maps/?text=Soluxe+Hotel+Moscow" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70">Яндекс карты</a>
-                  <a href="https://2gis.ru/search/Soluxe%20Hotel%20Moscow" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70">2GIS</a>
-                  <div className="relative group">
-                    <button className="flex items-center gap-1 text-xs text-white/50 hover:text-white/80 transition-colors">
-                      <span>Парковка/Каршеринг</span>
-                      <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[10px] font-bold flex-shrink-0">i</span>
-                    </button>
-                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 mb-2 hidden group-hover:block bg-black/95 border border-white/20 rounded-xl p-3 w-[calc(100vw-40px)] max-w-[240px] text-[11px] leading-relaxed z-50 shadow-xl">
-                      <p className="text-white/80 mb-1.5">Парковка на территории отеля — <span className="text-primary">150 ₽/час</span>, <span className="text-primary">1 500 ₽/сутки</span>.</p>
-                      <p className="text-red-400/80">Каршеринг не рекомендуем. Ближайшая городская парковка в 15 мин от отеля.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="w-px h-10 bg-white/15 hidden sm:block" />
-              <div className="text-center sm:text-left">
-                <div className="font-display text-base font-black uppercase text-white tracking-tight">29–30 мая 2026</div>
-                <div className="text-xs text-white/50 mt-1">10:00 — 20:00</div>
-              </div>
-              <div className="w-px h-10 bg-white/15 hidden sm:block" />
-              <div className="text-center sm:text-left">
-                <div className="font-display text-base font-black uppercase text-primary tracking-tight">AfterParty</div>
-                <div className="text-xs text-white/50 mt-1">29 мая · после 20:00</div>
-                <a href="#afterparty" onClick={(e) => { e.preventDefault(); document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" }); }} className="text-xs text-white/40 underline underline-offset-2 hover:text-primary transition-colors">Подробнее</a>
-              </div>
-              <div className="w-px h-10 bg-white/15 hidden sm:block" />
-              <div className="text-center sm:text-left">
-                <div className="font-display text-base font-black uppercase text-primary tracking-tight">Online</div>
-                <div className="text-xs text-white/50 mt-1">900 ₽</div>
-                <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-xs text-white/40 underline underline-offset-2 hover:text-primary transition-colors">Подробнее</a>
+                <div className="font-display text-base font-black uppercase text-primary tracking-tight">Лекции форума</div>
+                <div className="text-xs text-white/50 mt-1">Записи всех залов · platform.vidmk.ru</div>
+                <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2 hover:opacity-70 mt-1 inline-block">Смотреть</a>
               </div>
             </div>
           </div>
@@ -193,11 +163,11 @@ export default function VidmkCreators() {
             </h1>
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center w-full px-4">
               <MagneticButton
-                onClick={() => document.getElementById("price")?.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => window.open("https://platform.vidmk.ru", "_blank")}
                 variant="primary"
                 className="w-full sm:w-auto">
                 
-                Купить билет
+                Записи
               </MagneticButton>
               <MagneticButton
                 onClick={() => window.open("https://rasp.vidmk.ru/", "_blank")}
@@ -250,24 +220,16 @@ export default function VidmkCreators() {
                 allowFullScreen
               />
             </div>
-            {/* Online stream options */}
-            <div className="text-sm text-white/60 mb-4">Онлайн эфир форума:</div>
+            {/* Recordings links */}
+            <div className="text-sm text-white/60 mb-4">Записи лекций форума:</div>
             <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-              <a
-                href="https://platform.vidmk.ru"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border border-white/20 rounded-full px-4 py-2 text-sm text-white/80 font-semibold whitespace-nowrap text-center hover:border-white/40 hover:text-white transition-colors"
-              >
-                Бесплатно · Зал 7
-              </a>
               <a
                 href="https://platform.vidmk.ru"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-primary/50 rounded-full px-4 py-2 text-sm text-primary font-semibold whitespace-nowrap text-center hover:border-primary hover:bg-primary hover:text-black transition-colors"
               >
-                Все залы · 900 ₽
+                Смотреть записи
               </a>
               <a
                 href="https://rasp.vidmk.ru"
@@ -377,15 +339,15 @@ export default function VidmkCreators() {
             </div>
             <div className="text-center space-y-6">
               <div className="text-sm text-white/70 leading-relaxed max-w-[600px] mx-auto">
-                <div>Для поддержки индустрии мы уменьшили цену Онлайн эфира до <span className="text-primary font-semibold">900 рублей</span>.</div>
-                <div className="mt-1">7й зал кейсов для Брендов доступен <span className="text-primary font-semibold">бесплатно онлайн</span>.</div>
+                <div>Записи всех залов форума доступны на <span className="text-primary font-semibold">platform.vidmk.ru</span>.</div>
               </div>
               <a
-                href="#price"
-                onClick={(e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth" }); }}
+                href="https://platform.vidmk.ru"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
               >
-                Купить билеты
+                Смотреть записи
               </a>
             </div>
           </div>
@@ -472,12 +434,12 @@ export default function VidmkCreators() {
             Встретимся на<br /><span className="text-primary">VidMK26</span>.
           </h2>
           <p className="text-base text-white/55 max-w-[500px] mx-auto mb-10 leading-relaxed">
-            Soluxe Hotel Moscow. Количество мест ограничено — успей забрать свой билет по лучшей цене.
+            Записи всех залов VidMK26 уже доступны на платформе.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <a href="#price" onClick={(e) => {e.preventDefault();document.getElementById("price")?.scrollIntoView({ behavior: "smooth" });}}
+            <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
-              Купить билет
+              Смотреть записи
             </a>
             <a href="https://rasp.vidmk.ru/" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 border border-white/20 text-white font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors">
