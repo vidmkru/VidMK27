@@ -73,8 +73,13 @@ export default function Tickets() {
         </div>
 
         {/* Date badge */}
-        <div className="mt-6 mb-2 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/40 bg-primary/10">
-          <span className="text-primary font-bold text-sm tracking-wider">12–13 июня 2027 · Москва</span>
+        <div className="mt-6 mb-2 flex flex-wrap gap-3 items-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/40 bg-primary/10">
+            <span className="text-primary font-bold text-sm tracking-wider">12–13 июня 2027 · Москва</span>
+          </div>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/20 border border-red-500/50">
+            <span className="text-red-400 font-black text-sm tracking-wider uppercase">⚡ Раннее предложение</span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-8">
@@ -112,11 +117,12 @@ export default function Tickets() {
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
               <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">
-                <span className="text-primary font-semibold">🎁 Бонус: +1 встреча в клубе HoV</span>
+                <span className="text-primary font-semibold">🎁 Бонус: +1 встреча в клубе <a href="https://hov.pro" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:opacity-70">HoV</a></span>
               </li>
             </ul>
-            <div className="mt-2 relative z-10">
-              <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">9 700 ₽</span>
+            <div className="mt-2 relative z-10 flex items-baseline gap-3 flex-wrap">
+              <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">5 900 ₽</span>
+              <span className="font-display text-[18px] font-black tracking-tight whitespace-nowrap leading-none text-white/30 line-through">9 700 ₽</span>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/164738" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</a>
           </div>
@@ -129,12 +135,13 @@ export default function Tickets() {
                   <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">{f}</li>
               )}
               <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">
-                <span className="font-semibold">🎁 Бонус: +2 встречи в клубе HoV</span>
+                <span className="font-semibold">🎁 Бонус: +2 встречи в клубе <a href="https://hov.pro" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:opacity-70">HoV</a></span>
               </li>
             </ul>
             <div className="mt-2">
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">19 900 ₽</span>
+              <div className="flex items-baseline gap-3 flex-wrap">
+                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">10 900 ₽</span>
+                <span className="font-display text-[18px] font-black tracking-tight whitespace-nowrap leading-none text-black/40 line-through">19 900 ₽</span>
               </div>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/164738" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-black text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
@@ -150,8 +157,9 @@ export default function Tickets() {
               )}
             </ul>
             <div className="mt-2">
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap leading-none">69 900 ₽</span>
+              <div className="flex items-baseline gap-3 flex-wrap">
+                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap leading-none">49 900 ₽</span>
+                <span className="font-display text-[18px] font-black tracking-tight whitespace-nowrap leading-none text-white/30 line-through">69 900 ₽</span>
               </div>
             </div>
             <a href="https://events.nethouse.ru/buy_tickets/164738" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
