@@ -72,71 +72,32 @@ export default function Tickets() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mt-14">
+        {/* Date badge */}
+        <div className="mt-6 mb-2 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/40 bg-primary/10">
+          <span className="text-primary font-bold text-sm tracking-wider">12–13 июня 2027 · Москва</span>
+        </div>
 
-          {/* ONLINE */}
-          <div id="online" className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/15 hover:-translate-y-1 transition-all relative">
-            <div className="absolute -top-3 right-6 bg-white/10 border border-white/20 text-white/70 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">Online</div>
-            <div className="font-display text-3xl font-black uppercase tracking-tight text-white/80">Online</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-8">
+
+          {/* ЛЕКЦИИ (ex-Online) — highlighted */}
+          <div id="online" className="rounded-3xl p-7 flex flex-col gap-4 border-2 border-primary hover:-translate-y-1 transition-all relative" style={{ background: "linear-gradient(135deg, #0f0a00 0%, #1a1000 100%)" }}>
+            <div className="absolute -top-3 left-6 bg-primary text-black px-3.5 py-1.5 rounded-full text-[11px] font-black tracking-wider uppercase">Записи</div>
+            <div className="font-display text-3xl font-black uppercase tracking-tight text-primary">Лекции</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
-              {["Записи VidMK26", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
+              {["Записи всех залов форума", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
             </ul>
             <div className="mt-2 space-y-3">
               <div className="border border-primary/40 rounded-xl px-4 py-3 flex flex-col gap-1 w-full">
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">900 ₽</span>
+                  <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none text-primary">900 ₽</span>
                   <span className="text-xs text-white/40">/ мес</span>
                 </div>
                 <span className="text-xs text-primary font-bold uppercase tracking-wider">Все залы</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="border border-primary/40 rounded-xl px-4 py-3 flex flex-col gap-1 w-full">
-                  <div className="flex items-center gap-2">
-                    <div className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-primary">0 ₽</div>
-                    <div className="relative group">
-                      <button className="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-white/50 hover:text-white/70 hover:border-white/50 transition-colors flex-shrink-0">
-                        <span className="text-[10px] font-bold">i</span>
-                      </button>
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-black/90 border border-white/40 rounded-lg p-2.5 w-52 text-[11px] text-white/90 leading-relaxed z-10 whitespace-normal">
-                        Зал 7 Бренды: доступен онлайн бесплатно. Здесь выступают продакшны с темами о видео, как инструменте продвижения. Он интересен и клиентам, и специалистам.
-                      </div>
-                    </div>
-                  </div>
-                  <span className="text-xs text-primary font-bold uppercase tracking-wider">ЗАЛ 7 БРЕНДЫ</span>
-                </div>
-              </div>
             </div>
-            <a href="https://platform.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Перейти и выбрать</a>
-          </div>
-
-          {/* ONE DAY */}
-          <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/15 hover:-translate-y-1 transition-all relative">
-            <div className="absolute -top-3 right-6 bg-white/10 border border-white/20 text-white/70 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">1 день</div>
-            <div className="font-display text-3xl font-black uppercase tracking-tight text-white/80">One Day</div>
-            <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
-              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">
-                <strong>Офлайн 29 или 30 мая</strong>
-              </li>
-              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-red-400/60 before:font-bold text-red-400/60">
-                Записи не включены
-                <span className="block text-[11px] text-white/35 mt-0.5">
-                  * доступны отдельно<br />за 900 ₽/мес —{" "}
-                  <a href="https://platform.vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary/70 underline underline-offset-2 hover:text-primary">platform.vidmk.ru</a>
-                </span>
-              </li>
-              {["Без презентаций спикеров"].map((f) =>
-               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-red-400/60 before:font-bold text-red-400/60">{f}</li>
-               )}
-              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">Нетворкинг-чат форума</li>
-            </ul>
-            <div className="mt-2">
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">4 900 ₽</span>
-              </div>
-            </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center border-2 border-primary text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-primary hover:text-black transition-colors mt-auto">Купить билет</a>
+            <a href="https://platform.vidmk.ru/" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto">Смотреть записи</a>
           </div>
 
           {/* STANDART */}
@@ -147,31 +108,36 @@ export default function Tickets() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
             <div className="font-display text-3xl font-black uppercase tracking-tight relative z-10">Standart</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5] relative z-10">
-              {["Офлайн-участие 2 дня", "Записи VidMK26, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
+              {["Офлайн-участие 2 дня", "Записи VidMK27, 1 месяц доступа", "Презентации спикеров", "Нетворкинг-чат форума"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">{f}</li>
               )}
+              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary before:font-bold">
+                <span className="text-primary font-semibold">🎁 Бонус: +1 встреча в клубе HoV</span>
+              </li>
             </ul>
             <div className="mt-2 relative z-10">
               <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">9 700 ₽</span>
             </div>
-            <a href="#discounts" onClick={(e) => {e.preventDefault();document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth" });}} className="text-[12px] text-primary/70 hover:text-primary transition-colors underline underline-offset-2 text-center relative z-10 block mt-4">Хочу цену ниже</a>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</a>
+            <a href="https://events.nethouse.ru/buy_tickets/164738" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-primary text-black font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-white transition-colors mt-auto relative z-10">Купить билет</a>
           </div>
 
           {/* PRO */}
           <div className="rounded-3xl p-7 flex flex-col gap-4 bg-primary text-black hover:-translate-y-1 transition-all">
             <div className="font-display text-3xl font-black uppercase tracking-tight">PRO</div>
             <ul className="flex flex-col gap-2 text-[13px] text-black">
-              {["Офлайн-участие 2 дня", "Записи VidMK26 и VidMK25, 3 месяца доступа", "Зал менторов с консультациями от спикеров", "Ротация вашей визитки на экранах"].map((f) =>
+              {["Офлайн-участие 2 дня", "Записи VidMK27 и VidMK26, 3 месяца доступа", "Зал менторов с консультациями от спикеров", "Ротация вашей визитки на экранах"].map((f) =>
                   <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">{f}</li>
-                  )}
-                </ul>
+              )}
+              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:font-bold">
+                <span className="font-semibold">🎁 Бонус: +2 встречи в клубе HoV</span>
+              </li>
+            </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight whitespace-nowrap leading-none">19 900 ₽</span>
               </div>
             </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-black text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
+            <a href="https://events.nethouse.ru/buy_tickets/164738" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-black text-primary font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#1a1a1a] transition-colors mt-auto">Купить билет</a>
           </div>
 
           {/* VIP */}
@@ -179,20 +145,16 @@ export default function Tickets() {
             <div className="absolute -top-3 right-6 bg-[#7c3aed] text-white px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase">VIP</div>
             <div className="font-display text-3xl font-black uppercase tracking-tight text-[#c4b5fd]">VIP</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5]">
-              {["Приоритетный доступ ко ВСЕМ залам 2 дня", "Записи всех лекций, 6 месяцев доступа", "Доступ в спикерскую", "Клуб продакшнов — 3 месяца", "Горячие обеды оба дня", "Такси бизнес-класса 2 дня", "Личный менеджер 24/7"].map((f) =>
+              {["Приоритетный доступ ко ВСЕМ залам 2 дня", "Записи всех лекций, 6 месяцев доступа", "Доступ в спикерскую", "Клуб продакшнов — 3 месяца", "Горячие обеды оба дня", "Такси бизнес-класса 2 дня", "Личный менеджер 24/7", "AfterParty"].map((f) =>
               <li key={f} className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-[#c4b5fd] before:font-bold">{f}</li>
               )}
-              <li className="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-[#c4b5fd] before:font-bold">
-                AfterParty{" "}
-                <a href="#afterparty" onClick={(e) => {e.preventDefault();document.getElementById("afterparty")?.scrollIntoView({ behavior: "smooth" });}} className="text-[#c4b5fd] underline underline-offset-2 hover:opacity-70 transition-opacity text-xs">Подробнее</a>
-              </li>
             </ul>
             <div className="mt-2">
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="font-display text-[26px] md:text-[30px] font-black tracking-tight text-[#c4b5fd] whitespace-nowrap leading-none">69 900 ₽</span>
               </div>
             </div>
-            <a href="https://events.nethouse.ru/buy_tickets/135311" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
+            <a href="https://events.nethouse.ru/buy_tickets/164738" target="_blank" rel="noopener noreferrer" className="w-full block text-center bg-[#7c3aed] text-white font-bold text-[14px] py-[16px] rounded-full tracking-wider uppercase hover:bg-[#6d28d9] transition-colors mt-auto">Купить билет</a>
           </div>
         </div>
 
