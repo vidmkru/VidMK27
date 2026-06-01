@@ -311,11 +311,6 @@ export default function VidmkCreators() {
         <CreatorsSpeakers appearance={["Main"]} />
       </div>
 
-      {/* CLOSED PARTY / AFTERPARTY */}
-      <div id="afterparty">
-        <ClosedPartySection />
-      </div>
-
       {/* 10 FEATURES */}
       <div id="features">
         <FeaturesSection />
@@ -337,9 +332,6 @@ export default function VidmkCreators() {
 
       {/* FEEDBACK */}
       <FeedbackSection />
-
-      {/* CLOSED PARTY (end of page) */}
-      <ClosedPartySection />
 
       {/* ORGANIZER WORD */}
       <OrganizerWord />
