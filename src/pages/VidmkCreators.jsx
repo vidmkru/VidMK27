@@ -15,6 +15,7 @@ import InviteSection from "../components/creators/InviteSection";
 import OrganizerWord from "../components/creators/OrganizerWord";
 import EcosystemSection from "../components/creators/EcosystemSection";
 import SchoolsCarousel from "../components/creators/SchoolsCarousel.jsx";
+import StudioPlayer from "../components/creators/StudioPlayer.jsx";
 import PartnerIntegration from "../components/creators/PartnerIntegration";
 import RegionsPromoBlock from "../components/creators/RegionsPromoBlock";
 import Footer from "../components/vidmk/Footer";
@@ -211,15 +212,8 @@ export default function VidmkCreators() {
             <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
               <span className="w-8 h-px bg-primary" />Онлайн студия. Кризис. Индустрия Кино Видео AI.
             </span>
-            <div className="rounded-2xl overflow-hidden aspect-video border border-white/10 mb-6">
-              <iframe
-                src="https://kinescope.io/embed/0cAmyP7Z3wBqMnmowYtNB7"
-                className="w-full h-full"
-                style={{ border: "none" }}
-                allow="autoplay; fullscreen"
-                allowFullScreen
-              />
-            </div>
+            {/* Day tabs */}
+            <StudioPlayer />
             {/* Recordings links */}
             <div className="text-sm text-white/60 mb-4">Записи лекций форума:</div>
             <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
