@@ -39,7 +39,7 @@ const STATS = [
 const SECTIONS = [
   ["speakers", "Спикеры"],
   ["afterparty", "Afterparty"],
-  ["features", "Что будет"],
+  ["features", "Что было"],
   ["price", "Билеты"],
   ["discounts", "Скидки"],
   ["venue", "Где и когда"],
