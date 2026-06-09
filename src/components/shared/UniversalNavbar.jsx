@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { X, Menu, Send, Phone, Settings } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -8,15 +8,6 @@ export default function UniversalNavbar({ sections = [] }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [numIndex, setNumIndex] = useState(0);
-  const NUMS = ["26", "27"];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setNumIndex(v => (v + 1) % NUMS.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -72,20 +63,7 @@ export default function UniversalNavbar({ sections = [] }) {
             onClick={goHome} 
             className="font-display text-[22px] font-black tracking-tight text-white hover:text-primary transition-colors shrink-0"
           >
-            <span className="text-primary inline-block overflow-hidden align-baseline" style={{ height: "1em", lineHeight: "1em" }}>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={NUMS[numIndex]}
-                  initial={{ y: "100%" }}
-                  animate={{ y: "0%" }}
-                  exit={{ y: "-100%" }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  style={{ display: "inline-block", lineHeight: "1em" }}
-                >
-                  {NUMS[numIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
+            VidMK<span className="text-primary">26</span>
           </button>
 
           {/* Desktop links - sections left */}

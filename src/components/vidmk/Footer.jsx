@@ -60,7 +60,7 @@ export default function Footer({ pageLinks, pageDescription }) {
           {/* Контакты */}
           <div>
             <h5 className="text-[11px] tracking-[.14em] uppercase text-white/35 font-semibold mb-4">Контакты</h5>
-            
+            <a href="tel:+79226777878" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">+7 922 677-78-78</a>
             <a href="mailto:info@vidmk.ru" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">info@vidmk.ru</a>
             <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Анна — партнёры</a>
             <a href="https://t.me/VidMK_support" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 py-1.5 hover:text-primary transition-colors">Диана — поддержка</a>
