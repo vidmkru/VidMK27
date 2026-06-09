@@ -402,11 +402,6 @@ export default function Pitching() {
       {/* COLLABORATION */}
       <CollaborationSection />
 
-      {/* VENUE */}
-      <div id="venue">
-        <VenueBlock />
-      </div>
-
       <Footer
         pageDescription="Питчинг VidMK26 — возможность реализовать свои идеи на ведущих телеканалах и платформах."
         pageLinks={[
