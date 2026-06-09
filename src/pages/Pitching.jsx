@@ -155,6 +155,64 @@ export default function Pitching() {
         </div>
       </section>
 
+      {/* ПОБЕДИТЕЛИ */}
+      <section className="py-16 md:py-20 bg-[#050505]">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
+            <span className="w-8 h-px bg-primary" />Результаты питчинга
+          </span>
+          <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-10">
+            Победители <span className="text-primary">питчинга</span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Сериалы */}
+            <div className="bg-[#0a0a0a] border border-primary/30 rounded-2xl p-8 relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-2xl">⭐️</span>
+                <h3 className="font-display text-xl font-black uppercase tracking-tight text-primary">Сериалы</h3>
+              </div>
+              <ul className="space-y-3">
+                {[
+                  { title: '«Множитель»', author: 'Владимира Соломонова' },
+                  { title: '«Авторазборка»', author: 'Эдуарда Павленко' },
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-base text-white/80">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2.5 flex-shrink-0" />
+                    <div>
+                      <span className="font-bold">{item.title}</span>
+                      <span className="text-white/50"> {item.author}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Шоу */}
+            <div className="bg-[#0a0a0a] border border-primary/30 rounded-2xl p-8 relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-2xl">⭐️</span>
+                <h3 className="font-display text-xl font-black uppercase tracking-tight text-primary">Шоу</h3>
+              </div>
+              <ul className="space-y-3">
+                {[
+                  { title: '«И снова "Да!"»', author: 'Елены Пантелеевой и Марии Цветковой' },
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-base text-white/80">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2.5 flex-shrink-0" />
+                    <div>
+                      <span className="font-bold">{item.title}</span>
+                      <span className="text-white/50"> {item.author}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ЦЕЛЬ ПИТЧИНГА */}
       <section className="py-20 md:py-28 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
