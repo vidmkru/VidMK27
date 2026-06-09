@@ -26,22 +26,22 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
   };
 
   return (
-    <div ref={ref} className="relative h-[58vh] min-h-[400px] overflow-hidden flex items-center justify-center">
+    <div ref={ref} className="relative h-[58vh] min-h-[400px] overflow-hidden flex items-center justify-center hidden">
       {/* Parallax photo */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 hidden"
         style={{ transform: `translateY(${offset}px) scale(1.18)`, willChange: "transform" }}>
         
         <img
           src={photo}
           alt=""
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover hidden"
           style={{ objectPosition }} />
         
       </div>
 
       {/* Overlays */}
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-black/60 hidden" />
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black to-transparent hidden" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent" />
 
