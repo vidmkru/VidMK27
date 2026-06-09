@@ -32,9 +32,9 @@ export default function CommunitySection() {
             Меняем индустрию.
           </p>
           
-          <div className="text-xs tracking-[.18em] uppercase text-white/50 font-semibold mb-6 hidden">
-            29–30 мая 2026 · Москва + Онлайн
-          </div>
+          
+
+          
 
           <div className="text-sm text-white/70 leading-relaxed mb-8 max-w-[600px]">
             <div>Записи форума доступны по подписке за <span className="text-primary font-semibold">900 рублей</span>.</div>
