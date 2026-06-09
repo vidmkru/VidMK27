@@ -118,7 +118,7 @@ export default function Pitching() {
           <p className="font-display text-[clamp(16px,2vw,26px)] text-white/60 text-center mb-6 font-bold uppercase tracking-tight">
             Для сценаристов, авторов, режиссеров и продюсеров
           </p>
-          <p className="text-base text-white/50 max-w-[700px] mx-auto text-center leading-relaxed mb-8">Сбор заявок закрыт. Защита проектов состоится 30 мая в рамках форума <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">VidMK26</a>.
+          <p className="text-base text-white/50 max-w-[700px] mx-auto text-center leading-relaxed mb-8 hidden">Сбор заявок закрыт. Защита проектов состоится 30 мая в рамках форума <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">VidMK26</a>.
 
           </p>
 
