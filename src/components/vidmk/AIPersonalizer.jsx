@@ -164,7 +164,7 @@ ${FORUM_CONTEXT}
 - Жирный тезис — конкретная польза или действие (3–6 слов)
 - Пояснение — максимум 12 слов, без воды, с конкретикой (зал, доклад, формат или профессиональный инсайт)
 - Минимум 2 пункта в каждой категории должны ссылаться на конкретный доклад или зал из программы
-- Пиши на русском, уверенно и профессионально`,
+- Пиши на русском, уверенно и профессионально`
       });
 
       setResult(typeof res === "string" ? res : res?.text || JSON.stringify(res));
@@ -181,7 +181,7 @@ ${FORUM_CONTEXT}
             <span className="w-8 h-px bg-primary" />AI-персонализация
           </span>
           <h2 className="font-display text-[clamp(24px,3.2vw,48px)] leading-[1.05] tracking-tight uppercase font-black mb-4">
-            Зачем вам <span className="text-primary">VidMK26</span>?
+            Зачем вам <span className="text-primary">VIDMK27</span>?
           </h2>
           <p className="text-base text-white/55 mb-10 leading-relaxed">
             Введите вашу должность — и ИИ объяснит, какую конкретную пользу принесёт вам этот форум.
@@ -194,38 +194,38 @@ ${FORUM_CONTEXT}
               onChange={(e) => setPosition(e.target.value)}
               placeholder="Например: CMO, видеограф, основатель агентства..."
               className="flex-1 bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder-white/30 outline-none focus:border-primary transition-colors"
-              disabled={loading}
-            />
+              disabled={loading} />
+            
             <button
               type="submit"
               disabled={loading || !position.trim()}
-              className="flex items-center justify-center gap-2 bg-primary text-black font-bold text-sm px-7 py-4 rounded-2xl uppercase tracking-wider hover:bg-white transition-colors disabled:opacity-50 whitespace-nowrap"
-            >
-              {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Sparkles className="w-4 h-4" />
-              )}
+              className="flex items-center justify-center gap-2 bg-primary text-black font-bold text-sm px-7 py-4 rounded-2xl uppercase tracking-wider hover:bg-white transition-colors disabled:opacity-50 whitespace-nowrap">
+              
+              {loading ?
+              <Loader2 className="w-4 h-4 animate-spin" /> :
+
+              <Sparkles className="w-4 h-4" />
+              }
               {loading ? "Думаю..." : "Узнать"}
             </button>
           </form>
 
-          {result && (
-            <div className="mt-8 bg-primary/5 border border-primary/20 rounded-2xl p-6 text-sm text-white/80 leading-relaxed">
+          {result &&
+          <div className="mt-8 bg-primary/5 border border-primary/20 rounded-2xl p-6 text-sm text-white/80 leading-relaxed">
               <ReactMarkdown
-                components={{
-                  strong: ({ children }) => <strong className="text-white font-bold">{children}</strong>,
-                  p: ({ children }) => <p className="mb-3">{children}</p>,
-                  ul: ({ children }) => <ul className="space-y-2 mb-4">{children}</ul>,
-                  li: ({ children }) => <li className="flex gap-2"><span className="text-primary mt-0.5">•</span><span>{children}</span></li>,
-                }}
-              >
+              components={{
+                strong: ({ children }) => <strong className="text-white font-bold">{children}</strong>,
+                p: ({ children }) => <p className="mb-3">{children}</p>,
+                ul: ({ children }) => <ul className="space-y-2 mb-4">{children}</ul>,
+                li: ({ children }) => <li className="flex gap-2"><span className="text-primary mt-0.5">•</span><span>{children}</span></li>
+              }}>
+              
                 {result}
               </ReactMarkdown>
             </div>
-          )}
+          }
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
