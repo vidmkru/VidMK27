@@ -22,9 +22,9 @@ export default function Networking() {
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-7">
             Тренды, которые <span className="text-primary">изменят</span><br />стратегию контента.
           </h2>
-          <p className="text-lg text-white/55 leading-relaxed max-w-[620px] hidden">
-            Восемь направлений, которые определят победителей видеомаркетинга в 2026 году. Мы разберём каждый из них на форуме.
-          </p>
+          
+
+          
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 mt-12">
           <div className="flex flex-col border-t border-white/10">
