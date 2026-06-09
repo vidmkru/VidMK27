@@ -69,7 +69,6 @@ export default function Footer({ pageLinks, pageDescription }) {
         </div>
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between text-white/35 text-xs gap-3">
           <span>© 2026 VidMK. Все права защищены.</span>
-          <span>Форум проводится в Soluxe Hotel Moscow, 29–30 мая 2026</span>
         </div>
       </div>
     </footer>);
