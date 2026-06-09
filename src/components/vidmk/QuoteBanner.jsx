@@ -30,14 +30,14 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
       {/* Parallax photo */}
       <div
         className="absolute inset-0"
-        style={{ transform: `translateY(${offset}px) scale(1.18)`, willChange: "transform" }}
-      >
+        style={{ transform: `translateY(${offset}px) scale(1.18)`, willChange: "transform" }}>
+        
         <img
           src={photo}
           alt=""
           className="w-full h-full object-cover"
-          style={{ objectPosition }}
-        />
+          style={{ objectPosition }} />
+        
       </div>
 
       {/* Overlays */}
@@ -50,24 +50,24 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
         <span className="font-display text-primary text-[72px] leading-none opacity-25 -mb-4 select-none">"</span>
         <p className="font-display text-[clamp(18px,2.6vw,36px)] font-black uppercase leading-[1.12] tracking-tight text-white text-balance">
           <span className="block">{quote}</span>
-          {highlight && (
-            <span className="block text-primary">{highlight}</span>
-          )}
+          {highlight &&
+          <span className="block text-primary">{highlight}</span>
+          }
         </p>
-        {sub && (
-          <div className="flex items-center gap-3 mt-1">
+        {sub &&
+        <div className="flex items-center gap-3 mt-1 hidden">
             <span className="w-10 h-px bg-primary/50" />
             <span className="text-[11px] tracking-[.18em] uppercase text-white/40 font-semibold">{sub}</span>
             <span className="w-10 h-px bg-primary/50" />
           </div>
-        )}
+        }
         <button
           onClick={() => scrollTo("price")}
-          className="mt-2 inline-flex items-center gap-2.5 bg-primary text-black font-bold text-[13px] px-7 py-[14px] rounded-full tracking-wider uppercase hover:bg-white hover:-translate-y-0.5 transition-all"
-        >
+          className="mt-2 inline-flex items-center gap-2.5 bg-primary text-black font-bold text-[13px] px-7 py-[14px] rounded-full tracking-wider uppercase hover:bg-white hover:-translate-y-0.5 transition-all">
+          
           Купить билет <ArrowRight className="w-4 h-4" />
         </button>
       </div>
-    </div>
-  );
+    </div>);
+
 }
