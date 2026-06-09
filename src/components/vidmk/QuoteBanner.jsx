@@ -42,16 +42,16 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
 
       {/* Overlays */}
       <div className="absolute inset-0 bg-black/60" />
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black to-transparent hidden" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent" />
 
       {/* Content */}
       <div className="relative z-10 text-center px-6 w-full max-w-[1000px] mx-auto flex flex-col items-center gap-5">
-        <span className="font-display text-primary text-[72px] leading-none opacity-25 -mb-4 select-none">"</span>
+        <span className="font-display text-primary text-[72px] leading-none opacity-25 -mb-4 select-none hidden">"</span>
         <p className="font-display text-[clamp(18px,2.6vw,36px)] font-black uppercase leading-[1.12] tracking-tight text-white text-balance">
-          <span className="block">{quote}</span>
+          <span className="block hidden">{quote}</span>
           {highlight &&
-          <span className="block text-primary">{highlight}</span>
+          <span className="block text-primary hidden">{highlight}</span>
           }
         </p>
         {sub &&
@@ -63,7 +63,7 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
         }
         <button
           onClick={() => scrollTo("price")}
-          className="mt-2 inline-flex items-center gap-2.5 bg-primary text-black font-bold text-[13px] px-7 py-[14px] rounded-full tracking-wider uppercase hover:bg-white hover:-translate-y-0.5 transition-all">
+          className="mt-2 inline-flex items-center gap-2.5 bg-primary text-black font-bold text-[13px] px-7 py-[14px] rounded-full tracking-wider uppercase hover:bg-white hover:-translate-y-0.5 transition-all hidden">
           
           Купить билет на VIDMK27 <ArrowRight className="w-4 h-4" />
         </button>
