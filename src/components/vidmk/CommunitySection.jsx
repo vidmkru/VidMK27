@@ -23,7 +23,7 @@ export default function CommunitySection() {
             <h2 className="font-display text-[clamp(28px,4vw,60px)] leading-[1] tracking-tight uppercase font-black mb-5">
               Развитие <span className="text-primary">комьюнити</span>
             </h2>
-            <p className="text-base text-white/55 leading-relaxed mb-4">В рамках форума прошла закрытая встреча бизнесовых и отраслевых сообществ, на которой встретилимс лидеры клубов, чтобы обсудить перспективные возможности партнёрств, обмена медиаресурсами и поиска общих инструментов для усиления резидентов.
+            <p className="text-base text-white/55 leading-relaxed mb-4">В рамках форума прошла закрытая встреча бизнесовых и отраслевых сообществ, на которой встретились лидеры клубов, чтобы обсудить перспективные возможности партнёрств, обмена медиаресурсами и поиска общих инструментов для усиления резидентов.
 
             </p>
             <p className="text-sm text-white/35 leading-relaxed">
