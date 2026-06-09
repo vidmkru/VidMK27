@@ -9,8 +9,7 @@ import { base44 } from "@/api/base44Client";
 
 const SECTIONS = [
 ["nominations", "Номинации"],
-["jury", "Жюри"],
-["venue", "Место и время"]];
+["jury", "Жюри"]];
 
 
 const NOMINATIONS = [
