@@ -65,7 +65,7 @@ export default function QuoteBanner({ photo, quote, highlight, sub, objectPositi
           onClick={() => scrollTo("price")}
           className="mt-2 inline-flex items-center gap-2.5 bg-primary text-black font-bold text-[13px] px-7 py-[14px] rounded-full tracking-wider uppercase hover:bg-white hover:-translate-y-0.5 transition-all">
           
-          Купить билет <ArrowRight className="w-4 h-4" />
+          Купить билет на VIDMK27 <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </div>);
