@@ -359,14 +359,14 @@ export default function Pitching() {
           <p className="text-xl text-white/70 max-w-[700px] mx-auto mb-8 leading-relaxed">
             Стань свидетелем питчинга и встреч самых амбициозных создателей контента с инвесторами и партнёрами.
           </p>
-          <p className="text-lg text-white/60 max-w-[700px] mx-auto mb-12 leading-relaxed">
+          <p className="text-lg text-white/60 max-w-[700px] mx-auto mb-12 leading-relaxed hidden">
             Помимо питчинга, посети все остальные локации форума: 8 залов с программой, нетворкинг сессии, выставку технологий и множество встреч с лидерами индустрии.
           </p>
           <a
             href="/creators"
-            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
-            
-            Узнать больше о форуме VidMK26
+            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors">УЗНАТЬ БОЛЬШЕ О ФОРУМЕ VIDMK27
+
+
           </a>
         </div>
       </section>
