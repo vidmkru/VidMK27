@@ -324,7 +324,7 @@ export default function Pitching() {
       </section>
 
       {/* ПРИЁМ ЗАВЕРШЁН */}
-      <section className="py-10 md:py-14 bg-[#050505] relative overflow-hidden">
+      <section className="py-10 md:py-14 bg-[#050505] relative overflow-hidden hidden">
         <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10">
           <div className="bg-black border-2 border-primary/50 rounded-3xl p-8 md:p-10 text-center">
@@ -354,7 +354,7 @@ export default function Pitching() {
         
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 text-center">
           <h2 className="font-display text-[clamp(32px,5vw,72px)] leading-[1.1] tracking-tight uppercase font-black mb-6">
-            Приходи на <span className="text-primary">VidMK26</span>
+            Приходи на <span className="text-primary">VIDMK27</span>
           </h2>
           <p className="text-xl text-white/70 max-w-[700px] mx-auto mb-8 leading-relaxed">
             Стань свидетелем питчинга и встреч самых амбициозных создателей контента с инвесторами и партнёрами.
