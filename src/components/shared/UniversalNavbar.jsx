@@ -72,7 +72,7 @@ export default function UniversalNavbar({ sections = [] }) {
             onClick={goHome} 
             className="font-display text-[22px] font-black tracking-tight text-white hover:text-primary transition-colors shrink-0"
           >
-            <span className="text-white">VIDMK</span><span className="text-primary inline-block overflow-hidden align-baseline" style={{ height: "1em", lineHeight: "1em" }}>
+            <span className="text-primary inline-block overflow-hidden align-baseline" style={{ height: "1em", lineHeight: "1em" }}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={NUMS[numIndex]}
