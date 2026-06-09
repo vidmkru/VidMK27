@@ -3,7 +3,6 @@ import UniversalNavbar from "../components/shared/UniversalNavbar";
 
 const SECTIONS = [
   ["pains2", "Вызовы"],
-  ["solutions", "Что будет"],
   ["partners", "Участники"],
   ["networking", "Тренды"],
   ["speakers", "Спикеры"],
