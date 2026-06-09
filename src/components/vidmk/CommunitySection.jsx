@@ -74,12 +74,12 @@ export default function CommunitySection() {
 
         {/* CTA кнопка */}
         <div className="mb-10">
-          <a
-            href="/community"
-            className="inline-flex items-center gap-2 bg-primary text-black font-bold text-sm px-7 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors hidden">
-            
-            Подробнее о встрече →
-          </a>
+          
+
+
+
+
+          
         </div>
 
         {/* Clubs grid */}
