@@ -129,12 +129,9 @@ export default function Pitching() {
               className="border border-primary/40 text-primary font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-primary/10 transition-colors">
               Жюри питчинга
             </a>
-            <a
-              href="#venue"
-              onClick={(e) => {e.preventDefault();document.getElementById("venue")?.scrollIntoView({ behavior: "smooth" });}}
-              className="border border-white/20 text-white/60 font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:border-primary hover:text-primary transition-colors">
-              Soluxe Hotel Moscow →
-            </a>
+            <div className="border border-white/20 text-white/60 font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider opacity-60">
+              Питчинг завершен
+            </div>
           </div>
         </div>
       </section>
