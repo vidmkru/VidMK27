@@ -7,9 +7,9 @@ export default function CommunitySection() {
       <div
         className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
         style={{
-          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ebf528ae_MPH_3588_resized.jpg')",
-        }}
-      />
+          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ebf528ae_MPH_3588_resized.jpg')"
+        }} />
+      
       
       {/* Dark overlay with gradient */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/50" />
@@ -32,7 +32,7 @@ export default function CommunitySection() {
             Меняем индустрию.
           </p>
           
-          <div className="text-xs tracking-[.18em] uppercase text-white/50 font-semibold mb-6">
+          <div className="text-xs tracking-[.18em] uppercase text-white/50 font-semibold mb-6 hidden">
             29–30 мая 2026 · Москва + Онлайн
           </div>
 
@@ -46,21 +46,21 @@ export default function CommunitySection() {
               href="https://platform.vidmk.ru/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-primary text-black font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors"
-            >
+              className="inline-block bg-primary text-black font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
+              
               Записи
             </a>
             <a
               href="https://t.me/+WR2xOkyY4EbLQ7G6"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block border border-white/30 text-white font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
-            >
+              className="inline-block border border-white/30 text-white font-bold text-base px-10 py-3 rounded-full uppercase tracking-wider hover:border-primary hover:text-primary transition-colors">
+              
               Чат форума
             </a>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
