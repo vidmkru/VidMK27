@@ -116,11 +116,7 @@ export default function Home() {
       <Tickets />
       <CorporateBlock />
       <Stats />
-      <div id="faq">
-        <FAQ />
-      </div>
       <CollaborationSection />
-      <VenueBlock />
       <FinalCTA />
       <Footer
         pageDescription="Ежегодный форум создателей кино и видео. Главная B2B-площадка для брендов, блогеров и продакшенов."
