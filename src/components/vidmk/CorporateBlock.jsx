@@ -51,7 +51,7 @@ export default function CorporateBlock() {
                     onClick={() => setShowModal(true)}
                     className="block bg-primary text-black px-6 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase hover:bg-white transition-colors text-center whitespace-nowrap"
                   >
-                    Купить билеты
+                    Купить билеты на VIDMK27
                   </button>
                   <div className="mt-8 pt-8 border-t border-white/20">
                     <p className="text-xs text-white/50 mb-3">

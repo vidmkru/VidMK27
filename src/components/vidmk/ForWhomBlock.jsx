@@ -88,7 +88,7 @@ export default function ForWhomBlock() {
               Узнаёте себя?<br />Вам сюда.
             </div>
             <div className="inline-flex items-center gap-2 bg-black text-primary font-bold text-sm px-5 py-3 rounded-full uppercase tracking-wider group-hover:bg-black/80 transition-colors w-full justify-center">
-              Купить билет →
+              Купить билет на VIDMK27 →
             </div>
           </motion.a>
         </div>
