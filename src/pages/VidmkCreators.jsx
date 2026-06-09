@@ -387,6 +387,11 @@ export default function VidmkCreators() {
             className="inline-flex items-center gap-2 border border-white/20 text-white font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors">
               Программа
             </a>
+            <a href="#price"
+            onClick={(e) => { e.preventDefault(); document.getElementById("price")?.scrollIntoView({ behavior: "smooth" }); }}
+            className="inline-flex items-center gap-2 border border-white/20 text-white font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors">
+              Билеты
+            </a>
           </div>
         </div>
       </section>
