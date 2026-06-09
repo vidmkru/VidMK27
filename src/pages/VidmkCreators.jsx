@@ -375,7 +375,7 @@ export default function VidmkCreators() {
         }} />
         <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 text-center">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">12–30 МАЯ · МОСКВА
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">12–13 ИЮН · МОСКВА
 
           </span>
           <h2 className="font-display text-[clamp(36px,5vw,80px)] leading-[1] tracking-tight uppercase font-black mb-6">
