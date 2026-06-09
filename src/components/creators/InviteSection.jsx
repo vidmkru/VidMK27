@@ -34,7 +34,7 @@ export default function InviteSection() {
 
   return (
     <>
-      <section className="py-20 md:py-28 bg-black relative overflow-hidden">
+      <section className="hidden py-20 md:py-28 bg-black relative overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <div className="flex items-end justify-between gap-6 mb-8">
             <div>
