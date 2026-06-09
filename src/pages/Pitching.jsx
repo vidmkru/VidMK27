@@ -190,11 +190,9 @@ export default function Pitching() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {STAGES.map((stage, i) =>
             <div key={i} className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition-colors relative">
-                {i === 0 &&
-              <div className="absolute top-4 right-4 px-3 py-1 bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider rounded-full">
+                <div className="absolute top-4 right-4 px-3 py-1 bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider rounded-full">
                     Завершен
                   </div>
-              }
                 <div className="font-display text-5xl font-black text-primary mb-3">{stage.num}</div>
                 <h3 className="font-bold text-sm uppercase tracking-wider mb-2">{stage.title}</h3>
                 <p className="text-xs text-white/50">{stage.desc}</p>
