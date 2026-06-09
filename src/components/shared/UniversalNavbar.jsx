@@ -14,7 +14,7 @@ export default function UniversalNavbar({ sections = [] }) {
   useEffect(() => {
     const interval = setInterval(() => {
       setNumIndex(v => (v + 1) % NUMS.length);
-    }, 2000);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
   const location = useLocation();
@@ -72,7 +72,7 @@ export default function UniversalNavbar({ sections = [] }) {
             onClick={goHome} 
             className="font-display text-[22px] font-black tracking-tight text-white hover:text-primary transition-colors shrink-0"
           >
-            VidMK<span className="text-primary inline-block overflow-hidden" style={{ verticalAlign: "bottom", height: "1.1em" }}>
+            <span className="text-primary inline-block overflow-hidden align-baseline" style={{ height: "1em", lineHeight: "1em" }}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={NUMS[numIndex]}
@@ -80,7 +80,7 @@ export default function UniversalNavbar({ sections = [] }) {
                   animate={{ y: "0%" }}
                   exit={{ y: "-100%" }}
                   transition={{ duration: 0.35, ease: "easeInOut" }}
-                  style={{ display: "inline-block" }}
+                  style={{ display: "inline-block", lineHeight: "1em" }}
                 >
                   {NUMS[numIndex]}
                 </motion.span>
