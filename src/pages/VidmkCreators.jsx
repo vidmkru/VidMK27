@@ -354,11 +354,6 @@ export default function VidmkCreators() {
         <PartnerIntegration />
       </div>
 
-      {/* VENUE */}
-      <div id="venue">
-        <VenueBlock />
-      </div>
-
       {/* FAQ (shared with main site) */}
       <div id="faq">
         <FAQ />
