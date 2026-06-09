@@ -113,7 +113,6 @@ export default function Home() {
       <QuoteBanner {...BANNERS[3]} />
       <CreatorsSpeakers appearance={["Biz"]} />
       <QuoteBanner {...BANNERS[4]} />
-      <ClosedPartySection />
       <Tickets />
       <CorporateBlock />
       <Stats />
