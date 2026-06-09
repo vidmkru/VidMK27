@@ -137,7 +137,7 @@ export default function Pitching() {
       </section>
 
       {/* NOMINALATIONS */}
-      <section id="nominations" className="py-20 md:py-28 bg-black">
+      <section id="nominations" className="py-12 md:py-16 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
             Номинации <span className="text-primary">питчинга</span>
@@ -156,7 +156,7 @@ export default function Pitching() {
       </section>
 
       {/* ПОБЕДИТЕЛИ */}
-      <section className="py-16 md:py-20 bg-[#050505]">
+      <section className="py-12 md:py-16 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
             <span className="w-8 h-px bg-primary" />Результаты питчинга
@@ -214,7 +214,7 @@ export default function Pitching() {
       </section>
 
       {/* ЦЕЛЬ ПИТЧИНГА */}
-      <section className="py-20 md:py-28 bg-[#050505]">
+      <section className="py-12 md:py-16 bg-[#050505]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
             <span className="w-8 h-px bg-primary" />Зачем это нужно
@@ -240,7 +240,7 @@ export default function Pitching() {
       </section>
 
       {/* ЭТАПЫ */}
-      <section className="py-20 md:py-28 bg-black">
+      <section className="py-12 md:py-16 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
             Этапы <span className="text-primary">проведения</span>
@@ -340,7 +340,7 @@ export default function Pitching() {
       </div>
 
       {/* ТРЕБОВАНИЯ */}
-      <section className="py-20 md:py-28 bg-black">
+      <section className="py-12 md:py-16 bg-black">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <h2 className="font-display text-[clamp(26px,3.5vw,52px)] leading-[1.05] tracking-tight uppercase font-black mb-12">
             Требования к <span className="text-primary">заявкам</span>
