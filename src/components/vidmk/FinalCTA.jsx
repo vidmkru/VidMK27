@@ -109,7 +109,7 @@ export default function FinalCTA() {
                 <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="font-bold text-black hover:underline">@annya_yana</a>
                 <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="text-sm text-black/70 mt-0.5 hover:underline block">Анна Соколова</a>
                 <p className="text-xs text-black/50">работа с партнерами</p>
-                <a href="tel:+79226777878" className="text-sm font-bold text-black hover:underline block mt-1 hidden">+7 922 677-78-78</a>
+                
               </div>
             </div>
 
