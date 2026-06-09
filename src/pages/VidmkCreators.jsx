@@ -37,13 +37,13 @@ const STATS = [
 { val: "2", label: "дня" }];
 
 const SECTIONS = [
-  ["speakers", "Спикеры"],
-  ["features", "Что было"],
-  ["price", "Билеты"],
-  ["discounts", "Скидки"],
-  ["venue", "Где и когда"],
-  ["faq", "FAQ"],
-];
+["speakers", "Спикеры"],
+["features", "Что было"],
+["price", "Билеты"],
+["discounts", "Скидки"],
+["venue", "Где и когда"],
+["faq", "FAQ"]];
+
 
 const TICKER_TEXT = "КИНО · ВИДЕО · AI · REELS · SHORTS · ПРОДАКШН · НЕЙРОСЕТИ · МОНТАЖ · VFX · РЕЖИССУРА · СЦЕНАРИЙ · АНИМАЦИЯ · ";
 
@@ -122,8 +122,8 @@ export default function VidmkCreators() {
             style={{ border: "none", pointerEvents: "none" }}
             allow="autoplay; fullscreen"
             allowFullScreen
-            onLoad={() => { videoLoaded.current = true; tryShowVideo(); }}
-          />
+            onLoad={() => {videoLoaded.current = true;tryShowVideo();}} />
+          
         </div>
         {/* Dark overlay */}
         <div className="absolute inset-0 z-[1] bg-black/60" />
@@ -220,16 +220,16 @@ export default function VidmkCreators() {
                 href="https://platform.vidmk.ru"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-primary/50 rounded-full px-4 py-2 text-sm text-primary font-semibold whitespace-nowrap text-center hover:border-primary hover:bg-primary hover:text-black transition-colors"
-              >
+                className="border border-primary/50 rounded-full px-4 py-2 text-sm text-primary font-semibold whitespace-nowrap text-center hover:border-primary hover:bg-primary hover:text-black transition-colors">
+                
                 Смотреть записи
               </a>
               <a
                 href="https://rasp.vidmk.ru"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-white/20 rounded-full px-4 py-2 text-sm text-white/80 font-semibold whitespace-nowrap text-center hover:border-white/40 hover:text-white transition-colors"
-              >
+                className="border border-white/20 rounded-full px-4 py-2 text-sm text-white/80 font-semibold whitespace-nowrap text-center hover:border-white/40 hover:text-white transition-colors">
+                
                 Расписание форума
               </a>
             </div>
@@ -375,8 +375,8 @@ export default function VidmkCreators() {
         }} />
         <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 text-center">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">
-            <span className="w-8 h-px bg-primary" />29–30 мая · Москва
+          <span className="inline-flex items-center gap-3 text-xs tracking-[.18em] uppercase text-primary font-semibold mb-5">12–30 МАЯ · МОСКВА
+
           </span>
           <h2 className="font-display text-[clamp(36px,5vw,80px)] leading-[1] tracking-tight uppercase font-black mb-6">
             Встретимся на<br /><span className="text-primary">VidMK27</span>.
@@ -400,14 +400,14 @@ export default function VidmkCreators() {
       <Footer
         pageDescription="Ежегодный форум создателей кино и видео. Главная площадка для продюсеров, режиссеров, монтажеров и AI-креаторов."
         pageLinks={[
-          { label: "Что есть на форуме", href: "/creators#features" },
-          { label: "Спикеры", href: "/creators#speakers" },
-          { label: "Билеты", href: "/creators#price" },
-          { label: "Скидки", href: "/creators#discounts" },
-          { label: "Программа", href: "https://rasp.vidmk.ru" },
-          { label: "FAQ", href: "/creators#faq" },
-        ]}
-      />
+        { label: "Что есть на форуме", href: "/creators#features" },
+        { label: "Спикеры", href: "/creators#speakers" },
+        { label: "Билеты", href: "/creators#price" },
+        { label: "Скидки", href: "/creators#discounts" },
+        { label: "Программа", href: "https://rasp.vidmk.ru" },
+        { label: "FAQ", href: "/creators#faq" }]
+        } />
+      
       {!countdownDismissed && <PriceCountdown onDismiss={() => setCountdownDismissed(true)} />}
 
       </div>);
