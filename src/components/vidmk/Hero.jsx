@@ -37,14 +37,10 @@ export default function Hero() {
 
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-8 items-start">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-          <a
-            href="#venue"
-            onClick={(e) => { e.preventDefault(); document.getElementById("venue")?.scrollIntoView({ behavior: "smooth" }); }}
-            className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-white/20 rounded-full text-xs tracking-widest uppercase text-white backdrop-blur-md bg-white/5 hover:border-primary hover:text-primary transition-colors cursor-pointer"
-          >
-            <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_12px_hsl(47,100%,57%)]" style={{ animation: "pulse-dot 2s infinite" }} />
-            29–30 мая 2026 · Soluxe Hotel Moscow
-          </a>
+          <div className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-green-500/50 rounded-full text-xs tracking-widest uppercase text-green-400 backdrop-blur-md bg-green-500/10">
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+            Форум завершен
+          </div>
 
           <h1 className="font-display text-[clamp(28px,4vw,58px)] leading-[1.05] tracking-tight mt-7 mb-7 uppercase font-black">
             Ваш бренд<br />
