@@ -107,12 +107,14 @@ export default function UniversalNavbar({ sections = [] }) {
                 <Settings className="w-4 h-4 text-white/50" />
               </a>
             )}
-            <button
-              onClick={() => scrollTo("price")}
+            <a
+              href="https://platform.vidmk.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-primary text-black font-bold text-[11px] px-4 py-2 rounded-full tracking-wider uppercase hover:bg-white transition-colors"
             >
-              Билеты
-            </button>
+              Записи
+            </a>
             <button
               className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
               onClick={() => setMenuOpen((v) => !v)}
