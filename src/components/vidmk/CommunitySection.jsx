@@ -32,7 +32,7 @@ export default function CommunitySection() {
           </div>
 
           {/* Contact card — Ираклий */}
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col gap-4 self-start">
+          <div className="hidden bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col gap-4 self-start">
             <div className="text-[10px] tracking-[.16em] uppercase text-primary font-bold">
               По вопросам участия
             </div>
