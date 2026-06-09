@@ -118,9 +118,9 @@ export default function Pitching() {
           <p className="font-display text-[clamp(16px,2vw,26px)] text-white/60 text-center mb-6 font-bold uppercase tracking-tight">
             Для сценаристов, авторов, режиссеров и продюсеров
           </p>
-          <p className="text-base text-white/50 max-w-[700px] mx-auto text-center leading-relaxed mb-8 hidden">Сбор заявок закрыт. Защита проектов состоится 30 мая в рамках форума <a href="https://vidmk.ru" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">VidMK26</a>.
+          
 
-          </p>
+          
 
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center flex-wrap">
             <a
@@ -324,23 +324,23 @@ export default function Pitching() {
       </section>
 
       {/* ПРИЁМ ЗАВЕРШЁН */}
-      <section className="py-10 md:py-14 bg-[#050505] relative overflow-hidden hidden">
-        <div className="absolute w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-        <div className="relative max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="bg-black border-2 border-primary/50 rounded-3xl p-8 md:p-10 text-center">
-            <div className="mb-6 text-5xl md:text-6xl">🎬</div>
-            <h2 className="font-display text-[clamp(32px,5vw,64px)] leading-[1.1] tracking-tight uppercase font-black mb-4">
-              Приём заявок <span className="text-primary">завершён</span>
-            </h2>
-            <p className="text-lg text-white/60 mb-4 max-w-[600px] mx-auto leading-relaxed">Спасибо всем, кто подал заявку на питчинг VidMK26!
+      
 
-            </p>
-            
 
-            
-          </div>
-        </div>
-      </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
 
       {/* РЕКЛАМА ФОРУМА */}
       <section className="py-20 md:py-28 bg-black relative overflow-hidden">
@@ -359,9 +359,9 @@ export default function Pitching() {
           <p className="text-xl text-white/70 max-w-[700px] mx-auto mb-8 leading-relaxed">
             Стань свидетелем питчинга и встреч самых амбициозных создателей контента с инвесторами и партнёрами.
           </p>
-          <p className="text-lg text-white/60 max-w-[700px] mx-auto mb-12 leading-relaxed hidden">
-            Помимо питчинга, посети все остальные локации форума: 8 залов с программой, нетворкинг сессии, выставку технологий и множество встреч с лидерами индустрии.
-          </p>
+          
+
+          
           <a
             href="/creators"
             className="inline-flex items-center gap-2 bg-primary text-black font-bold text-base px-10 py-4 rounded-full uppercase tracking-wider hover:bg-white transition-colors">УЗНАТЬ БОЛЬШЕ О ФОРУМЕ VIDMK27
