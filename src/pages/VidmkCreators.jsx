@@ -379,7 +379,7 @@ export default function VidmkCreators() {
             <span className="w-8 h-px bg-primary" />29–30 мая · Москва
           </span>
           <h2 className="font-display text-[clamp(36px,5vw,80px)] leading-[1] tracking-tight uppercase font-black mb-6">
-            Встретимся на<br /><span className="text-primary">VidMK26</span>.
+            Встретимся на<br /><span className="text-primary">VidMK27</span>.
           </h2>
           <p className="text-base text-white/55 max-w-[500px] mx-auto mb-10 leading-relaxed">
             Записи всех залов VidMK26 уже доступны на платформе.
