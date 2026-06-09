@@ -55,7 +55,7 @@ export default function Hero() {
 
           <div className="flex gap-3.5 flex-wrap items-center">
             <button onClick={() => scrollTo("price")} className="inline-flex items-center gap-3 bg-primary text-black font-bold text-[15px] px-8 py-[18px] rounded-full tracking-wider uppercase hover:bg-white hover:-translate-y-0.5 transition-all">
-              Купить билет <ArrowRight className="w-4 h-4" />
+              Купить билет на VIDMK27 <ArrowRight className="w-4 h-4" />
             </button>
             <button onClick={() => scrollTo("solutions")} className="inline-flex items-center px-8 py-[18px] rounded-full font-bold text-[15px] tracking-wider uppercase text-white border border-white/20 hover:border-primary hover:text-primary transition-all">
               Что даст форум бренду
