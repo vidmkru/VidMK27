@@ -39,12 +39,12 @@ export default function FinalCTA() {
 
 
   const PHOTOS = [
-    "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/51e867bdf_VidMK25_1_VZG_3668.jpg",
-    "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4bb6781c4_VidMK25_1_VZG_3674.jpg",
-    "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/20b8a58a6_VidMK25_1_VZG_3717.jpg",
-    "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b9c4b90fb_VidMK25_1_VZG_4165.jpg",
-    "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4a3ad9054_VidMK25_1_VZG_4911.jpg",
-  ];
+  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/51e867bdf_VidMK25_1_VZG_3668.jpg",
+  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4bb6781c4_VidMK25_1_VZG_3674.jpg",
+  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/20b8a58a6_VidMK25_1_VZG_3717.jpg",
+  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b9c4b90fb_VidMK25_1_VZG_4165.jpg",
+  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4a3ad9054_VidMK25_1_VZG_4911.jpg"];
+
 
   return (
     <section className="py-20 md:py-28 bg-primary text-black overflow-hidden">
@@ -109,7 +109,7 @@ export default function FinalCTA() {
                 <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="font-bold text-black hover:underline">@annya_yana</a>
                 <a href="https://t.me/annya_yana" target="_blank" rel="noopener noreferrer" className="text-sm text-black/70 mt-0.5 hover:underline block">Анна Соколова</a>
                 <p className="text-xs text-black/50">работа с партнерами</p>
-                <a href="tel:+79226777878" className="text-sm font-bold text-black hover:underline block mt-1">+7 922 677-78-78</a>
+                <a href="tel:+79226777878" className="text-sm font-bold text-black hover:underline block mt-1 hidden">+7 922 677-78-78</a>
               </div>
             </div>
 
@@ -138,8 +138,8 @@ export default function FinalCTA() {
                 href="https://files.vidmk.ru/VidMK26.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-black/80 transition-colors self-start"
-              >
+                className="inline-flex items-center gap-2 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-black/80 transition-colors self-start">
+                
                 <Download className="w-4 h-4" /> Скачать медиа-кит
               </a>
             </div>

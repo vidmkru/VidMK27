@@ -1,13 +1,13 @@
 import React from "react";
 
 const DEFAULT_LINKS = [
-  { label: "Боли", href: "/creators#pains" },
-  { label: "Что получите", href: "/creators#solutions" },
-  { label: "Программа", href: "/creators#program" },
-  { label: "Спикеры", href: "/creators#speakers" },
-  { label: "Билеты", href: "/creators#price" },
-  { label: "FAQ", href: "/creators#faq" },
-];
+{ label: "Боли", href: "/creators#pains" },
+{ label: "Что получите", href: "/creators#solutions" },
+{ label: "Программа", href: "/creators#program" },
+{ label: "Спикеры", href: "/creators#speakers" },
+{ label: "Билеты", href: "/creators#price" },
+{ label: "FAQ", href: "/creators#faq" }];
+
 
 export default function Footer({ pageLinks, pageDescription }) {
   const links = pageLinks || DEFAULT_LINKS;
@@ -21,15 +21,15 @@ export default function Footer({ pageLinks, pageDescription }) {
           {/* Logo + description + page-specific nav links */}
           <div>
             <a href="/" className="inline-block font-display text-[22px] font-black tracking-tight text-white mb-3 hover:text-primary transition-colors">
-              VidMK<span className="text-primary">26</span>
+              VidMK<span className="text-primary">27</span>
             </a>
             <p className="text-sm text-white/55 mb-6 leading-relaxed">{description}</p>
             <div className="flex flex-col gap-0.5">
-              {links.map((link) => (
-                <a key={link.href} href={link.href} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">
+              {links.map((link) =>
+              <a key={link.href} href={link.href} className="text-left text-sm text-white/50 py-1 hover:text-primary transition-colors">
                   {link.label}
                 </a>
-              ))}
+              )}
             </div>
           </div>
 
@@ -72,6 +72,6 @@ export default function Footer({ pageLinks, pageDescription }) {
           <span>Форум проводится в Soluxe Hotel Moscow, 29–30 мая 2026</span>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 }
