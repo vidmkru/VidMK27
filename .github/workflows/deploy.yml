@@ -29,13 +29,12 @@ jobs:
 
       # 4. Выгружаем ТОЛЬКО готовую папку dist по SFTP
       - name: SFTP Deploy to Server
-        uses: SamKirsch/ftp-deploy-action@v4.3.5
+        uses: wlixcc/SFTP-Deploy-action@v1.2.4
         with:
-          server: ${{ secrets.SFTP_HOST }}
+          host: ${{ secrets.SFTP_HOST }}
           username: ${{ secrets.SFTP_USER }}
           password: ${{ secrets.SFTP_PASSWORD }}
-          protocol: sftp                          # <-- Принудительно включаем SFTP через SSH (порт 22)
           port: 22
-          local-dir: ./dist/                      # Берём файлы из собранного dist/
-          server-dir: ${{ secrets.SFTP_TARGET }} # Загружаем в целевую папку сайта
-          dangerous-clean-slate: false            # Измените на true, если хотите полностью стирать старые статические файлы при деплое
+          local_dir: './dist/'                   # Что загружаем (папка с результатом сборки)
+          server_dir: ${{ secrets.SFTP_TARGET }} # Куда загружаем на хостинге
+          sftp_only: true                        # Принудительно работать через SFTP
