@@ -31,10 +31,11 @@ jobs:
       - name: SFTP Deploy to Server
         uses: wlixcc/SFTP-Deploy-action@v1.2.4
         with:
-          host: ${{ secrets.SFTP_HOST }}
+          server: ${{ secrets.SFTP_HOST }}
           username: ${{ secrets.SFTP_USER }}
           password: ${{ secrets.SFTP_PASSWORD }}
           port: 22
-          local_dir: './dist/'                   # Что загружаем (папка с результатом сборки)
-          server_dir: ${{ secrets.SFTP_TARGET }} # Куда загружаем на хостинге
-          sftp_only: true                        # Принудительно работать через SFTP
+          local_path: './dist/*'                 # Путь к скомпилированным файлам
+          remote_path: ${{ secrets.SFTP_TARGET }} # Путь к папке сайта на хостинге
+          sftp_only: true                        # Работать строго по SFTP
+          delete_remote_files: false             # Поставьте true, если нужно полностью очищать старый релиз
