@@ -1,0 +1,41 @@
+name: Build & Deploy via SFTP
+
+on:
+  push:
+    branches:
+      - main  # или master — проверьте название вашей ветки
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Забираем исходники из GitHub
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Подготавливаем Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      # 3. Устанавливаем зависимости и собираем бандл
+      - name: Install dependencies & Build
+        run: |
+          npm ci
+          npm run build
+
+      # 4. Выгружаем ТОЛЬКО готовую папку dist по SFTP
+      - name: SFTP Deploy to Server
+        uses: SamKirsch/ftp-deploy-action@v4.3.5
+        with:
+          server: ${{ secrets.SFTP_HOST }}
+          username: ${{ secrets.SFTP_USER }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          protocol: sftp                          # <-- Принудительно включаем SFTP через SSH (порт 22)
+          port: 22
+          local-dir: ./dist/                      # Берём файлы из собранного dist/
+          server-dir: ${{ secrets.SFTP_TARGET }} # Загружаем в целевую папку сайта
+          dangerous-clean-slate: false            # Измените на true, если хотите полностью стирать старые статические файлы при деплое
