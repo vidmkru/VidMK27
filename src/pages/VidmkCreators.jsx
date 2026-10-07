@@ -177,8 +177,8 @@ export default function VidmkCreators() {
               </MagneticButton>
             </div>
             <a href="https://lympro.ru/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 opacity-70 hover:opacity-100 transition-opacity">
-              <span className="text-xs tracking-wider uppercase text-white/50">При поддержке</span>
-              <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4cdc36844_6020b4e90___1_.png" alt="Lympro" className="h-6 md:h-8 w-auto" />
+              <span className="text-sm md:text-base tracking-wider uppercase text-white/60">При поддержке</span>
+              <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4cdc36844_6020b4e90___1_.png" alt="Lympro" className="h-10 md:h-14 w-auto" />
             </a>
             <a
               href="/biz"
