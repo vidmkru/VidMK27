@@ -1,12 +1,9 @@
-import React, { useEffect, useState } from "react";
-import { base44 } from "@/api/base44Client";
+import React from "react";
+import { partners } from "@/data";
 
 export default function Partners() {
-  const [companies, setCompanies] = useState([]);
+  const companies = partners;
 
-  useEffect(() => {
-    base44.entities.Partner.filter({ is_active: true }, "order", 200).then(setCompanies);
-  }, []);
 
   const col1 = companies.slice(0, Math.ceil(companies.length / 3));
   const col2 = companies.slice(Math.ceil(companies.length / 3), Math.ceil(companies.length / 3) * 2);

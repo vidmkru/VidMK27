@@ -62,7 +62,7 @@ export default function PartnerIntegration() {
                   ? "border-primary bg-primary/5"
                   : "border-white/15 bg-[#0a0a0a] hover:border-white/30"
               }`}
-              style={opt.id === "extended" ? { backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/e3f07baf2_VidMK25_1_OA6_0126.jpg')", backgroundSize: "cover", backgroundPosition: "center" } : {}}
+              style={opt.id === "extended" ? { backgroundImage: "url('/media/e3f07baf2_VidMK25_1_OA6_0126.webp')", backgroundSize: "cover", backgroundPosition: "center" } : {}}
             >
               {opt.id === "extended" && <div className="absolute inset-0 bg-black/60" />}
               <div className="relative z-10">

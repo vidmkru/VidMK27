@@ -1,0 +1,72 @@
+[
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Korochinskaya.jpeg",
+    "video_url": "https://kinescope.io/embed/xk5PnbqFiMsXSk1mP7oFXv",
+    "is_active": true,
+    "order": 10,
+    "id": "6a020f16bdff2f23e2a73264"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Shamin.jpeg",
+    "video_url": "https://kinescope.io/embed/hP65YQXSTQxv9oZUCG21Q7",
+    "is_active": true,
+    "order": 20,
+    "id": "6a0209359f7a86531fe6b093"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Ekimova.jpeg",
+    "video_url": "https://kinescope.io/embed/pZ5RgM2jirRgoCqA5H5xQD",
+    "is_active": true,
+    "order": 30,
+    "id": "6a0207416560d568696aaff5"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Sanin.jpeg",
+    "video_url": "https://kinescope.io/embed/eJrhUumzWrDAXG8Ayu7EUY",
+    "is_active": true,
+    "order": 40,
+    "id": "6a020c3fefa38cf4c88081a2"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Klinkova.jpeg",
+    "video_url": "https://kinescope.io/embed/3Ya5sq9YLzc9QGaoyza2AH",
+    "is_active": true,
+    "order": 50,
+    "id": "6a020c050eadb0f1e6f6e1fe"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Galickiy.jpeg",
+    "video_url": "https://kinescope.io/embed/fHn8d8jnzC4P2tD88Hyk6h",
+    "is_active": true,
+    "order": 60,
+    "id": "6a020fddfac587d30dbb87ad"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Potiyko.jpeg",
+    "video_url": "https://kinescope.io/embed/petgBQ3Ds3CE8u6shUh8tm",
+    "is_active": true,
+    "order": 70,
+    "id": "6a020a86b8307a05693b5e33"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Voronkov.jpeg",
+    "video_url": "https://kinescope.io/embed/2kE8jLZVRVu8wNspd69msz",
+    "is_active": true,
+    "order": 80,
+    "id": "6a0208c461bc0553caabe2b5"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/Nikitina.jpeg",
+    "video_url": "https://kinescope.io/embed/djidZvU1P5ufCJv67TBXtd",
+    "is_active": true,
+    "order": 90,
+    "id": "6a020cc23093e08f4cc2770b"
+  },
+  {
+    "cover_url": "https://files.vidmk.ru/Feedback/rogacheva.jpeg",
+    "video_url": "https://kinescope.io/embed/gCgSXpsfkTZjbt9YeHHcZ9",
+    "is_active": true,
+    "order": 100,
+    "id": "6a020ba5c6503479705b3ab5"
+  }
+]

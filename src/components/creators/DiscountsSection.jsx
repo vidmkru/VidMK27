@@ -20,7 +20,7 @@ export default function DiscountsSection() {
             <div
               className="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-35 transition-opacity"
               style={{
-                backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a917660ae_image.png')",
+                backgroundImage: "url('/media/a917660ae_image.webp')",
               }}
             />
             <div className="absolute inset-0 bg-black/20" />

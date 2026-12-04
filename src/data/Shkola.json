@@ -1,0 +1,191 @@
+[
+  {
+    "name": "Московская школа кино",
+    "description": "Московская школа кино была открыта в 2012 году и быстро зарекомендовала себя как один из лидеров российского кинообразования, предлагая передовые учебные программы и готовя высококлассных специалистов для индустрии кино.",
+    "is_active": true,
+    "website_url": "https://moscowfilmschool.ru/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/Moscowfilm.png",
+    "order": 1,
+    "id": "6a0cde67549efea36233fabf"
+  },
+  {
+    "name": "Институт кино ВШЭ",
+    "description": "Представляет совершенно новый подход к кинообразованию. Изучив существующие в мире системы подготовки кинематографистов, мы взяли за основу наиболее эффективные подходы, которые обеспечивают успех отечественным и зарубежным фильмам и сериалам на протяжении уже более 100 лет.",
+    "is_active": true,
+    "website_url": "https://fi.hse.ru/?ysclid=mbl81gex0597774011",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/Вшэ.png",
+    "order": 2,
+    "id": "6a0cde67549efea36233fac0"
+  },
+  {
+    "name": "ГИТР",
+    "description": "Входит в число ведущих кино-телешкол мира. Готовит режиссёров, журналистов, операторов, звукорежиссёров, художников, сценаристов и продюсеров.",
+    "is_active": true,
+    "website_url": "https://gitr.ru/?ysclid=mbl85xz31739749065",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/Gitr.png",
+    "order": 3,
+    "id": "6a0cde67549efea36233fac1"
+  },
+  {
+    "name": "Киношкола А. Митты",
+    "description": "Киношкола А.Митты является уникальным проектом в области кинообразования в России. Она предлагает курсы для сценаристов, режиссеров, продюсеров, актеров и операторов от лучших мировых и российских специалистов, которые в короткий срок дают практические знания и навыки.",
+    "is_active": true,
+    "website_url": "https://mitta.ru/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/mitta.png",
+    "order": 5,
+    "id": "6a0cde67549efea36233fac3"
+  },
+  {
+    "name": "Киноколледж № 40 «Московская международная киношкола»",
+    "description": "Центр непрерывного творческого образования в сфере кино, медиа и театра.",
+    "is_active": true,
+    "website_url": "https://spo-40.mskobr.ru/?ysclid=mbl827h99108019420",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/kinokolledg40.png",
+    "order": 6,
+    "id": "6a0cde67549efea36233fac4"
+  },
+  {
+    "name": "Центр Михаила Чехова — Высшие курсы театра и кино",
+    "description": "Готовим профессиональных актёров, режиссёров и педагогов. Даём практические инструменты для работы в кино и театре. Фундамент — метод Михаила Чехова.",
+    "is_active": true,
+    "website_url": "https://chekhov.center/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/chekhova.png",
+    "order": 7,
+    "id": "6a0cde67549efea36233fac5"
+  },
+  {
+    "name": "РГГУ Направление: Медиакоммуникации",
+    "description": "Кафедра медиакоммуникаций факультета рекламы и связей с общественностью Российского государственного гуманитарного университета.",
+    "is_active": true,
+    "website_url": "https://www.rsuh.ru/?ysclid=mbl83wq1tu949915036",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/RGGY.jpg",
+    "order": 8,
+    "id": "6a0cde67549efea36233fac6"
+  },
+  {
+    "name": "Киношкола «Студия 24»",
+    "description": "Атмосфера кино, вовлечённые единомышленники, мастерство от лучших профессионалов современной индустрии.",
+    "is_active": true,
+    "website_url": "https://studio24.school/?ysclid=mbl86zpow554689969",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/studia24.png",
+    "order": 9,
+    "id": "6a0cde67549efea36233fac7"
+  },
+  {
+    "name": "Киношкола ProKino",
+    "description": "Станьте востребованным специалистом — мы предлагаем набор конкретных инструментов и обучаем применять их для решения задач.",
+    "is_active": true,
+    "website_url": "https://prokinoschool.ru/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/PROkino.png",
+    "order": 10,
+    "id": "6a0cde67549efea36233fac8"
+  },
+  {
+    "name": "Синергия",
+    "description": "Более 25 лет в «Синергии» обучают самым актуальным и востребованным профессиям. Знания, которые можно применить для развития своего бизнеса или работы в крупных компаниях.",
+    "is_active": true,
+    "website_url": "https://synergy.ru/?ysclid=mbl89c1lp5226851343",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/Sinergia.jpeg",
+    "order": 12,
+    "id": "6a0cde67549efea36233faca"
+  },
+  {
+    "name": "КиноЛав",
+    "description": "Москва, Санкт-Петербург, Калининград, Сочи — мы расширяем границы. Киношколы и Кинопродакшн КиноЛав.",
+    "is_active": true,
+    "website_url": "http://kinolab.tilda.ws/kino",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/Kinolav.png",
+    "order": 13,
+    "id": "6a0cde67549efea36233facb"
+  },
+  {
+    "name": "Киношкола ФАБРИКА КИНО",
+    "description": "Обучаем продюсеров, режиссёров, актёров. В команде действующие профессионалы из киноиндустрии. Постоянная практика. Обучение 2 года. Диплом государственного образца.",
+    "is_active": true,
+    "website_url": "https://www.fabrikakino.com/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/Fabrikakino.png",
+    "order": 14,
+    "id": "6a0cde67549efea36233facc"
+  },
+  {
+    "name": "Волгоградский государственный университет",
+    "description": "Крупнейший научно-образовательный центр Юга России, имеющий статус центра технологического, инновационного и социального развития региона.",
+    "is_active": true,
+    "website_url": "https://volsu.ru",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/vgy.png",
+    "order": 15,
+    "id": "6a0cde67549efea36233facd"
+  },
+  {
+    "name": "Академия кинематографического и театрального искусства Н.С. Михалкова",
+    "description": "Академия кинематографического и театрального искусства Н.С. Михалкова — образовательный проект, созданный в 2015 году. Основателем и ректором Академии является народный артист России Никита Сергеевич Михалков.",
+    "is_active": true,
+    "website_url": "https://www.academynsm.ru",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/mikhalkova.png",
+    "order": 18,
+    "id": "6a0cde67549efea36233fad0"
+  },
+  {
+    "name": "АНО «Лаборатория медиа»",
+    "description": "Лаборатория медиа — экосистема, которая поддерживает и раскрывает таланты молодых блогеров и медийщиков, помогает развивать медиаотрасль и креативные индустрии.",
+    "is_active": true,
+    "website_url": "https://medialab.team/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/Medialab.png",
+    "order": 19,
+    "id": "6a0cde67549efea36233fad1"
+  },
+  {
+    "name": "Киношкола «Лестница»",
+    "description": "Учреждение дополнительного профессионального кинообразования. Работаем с 2009 года. Снимаем кино. На практике обучаем кинопрофессиям.",
+    "is_active": true,
+    "website_url": "https://kinolestnitsa.ru/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/lestnica.png",
+    "order": 20,
+    "id": "6a0cde67549efea36233fad2"
+  },
+  {
+    "name": "Школа кино и телевидения «Индустрия»",
+    "description": "Совместный проект режиссёра Фёдора Бондарчука, продюсеров кинокомпании «Водород» Михаила Врубеля и Александра Андрющенко при поддержке Национальной Медиа Группы.",
+    "is_active": true,
+    "website_url": "https://industry.sredaobuchenia.ru",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/industriya.png",
+    "order": 21,
+    "id": "6a0cde67549efea36233fad3"
+  },
+  {
+    "name": "Медиацентр РХТУ им. Д.И. Менделеева",
+    "description": "Ведущий химико-технологический вуз России, лидер в подготовке инженерных кадров и разработке новых технологий для высокотехнологичных отраслей экономики.",
+    "is_active": true,
+    "website_url": "https://www.muctr.ru/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/mendeleeva.png",
+    "order": 22,
+    "id": "6a0cde67549efea36233fad4"
+  },
+  {
+    "name": "Колледж предпринимательства №11",
+    "description": "Московский колледж, где готовят редких специалистов и развивают креативные направления в отделении «Центр Креативных Технологий».",
+    "is_active": true,
+    "website_url": "https://kp11.mskobr.ru",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/кп11.png",
+    "order": 24,
+    "id": "6a0cde67549efea36233fad6"
+  },
+  {
+    "name": "Медиацентр «ЛЮМОС»",
+    "description": "Место притяжения от Профсоюзной организации МГУ для всех, кто увлекается маркетингом в социальных сетях, сферой digital и не только.",
+    "is_active": true,
+    "website_url": "https://vk.com/medialumosmsu",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/люмос.svg",
+    "order": 25,
+    "id": "6a0cde67549efea36233fad7"
+  },
+  {
+    "name": "Колледж информационных и креативных технологий IThub",
+    "description": "Российский частный колледж подготовки специалистов для ИТ и креативных индустрий по бизнес-ориентированной методологии обучения.",
+    "is_active": true,
+    "website_url": "https://ithub.ru/",
+    "logo_url": "https://files.vidmk.ru/Logo/Shkola/ithub.png",
+    "order": 26,
+    "id": "6a0cde67549efea36233fad8"
+  }
+]

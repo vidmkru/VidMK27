@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { base44 } from "@/api/base44Client";
+import { faq } from "@/data";
 import ReactMarkdown from "react-markdown";
 
 export default function FAQ() {
-  const [items, setItems] = useState([]);
+  const items = faq;
 
-  useEffect(() => {
-    base44.entities.FAQ.filter({ is_active: true }, "order", 50).then(setItems);
-  }, []);
 
   if (!items.length) return null;
 

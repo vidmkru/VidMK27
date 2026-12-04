@@ -1,8 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { base44 } from "@/api/base44Client";
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import MagneticButton from "../components/ui/MagneticButton.jsx";
-import { X } from "lucide-react";
 import HallsSection from "../components/creators/HallsSection.jsx";
 import CrisisTransition from "../components/creators/CreisisTransition";
 import KeyThemeSection from "../components/creators/KeyThemeSection";
@@ -20,14 +18,13 @@ import PartnerIntegration from "../components/creators/PartnerIntegration";
 import RegionsPromoBlock from "../components/creators/RegionsPromoBlock";
 import Footer from "../components/vidmk/Footer";
 import SecretVideoModal from "../components/vidmk/SecretVideoModal";
-import VenueBlock from "../components/shared/VenueBlock";
 import CommunitySection from "../components/creators/CommunitySection";
 import TechPartnersSection from "../components/creators/TechPartnersSection";
 import InfoPartnersSection from "../components/creators/InfoPartnersSection";
 import Tickets from "../components/vidmk/Tickets";
-import FAQ from "../components/vidmk/FAQ";
+// FAQ тянет за собой разбор Markdown — грузим его отдельным файлом.
+const FAQ = lazy(() => import("../components/vidmk/FAQ"));
 import PriceCountdown from "../components/vidmk/PriceCountdown";
-import ClosedPartySection from "../components/vidmk/ClosedPartySection";
 
 const STATS = [
 { val: "5000+", label: "зрителей онлайн" },
@@ -61,7 +58,6 @@ function Ticker() {
 
 export default function VidmkCreators() {
   const [countdownDismissed, setCountdownDismissed] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
   const [showNavbar, setShowNavbar] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
@@ -80,10 +76,6 @@ export default function VidmkCreators() {
       tryShowVideo();
     }, 2000);
     return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    base44.auth.me().then((u) => setIsAdmin(u?.role === 'admin')).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -109,7 +101,7 @@ export default function VidmkCreators() {
           <div
             className="absolute inset-0 transition-opacity duration-700"
             style={{
-              backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+              backgroundImage: "url('/media/a9ecd9b1f_IMG_0443.webp')",
               backgroundSize: "cover",
               backgroundPosition: "center top",
               opacity: videoReady ? 0 : 1,
@@ -136,7 +128,7 @@ export default function VidmkCreators() {
           <div className="flex flex-col items-center pt-10 md:pt-14">
             <a href="/creators">
               <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+                src="/media/689b027c7_VidMK26_white-01_2-0.webp"
                 alt="VidMK26"
                 className="h-14 md:h-20 w-auto" />
             </a>
@@ -178,7 +170,7 @@ export default function VidmkCreators() {
             </div>
             <a href="https://lympro.ru/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 opacity-70 hover:opacity-100 transition-opacity">
               <span className="text-sm md:text-base tracking-wider uppercase text-white/60">При поддержке</span>
-              <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4cdc36844_6020b4e90___1_.png" alt="Lympro" className="h-10 md:h-14 w-auto" />
+              <img src="/media/4cdc36844_6020b4e90___1_.webp" alt="Lympro" className="h-10 md:h-14 w-auto" />
             </a>
             <a
               href="/biz"
@@ -359,7 +351,9 @@ export default function VidmkCreators() {
 
       {/* FAQ (shared with main site) */}
       <div id="faq">
-        <FAQ />
+        <Suspense fallback={<div className="min-h-[400px] bg-black" />}>
+          <FAQ />
+        </Suspense>
       </div>
 
       {/* REGIONS PROMO */}

@@ -7,7 +7,7 @@ export default function CommunitySection() {
       <div
         className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
         style={{
-          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ebf528ae_MPH_3588_resized.jpg')"
+          backgroundImage: "url('/media/3ebf528ae_MPH_3588_resized.webp')"
         }} />
       
       

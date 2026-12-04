@@ -13,7 +13,7 @@ export default function RegionsPromoBlock() {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage: `url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/65f5647d0_generated_image.png')`,
+              backgroundImage: `url('/media/65f5647d0_generated_image.webp')`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}

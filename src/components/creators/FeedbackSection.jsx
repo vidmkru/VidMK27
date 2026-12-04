@@ -1,22 +1,13 @@
-import React, { useEffect, useState, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useState, useRef } from "react";
+import { feedbacks as feedbacksData, shuffle as shuffleData } from "@/data";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function FeedbackSection() {
-  const [feedbacks, setFeedbacks] = useState([]);
+  const [feedbacks] = useState(() => shuffleData(feedbacksData));
   const [selectedVideo, setSelectedVideo] = useState(null);
   const scrollRef = useRef(null);
 
-  useEffect(() => {
-    base44.entities.Feedback.filter({ is_active: true }, "order", 100)
-      .then((items) => {
-        // Shuffle array for random order
-        const shuffled = [...items].sort(() => Math.random() - 0.5);
-        setFeedbacks(shuffled);
-      })
-      .catch(() => {});
-  }, []);
 
   const scrollNext = () => {
     if (scrollRef.current) {

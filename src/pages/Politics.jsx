@@ -8,7 +8,7 @@ export default function Politics() {
         <div className="max-w-[1280px] mx-auto flex items-center gap-6">
           <a href="/" className="shrink-0">
             <img
-              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+              src="/media/689b027c7_VidMK26_white-01_2-0.webp"
               alt="VidMK26"
               className="h-8 w-auto"
             />

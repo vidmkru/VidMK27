@@ -1,0 +1,290 @@
+[
+  {
+    "name": "СБЕР",
+    "order": 1,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee1"
+  },
+  {
+    "name": "Газпром",
+    "order": 2,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee2"
+  },
+  {
+    "name": "Яндекс",
+    "order": 3,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee3"
+  },
+  {
+    "name": "VK",
+    "order": 4,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee4"
+  },
+  {
+    "name": "Садко",
+    "order": 6,
+    "is_active": true,
+    "id": "6a0798df1d7ae5935b419903"
+  },
+  {
+    "name": "МТС",
+    "order": 7,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee7"
+  },
+  {
+    "name": "Мукомол",
+    "order": 8,
+    "is_active": true,
+    "id": "6a0798c54b4369c235e174d6"
+  },
+  {
+    "name": "Валта",
+    "order": 9,
+    "is_active": true,
+    "id": "6a079893d437094ea1dc1036"
+  },
+  {
+    "name": "Горные Технологии",
+    "order": 10,
+    "is_active": true,
+    "id": "6a0798bc80fe92d0a595bf63"
+  },
+  {
+    "name": "Wildberries",
+    "order": 11,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84eeb"
+  },
+  {
+    "name": "PREMIER",
+    "order": 12,
+    "is_active": true,
+    "id": "6a079b73438db98e84238579"
+  },
+  {
+    "name": "Спортмастер",
+    "order": 13,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84eed"
+  },
+  {
+    "name": "Алмазный край",
+    "order": 14,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84eee"
+  },
+  {
+    "name": "Dodo Brands",
+    "order": 15,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84eef"
+  },
+  {
+    "name": "GRASS",
+    "order": 16,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef0"
+  },
+  {
+    "name": "X5 Group",
+    "order": 17,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef1"
+  },
+  {
+    "name": "Петербургская недвижимость",
+    "order": 18,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef2"
+  },
+  {
+    "name": "OKKO",
+    "order": 18,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84eec"
+  },
+  {
+    "name": "BBDO",
+    "order": 19,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef3"
+  },
+  {
+    "name": "Ножиков",
+    "order": 20,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef4"
+  },
+  {
+    "name": "НОВАТЭК",
+    "order": 21,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef5"
+  },
+  {
+    "name": "WINK",
+    "order": 22,
+    "is_active": true,
+    "id": "6a079b2f106360242a4a29dc"
+  },
+  {
+    "name": "Яндекс Еда",
+    "order": 23,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef7"
+  },
+  {
+    "name": "Сибур",
+    "order": 24,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef8"
+  },
+  {
+    "name": "МРИЯ",
+    "order": 25,
+    "is_active": true,
+    "id": "69fc365149999cf3863b9cf2"
+  },
+  {
+    "name": "Кинопоиск",
+    "order": 25,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84f04"
+  },
+  {
+    "name": "Росатом",
+    "order": 25,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef9"
+  },
+  {
+    "name": "Мармеладыч",
+    "order": 27,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84efb"
+  },
+  {
+    "name": "Касперский",
+    "order": 32,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84f00"
+  },
+  {
+    "name": "HeadHunter",
+    "order": 33,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84f01"
+  },
+  {
+    "name": "СИБАГРО",
+    "order": 34,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84f02"
+  },
+  {
+    "name": "Авито",
+    "order": 36,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84eea"
+  },
+  {
+    "name": "START",
+    "order": 37,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84f05"
+  },
+  {
+    "name": "ЭКСМО",
+    "order": 43,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ef6"
+  },
+  {
+    "name": "ТВ-3",
+    "order": 44,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84f0c"
+  },
+  {
+    "name": "АММА ПЕТ",
+    "order": 45,
+    "is_active": true,
+    "id": "6a07988980afc15cb19635a3"
+  },
+  {
+    "name": "Газпром нефть",
+    "order": 46,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee9"
+  },
+  {
+    "name": "СКВ Клиник",
+    "order": 47,
+    "is_active": true,
+    "id": "6a07989b0dc75d26bd905d1e"
+  },
+  {
+    "name": "Альфамобиль",
+    "order": 48,
+    "is_active": true,
+    "id": "6a0798b0d7a7094444316428"
+  },
+  {
+    "name": "Т-Банк",
+    "order": 49,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee5"
+  },
+  {
+    "name": "Билайн",
+    "order": 50,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee8"
+  },
+  {
+    "name": "GS Labs",
+    "order": 51,
+    "is_active": true,
+    "id": "6a0798d553d152a35118427b"
+  },
+  {
+    "name": "Ростелеком",
+    "order": 52,
+    "is_active": true,
+    "id": "69f8f9cce46f9f5b1be84ee6"
+  },
+  {
+    "name": "ЮГ-Инвест",
+    "order": 53,
+    "is_active": true,
+    "id": "6a0798f792a1651423bbde41"
+  },
+  {
+    "name": "Яндекс Дзен",
+    "order": 54,
+    "is_active": true,
+    "id": "6a079b211dfa7afe9c56c9cf"
+  },
+  {
+    "name": "Planka",
+    "order": 55,
+    "is_active": true,
+    "id": "6a079bbda4554d2255ad3236"
+  },
+  {
+    "name": "LUMIERES Legal",
+    "order": 56,
+    "is_active": true,
+    "id": "6a079bca4a4cdae5978e8235"
+  },
+  {
+    "name": "GYMEGO",
+    "order": 58,
+    "is_active": true,
+    "id": "6a0b0e83e38ca5cb26fad851"
+  }
+]

@@ -1,14 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { Send, Globe, Mail, Phone } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import React from "react";
+import { Send, Mail, Phone } from "lucide-react";
+import { communityClubs } from "@/data";
 
 export default function CommunitySection() {
-  const [clubs, setClubs] = useState([]);
+  const clubs = communityClubs;
 
-  useEffect(() => {
-    base44.entities.CommunityClub.list("order", 100).
-    then((data) => setClubs(data.filter((c) => c.is_active)));
-  }, []);
 
   return (
     <section className="py-20 md:py-28 bg-[#050505]">
@@ -38,7 +34,7 @@ export default function CommunitySection() {
             </div>
             <div className="flex items-center gap-4">
               <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
+                src="/media/aef138fcb_image.webp"
                 alt="Ираклий Цезаров"
                 className="w-16 h-16 rounded-full object-cover shrink-0" />
               

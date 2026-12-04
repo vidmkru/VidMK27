@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import { base44 } from "@/api/base44Client";
+import { schools as schoolsData, shuffle as shuffleData } from "@/data";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 function shuffle(arr) {
@@ -14,16 +14,12 @@ function shuffle(arr) {
 const CARD_WIDTH = 276; // 260px card + 16px gap
 
 export default function SchoolsCarousel() {
-  const [schools, setSchools] = useState([]);
+  const [schools] = useState(() => shuffleData(schoolsData));
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [transitioning, setTransitioning] = useState(true);
   const trackRef = useRef(null);
 
-  useEffect(() => {
-    base44.entities.Shkola.filter({ is_active: true }, "order", 100)
-      .then((data) => setSchools(shuffle(data)));
-  }, []);
 
   const goNext = useCallback(() => {
     setTransitioning(true);

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Award, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, Send, TrendingUp, BarChart2, Globe, Users, Lightbulb, Target, Cpu, Building2, BookOpen, Handshake, Briefcase } from "lucide-react";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import Footer from "../components/vidmk/Footer";
 import VenueBlock from "../components/shared/VenueBlock";
@@ -211,7 +211,7 @@ export default function InvestZal() {
       {/* HERO */}
       <section className="relative min-h-[70vh] flex flex-col justify-center py-24 overflow-hidden bg-black">
         <div className="absolute inset-0 opacity-50" style={{
-          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b9c847dee_VZG_4670_resized.jpg')",
+          backgroundImage: "url('/media/b9c847dee_VZG_4670_resized.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center"
         }} />
@@ -226,7 +226,7 @@ export default function InvestZal() {
           <div className="flex flex-col items-center text-center gap-6 mb-10 pt-8">
             <a href="/creators">
               <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+                src="/media/689b027c7_VidMK26_white-01_2-0.webp"
                 alt="VidMK26"
                 className="h-12 md:h-16 w-auto" />
             </a>
@@ -426,7 +426,7 @@ export default function InvestZal() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="flex flex-col sm:flex-row gap-8 items-start">
               <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/da7c4194c_image.png"
+                src="/media/da7c4194c_image.webp"
                 alt="Алиса Гамова"
                 className="w-28 h-28 rounded-2xl object-cover flex-shrink-0 grayscale"
               />

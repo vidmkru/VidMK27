@@ -1,0 +1,165 @@
+[
+  {
+    "is_active": true,
+    "website_url": "https://clever-recycling.ru",
+    "leader_name": "Владимир Зотов",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Владимир Зотов _Клевер_.jpg",
+    "description": "Президент Ассоциации Утилизаторов «Клевер»",
+    "club_name": "Ассоциация Утилизаторов «Клевер»",
+    "order": 1,
+    "id": "6a0e22f22462b129b410acd3"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://hov.pro/",
+    "leader_name": "Денис Мищенко",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Мищенко.png",
+    "description": "генеральный продюсер клуба продакшнов HoV",
+    "club_name": "Клуб продакшнов HoV",
+    "order": 2,
+    "id": "6a142ebe54dc5743f6100d05"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://rosatom-travel.ru/",
+    "leader_name": "Вита Саар",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Саар.jpeg",
+    "description": "Руководитель программы «Гостеприимные города Росатома»",
+    "club_name": "Гостеприимные города Росатома",
+    "order": 2,
+    "id": "6a0e24f99c7ded35c4e7d4f9"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://vk.com/krivovnet",
+    "leader_name": "Владимир Кривов",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Владимир_Кривов.jpg",
+    "description": "ТОП маркетолог РФ, Основатель Клуба \"Лидеры Знаний\"",
+    "club_name": "Клуб Лидеры Знаний ",
+    "order": 3,
+    "id": "6a0ecf2e14fb083968f67d4d"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://Ocig.ru",
+    "leader_name": "Алексей Волков",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Волков.jpg",
+    "description": "Президент Общенационального союза индустрии гостеприимства (ОСИГ)",
+    "club_name": "Общенациональный союз индустрии гостеприимства (ОСИГ)",
+    "order": 3,
+    "id": "6a0e24f99c7ded35c4e7d4fa"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://strongpeopleclub.ru/",
+    "leader_name": "Айнур Гафаров",
+    "leader_photo_url": "/media/233363a76_.webp",
+    "description": "Основатель клуба \"Сильные люди\"",
+    "club_name": "Сильные люди",
+    "order": 4,
+    "id": "6a0e251e118dc42f03b31c40"
+  },
+  {
+    "is_active": true,
+    "leader_name": "Алена Швецова",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Швецова.jpg",
+    "description": "\"Управляющий бизнес-партнер в РФ\nгруппы компаний \"\"Skylex Group LTD\"\" China\"",
+    "club_name": "Союз Промышленников РФ",
+    "order": 5,
+    "id": "6a0ee89c9e482535fd1e9350"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://delovoiprestige.ru/?ysclid=mpewn13s9h34230740",
+    "leader_name": "Мария Окулова",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Окулова.jpg",
+    "description": "Президент Общероссийской группы проектов «Деловой престиж»",
+    "club_name": "Общероссийская группа проектов «Деловой престиж»",
+    "order": 7,
+    "id": "6a0ee9859669f6ebff9f537a"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://racib.com",
+    "leader_name": "Александр Бражников",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Бражников.JPG",
+    "description": "Исполнительный директор РАКИБ",
+    "club_name": "РАКИБ",
+    "order": 11,
+    "id": "6a141e1694f17020f51eac23"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://Www.labt.world",
+    "leader_name": "Виктория Рожок",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Рожок.jpg",
+    "description": "градостроитель, эксперт по развитию прибрежных территорий, генеральный директор “Лабти” автор канала “Берег”",
+    "club_name": "канал Берег",
+    "order": 11,
+    "id": "6a0efee347902a25413ba7d4"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://klub-stroitelei.ru/",
+    "leader_name": "Азат Галимзянов",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Галимзянов.jpg",
+    "description": "СЕО Крупнейшего в стране бизнес сообщества для предпринимателей из строительной сферы Клуб Строителей.",
+    "club_name": "Клуб строителей",
+    "order": 12,
+    "id": "6a0eff993fd573844dc38729"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://natamac.ru/",
+    "leader_name": "Антон Солон",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Солон.png",
+    "description": "Исполнительный директор Национального объединения производителей строительных материалов и Стройиндустрии",
+    "club_name": "Национальное объединение производителей строительных материалов и Стройиндустрии",
+    "order": 13,
+    "id": "6a14218d4ee9d3abb7e01a17"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://ruscommunity.ru",
+    "leader_name": "Максим Никитинский ",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/nikitinski.jpg",
+    "description": "Основатель клуба сообществ",
+    "club_name": " Клуб сообществ",
+    "id": "6a18693571a4092c46be46b9"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://cfladies.ru/",
+    "leader_name": "Юлия Лазарева",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/lazareva.jpg",
+    "description": "Операционный  директор клуба Club First Ladies",
+    "club_name": "Club First Ladies",
+    "id": "6a1837db23e2ac6bf9b144d0"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://ligakinodom.ru",
+    "leader_name": "Гюлумян Артур",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Гюлумян.jp",
+    "description": "Руководитель сообщества кинобизнес и креативных индустрий \"ЛИГА КИНОДОМ\"",
+    "club_name": "Лига Кинодом",
+    "id": "6a172639ea6347876907b921"
+  },
+  {
+    "is_active": true,
+    "leader_name": "Раян Ахмедьянов",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/Ахмедьянов.jpg",
+    "description": "Блогер. Автор трансформационной программы Феномен для топов рынка РФ",
+    "club_name": ".",
+    "id": "6a1725301badf781c8579bce"
+  },
+  {
+    "is_active": true,
+    "website_url": "https://valentin-shishkin.com",
+    "leader_name": "Валентин Шишкин",
+    "leader_photo_url": "https://files.vidmk.ru/liders_of_businessclub/ШИШКИН.PNG",
+    "description": "Российский бизнес-тренер и медийный эксперт по языку тела, кинетическому имиджу и невербальным коммуникациям.\n\nАвтор собственной методики «Кинетический имидж». ",
+    "club_name": "Школа кинетического имиджа Валентина Шишкина",
+    "id": "6a1723d2227ea67a683ee95e"
+  }
+]

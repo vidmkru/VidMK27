@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
-import { Send, Globe, Mail, Phone, Users, Zap, Megaphone, Video, ArrowRight } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import React from "react";
+import { Send, Globe, Mail, Phone, Zap, Megaphone, Video, ArrowRight } from "lucide-react";
+import { communityClubs } from "@/data";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import Footer from "../components/vidmk/Footer";
 
@@ -12,12 +12,8 @@ const SECTIONS = [
 
 
 export default function Community() {
-  const [clubs, setClubs] = useState([]);
+  const clubs = communityClubs;
 
-  useEffect(() => {
-    base44.entities.CommunityClub.list("order", 100).
-    then((data) => setClubs(data.filter((c) => c.is_active)));
-  }, []);
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
@@ -26,7 +22,7 @@ export default function Community() {
       {/* HERO */}
       <section className="relative min-h-[70vh] flex flex-col justify-center py-28 overflow-hidden bg-black">
         <div className="absolute inset-0 opacity-25" style={{
-          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ebf528ae_MPH_3588_resized.jpg')",
+          backgroundImage: "url('/media/3ebf528ae_MPH_3588_resized.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center"
         }} />
@@ -36,7 +32,7 @@ export default function Community() {
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 w-full">
           <a href="/creators">
             <img
-              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+              src="/media/689b027c7_VidMK26_white-01_2-0.webp"
               alt="VidMK26"
               className="h-12 md:h-16 w-auto mb-8" />
             
@@ -106,7 +102,7 @@ export default function Community() {
               </p>
               <div className="flex items-center gap-3">
                 <img
-                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
+                  src="/media/aef138fcb_image.webp"
                   alt="Ираклий Цезаров"
                   className="w-10 h-10 rounded-full object-cover" />
                 
@@ -150,7 +146,7 @@ export default function Community() {
             {/* Фото справа */}
             <div className="flex items-center justify-center">
               <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/d2d103a2a_image.png"
+                src="/media/d2d103a2a_image.webp"
                 alt="Зал заседаний — Soluxe Hotel Moscow"
                 className="w-full max-w-md h-auto object-contain rounded-2xl" />
               
@@ -351,7 +347,7 @@ export default function Community() {
               <div className="bg-white/5 border border-white/15 rounded-2xl p-6">
                 <div className="flex flex-col items-center gap-4">
                   <img
-                    src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/aef138fcb_image.png"
+                    src="/media/aef138fcb_image.webp"
                     alt="Ираклий Цезаров"
                     className="w-20 h-20 rounded-full object-cover border-2 border-primary/30" />
                   
@@ -388,7 +384,7 @@ export default function Community() {
               <div className="bg-white/5 border border-white/15 rounded-2xl p-6">
                 <div className="flex flex-col items-center gap-4">
                   <img
-                    src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/edda20cb9_2026-05-21182527.png"
+                    src="/media/edda20cb9_2026-05-21182527.webp"
                     alt="Денис Мищенко"
                     className="w-20 h-20 rounded-full object-cover border-2 border-primary/30" />
                   

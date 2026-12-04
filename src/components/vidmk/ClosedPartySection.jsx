@@ -8,7 +8,7 @@ export default function ClosedPartySection() {
       <div
         className="absolute inset-0 rounded-3xl"
         style={{
-          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/de5e30fdb_nix-185_resized.jpg')",
+          backgroundImage: "url('/media/de5e30fdb_nix-185_resized.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center 30%"
         }}

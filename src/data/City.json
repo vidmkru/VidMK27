@@ -1,0 +1,392 @@
+[
+  {
+    "is_active": true,
+    "city": "Томск",
+    "latitude": 56.4977,
+    "name": "Видеографы томска",
+    "chat_url": "https://vk.me/join/6ZDvskjnZMQPxAsOWv_d41k=",
+    "longitude": 84.9744,
+    "id": "6a0e36dc123d1dc40e4d4f0b"
+  },
+  {
+    "is_active": true,
+    "city": "Ярославль",
+    "latitude": 57.6261,
+    "name": "Чат Ярославль",
+    "chat_url": "https://t.me/joinchat/KEEsIBsV5_dAKiXud_lWRQ",
+    "longitude": 39.8845,
+    "id": "6a02d7f0fd25a0318311c0b5"
+  },
+  {
+    "is_active": true,
+    "city": "Челябинск",
+    "latitude": 55.1644,
+    "name": "Чат Челябинск",
+    "chat_url": "https://t.me/+cqMyO3uAanwyMmVi",
+    "longitude": 61.4368,
+    "id": "6a02d7f0fd25a0318311c0b4"
+  },
+  {
+    "is_active": true,
+    "city": "Чебоксары",
+    "latitude": 56.1439,
+    "name": "Чат Чебоксары",
+    "chat_url": "https://t.me/videocheb",
+    "longitude": 47.2489,
+    "id": "6a02d7f0fd25a0318311c0b3"
+  },
+  {
+    "is_active": true,
+    "city": "Хабаровск",
+    "latitude": 48.4802,
+    "name": "Чат Хабаровск",
+    "chat_url": "https://t.me/khv_event",
+    "longitude": 135.0719,
+    "id": "6a02d7f0fd25a0318311c0b2"
+  },
+  {
+    "is_active": true,
+    "city": "Уфа",
+    "latitude": 54.7348,
+    "name": "Чат Уфа",
+    "chat_url": "https://t.me/+hMeJi5meK2RlNWVi",
+    "longitude": 55.9578,
+    "id": "6a02d7f0fd25a0318311c0b1"
+  },
+  {
+    "is_active": true,
+    "city": "Ульяновск",
+    "latitude": 54.3282,
+    "name": "Чат Ульяновск",
+    "chat_url": "https://vk.me/join/AAAAAMwlWiCv525za/KijsZi",
+    "longitude": 48.3866,
+    "id": "6a02d7f0fd25a0318311c0b0"
+  },
+  {
+    "is_active": true,
+    "city": "Улан-Удэ",
+    "latitude": 51.8272,
+    "name": "Чат Улан-Удэ",
+    "chat_url": "https://t.me/+ZuUN2tmSpFG7Zq1b",
+    "longitude": 107.6064,
+    "id": "6a02d7f0fd25a0318311c0af"
+  },
+  {
+    "is_active": true,
+    "latitude": 57.1522,
+    "name": "Чат Тюмень",
+    "chat_url": "https://t.me/+4OVX12JHDJg0Nzky",
+    "longitude": 65.5272,
+    "city": "Тюмень",
+    "id": "6a02d7f0fd25a0318311c0ae"
+  },
+  {
+    "is_active": true,
+    "latitude": 54.1961,
+    "name": "Чат Тула",
+    "chat_url": "https://vk.me/join/tchPxd0wRfQfcR6akchEMVI5DqTWmOfn2NY=",
+    "longitude": 37.6182,
+    "city": "Тула",
+    "id": "6a02d7f0fd25a0318311c0ad"
+  },
+  {
+    "is_active": true,
+    "latitude": 56.4977,
+    "name": "Чат Томск",
+    "chat_url": "https://vk.me/join/ZO0m5RBRmfTvKGwkAQlhJB4UaatAGczhe1c=",
+    "longitude": 84.9744,
+    "city": "Томск",
+    "id": "6a02d7f0fd25a0318311c0ac"
+  },
+  {
+    "is_active": true,
+    "latitude": 56.8587,
+    "name": "Чат Тверь",
+    "chat_url": "https://vk.me/join/zb28Iae1pY_mNL7gy7KbF6cIJp5klVGRN_c=",
+    "longitude": 35.9176,
+    "city": "Тверь",
+    "id": "6a02d7f0fd25a0318311c0ab"
+  },
+  {
+    "is_active": true,
+    "city": "Сочи",
+    "latitude": 43.5992,
+    "name": "Чат Сочи",
+    "chat_url": "https://t.me/FilmCrew_Sochi",
+    "longitude": 39.7257,
+    "link_broken": true,
+    "id": "6a02d7f0fd25a0318311c0aa"
+  },
+  {
+    "is_active": true,
+    "latitude": 51.5924,
+    "name": "Чат Саратов",
+    "chat_url": "https://vk.me/join/6ZDvskjnZMQPxAsOWv_dnmi5DJETaEJW41k=",
+    "longitude": 46.0282,
+    "city": "Саратов",
+    "id": "6a02d7f0fd25a0318311c0a9"
+  },
+  {
+    "is_active": true,
+    "city": "Саранск",
+    "latitude": 54.1875,
+    "name": "Чат Саранск",
+    "chat_url": "https://t.me/+EUKs44-gnh5lZmQy",
+    "longitude": 45.1836,
+    "id": "6a02d7f0fd25a0318311c0a8"
+  },
+  {
+    "is_active": true,
+    "city": "Самара",
+    "latitude": 53.2038,
+    "name": "Чат Самара",
+    "chat_url": "https://vk.me/join/VzGCHbQUOWr9/4ym7lrzZDoQgjPLyPoNdnU=",
+    "longitude": 50.1606,
+    "id": "6a02d7f0fd25a0318311c0a7"
+  },
+  {
+    "is_active": true,
+    "city": "Рязань",
+    "latitude": 54.6269,
+    "name": "Чат Рязань",
+    "chat_url": "https://t.me/video_rzn",
+    "longitude": 39.7413,
+    "id": "6a02d7f0fd25a0318311c0a6"
+  },
+  {
+    "is_active": true,
+    "city": "Ростов-на-Дону",
+    "latitude": 47.2357,
+    "name": "Чат Ростов-на-Дону",
+    "chat_url": "https://t.me/joinchat/KEEsIBVRSj7eelKKTWmkWg",
+    "longitude": 39.7015,
+    "id": "6a02d7f0fd25a0318311c0a5"
+  },
+  {
+    "is_active": true,
+    "city": "Республика Башкортостан",
+    "latitude": 54.7348,
+    "name": "Чат Республика Башкортостан",
+    "chat_url": "https://t.me/joinchat/KEEsIBn9KxyeaLY96Lm7Ng",
+    "longitude": 55.9578,
+    "id": "6a02d7f0fd25a0318311c0a4"
+  },
+  {
+    "is_active": true,
+    "city": "Псков",
+    "latitude": 57.8194,
+    "name": "Чат Псков",
+    "chat_url": "https://t.me/joinchat/KEEsIBxrc2M93lRh9pX-mA",
+    "longitude": 28.3317,
+    "id": "6a02d7f0fd25a0318311c0a3"
+  },
+  {
+    "is_active": true,
+    "city": "Пермь",
+    "latitude": 58.0105,
+    "name": "Чат Пермь",
+    "chat_url": "https://t.me/insideperm",
+    "longitude": 56.2502,
+    "id": "6a02d7f0fd25a0318311c0a2"
+  },
+  {
+    "is_active": true,
+    "city": "Пенза",
+    "latitude": 53.1959,
+    "name": "Чат Пенза",
+    "chat_url": "https://t.me/creativepenza",
+    "longitude": 45.0183,
+    "id": "6a02d7f0fd25a0318311c0a1"
+  },
+  {
+    "is_active": true,
+    "city": "Омск",
+    "latitude": 54.9893,
+    "name": "Чат Омск",
+    "chat_url": "https://vk.me/join/SlgSeGOjGTVAJlKRLYPwsANFOKSy/ksovw4=",
+    "longitude": 73.3682,
+    "id": "6a02d7f0fd25a0318311c0a0"
+  },
+  {
+    "is_active": true,
+    "city": "Нижний Новгород",
+    "latitude": 56.3269,
+    "name": "Чат Нижний Новгород",
+    "chat_url": "https://t.me/+T6JzvJ8ja4XMc-hz",
+    "longitude": 44.0059,
+    "id": "6a02d7f0fd25a0318311c09f"
+  },
+  {
+    "is_active": true,
+    "city": "Кузбасс",
+    "latitude": 54.0035,
+    "name": "Чат Кузбасс",
+    "chat_url": "https://t.me/+Wknz82gsz_E1YjJi",
+    "longitude": 86.272,
+    "id": "6a02d7f0fd25a0318311c09e"
+  },
+  {
+    "is_active": true,
+    "city": "Крым",
+    "latitude": 45.35,
+    "name": "Чат Крым",
+    "chat_url": "https://t.me/joinchat/KEEsIFkm9FPuQT4LmaKyfw",
+    "longitude": 33.9,
+    "id": "6a02d7f0fd25a0318311c09d"
+  },
+  {
+    "is_active": true,
+    "city": "Красноярск",
+    "latitude": 56.0153,
+    "name": "Чат Красноярск",
+    "chat_url": "https://t.me/+z0Maf8v0oWc4YTVi",
+    "longitude": 92.8932,
+    "id": "6a02d7f0fd25a0318311c09c"
+  },
+  {
+    "is_active": true,
+    "city": "Кемерово",
+    "latitude": 55.3348,
+    "name": "Чат Кемерово",
+    "chat_url": "https://t.me/+pK4Q9SZ0fXNlZTMy",
+    "longitude": 86.0882,
+    "id": "6a02d7f0fd25a0318311c09b"
+  },
+  {
+    "is_active": true,
+    "city": "Калининград",
+    "latitude": 54.7065,
+    "name": "Чат Калининград",
+    "chat_url": "https://t.me/+GrpHYfYhiH5mODI6",
+    "longitude": 20.511,
+    "id": "6a02d7f0fd25a0318311c09a"
+  },
+  {
+    "is_active": true,
+    "city": "Казань",
+    "latitude": 55.8304,
+    "name": "Чат Казань (Татарстан)",
+    "chat_url": "https://t.me/kinotat",
+    "longitude": 49.0661,
+    "id": "6a02d7f0fd25a0318311c099"
+  },
+  {
+    "is_active": true,
+    "city": "Иркутск",
+    "latitude": 52.2855,
+    "name": "Чат Иркутск",
+    "chat_url": "https://t.me/videoproduction38",
+    "longitude": 104.289,
+    "link_broken": false,
+    "id": "6a02d7f0fd25a0318311c098"
+  },
+  {
+    "is_active": true,
+    "city": "Ижевск",
+    "latitude": 56.8527,
+    "name": "Чат Ижевск",
+    "chat_url": "https://t.me/+_8mOQqtOoJRmZjM6",
+    "longitude": 53.2048,
+    "id": "6a02d7f0fd25a0318311c097"
+  },
+  {
+    "is_active": true,
+    "city": "Выборг",
+    "latitude": 60.7069,
+    "name": "Чат Выборг",
+    "chat_url": "https://t.me/ProKinoVyborg",
+    "longitude": 28.7497,
+    "id": "6a02d7f0fd25a0318311c096"
+  },
+  {
+    "is_active": true,
+    "city": "Барнаул",
+    "latitude": 53.3479,
+    "name": "Чат Барнаул",
+    "chat_url": "https://vk.me/join/5jIfLvMsxbfUJPaulpp_zyFVQMbdtowgIKU=",
+    "longitude": 83.7798,
+    "id": "6a02d7f0fd25a0318311c095"
+  },
+  {
+    "is_active": true,
+    "city": "Астрахань",
+    "latitude": 46.3497,
+    "name": "Чат Астрахань",
+    "chat_url": "https://t.me/+Tfu-aDXTSdg1NDYy",
+    "longitude": 48.0408,
+    "id": "6a02d7f0fd25a0318311c094"
+  },
+  {
+    "is_active": true,
+    "city": "Владивосток",
+    "latitude": 43.1155,
+    "name": "Чат Владивосток",
+    "chat_url": "https://t.me/vidmk_vladivostok",
+    "longitude": 131.8855,
+    "link_broken": false,
+    "id": "6a020117c2001125d3f378e0"
+  },
+  {
+    "is_active": true,
+    "city": "Воронеж",
+    "latitude": 51.672,
+    "name": "Чат Воронеж",
+    "chat_url": "https://t.me/+jqpuMs1Rxm00NTEy",
+    "longitude": 39.1843,
+    "id": "6a020117c2001125d3f378df"
+  },
+  {
+    "is_active": true,
+    "city": "Краснодар",
+    "latitude": 45.0355,
+    "name": "Чат Краснодар",
+    "chat_url": "https://t.me/joinchat/KEEsIFUdNMbGy0KmYmFOvA",
+    "longitude": 38.9753,
+    "id": "6a020117c2001125d3f378de"
+  },
+  {
+    "is_active": true,
+    "city": "Казань",
+    "latitude": 55.7887,
+    "name": "Чат Казань",
+    "chat_url": "https://t.me/+sBRf2nNJTEJmMDU6",
+    "longitude": 49.1221,
+    "id": "6a020117c2001125d3f378dd"
+  },
+  {
+    "is_active": true,
+    "city": "Новосибирск",
+    "latitude": 54.9884,
+    "name": "Чат Новосибирск",
+    "chat_url": "https://t.me/+_pyoO8QsEQBkNThi",
+    "longitude": 82.9357,
+    "id": "6a020117c2001125d3f378dc"
+  },
+  {
+    "is_active": true,
+    "city": "Екатеринбург",
+    "latitude": 56.8389,
+    "name": "Чат Екатеринбург",
+    "chat_url": "https://t.me/+TdMmxjq3PEw5QNOA",
+    "longitude": 60.6057,
+    "id": "6a020117c2001125d3f378db"
+  },
+  {
+    "is_active": true,
+    "city": "Санкт-Петербург",
+    "latitude": 59.9311,
+    "name": "Чат Санкт-Петербург",
+    "chat_url": "https://t.me/SPbTeamProKino",
+    "longitude": 30.3609,
+    "id": "6a020117c2001125d3f378da"
+  },
+  {
+    "is_active": true,
+    "city": "Москва",
+    "latitude": 55.7558,
+    "name": "Чат Москва",
+    "chat_url": "https://t.me/+0q_GVONINdU0N2Iy",
+    "longitude": 37.6173,
+    "id": "6a020117c2001125d3f378d9"
+  }
+]

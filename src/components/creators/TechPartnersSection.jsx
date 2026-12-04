@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useRef } from "react";
+import { logos as logosData } from "@/data";
 
 function TiltCard({ partner, isLarge }) {
   const cardRef = useRef(null);
@@ -43,13 +43,8 @@ function TiltCard({ partner, isLarge }) {
 }
 
 export default function TechPartnersSection() {
-  const [logos, setLogos] = useState([]);
+  const logos = logosData;
 
-  useEffect(() => {
-    base44.entities.Logo.filter({ is_active: true }, "order", 100)
-      .then(setLogos)
-      .catch(() => {});
-  }, []);
 
   const techSpecial = logos.filter((p) => p.partner_type === "TechSpecial");
   const tech = logos.filter((p) => p.partner_type === "tech");

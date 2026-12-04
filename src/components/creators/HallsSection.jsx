@@ -10,7 +10,7 @@ const HALLS = [
     color: "border-white/20",
     tag: null,
     big: true,
-    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/afab8e10d_image.png",
+    bg: "/media/afab8e10d_image.webp",
   },
   {
     num: "2",
@@ -32,7 +32,7 @@ const HALLS = [
     desc: "Мастер-классы от операторов и гаферов. Съёмка с роборукой, предметная и фуд-съёмка, съёмка на плёнку, работа с лазерами.",
     color: "border-white/20",
     tag: null,
-    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/126340df7_2026-05-10_15-43-45.png",
+    bg: "/media/126340df7_2026-05-10_15-43-45.webp",
   },
   {
     num: "5",
@@ -40,7 +40,7 @@ const HALLS = [
     desc: "МК от киномонтажёров, практика по цвету, звуку, CG, VFX и виртуальному продакшену.",
     color: "border-white/20",
     tag: null,
-    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/95ddad19c_2026-05-10_15-43-07.png",
+    bg: "/media/95ddad19c_2026-05-10_15-43-07.webp",
   },
   {
     num: "6",
@@ -60,7 +60,7 @@ const HALLS = [
     color: "border-white/20",
     tag: "БЕСПЛАТНО ДО 14 ИЮНЯ",
     freeOnline: true,
-    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/804e1ad61_image.png",
+    bg: "/media/804e1ad61_image.webp",
   },
   {
     num: "8",
@@ -68,7 +68,7 @@ const HALLS = [
     desc: "Бизнес-процессы в продакшенах и инхаус-отделах компаний. Внедрение AI.",
     color: "border-white/20",
     tag: null,
-    bg: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/fc9e36c88_image.png",
+    bg: "/media/fc9e36c88_image.webp",
   },
 ];
 

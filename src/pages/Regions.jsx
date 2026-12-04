@@ -1,9 +1,13 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { MapPin, MessageSquare, User, Send } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { cities as allCities } from "@/data";
+
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import CityChats from "../components/regions/CityChats";
 import Footer from "../components/vidmk/Footer";
+
+const YANDEX_MAPS_KEY = import.meta.env.VITE_YANDEX_MAPS_KEY;
+const sortedCities = [...allCities].sort((a, b) => (a.name || "").localeCompare(b.name || "", "ru"));
 
 
 const SECTIONS = [
@@ -12,9 +16,9 @@ const SECTIONS = [
 ];
 
 export default function Regions() {
-  const [cities, setCities] = useState([]);
+  const cities = sortedCities;
   const [selectedCity, setSelectedCity] = useState(null); // { cityName, records[] }
-  const [loading, setLoading] = useState(true);
+  const loading = false;
   const [searchQuery, setSearchQuery] = useState("");
   const mapRef = useRef(null);
   const ymapsRef = useRef(null);
@@ -41,27 +45,18 @@ export default function Regions() {
     return cityGroups.filter(g => g.cityName.toLowerCase().includes(query));
   }, [cityGroups, searchQuery]);
 
-  useEffect(() => {
-    base44.entities.City.filter({ is_active: true }, "name", 100)
-      .then(setCities)
-      .finally(() => setLoading(false));
-  }, []);
-
   // Загружаем Яндекс Карты после получения городов
   useEffect(() => {
     if (loading || cities.length === 0) return;
 
-    base44.functions.invoke("getYandexMapsKey", {}).then(({ data }) => {
-      const apiKey = data.apiKey;
-      if (!apiKey || window.ymaps) {
-        initMap();
-        return;
-      }
-      const script = document.createElement("script");
-      script.src = `https://api-maps.yandex.ru/2.1/?apikey=${apiKey}&lang=ru_RU&theme=dark`;
-      script.onload = () => window.ymaps.ready(initMap);
-      document.head.appendChild(script);
-    });
+    if (!YANDEX_MAPS_KEY || window.ymaps) {
+      if (window.ymaps) window.ymaps.ready(initMap);
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = `https://api-maps.yandex.ru/2.1/?apikey=${YANDEX_MAPS_KEY}&lang=ru_RU&theme=dark`;
+    script.onload = () => window.ymaps.ready(initMap);
+    document.head.appendChild(script);
   }, [loading, cities]);
 
   function initMap() {
@@ -99,7 +94,7 @@ export default function Regions() {
       {/* HERO */}
       <section className="relative min-h-[60vh] flex flex-col justify-center py-24 overflow-hidden bg-black">
         <div className="absolute inset-0 opacity-30" style={{
-          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+          backgroundImage: "url('/media/a9ecd9b1f_IMG_0443.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center top"
         }} />
@@ -109,7 +104,7 @@ export default function Regions() {
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 w-full text-center">
           <a href="/creators">
             <img
-              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+              src="/media/689b027c7_VidMK26_white-01_2-0.webp"
               alt="VidMK26"
               className="h-12 md:h-16 w-auto mx-auto mb-8"
             />
@@ -276,7 +271,7 @@ export default function Regions() {
           <div className="bg-gradient-to-b from-white/10 to-white/5 border border-white/20 rounded-2xl p-6 max-w-[360px] mx-auto mb-8 backdrop-blur-sm hover:border-white/30 transition-colors">
             <div className="flex flex-col items-center gap-4">
               <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary/40 to-primary/10 border-2 border-primary/30 flex items-center justify-center overflow-hidden">
-                <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/ffbf04bd3_image.png" alt="Григорий Назаров" className="w-full h-full object-cover" />
+                <img src="/media/ffbf04bd3_image.webp" alt="Григорий Назаров" className="w-full h-full object-cover" />
               </div>
               <div className="text-center">
                 <p className="font-bold text-white text-lg">Григорий Назаров</p>

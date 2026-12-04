@@ -1,6 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
-import { Plus, X } from "lucide-react";
+import React, { useState } from "react";
 
 const DEFAULT_THEMES = [
   { id: "01", title: "AI-видеопроизводство в РФ", desc: "Sora, Runway, Kling, Veo, Pika — реальный стек продакшна 2026." },
@@ -27,28 +25,7 @@ const DEFAULT_THEMES = [
   { id: "22", title: "Будущее видео: 2027", desc: "Куда движется индустрия — взгляд CEO, продюсеров и тех-визионеров." },
 ];
 
-function ThemeCard({ theme, isAdmin, onUpdate, onDelete, isLast = false }) {
-  const [editing, setEditing] = useState(false);
-  const [title, setTitle] = useState(theme.title);
-  const [desc, setDesc] = useState(theme.desc);
-
-  const handleSave = () => {
-    if (title.trim()) {
-      onUpdate(theme.id, { title: title.trim(), desc: desc.trim() });
-    }
-    setEditing(false);
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter" && e.ctrlKey) {
-      handleSave();
-    } else if (e.key === "Escape") {
-      setEditing(false);
-      setTitle(theme.title);
-      setDesc(theme.desc);
-    }
-  };
-
+function ThemeCard({ theme, isLast = false }) {
   if (isLast) {
     return (
       <div className="px-4 py-6 bg-primary rounded-lg flex flex-col justify-between h-full">
@@ -73,76 +50,20 @@ function ThemeCard({ theme, isAdmin, onUpdate, onDelete, isLast = false }) {
   }
 
   return (
-    <div className={`px-4 py-3 transition-colors group border rounded-lg bg-[#050505] border-transparent hover:border-white/10`}
-      style={{ backgroundColor: editing ? "rgba(255,255,255,0.05)" : undefined }}>
-      {editing && isAdmin ? (
-        <div className="flex flex-col gap-2">
-           <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onBlur={handleSave}
-            className="bg-black/70 border border-primary/50 rounded px-2 py-1.5 text-xs text-white font-bold w-full focus:outline-none focus:border-primary"
-            autoFocus
-           />
-           <textarea
-            value={desc}
-            onChange={(e) => setDesc(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onBlur={handleSave}
-            className="bg-black/70 border border-primary/50 rounded px-2 py-1.5 text-[11px] text-white/80 resize-none h-14 w-full focus:outline-none focus:border-primary"
-           />
-           <div className="text-[10px] text-white/40 mt-1">Ctrl+Enter или потеря фокуса = сохранить</div>
-        </div>
-      ) : (
-        <div className="cursor-pointer" onClick={() => isAdmin && setEditing(true)}>
-           <div className="font-display text-xs font-bold uppercase tracking-tight text-white group-hover:text-primary transition-colors">
-             {title}
-           </div>
-           <div className="text-[11px] mt-1 leading-tight line-clamp-2 text-white/35">{desc}</div>
-           {isAdmin && (
-             <button
-               onClick={(e) => {
-                 e.stopPropagation();
-                 onDelete(theme.id);
-               }}
-               className="mt-2 text-[10px] text-white/30 hover:text-red-400 transition-colors"
-             >
-               ✕ Удалить
-             </button>
-           )}
-        </div>
-      )}
+    <div className="px-4 py-3 transition-colors group border rounded-lg bg-[#050505] border-transparent hover:border-white/10">
+      <div className="font-display text-xs font-bold uppercase tracking-tight text-white group-hover:text-primary transition-colors">
+        {theme.title}
+      </div>
+      <div className="text-[11px] mt-1 leading-tight line-clamp-2 text-white/35">{theme.desc}</div>
     </div>
   );
 }
 
 export default function KeyThemeSection() {
-  const [themes, setThemes] = useState(DEFAULT_THEMES);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const themes = DEFAULT_THEMES;
   const [showAll, setShowAll] = useState(false);
 
-  useEffect(() => {
-    base44.auth.me().then((user) => {
-      if (user?.role === "admin") setIsAdmin(true);
-    }).catch(() => {});
-  }, []);
-
   const displayedThemes = !showAll ? themes.slice(0, 8) : themes;
-
-  const handleAdd = () => {
-    const newId = (Math.max(...themes.map((t) => parseInt(t.id) || 0)) + 1).toString().padStart(2, "0");
-    setThemes([...themes, { id: newId, title: "Новая тема", desc: "Описание..." }]);
-  };
-
-  const handleUpdate = (id, data) => {
-    setThemes(themes.map((t) => (t.id === id ? { ...t, ...data } : t)));
-  };
-
-  const handleDelete = (id) => {
-    setThemes(themes.filter((t) => t.id !== id));
-  };
 
   return (
     <section className="py-16 md:py-20 bg-[#050505]">
@@ -160,14 +81,6 @@ export default function KeyThemeSection() {
             >
               Расписание форума
             </a>
-            {isAdmin && (
-              <button
-                onClick={handleAdd}
-                className="flex items-center gap-2 bg-primary text-black font-bold text-sm px-4 py-2 rounded-full hover:bg-white transition-colors"
-              >
-                <Plus className="w-4 h-4" /> Тема
-              </button>
-            )}
           </div>
         </div>
 
@@ -176,9 +89,6 @@ export default function KeyThemeSection() {
             <ThemeCard 
               key={t.id} 
               theme={t} 
-              isAdmin={isAdmin} 
-              onUpdate={handleUpdate} 
-              onDelete={handleDelete}
               isLast={showAll && idx === displayedThemes.length - 1}
             />
           ))}

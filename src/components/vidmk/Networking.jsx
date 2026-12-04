@@ -38,7 +38,7 @@ export default function Networking() {
           </div>
           <div className="rounded-3xl overflow-hidden border border-white/10 aspect-[3/4] relative">
             <img
-              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b498be198_VidMK25_1_MPH_3001.jpg"
+              src="/media/b498be198_VidMK25_1_MPH_3001.webp"
               alt="VidMK нетворкинг"
               className="w-full h-full object-cover" />
             

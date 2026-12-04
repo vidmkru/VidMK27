@@ -7,7 +7,7 @@ export default function VenueBlock() {
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('https://s0.rbk.ru/v6_top_pics/resized/1200xH/media/img/0/32/756645292435320.png')" }}
+        style={{ backgroundImage: "url('/media/venue-soluxe.webp')" }}
       />
       <div className="absolute inset-0 bg-black/75" />
       {/* Gold accent line */}

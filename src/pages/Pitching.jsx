@@ -1,11 +1,9 @@
-import React, { useState, useEffect } from "react";
-import { ArrowUpRight, Send, Mail, Phone } from "lucide-react";
+import React, { useState } from "react";
 import UniversalNavbar from "../components/shared/UniversalNavbar";
 import Footer from "../components/vidmk/Footer";
 import CollaborationSection from "../components/creators/CollaborationSection";
 import PitchingSpeakers from "../components/pitching/PitchingSpeakers";
-import VenueBlock from "../components/shared/VenueBlock";
-import { base44 } from "@/api/base44Client";
+import { logosByType } from "@/data";
 
 const SECTIONS = [
 ["nominations", "Номинации"],
@@ -73,13 +71,8 @@ const SERIES_REQUIREMENTS = [
 export default function Pitching() {
   const [email, setEmail] = useState("");
   const [showForm, setShowForm] = useState(false);
-  const [partners, setPartners] = useState([]);
+  const partners = logosByType("Pitching");
 
-  useEffect(() => {
-    base44.entities.Logo.filter({ partner_type: "Pitching", is_active: true }, "order", 100).
-    then(setPartners).
-    catch(() => {});
-  }, []);
 
   return (
     <div className="min-h-screen bg-black text-white font-text">
@@ -90,7 +83,7 @@ export default function Pitching() {
           className="absolute inset-0 opacity-30"
           style={{
             backgroundImage:
-            "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+            "url('/media/a9ecd9b1f_IMG_0443.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center top"
           }} />
@@ -105,7 +98,7 @@ export default function Pitching() {
         <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 w-full text-center">
           <a href="/creators">
             <img
-              src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+              src="/media/689b027c7_VidMK26_white-01_2-0.webp"
               alt="VidMK26"
               className="h-12 md:h-16 w-auto mx-auto mb-8" />
             
@@ -400,7 +393,7 @@ export default function Pitching() {
       {/* РЕКЛАМА ФОРУМА */}
       <section className="py-20 md:py-28 bg-black relative overflow-hidden">
         <div className="absolute inset-0 opacity-30" style={{
-          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+          backgroundImage: "url('/media/a9ecd9b1f_IMG_0443.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center top"
         }} />

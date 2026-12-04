@@ -109,7 +109,7 @@ export default function Tickets() {
           <div className="rounded-3xl p-7 flex flex-col gap-4 bg-[#0a0a0a] border-2 border-white/20 hover:-translate-y-1 transition-all relative overflow-hidden">
             <div
               className="absolute inset-0 bg-cover bg-center opacity-40"
-              style={{ backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9635209a_image.png')" }} />
+              style={{ backgroundImage: "url('/media/a9635209a_image.webp')" }} />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
             <div className="font-display text-3xl font-black uppercase tracking-tight relative z-10">Standart</div>
             <ul className="flex flex-col gap-2 text-[13px] text-[#e5e5e5] relative z-10">

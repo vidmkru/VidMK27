@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useRef } from "react";
+import { logos as logosData } from "@/data";
 
 function TiltCard({ partner, isLarge }) {
   const cardRef = useRef(null);
@@ -62,13 +62,8 @@ function PartnerGroup({ title, badge, partners, badgeColor, isLarge }) {
 }
 
 export default function ExpoPartnersGrid() {
-  const [logos, setLogos] = useState([]);
+  const logos = logosData;
 
-  useEffect(() => {
-    base44.entities.Logo.filter({ is_active: true }, "order", 100)
-      .then(setLogos)
-      .catch(() => {});
-  }, []);
 
   if (logos.length === 0) return null;
 

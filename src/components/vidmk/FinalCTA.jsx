@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, MessageCircle, Phone, Download } from "lucide-react";
+import { Mail, MessageCircle, Download } from "lucide-react";
 
 export default function FinalCTA() {
   const PARTNERSHIP_OPTIONS = [
@@ -39,11 +39,11 @@ export default function FinalCTA() {
 
 
   const PHOTOS = [
-  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/51e867bdf_VidMK25_1_VZG_3668.jpg",
-  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4bb6781c4_VidMK25_1_VZG_3674.jpg",
-  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/20b8a58a6_VidMK25_1_VZG_3717.jpg",
-  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b9c4b90fb_VidMK25_1_VZG_4165.jpg",
-  "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4a3ad9054_VidMK25_1_VZG_4911.jpg"];
+  "/media/51e867bdf_VidMK25_1_VZG_3668.webp",
+  "/media/4bb6781c4_VidMK25_1_VZG_3674.webp",
+  "/media/20b8a58a6_VidMK25_1_VZG_3717.webp",
+  "/media/b9c4b90fb_VidMK25_1_VZG_4165.webp",
+  "/media/4a3ad9054_VidMK25_1_VZG_4911.webp"];
 
 
   return (

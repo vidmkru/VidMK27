@@ -1,77 +1,40 @@
-import { Toaster } from "@/components/ui/toaster"
-import { QueryClientProvider } from '@tanstack/react-query'
-import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
-import PageNotFound from './lib/PageNotFound';
-import { AuthProvider, useAuth } from '@/lib/AuthContext';
-import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-import Home from './pages/Home';
-import VidmkCreators from './pages/VidmkCreators';
-import Politics from './pages/Politics';
-import InvestZal from './pages/InvestZal';
-import Pitching from './pages/Pitching';
-import Regions from './pages/Regions';
-import Admin from './pages/Admin';
-import Reset from './pages/Reset';
-import Community from './pages/Community';
-import X from './pages/X';
-// Add page imports here
+import { lazy, Suspense } from "react";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { Toaster } from "@/components/ui/toaster";
+import RouteAnalytics from "@/lib/RouteAnalytics";
+import VidmkCreators from "./pages/VidmkCreators";
 
-const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+// Главная (/) грузится сразу, остальные страницы — отдельными файлами по требованию.
+const Home = lazy(() => import("./pages/Home"));
+const Politics = lazy(() => import("./pages/Politics"));
+const InvestZal = lazy(() => import("./pages/InvestZal"));
+const Pitching = lazy(() => import("./pages/Pitching"));
+const Regions = lazy(() => import("./pages/Regions"));
+const Reset = lazy(() => import("./pages/Reset"));
+const Community = lazy(() => import("./pages/Community"));
+const X = lazy(() => import("./pages/X"));
+const PageNotFound = lazy(() => import("./lib/PageNotFound"));
 
-  // Show loading spinner while checking app public settings or auth
-  if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-      </div>
-    );
-  }
-
-  // Handle authentication errors
-  if (authError) {
-    if (authError.type === 'user_not_registered') {
-      return <UserNotRegisteredError />;
-    } else if (authError.type === 'auth_required') {
-      // Redirect to login automatically
-      navigateToLogin();
-      return null;
-    }
-  }
-
-  // Render the main app
+export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<VidmkCreators />} />
-      <Route path="/biz" element={<Home />} />
-      <Route path="/creators" element={<VidmkCreators />} />
-      <Route path="/investzal" element={<InvestZal />} />
-      <Route path="/pitching" element={<Pitching />} />
-      <Route path="/regions" element={<Regions />} />
-      <Route path="/politics" element={<Politics />} />
-      <Route path="/admin" element={<Admin />} />
-      <Route path="/reset" element={<Reset />} />
-      <Route path="/community" element={<Community />} />
-      <Route path="/x" element={<X />} />
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+    <Router>
+      <RouteAnalytics />
+      <Suspense fallback={<div className="min-h-screen bg-black" />}>
+        <Routes>
+          <Route path="/" element={<VidmkCreators />} />
+          <Route path="/creators" element={<VidmkCreators />} />
+          <Route path="/biz" element={<Home />} />
+          <Route path="/investzal" element={<InvestZal />} />
+          <Route path="/pitching" element={<Pitching />} />
+          <Route path="/regions" element={<Regions />} />
+          <Route path="/politics" element={<Politics />} />
+          <Route path="/reset" element={<Reset />} />
+          <Route path="/community" element={<Community />} />
+          <Route path="/x" element={<X />} />
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
+      </Suspense>
+      <Toaster />
+    </Router>
   );
-};
-
-
-function App() {
-
-  return (
-    <AuthProvider>
-      <QueryClientProvider client={queryClientInstance}>
-        <Router>
-          <AuthenticatedApp />
-        </Router>
-        <Toaster />
-      </QueryClientProvider>
-    </AuthProvider>
-  )
 }
-
-export default App

@@ -168,7 +168,7 @@ function MapModal({ onClose }) {
         </div>
         <div className="text-[11px] text-white/40 px-4 py-2">Soluxe Hotel Moscow · несколько этажей</div>
         <img
-          src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/3ed2cd3b2_image.png"
+          src="/media/3ed2cd3b2_image.webp"
           alt="Карта форума"
           className="w-full block"
         />

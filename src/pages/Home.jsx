@@ -17,67 +17,60 @@ import Pains2 from "../components/vidmk/Pains2";
 import QuoteBanner from "../components/vidmk/QuoteBanner";
 import Solutions from "../components/vidmk/Solutions";
 import Partners from "../components/vidmk/Partners";
-import Program from "../components/vidmk/Program";
 import Networking from "../components/vidmk/Networking";
-import InvestHall from "../components/vidmk/InvestHall";
 import CreatorsSpeakers from "../components/creators/CreatorsSpeakers";
 import CollaborationSection from "../components/creators/CollaborationSection";
 import Tickets from "../components/vidmk/Tickets";
 import Stats from "../components/vidmk/Stats";
-import FAQ from "../components/vidmk/FAQ";
 import FinalCTA from "../components/vidmk/FinalCTA";
 
 import Footer from "../components/vidmk/Footer";
 import PriceCountdown from "../components/vidmk/PriceCountdown";
 import CorporateBlock from "../components/vidmk/CorporateBlock";
 import CommunitySection from "../components/vidmk/CommunitySection";
-import AudienceToggle from "../components/vidmk/AudienceToggle";
 import AudienceToggleBusiness from "../components/vidmk/AudienceToggleBusiness";
-import AIPersonalizer from "../components/vidmk/AIPersonalizer";
 import ForWhomBlock from "../components/vidmk/ForWhomBlock";
 
-import SecretVideoModal from "../components/vidmk/SecretVideoModal";
-import ClosedPartySection from "../components/vidmk/ClosedPartySection";
 import VideoBlock from "../components/vidmk/VideoBlock";
 
 const BANNERS = [
   {
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/04933388f_VidMK25_1_DSC00504.jpg",
+    photo: "/media/04933388f_VidMK25_1_DSC00504.webp",
     quote: "Здесь бизнес встречает контент,",
     highlight: "а контент — становится деньгами.",
     sub: "VidMK26 · 29–30 мая 2026",
     objectPosition: "center 30%",
   },
   {
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/175bb19ec_IMG_0431.jpg",
+    photo: "/media/175bb19ec_IMG_0431.webp",
     quote: "Место, где рождаются",
     highlight: "партнёрства на миллионы.",
     sub: "Нетворкинг нового уровня",
     objectPosition: "center 60%",
   },
   {
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/1bd5d4aea_VidMK25_1_OA6_0132.jpg",
+    photo: "/media/1bd5d4aea_VidMK25_1_OA6_0132.webp",
     quote: "Живые вопросы — живые ответы.",
     highlight: "Без скриптов и шаблонов.",
     sub: "200+ спикеров на одной площадке",
     objectPosition: "center 35%",
   },
   {
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/0453d41a8_VidMK25_1_IMG_0100.jpg",
+    photo: "/media/0453d41a8_VidMK25_1_IMG_0100.webp",
     quote: "Soluxe Hotel Moscow —",
     highlight: "площадка, достойная амбиций.",
     sub: "Москва · 29–30 мая 2026",
     objectPosition: "center 40%",
   },
   {
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/5e565a4b1_MPH_4143.jpg",
+    photo: "/media/5e565a4b1_MPH_4143.webp",
     quote: "8 залов. 2 дня.",
     highlight: "Бесконечный поток инсайтов.",
     sub: "Программа VidMK26",
     objectPosition: "center 25%",
   },
   {
-    photo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/bb22b9163_MPH_4270.jpg",
+    photo: "/media/bb22b9163_MPH_4270.webp",
     quote: "Не смотри как другие делают видео.",
     highlight: "Приди и сделай сам.",
     sub: "VidMK26 — форум создателей",
@@ -97,7 +90,6 @@ export default function Home() {
       <VideoBlock videoUrl="https://kinescope.io/bYDwGsgr1yX4Z7vHZ4tG4S" />
       <Pains />
       <ForWhomBlock />
-      <AIPersonalizer />
       <VideoBlock videoUrl="https://kinescope.io/fJqEPNdu4BBW3n2t4QnQMH" />
       <PainsNiches />
       <QuoteBanner {...BANNERS[0]} />

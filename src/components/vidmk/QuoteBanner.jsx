@@ -1,5 +1,4 @@
-import React, { useRef, useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useRef, useEffect, useState } from "react";
 
 export default function QuoteBanner({ photo, quote, highlight, sub, objectPosition = "center" }) {
   const ref = useRef(null);

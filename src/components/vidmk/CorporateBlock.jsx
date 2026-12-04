@@ -84,7 +84,7 @@ export default function CorporateBlock() {
             {/* Photo */}
             <div className="relative h-56 lg:h-auto lg:min-h-[420px] order-first lg:order-last">
               <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/4bde5a60a_VidMK25_1_VZG_3821.jpg"
+                src="/media/4bde5a60a_VidMK25_1_VZG_3821.webp"
                 alt="Корпоративные клиенты"
                 className="absolute inset-0 w-full h-full object-cover"
               />

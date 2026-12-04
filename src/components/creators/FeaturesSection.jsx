@@ -23,7 +23,7 @@ const DEFAULT_FEATURES = [
   title: "Организованный нетворкинг",
   desc: "15-минутные встречи с маркетологами и бизнесом в зоне нетворкинга. Поможет получить новые проекты.",
   icon: Users,
-  image: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b32ae4a2f_image.png",
+  image: "/media/b32ae4a2f_image.webp",
   chatLink: true
 },
 {
@@ -32,7 +32,7 @@ const DEFAULT_FEATURES = [
   title: "Выставка оборудования\nи AI-сервисов",
   desc: "Камеры, свет, объективы, AI-сервисы и софт. Можно протестировать, поговорить с инженерами и получить специальные цены. Окупает полностью билет на форум.",
   icon: Zap,
-  image: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/23440d970_image.png"
+  image: "/media/23440d970_image.webp"
 },
 {
   id: "05",
@@ -40,7 +40,7 @@ const DEFAULT_FEATURES = [
   title: "Разбор вашего видео",
   desc: "Принесите ролик — топы разберут по кадрам и подскажут, что улучшить. Предметная дискуссия про конкретику без воды.",
   icon: Video,
-  image: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/9e02aa195_image.png"
+  image: "/media/9e02aa195_image.webp"
 },
 {
   id: "06",
@@ -109,7 +109,7 @@ function QrCardPopup({ onClose }) {
               {/* TV frame */}
               <div className="relative rounded-2xl overflow-hidden border-[6px] border-[#111] shadow-[0_30px_80px_rgba(0,0,0,0.9),0_0_60px_rgba(100,50,180,0.3),inset_0_0_0_1px_rgba(255,255,255,0.05)]">
                 <img
-                  src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/8b59b4b7d_image.png"
+                  src="/media/8b59b4b7d_image.webp"
                   alt="Пример QR-визитки на экране форума"
                   className="w-full block"
                 />
@@ -172,7 +172,7 @@ function FeatureCard({ feature, isFirstRow }) {
       }
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/50 to-black/30" />
       {feature.id === "01" &&
-      <img src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/2ac07ec0b_f_62564a2c35572acf11.jpg" alt="VidMK" className="absolute bottom-4 right-4 h-6 opacity-30 z-10" />
+      <img src="/media/2ac07ec0b_f_62564a2c35572acf11.webp" alt="VidMK" className="absolute bottom-4 right-4 h-6 opacity-30 z-10" />
       }
       <div className="flex items-start gap-4 relative z-10">
         <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${

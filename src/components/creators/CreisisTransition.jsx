@@ -7,7 +7,7 @@ export default function CrisisTransition() {
       <div
         className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
         style={{
-          backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/5e8e7444d_OA6_0123_resized.jpg')",
+          backgroundImage: "url('/media/5e8e7444d_OA6_0123_resized.webp')",
         }}
       />
       

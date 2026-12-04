@@ -3,32 +3,32 @@ import { Plus, ChevronRight, ChevronLeft } from "lucide-react";
 
 const CLUBS = [
   {
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/45c39b4bf_generated_image.png",
+    logo: "/media/45c39b4bf_generated_image.webp",
     name: "Клуб Лидеров",
     desc: "Федеральная сеть предпринимателей, объединяющая более 3 500 владельцев бизнеса по всей России.",
   },
   {
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/38423ded9_generated_image.png",
+    logo: "/media/38423ded9_generated_image.webp",
     name: "ОПОРА РОССИИ",
     desc: "Общероссийская общественная организация малого и среднего предпринимательства, 450+ отделений.",
   },
   {
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/1cd4bc4e5_generated_image.png",
+    logo: "/media/1cd4bc4e5_generated_image.webp",
     name: "Деловая Россия",
     desc: "Организация динамично развивающихся компаний несырьевого сектора. Свыше 5 000 участников.",
   },
   {
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/b6103e681_generated_image.png",
+    logo: "/media/b6103e681_generated_image.webp",
     name: "Сколково",
     desc: "Бизнес-школа и инновационный центр для развития высокотехнологичного бизнеса нового поколения.",
   },
   {
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/bb5a315f1_generated_image.png",
+    logo: "/media/bb5a315f1_generated_image.webp",
     name: "РСПП",
     desc: "Российский союз промышленников и предпринимателей — ведущее объединение крупного бизнеса страны.",
   },
   {
-    logo: "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/190f6e4e8_generated_image.png",
+    logo: "/media/190f6e4e8_generated_image.webp",
     name: "Empire Club",
     desc: "Премиальный закрытый клуб для топ-менеджеров и владельцев компаний с оборотом от 500 млн ₽.",
   },

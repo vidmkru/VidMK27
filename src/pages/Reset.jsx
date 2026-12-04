@@ -17,7 +17,7 @@ export default function Reset() {
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: "url('https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/a9ecd9b1f_IMG_0443.jpg')",
+            backgroundImage: "url('/media/a9ecd9b1f_IMG_0443.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center top",
             zIndex: -1,
@@ -35,7 +35,7 @@ export default function Reset() {
         {/* Logo */}
         <a href="/creators">
           <img
-            src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/689b027c7_VidMK26_white-01_2-0.png"
+            src="/media/689b027c7_VidMK26_white-01_2-0.webp"
             alt="VidMK26"
             className="h-12 md:h-16 w-auto opacity-80"
           />

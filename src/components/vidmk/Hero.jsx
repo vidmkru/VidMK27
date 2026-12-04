@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-const HERO_IMG = "https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/98ba16043_VZG_3198.jpg";
+const HERO_IMG = "/media/98ba16043_VZG_3198.webp";
 
 const META = [
   { lbl: "Посетители", val: "3 000+" },

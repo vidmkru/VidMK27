@@ -1,39 +1,31 @@
-**Welcome to your Base44 project** 
+# VidMK26 — сайт форума
 
-**About**
+Статический сайт на Vite + React + Tailwind. Своего бэкенда нет: весь контент
+лежит в репозитории и попадает в сборку.
 
-View and Edit  your app on [Base44.com](http://Base44.com) 
-
-This project contains everything you need to run your app locally.
-
-**Edit the code in your local development environment**
-
-Any change pushed to the repo will also be reflected in the Base44 Builder.
-
-**Prerequisites:** 
-
-1. Clone the repository using the project's Git URL 
-2. Navigate to the project directory
-3. Install dependencies: `npm install`
-4. Create an `.env.local` file and set the right environment variables
+## Запуск
 
 ```
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=your_backend_url
-
-e.g.
-VITE_BASE44_APP_ID=cbef744a8545c389ef439ea6
-VITE_BASE44_APP_BASE_URL=https://my-to-do-list-81bfaad7.base44.app
+npm install
+npm run dev
 ```
 
-Run the app: `npm run dev`
+## Где что лежит
 
-**Publish your changes**
+- `src/data/*.json` — контент: спикеры, логотипы партнёров, FAQ, школы, клубы,
+  города, видео-приглашения и отзывы. Порядок задаёт поле `order`.
+- `public/media/` — картинки сайта (WebP). Остальные картинки — на `files.vidmk.ru`.
+- `src/pages/` — страницы, `src/components/` — блоки страниц.
+- `.env` — `VITE_YANDEX_MAPS_KEY`, ключ Яндекс.Карт для `/regions`
+  (файл не в git; для деплоя ключ прописан в `.github/workflows/deploy.yml`).
 
-Open [Base44.com](http://Base44.com) and click on Publish.
+## Аналитика
 
-**Docs & Support**
+Яндекс.Метрика (108802134, 53279038) и Top.Mail.ru (3765428) подключены в
+`index.html`. Переходы между страницами для Top.Mail.ru отправляет
+`src/lib/RouteAnalytics.jsx`.
 
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
+## Деплой
 
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+Пуш в `main` → GitHub Actions собирает `dist/` и выкладывает по SFTP
+(`.github/workflows/deploy.yml`).

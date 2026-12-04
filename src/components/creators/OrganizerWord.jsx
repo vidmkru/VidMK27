@@ -39,7 +39,7 @@ export default function OrganizerWord() {
           <div className="relative">
             <div className="aspect-[4/5] rounded-2xl overflow-hidden">
               <img
-                src="https://media.base44.com/images/public/69f8e73a2f1a54fb3f38d2aa/997a6482b_image.png"
+                src="/media/997a6482b_image.webp"
                 alt="Денис Мищенко"
                 className="w-full h-full object-cover"
               />

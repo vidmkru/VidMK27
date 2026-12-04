@@ -27,9 +27,8 @@ jobs:
           npm ci
           npm run build
         env:
-          # Берём переменные прямо из документации Base44:
-          VITE_BASE44_APP_ID: "69f8e73a2f1a54fb3f38d2aa"
-          VITE_BASE44_APP_BASE_URL: "https://video-market-summit.base44.app"
+          # Публичный браузерный ключ Яндекс.Карт (страница /regions)
+          VITE_YANDEX_MAPS_KEY: "bb71dd11-5859-46df-af8c-2fcab1d77c20"
 
       # 4. Выгружаем ТОЛЬКО готовую папку dist по SFTP
       - name: SFTP Deploy to Server
