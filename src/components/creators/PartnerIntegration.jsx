@@ -103,7 +103,7 @@ export default function PartnerIntegration() {
               className="bg-primary text-black font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white transition-colors">
               Оставить заявку
             </a>
-            <a href="https://files.vidmk.ru/VidMK26.pdf" target="_blank" rel="noopener noreferrer"
+            <a href="/files/VidMK26.pdf" target="_blank" rel="noopener noreferrer"
               className="border border-white/20 text-white font-bold text-sm px-7 py-3.5 rounded-full uppercase tracking-wider hover:bg-white/10 transition-colors">
               Скачать медиа-кит
             </a>

@@ -135,7 +135,7 @@ export default function FinalCTA() {
                 </div>
               </a>
               <a
-                href="https://files.vidmk.ru/VidMK26.pdf"
+                href="/files/VidMK26.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-black text-primary font-bold text-sm px-6 py-3 rounded-full uppercase tracking-wider hover:bg-black/80 transition-colors self-start">

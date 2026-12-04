@@ -3,7 +3,7 @@
     "name": "mashroom",
     "is_active": true,
     "website_url": "https://mashroom.online/",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/mashroom.svg",
+    "logo_url": "/files/Logo/tech/mashroom.svg",
     "partner_type": "tech",
     "order": 2,
     "id": "6a0af93449a5f8a24741ff8d"
@@ -12,7 +12,7 @@
     "name": "KF",
     "is_active": true,
     "website_url": "https://kf.studio",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/KF.svg",
+    "logo_url": "/files/Logo/tech/KF.svg",
     "partner_type": "tech",
     "order": 3,
     "id": "6a0b00cfa9b485506d76f4d1"
@@ -20,7 +20,7 @@
   {
     "name": "tech_media",
     "is_active": true,
-    "logo_url": "https://files.vidmk.ru/Logo/tech/tech_media.png",
+    "logo_url": "/files/Logo/tech/tech_media.webp",
     "partner_type": "tech",
     "order": 4,
     "id": "6a0c0230eab57490b356a816"
@@ -29,7 +29,7 @@
     "name": "Сказкино",
     "is_active": true,
     "website_url": "https://skazkino.com/",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/Сказкино.png",
+    "logo_url": "/files/Logo/tech/Сказкино.webp",
     "partner_type": "tech",
     "order": 5,
     "id": "6a0cca7f9ec34334f71ad0be"
@@ -38,7 +38,7 @@
     "name": "tallylight",
     "is_active": true,
     "website_url": "https://tallylights.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/tallylight.png",
+    "logo_url": "/files/Logo/tech/tallylight.webp",
     "partner_type": "tech",
     "order": 5,
     "id": "6a0cc83836774d943e7a3615"
@@ -47,7 +47,7 @@
     "name": "maddogrental",
     "is_active": true,
     "website_url": "https://www.maddogrental.pro",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/MAD dog Rental .png",
+    "logo_url": "/files/Logo/tech/MAD dog Rental .webp",
     "partner_type": "tech",
     "order": 6,
     "id": "6a0ccb17e0edf6c82d410aed"
@@ -56,7 +56,7 @@
     "name": "dt_medical",
     "is_active": true,
     "website_url": "https://www.dtmedical.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/dt.png",
+    "logo_url": "/files/Logo/tech/dt.webp",
     "partner_type": "tech",
     "order": 7,
     "id": "6a0ccbd65c132572bf70074f"
@@ -65,7 +65,7 @@
     "name": "dt_group",
     "is_active": true,
     "website_url": "https://www.dtgroup.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/dt_group.png",
+    "logo_url": "/files/Logo/tech/dt_group.webp",
     "partner_type": "tech",
     "order": 8,
     "id": "6a0d6b4990440cf59fc201f8"
@@ -74,7 +74,7 @@
     "name": "Эфирники",
     "is_active": true,
     "website_url": "https://t.me/efirniku",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/Эфирники.png",
+    "logo_url": "/files/Logo/tech/Эфирники.webp",
     "partner_type": "tech",
     "order": 8,
     "id": "6a0cccf8442cea625079ba8a"
@@ -83,7 +83,7 @@
     "name": "vladagroup",
     "is_active": true,
     "website_url": "https://vladagroup.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/vladagroup.png",
+    "logo_url": "/files/Logo/tech/vladagroup.webp",
     "partner_type": "tech",
     "order": 10,
     "id": "6a0ee1a312d7d22c58300c0c"
@@ -92,7 +92,7 @@
     "name": "ProfiCinema",
     "is_active": true,
     "website_url": "https://www.proficinema.com/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/ProfiCinema.svg",
+    "logo_url": "/files/Logo/SMI/ProfiCinema.svg",
     "partner_type": "info",
     "order": 10,
     "id": "6a01a12e0bcf5e0c24dc0c7b"
@@ -101,7 +101,7 @@
     "name": "newmedia",
     "is_active": true,
     "website_url": "Nmprod.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/newmedia.png",
+    "logo_url": "/files/Logo/tech/newmedia.webp",
     "partner_type": "tech",
     "order": 12,
     "id": "6a1809a22468b02966b9ef2d"
@@ -110,7 +110,7 @@
     "name": "Gramzz",
     "is_active": true,
     "website_url": "https://vk.ru/club235588700",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/GRAMZZ_logo.png",
+    "logo_url": "/files/Logo/Expo/GRAMZZ_logo.webp",
     "partner_type": "expo",
     "order": 12,
     "id": "6a15b64a94cc69a7266b9e0e"
@@ -119,7 +119,7 @@
     "name": "revyline",
     "is_active": true,
     "website_url": "http://revyline.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/revyline.png",
+    "logo_url": "/files/Logo/Expo/revyline.webp",
     "partner_type": "expo",
     "order": 20,
     "id": "6a181c946dc962fc2c96c4a3"
@@ -128,7 +128,7 @@
     "name": "NewsMediaHolding",
     "is_active": true,
     "website_url": "https://newsmedia.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/NewsMediaHolding.svg",
+    "logo_url": "/files/Logo/SMI/NewsMediaHolding.svg",
     "partner_type": "info",
     "order": 20,
     "id": "6a01a16a0838aec6d97da2d6"
@@ -137,7 +137,7 @@
     "name": "Atom",
     "is_active": true,
     "website_url": "https://atom.auto/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Atom.png",
+    "logo_url": "/files/Logo/Expo/Atom.webp",
     "partner_type": "info",
     "order": 28,
     "id": "6a1452f7dde8e27f0a6b15e5"
@@ -146,7 +146,7 @@
     "name": "plati po miru",
     "is_active": true,
     "website_url": "https://platipomiru.com/?ymcid=177432417769435595",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/platipopiry.png",
+    "logo_url": "/files/Logo/SMI/platipopiry.webp",
     "partner_type": "info",
     "order": 30,
     "id": "6a0b0534ab9aa6195fabebb8"
@@ -155,7 +155,7 @@
     "name": "scandalist",
     "is_active": true,
     "website_url": "https://t.me/+VyK4Px15B4M2MjBi",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Scandalist.png",
+    "logo_url": "/files/Logo/Expo/Scandalist.webp",
     "partner_type": "expo",
     "order": 40,
     "id": "6a15b5a5bdc8db8f13a2a614"
@@ -164,7 +164,7 @@
     "name": "hitech",
     "is_active": true,
     "website_url": "https://hi-tech.mail.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/hitech.png",
+    "logo_url": "/files/Logo/SMI/hitech.webp",
     "partner_type": "info",
     "order": 40,
     "id": "6a01a187878b65e91bc209d7"
@@ -173,7 +173,7 @@
     "name": "Зумпрокат",
     "is_active": true,
     "website_url": "https://zoom-prokat.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Зумпрокат.jpg",
+    "logo_url": "/files/Logo/Expo/Зумпрокат.webp",
     "partner_type": "expo",
     "order": 50,
     "id": "6a144e59951833850e944539"
@@ -181,7 +181,7 @@
   {
     "name": "Sozdateli",
     "is_active": true,
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Sozdateli.png",
+    "logo_url": "/files/Logo/SMI/Sozdateli.webp",
     "partner_type": "info",
     "order": 50,
     "id": "6a01a1aee842a1ca5a10d3c0"
@@ -190,7 +190,7 @@
     "name": "Кинотехника",
     "is_active": true,
     "website_url": "https://t.me/kinotehnika_rental",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Кинотехника.png",
+    "logo_url": "/files/Logo/Expo/Кинотехника.webp",
     "partner_type": "expo",
     "order": 60,
     "id": "6a143e820956f7ac094b67f6"
@@ -199,7 +199,7 @@
     "name": "Adindex",
     "is_active": true,
     "website_url": "https://adindex.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Adindex.svg",
+    "logo_url": "/files/Logo/SMI/Adindex.svg",
     "partner_type": "info",
     "order": 60,
     "id": "6a01a33672a9baf6467b9ca8"
@@ -208,7 +208,7 @@
     "name": "ТМТех.jpg",
     "is_active": true,
     "website_url": "https://tmtex.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/ТМтех.jpg",
+    "logo_url": "/files/Logo/Expo/ТМтех.webp",
     "partner_type": "expo",
     "order": 70,
     "id": "6a1433c34a996511b2ca18c6"
@@ -217,7 +217,7 @@
     "name": "Cinemaplex",
     "is_active": true,
     "website_url": "https://cinemaplex.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Cinemaplex.png",
+    "logo_url": "/files/Logo/SMI/Cinemaplex.webp",
     "partner_type": "info",
     "order": 70,
     "id": "6a01a34bfd54f2eb838a1969"
@@ -226,7 +226,7 @@
     "name": "CDNvideo",
     "is_active": true,
     "website_url": "https://ai.cdnvideo.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/CDNvideo.png",
+    "logo_url": "/files/Logo/Expo/CDNvideo.webp",
     "partner_type": "expo",
     "order": 80,
     "id": "6a104f9f8cfc0bbc1c7f3d3d"
@@ -235,7 +235,7 @@
     "name": "DailyMoscow",
     "is_active": true,
     "website_url": "https://dailymoscow.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/DailyMoscow.svg",
+    "logo_url": "/files/Logo/SMI/DailyMoscow.svg",
     "partner_type": "info",
     "order": 80,
     "id": "6a01a35f9da514137ee60fb4"
@@ -244,7 +244,7 @@
     "name": "TFRAME.jpg",
     "is_active": true,
     "website_url": "https://tframe.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/TFRAME.jpg",
+    "logo_url": "/files/Logo/Expo/TFRAME.webp",
     "partner_type": "expo",
     "order": 90,
     "id": "6a0710b5edcfb74ea109e93a"
@@ -253,7 +253,7 @@
     "name": "Komputerra",
     "is_active": true,
     "website_url": "https://www.computerra.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Komputerra.png",
+    "logo_url": "/files/Logo/SMI/Komputerra.webp",
     "partner_type": "info",
     "order": 90,
     "id": "6a01a377284e29937b30ae52"
@@ -262,7 +262,7 @@
     "name": "PipeLighting",
     "is_active": true,
     "website_url": "https://spherasveta.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/PipeLighting-logo.png",
+    "logo_url": "/files/Logo/Expo/PipeLighting-logo.webp",
     "partner_type": "expo",
     "order": 100,
     "id": "6a05cb307f0c2652d478da61"
@@ -271,7 +271,7 @@
     "name": "fundregion",
     "is_active": true,
     "website_url": "https://fundregion.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/fundregion.png",
+    "logo_url": "/files/Logo/SMI/fundregion.webp",
     "partner_type": "info",
     "order": 100,
     "id": "6a01a39d070251a328d2cd1b"
@@ -280,7 +280,7 @@
     "name": "Проконф",
     "is_active": true,
     "website_url": "https://proconf.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Профконференции.png",
+    "logo_url": "/files/Logo/Expo/Профконференции.webp",
     "partner_type": "expo",
     "order": 110,
     "id": "6a059d640c2b574331fd35f7"
@@ -289,7 +289,7 @@
     "name": "caravan",
     "is_active": true,
     "website_url": "https://caravan-info.pro/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/caravan.jpg",
+    "logo_url": "/files/Logo/SMI/caravan.webp",
     "partner_type": "info",
     "order": 110,
     "id": "6a01a3d8936a4c9400b4062a"
@@ -298,7 +298,7 @@
     "name": "MOVIEFORCE",
     "is_active": true,
     "website_url": "https://kinostore.ru/brand/MovieForce/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/MOVIEFORCE",
+    "logo_url": "/files/Logo/Expo/MOVIEFORCE.webp",
     "partner_type": "expo",
     "order": 120,
     "id": "6a044876e31da1986926d736"
@@ -307,7 +307,7 @@
     "name": "filmpro",
     "is_active": true,
     "website_url": "https://www.filmpro.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/filmpro.png",
+    "logo_url": "/files/Logo/SMI/filmpro.webp",
     "partner_type": "info",
     "order": 120,
     "id": "6a01a3ed955fb9edec145798"
@@ -316,7 +316,7 @@
     "name": "ONECINE",
     "is_active": true,
     "website_url": "https://onecine.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Onecine.png",
+    "logo_url": "/files/Logo/Expo/Onecine.webp",
     "partner_type": "expo",
     "order": 130,
     "id": "6a0442c95c898182f8c4f133"
@@ -325,7 +325,6 @@
     "name": "furor media",
     "is_active": true,
     "website_url": "https://furormedia.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/furor_media.jpeg",
     "partner_type": "info",
     "order": 130,
     "id": "6a01a408696915f9a2022b63"
@@ -334,7 +333,7 @@
     "name": "ttartisan",
     "is_active": true,
     "website_url": "https://ttartisan.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/ttartisan.png",
+    "logo_url": "/files/Logo/Expo/ttartisan.webp",
     "partner_type": "expo",
     "order": 140,
     "id": "6a0441d3f3bbbb7d6ad3cff4"
@@ -343,7 +342,7 @@
     "name": "kinoafisha",
     "is_active": true,
     "website_url": "https://www.kinoafisha.info/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/kinoafisha.png",
+    "logo_url": "/files/Logo/SMI/kinoafisha.webp",
     "partner_type": "info",
     "order": 140,
     "id": "6a01a4331f504ce0f2939524"
@@ -352,7 +351,7 @@
     "name": "Portkeys",
     "is_active": true,
     "website_url": "https://www.portkeys.com/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Portkeys.png",
+    "logo_url": "/files/Logo/Expo/Portkeys.webp",
     "partner_type": "expo",
     "order": 150,
     "id": "6a0420ca689d3bed7395e1db"
@@ -361,7 +360,7 @@
     "name": "moviestart.svg",
     "is_active": true,
     "website_url": "https://moviestart.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/moviestart.svg",
+    "logo_url": "/files/Logo/SMI/moviestart.svg",
     "partner_type": "info",
     "order": 150,
     "id": "6a01a44a955fb9edec145807"
@@ -370,7 +369,7 @@
     "name": "nethouse",
     "is_active": true,
     "website_url": "https://nethouse.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/nethouse.svg",
+    "logo_url": "/files/Logo/SMI/nethouse.svg",
     "partner_type": "info",
     "order": 160,
     "id": "6a01a461570a0875c780526f"
@@ -379,7 +378,7 @@
     "name": "postnews",
     "is_active": true,
     "website_url": "https://postnews.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/postnews.svg",
+    "logo_url": "/files/Logo/SMI/postnews.svg",
     "partner_type": "info",
     "order": 170,
     "id": "6a01a4782f1734e3c3c741e5"
@@ -388,7 +387,7 @@
     "name": "vseznaika",
     "is_active": true,
     "website_url": "https://vseznaika.press/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/vseznaika.jpg",
+    "logo_url": "/files/Logo/SMI/vseznaika.webp",
     "partner_type": "info",
     "order": 180,
     "id": "6a01a4b1cedaf0ffdd6a83cb"
@@ -397,7 +396,7 @@
     "name": "Balabanova",
     "is_active": true,
     "website_url": "https://t.me/ulizabalabanova",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Balabanova.png",
+    "logo_url": "/files/Logo/SMI/Balabanova.webp",
     "partner_type": "info",
     "order": 190,
     "id": "6a01a4e81d19b6196e2652d4"
@@ -406,7 +405,7 @@
     "name": "bkmedia",
     "is_active": true,
     "website_url": "https://www.kinometro.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/bkmedia.jpg",
+    "logo_url": "/files/Logo/SMI/bkmedia.webp",
     "partner_type": "info",
     "order": 200,
     "id": "6a01a502c1236792ad25e6a6"
@@ -415,7 +414,7 @@
     "name": "DramaFond",
     "is_active": true,
     "website_url": "https://t.me/dramafond",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/DramaFond.png",
+    "logo_url": "/files/Logo/SMI/DramaFond.webp",
     "partner_type": "info",
     "order": 210,
     "id": "6a01a53f7290e7e22bc96dec"
@@ -424,7 +423,7 @@
     "name": "ProBusiness",
     "is_active": true,
     "website_url": "https://www.probusinesstv.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/ProBusiness.svg",
+    "logo_url": "/files/Logo/SMI/ProBusiness.svg",
     "partner_type": "info",
     "order": 220,
     "id": "6a01a5b33017d6522406c496"
@@ -433,7 +432,7 @@
     "name": "ratingruneta",
     "is_active": true,
     "website_url": "https://ratingruneta.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/ratingruneta.png",
+    "logo_url": "/files/Logo/SMI/ratingruneta.webp",
     "partner_type": "info",
     "order": 230,
     "id": "6a01a5e7dbb72df9d63fcfaf"
@@ -442,7 +441,7 @@
     "name": "Svechenieekrana",
     "is_active": true,
     "website_url": "https://t.me/ershovfilm",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Svechenieekrana.svg",
+    "logo_url": "/files/Logo/SMI/Svechenieekrana.svg",
     "partner_type": "info",
     "order": 240,
     "id": "6a01a6080a6d649e167d0c44"
@@ -450,7 +449,7 @@
   {
     "name": "spetscor.png",
     "is_active": true,
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/spetscor.png",
+    "logo_url": "/files/Logo/SMI/spetscor.webp",
     "partner_type": "info",
     "order": 250,
     "id": "6a01a61ea1b0981219b9067f"
@@ -459,7 +458,7 @@
     "name": "techinsider",
     "is_active": true,
     "website_url": "https://www.techinsider.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/techinsider.png",
+    "logo_url": "/files/Logo/SMI/techinsider.webp",
     "partner_type": "info",
     "order": 260,
     "id": "6a01a6320d6a94d8fcf3b3e9"
@@ -468,7 +467,7 @@
     "name": "TypicalMoscow",
     "is_active": true,
     "website_url": "https://typical-moscow.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/TypicalMoscow.png",
+    "logo_url": "/files/Logo/SMI/TypicalMoscow.webp",
     "partner_type": "info",
     "order": 270,
     "id": "6a01a64c99fa5d174affdd26"
@@ -477,7 +476,7 @@
     "name": "RabotnikiTv",
     "is_active": true,
     "website_url": "https://www.rabotnikitv.com/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/RabotnikiTv.jpg",
+    "logo_url": "/files/Logo/SMI/RabotnikiTv.webp",
     "partner_type": "info",
     "order": 280,
     "id": "6a01a674fe700a36973da656"
@@ -486,7 +485,7 @@
     "name": "vyzyvnoy",
     "is_active": true,
     "website_url": "https://t.me/callbackhere",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/vyzyvnoy.png",
+    "logo_url": "/files/Logo/SMI/vyzyvnoy.webp",
     "partner_type": "info",
     "order": 290,
     "id": "6a01abe6d2834c53d14a8579"
@@ -495,7 +494,7 @@
     "name": "Telecomtimes",
     "is_active": true,
     "website_url": "https://telecomtimes.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Telecomtimes.png",
+    "logo_url": "/files/Logo/SMI/Telecomtimes.webp",
     "partner_type": "info",
     "order": 300,
     "id": "6a01acda299e2c7663fb0bb6"
@@ -504,7 +503,7 @@
     "name": "kinsider",
     "is_active": true,
     "website_url": "https://t.me/kinsidermag",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/kinsider.png",
+    "logo_url": "/files/Logo/SMI/kinsider.webp",
     "partner_type": "info",
     "order": 310,
     "id": "6a01aeecd91555a123ee645f"
@@ -513,7 +512,7 @@
     "name": "goodscript",
     "is_active": true,
     "website_url": "https://vk.com/gdscript",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/goodscript.png",
+    "logo_url": "/files/Logo/SMI/goodscript.webp",
     "partner_type": "info",
     "order": 320,
     "id": "6a01afe26c355b871680b864"
@@ -522,7 +521,7 @@
     "name": "KinoBackstage",
     "is_active": true,
     "website_url": "https://t.me/backstage_moscow",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/KinoBackstage.png",
+    "logo_url": "/files/Logo/SMI/KinoBackstage.webp",
     "partner_type": "info",
     "order": 330,
     "id": "6a01b0d3f8264352773f47ef"
@@ -531,7 +530,7 @@
     "name": "Неизвестная Россия",
     "is_active": true,
     "website_url": "https://unknownrussiafest.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/neizvros.png",
+    "logo_url": "/files/Logo/SMI/neizvros.webp",
     "partner_type": "info",
     "order": 340,
     "id": "6a01b1950a0017406668fb80"
@@ -540,7 +539,7 @@
     "name": "ReelsBoss",
     "is_active": true,
     "website_url": "https://reels-boss.io/r/r4d77258b",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/RILSBOSS.png",
+    "logo_url": "/files/Logo/SMI/RILSBOSS.webp",
     "partner_type": "info",
     "order": 350,
     "id": "6a04a7fdcdd88851bc456aa3"
@@ -549,7 +548,7 @@
     "name": "the balance",
     "is_active": true,
     "website_url": "https://the-balance.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/the balance.png",
+    "logo_url": "/files/Logo/SMI/the balance.webp",
     "partner_type": "info",
     "order": 360,
     "id": "6a059ffe9786beb5a7646808"
@@ -558,7 +557,7 @@
     "name": "Kinoprofi_2",
     "is_active": true,
     "website_url": "https://kinoprofi.pro/home",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Kinoprofi.png",
+    "logo_url": "/files/Logo/SMI/Kinoprofi.webp",
     "partner_type": "info",
     "order": 370,
     "id": "6a0ac0194a6fd7dd94f7882a"
@@ -567,7 +566,7 @@
     "name": "networkers",
     "is_active": true,
     "website_url": "https://networkers.pro/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Networkers.png",
+    "logo_url": "/files/Logo/Expo/Networkers.webp",
     "partner_type": "info",
     "order": 380,
     "id": "6a0aebefb99ad6ffd26b56c4"
@@ -576,7 +575,7 @@
     "name": "medialab",
     "is_active": true,
     "website_url": "https://medialab.team/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Medialab.png",
+    "logo_url": "/files/Logo/Expo/Medialab.webp",
     "partner_type": "info",
     "order": 390,
     "id": "6a0aec65b60a63022c32ceeb"
@@ -585,7 +584,7 @@
     "name": "new media",
     "is_active": true,
     "website_url": "https://rcnm.media",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/nmedia.png",
+    "logo_url": "/files/Logo/SMI/nmedia.webp",
     "partner_type": "info",
     "order": 400,
     "id": "6a0b547062de938b2da97a0c"
@@ -594,7 +593,7 @@
     "name": "Кинотеатр ру",
     "is_active": true,
     "website_url": "https://www.kino-teatr.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/kinoteatrru.png",
+    "logo_url": "/files/Logo/SMI/kinoteatrru.webp",
     "partner_type": "info",
     "order": 410,
     "id": "6a0b79045be10bfb42723c7e"
@@ -603,7 +602,7 @@
     "name": "CSTB",
     "is_active": true,
     "website_url": "https://www.cstb.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/CSTB.jpg",
+    "logo_url": "/files/Logo/SMI/CSTB.webp",
     "partner_type": "info",
     "order": 420,
     "id": "6a0b799cf789338c36274549"
@@ -612,7 +611,7 @@
     "name": "Стримфест",
     "is_active": true,
     "website_url": "https://t.me/streamfest",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Стримфест.png",
+    "logo_url": "/files/Logo/SMI/Стримфест.webp",
     "partner_type": "info",
     "order": 430,
     "id": "6a0dcc69199aca3fb41b33dc"
@@ -621,7 +620,7 @@
     "name": "Rtvi",
     "is_active": true,
     "website_url": "https://rtvi.com/news",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/RTVI.png",
+    "logo_url": "/files/Logo/SMI/RTVI.webp",
     "partner_type": "info",
     "order": 440,
     "id": "6a1461bf0ac6a32de84ad4a3"
@@ -630,7 +629,7 @@
     "name": "DG",
     "is_active": true,
     "website_url": "https://dgs.com.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/DG.png",
+    "logo_url": "/files/Logo/tech/DG.webp",
     "partner_type": "tech",
     "id": "6a18792f775e787f3b5e960a"
   },
@@ -638,7 +637,7 @@
     "name": "Lisup",
     "is_active": true,
     "website_url": "https://Lisup.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/Lisup.jpg",
+    "logo_url": "/files/Logo/tech/Lisup.webp",
     "partner_type": "tech",
     "id": "6a1807fc3e19ad372e46a4db"
   },
@@ -646,7 +645,7 @@
     "name": "ninja",
     "is_active": true,
     "website_url": "https://start.goods.ninja",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/ninja.png",
+    "logo_url": "/files/Logo/tech/ninja.webp",
     "partner_type": "tech",
     "id": "6a1807770a1caaafef8cb4b4"
   },
@@ -654,7 +653,7 @@
     "name": "ВЕДЫ",
     "is_active": true,
     "website_url": "https://ved.vedomosti.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/веды.png",
+    "logo_url": "/files/Logo/SMI/веды.webp",
     "partner_type": "info",
     "id": "6a15b81255dd35400f6d72e1"
   },
@@ -662,7 +661,7 @@
     "name": "Кавёр",
     "is_active": true,
     "website_url": "https://trk.mail.ru/c/g0l7d8?mt_campaign=@forum",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/Кавёр.png",
+    "logo_url": "/files/Logo/SMI/Кавёр.webp",
     "partner_type": "info",
     "id": "6a15b773d25dbf7aedec6945"
   },
@@ -670,7 +669,7 @@
     "name": "Останкино",
     "is_active": true,
     "website_url": "https://ostankino.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/SMI/ostankino.png",
+    "logo_url": "/files/Logo/SMI/ostankino.webp",
     "partner_type": "info",
     "id": "6a15666d442db4e97e6872ee"
   },
@@ -678,7 +677,7 @@
     "name": "KinoEars",
     "is_active": true,
     "website_url": "https://KinoEars.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/KinoEars.png",
+    "logo_url": "/files/Logo/tech/KinoEars.webp",
     "partner_type": "tech",
     "id": "6a15655ecac518fe2fda5631"
   },
@@ -686,7 +685,7 @@
     "name": "Zoom prokat",
     "is_active": true,
     "website_url": "https://zoom-prokat.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/tech/Zoom.png",
+    "logo_url": "/files/Logo/tech/Zoom.webp",
     "partner_type": "TechSpecial",
     "id": "6a06fbfc86312eb06f4deacb"
   },
@@ -694,14 +693,14 @@
     "name": "812photo",
     "is_active": true,
     "website_url": "https://812photo.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/812photo.png",
+    "logo_url": "/files/Logo/Expo/812photo.webp",
     "partner_type": "expo",
     "id": "6a035880e8c2ab2fe15a6d6e"
   },
   {
     "name": "hollyland",
     "is_active": true,
-    "logo_url": "https://files.vidmk.ru/Logo/special/hollyland.png",
+    "logo_url": "/files/Logo/special/hollyland.webp",
     "partner_type": "special",
     "id": "6a01b2d855fea351d09bea04"
   },
@@ -709,7 +708,7 @@
     "name": "Accsoon",
     "is_active": true,
     "website_url": "https://accsoon-russia.ru/",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Accsoon.png",
+    "logo_url": "/files/Logo/Expo/Accsoon.webp",
     "partner_type": "expo",
     "id": "6a00d0a504a517410a003498"
   },
@@ -717,7 +716,7 @@
     "name": "zhiyun",
     "is_active": true,
     "website_url": "https://www.ligafoto.ru/collection/zhiyun",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/zhiyun.png",
+    "logo_url": "/files/Logo/Expo/zhiyun.webp",
     "partner_type": "expo",
     "id": "6a00cc4a99f3164462c980b8"
   },
@@ -725,7 +724,7 @@
     "name": "zeapon",
     "is_active": true,
     "website_url": "https://www.ligafoto.ru/collection/zeapon",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/zeapon.png",
+    "logo_url": "/files/Logo/Expo/zeapon.webp",
     "partner_type": "expo",
     "id": "6a00cc000e5460b672d4e1e8"
   },
@@ -733,7 +732,7 @@
     "name": "wfolio",
     "is_active": true,
     "website_url": "https://wfolio.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/wfolio.png",
+    "logo_url": "/files/Logo/Expo/wfolio.webp",
     "partner_type": "expo",
     "id": "6a00cbc17a4fdb0bb9537528"
   },
@@ -741,7 +740,7 @@
     "name": "soyuz",
     "is_active": true,
     "website_url": "https://soyuzmicrophones.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/soyuz.svg",
+    "logo_url": "/files/Logo/Expo/soyuz.svg",
     "partner_type": "expo",
     "id": "6a00cb6f5e568943d75fdfab"
   },
@@ -749,7 +748,7 @@
     "name": "saramonic",
     "is_active": true,
     "website_url": "https://www.ligafoto.ru/collection/saramonic",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/saramonic.png",
+    "logo_url": "/files/Logo/Expo/saramonic.webp",
     "partner_type": "expo",
     "id": "6a00caff6dedb3d4839a1a83"
   },
@@ -757,7 +756,7 @@
     "name": "manfrotto",
     "is_active": true,
     "website_url": "https://www.ligafoto.ru/collection/manfrotto",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/manfrotto.png",
+    "logo_url": "/files/Logo/Expo/manfrotto.webp",
     "partner_type": "expo",
     "id": "6a00cac1534e09e766f25eb6"
   },
@@ -765,7 +764,7 @@
     "name": "kinostore",
     "is_active": true,
     "website_url": "https://kinostore.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/kinostore.png",
+    "logo_url": "/files/Logo/Expo/kinostore.webp",
     "partner_type": "expo",
     "id": "6a00ca7406d892c11d9a1fd5"
   },
@@ -773,7 +772,7 @@
     "name": "green bean",
     "is_active": true,
     "website_url": "https://gbvideo.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/green_bean.png",
+    "logo_url": "/files/Logo/Expo/green_bean.webp",
     "partner_type": "expo",
     "id": "6a00c9ed89aeec4d39151b97"
   },
@@ -781,7 +780,7 @@
     "name": "godox",
     "is_active": true,
     "website_url": "https://godox.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/godox.jpg",
+    "logo_url": "/files/Logo/Expo/godox.webp",
     "partner_type": "expo",
     "id": "6a00c91ccdf82245a2e34dc3"
   },
@@ -789,7 +788,7 @@
     "name": "Black unicorn",
     "is_active": true,
     "website_url": "https://www.black-unicorn.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/black_unicorn.png",
+    "logo_url": "/files/Logo/Expo/black_unicorn.webp",
     "partner_type": "expo",
     "id": "6a00c8cbde08da38793ba271"
   },
@@ -797,7 +796,7 @@
     "name": "PMI",
     "is_active": true,
     "website_url": "https://www.ligafoto.ru/collection/pmi",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/PMI.png",
+    "logo_url": "/files/Logo/Expo/PMI.webp",
     "partner_type": "expo",
     "id": "6a00c7c403f732b796f7383e"
   },
@@ -805,7 +804,7 @@
     "name": "Kinoprofi",
     "is_active": true,
     "website_url": "https://kinoprofi.pro",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Kinoprofi_png",
+    "logo_url": "/files/Logo/Expo/Kinoprofi_png.webp",
     "partner_type": "expo",
     "id": "6a00c750767e7ccc828b4363"
   },
@@ -813,7 +812,7 @@
     "name": "AVMATRIX",
     "is_active": true,
     "website_url": "https://av-matrix.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/Avmatrix.png",
+    "logo_url": "/files/Logo/Expo/Avmatrix.webp",
     "partner_type": "expo",
     "id": "6a00c6898eb36a6bc7e9d995"
   },
@@ -821,7 +820,7 @@
     "name": "Pixel24",
     "is_active": true,
     "website_url": "https://school.pixel24.ru",
-    "logo_url": "https://files.vidmk.ru/Logo/Expo/pixel24.png",
+    "logo_url": "/files/Logo/Expo/pixel24.webp",
     "partner_type": "expo",
     "id": "6a00c58126d21b337260ef95"
   }

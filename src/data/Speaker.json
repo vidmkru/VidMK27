@@ -2,7 +2,7 @@
   {
     "name": "Олег Титов",
     "role": "Креативный продюсер Medium Quality Production",
-    "photo_url": "https://files.vidmk.ru/speakers/titov.jpg",
+    "photo_url": "/files/speakers/titov.webp",
     "appearance": [
       "Pitch"
     ],
@@ -13,7 +13,7 @@
   {
     "name": "Татьяна Матвеева",
     "role": "Главный редактор АНО 'ИРИ'",
-    "photo_url": "https://files.vidmk.ru/speakers/matveeva.jpg",
+    "photo_url": "/files/speakers/matveeva.webp",
     "appearance": [
       "Pitch"
     ],
@@ -24,7 +24,7 @@
   {
     "name": "Екатерина Беар",
     "role": "Ведущий специалист контент-студии 'Юг.Кино'",
-    "photo_url": "https://files.vidmk.ru/speakers/bear.jpg",
+    "photo_url": "/files/speakers/bear.webp",
     "appearance": [
       "Pitch"
     ],
@@ -35,7 +35,7 @@
   {
     "name": "Лидия Филиппова",
     "role": "Режиссер, продюсер Фонда поддержки регионального кинематографа",
-    "photo_url": "https://files.vidmk.ru/speakers/filippova.jpg",
+    "photo_url": "/files/speakers/filippova.webp",
     "appearance": [
       "Pitch"
     ],
@@ -46,7 +46,7 @@
   {
     "name": "Аника Галина",
     "role": "Креативный продюсер кинокомпании Амедиа продакшн",
-    "photo_url": "https://files.vidmk.ru/speakers/Аника Галина .JPG",
+    "photo_url": "/files/speakers/Аника Галина .webp",
     "appearance": [
       "Pitch"
     ],
@@ -57,7 +57,7 @@
   {
     "name": "Максим Казанцев",
     "role": "Креативный продюсер КиноЦех",
-    "photo_url": "https://files.vidmk.ru/speakers/kazancev.jpg",
+    "photo_url": "/files/speakers/kazancev.webp",
     "appearance": [
       "Pitch"
     ],
@@ -68,7 +68,7 @@
   {
     "name": "Галина Смирнова",
     "role": "Генеральный директор ООО «ТМТех»",
-    "photo_url": "https://files.vidmk.ru/speakers/smirnova",
+    "photo_url": "/files/speakers/smirnova-2.webp",
     "appearance": [
       "Pitch"
     ],
@@ -79,7 +79,7 @@
   {
     "name": "Екатерина Власова",
     "role": "Заместитель генерального директора ООО «КИНО-ТЕАТР.РУ»",
-    "photo_url": "https://files.vidmk.ru/speakers/Екатерина Власова .jpg",
+    "photo_url": "/files/speakers/Екатерина Власова .webp",
     "appearance": [
       "Pitch"
     ],
@@ -90,7 +90,7 @@
   {
     "name": "Семён Теняев",
     "role": "IT-предприниматель, президент инвестиционного фонда «Роботы России», основатель TenChat, член правления РОЦИТ",
-    "photo_url": "https://files.vidmk.ru/speakers/semen.jpeg",
+    "photo_url": "/files/speakers/semen.webp",
     "appearance": [
       "Inv"
     ],
@@ -101,7 +101,7 @@
   {
     "name": "Clay Chen",
     "role": "Руководитель отдела глобального партнерства, Kling AI, Китай",
-    "photo_url": "https://files.vidmk.ru/speakers/ClayChen.png",
+    "photo_url": "/files/speakers/ClayChen.webp",
     "appearance": [
       "Special"
     ],
@@ -112,7 +112,7 @@
   {
     "name": "Константин Обухов",
     "role": "Генеральный продюсер телеканала ТВ-3 и продюсер развлекательных шоу ТНТ",
-    "photo_url": "https://files.vidmk.ru/speakers/Константин Обухов.jpg",
+    "photo_url": "/files/speakers/Константин Обухов.webp",
     "appearance": [
       "Main"
     ],
@@ -123,7 +123,7 @@
   {
     "name": "Михаил Зубко",
     "role": "Сценарист и продюсер \"Кентавр\", \"Первый на Олимпе\", \"Непослушник\", сериалы \"Жить жизнь\", \"Happy End\", \"Мосгаз\"",
-    "photo_url": "https://files.vidmk.ru/speakers/zubko.jpg",
+    "photo_url": "/files/speakers/zubko.webp",
     "appearance": [
       "Inv"
     ],
@@ -134,7 +134,7 @@
   {
     "name": "Николай Рыбников",
     "role": "Режиссер-постановщик «Чекаго», «Трудные подростки 5», фантастического блокбастера с Юрой Борисовым «Девятая планета» и сериала «Тайный город» (релиз в 2026)",
-    "photo_url": "https://files.vidmk.ru/speakers/Николай Рыбников 3.jpg",
+    "photo_url": "/files/speakers/Николай Рыбников 3.webp",
     "appearance": [
       "Main"
     ],
@@ -145,7 +145,7 @@
   {
     "name": "Георгий Рюмин",
     "role": "Продюсер группы компаний ГПМ КИТ, амбасадор ксо-программы «Газпром-Медиа Холдинга», преподаватель ГИТР. ",
-    "photo_url": "https://files.vidmk.ru/speakers/Rumin.jpg",
+    "photo_url": "/files/speakers/Rumin.webp",
     "appearance": [
       "Inv"
     ],
@@ -156,7 +156,7 @@
   {
     "name": "Наталия Клибанова ",
     "role": "Главный продюсер Амедиа продакшн",
-    "photo_url": "https://files.vidmk.ru/speakers/Клибанова Наталия.jpg",
+    "photo_url": "/files/speakers/Клибанова Наталия.webp",
     "appearance": [
       "Main"
     ],
@@ -167,7 +167,7 @@
   {
     "name": "Владимир Иванов",
     "role": "Ведущий Программы «Инвестиционная упаковка» Московского Инновационного Кластера Ментор Сколково Экс. Руководитель Стартап Студии «РБУ» (Росбиотех) Внешний эксперт Продуктовой Лаборатории ПАО Северсталь\"",
-    "photo_url": "https://files.vidmk.ru/speakers/vladimirivanov.jpg",
+    "photo_url": "/files/speakers/vladimirivanov.webp",
     "appearance": [
       "Inv"
     ],
@@ -178,7 +178,7 @@
   {
     "name": "Сергей Сельянов",
     "role": "Продюсер, Руководитель Кинокомпании «СТВ», Председатель Правления Ассоциации продюсеров кино и телевидения",
-    "photo_url": "https://files.vidmk.ru/speakers/selyanov.jpg",
+    "photo_url": "/files/speakers/selyanov.webp",
     "appearance": [
       "Main"
     ],
@@ -189,7 +189,7 @@
   {
     "name": "Николай Иванов",
     "role": "Генеральный продюсер мультсериала \"Нейроны\",  директор анимационной студии \"ChildGood animation\"",
-    "photo_url": "https://files.vidmk.ru/speakers/Ivanov.jpg",
+    "photo_url": "/files/speakers/Ivanov.webp",
     "appearance": [
       "Inv"
     ],
@@ -200,7 +200,7 @@
   {
     "name": "Курамшина Диана",
     "role": "Директор прокатной компании «Синемаус Студио», член рабочей группы по киноиндустрии при ТПП РФ, писатель, креативный продюсер",
-    "photo_url": "https://files.vidmk.ru/speakers/kuramshina.jpg",
+    "photo_url": "/files/speakers/kuramshina.webp",
     "appearance": [
       "Inv"
     ],
@@ -211,7 +211,7 @@
   {
     "name": "Михаил врубель",
     "role": "Продюсер, основатель кинокомпании «Водород» и сооснователь школы «Индустрия»",
-    "photo_url": "https://files.vidmk.ru/speakers/Vrubel.png",
+    "photo_url": "/files/speakers/Vrubel.webp",
     "appearance": [
       "Main"
     ],
@@ -222,7 +222,7 @@
   {
     "name": "Дмитрий Якунин",
     "role": "Генеральный директор продюсерского центра \"Мувистарт\", руководитель Международного кинофестиваля \"Дни короткометражного кино\"",
-    "photo_url": "https://files.vidmk.ru/speakers/yakunin.jpg",
+    "photo_url": "/files/speakers/yakunin.webp",
     "appearance": [
       "Inv"
     ],
@@ -233,7 +233,7 @@
   {
     "name": "Душан Глигоров",
     "role": "Режиссер-постановщик сериалов «Аутсорс», «Трасса», «Химера», «Хрустальный» и др.",
-    "photo_url": "https://files.vidmk.ru/speakers/gligorov.jpg",
+    "photo_url": "/files/speakers/gligorov.webp",
     "appearance": [
       "Main"
     ],
@@ -244,7 +244,7 @@
   {
     "name": "Семён Теняев",
     "role": "IT-предприниматель, президент инвестиционного фонда «Роботы России», основатель TenChat, член правления РОЦИТ",
-    "photo_url": "https://files.vidmk.ru/speakers/semen.jpeg",
+    "photo_url": "/files/speakers/semen.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -256,7 +256,7 @@
   {
     "name": "Нини Леманн",
     "role": "Актриса, учредитель и директор благотворительного фонда «Русская культура»",
-    "photo_url": "https://files.vidmk.ru/speakers/nini.jpg",
+    "photo_url": "/files/speakers/nini.webp",
     "appearance": [
       "Inv"
     ],
@@ -267,7 +267,7 @@
   {
     "name": "Валентин Шишкин",
     "role": "Российский бизнес-тренер и медийный эксперт по языку тела, кинетическому имиджу и невербальным коммуникациям. \n\nАвтор собственной методики «Кинетический имидж».\nОснователь Школы кинетического имиджа. Бизнес-тренер с опытом более 20 лет.",
-    "photo_url": "https://files.vidmk.ru/speakers/shishkin.PNG",
+    "photo_url": "/files/speakers/shishkin.webp",
     "appearance": [
       "Inv"
     ],
@@ -278,7 +278,7 @@
   {
     "name": "Александр Акопов",
     "role": "Директор Института кино НИУ ВШЭ, соучредитель компании Cosmos Studio, ведущий телеигры «100 к одному» на канале Россия",
-    "photo_url": "https://files.vidmk.ru/speakers/akopov.jpg",
+    "photo_url": "/files/speakers/akopov.webp",
     "appearance": [
       "Main"
     ],
@@ -289,7 +289,7 @@
   {
     "name": "Денис Штукатуров",
     "role": "Исполнительный продюсер, предприниматель Основатель продакшн сервиса в Крыму.",
-    "photo_url": "https://files.vidmk.ru/speakers/shtukaturov.JPG",
+    "photo_url": "/files/speakers/shtukaturov.webp",
     "appearance": [
       "Inv"
     ],
@@ -300,7 +300,7 @@
   {
     "name": "Мила Ершова",
     "role": "Актриса. Среди главных ролей такие проекты, как «Встать на ноги», «Сводишь с ума», «Аутсорс, «Плейлист волонтёра», «Улицы Шекспира», «Трудные подростки» и др. ",
-    "photo_url": "https://files.vidmk.ru/speakers/ershova.png",
+    "photo_url": "/files/speakers/ershova.webp",
     "appearance": [
       "Main"
     ],
@@ -311,7 +311,7 @@
   {
     "name": "Алена Шигапова",
     "role": "Совладелец и управляющий партнёр инвестиционного клуба «Alexander Energy»  Медиа-продюсер продвижения экспертов и медиа-кампаний Эксперт по позиционированию и стратегическому медиа-продвижению в СМИ, на ТВ и ведущие деловые площадки.",
-    "photo_url": "https://files.vidmk.ru/speakers/shigapova.jpg",
+    "photo_url": "/files/speakers/shigapova.webp",
     "appearance": [
       "Inv"
     ],
@@ -322,7 +322,7 @@
   {
     "name": "Влад Рубин",
     "role": "Продюсер, режиссер, автор проектов \"Киберслав\", \"Пищеблок\", \"Майор Гром\", \"Трудное детство\", \"Академия Снегурочек\", \"Этерна\" и другие",
-    "photo_url": "https://files.vidmk.ru/speakers/rubin.jpg",
+    "photo_url": "/files/speakers/rubin.webp",
     "appearance": [
       "Inv"
     ],
@@ -333,7 +333,7 @@
   {
     "name": "Антон Калинкин",
     "role": "Продюсер, режиссер. Учредитель и генеральный продюсер фестивалей: «Короче», «Пилот», «REALIST», «Читка»",
-    "photo_url": "https://files.vidmk.ru/speakers/kalinkin.jpg",
+    "photo_url": "/files/speakers/kalinkin.webp",
     "appearance": [
       "Main"
     ],
@@ -344,7 +344,7 @@
   {
     "name": "Леонид Боголюбов",
     "role": "Креативный директор и продюсер бренда Мармеладыч",
-    "photo_url": "https://files.vidmk.ru/speakers/bogolybov.PNG",
+    "photo_url": "/files/speakers/bogolybov.webp",
     "appearance": [
       "Biz"
     ],
@@ -355,7 +355,7 @@
   {
     "name": "Дарья Лебедева",
     "role": "Сценарист, режиссёр фильма «Сводишь с ума» и основатель сценарной академии «В ПЕРВЫХ ТИТРАХ»",
-    "photo_url": "https://files.vidmk.ru/speakers/lebedeva.jpg",
+    "photo_url": "/files/speakers/lebedeva.webp",
     "appearance": [
       "Main"
     ],
@@ -366,7 +366,7 @@
   {
     "name": "Кристина Шевцова",
     "role": "Эксперт по продающему визуальному контенту для ecommerce и ритейла, руководитель продакшн-студии Спортмастера Более 15 лет в ecommerce, ex-руководитель фотостудии Ozon.ru",
-    "photo_url": "https://files.vidmk.ru/speakers/shevtsova.jpg",
+    "photo_url": "/files/speakers/shevtsova.webp",
     "appearance": [
       "Biz"
     ],
@@ -377,7 +377,7 @@
   {
     "name": "Александр Медведко",
     "role": "Head of Production, совладелец  студии Stereotactic",
-    "photo_url": "https://files.vidmk.ru/speakers/medvedko.png",
+    "photo_url": "/files/speakers/medvedko.webp",
     "appearance": [
       "Main",
       "Biz"
@@ -389,7 +389,7 @@
   {
     "name": "Андрей Лиханов",
     "role": "PR-директор курорта МРИЯ",
-    "photo_url": "https://files.vidmk.ru/speakers/lixanov.jpg",
+    "photo_url": "/files/speakers/lixanov.webp",
     "appearance": [
       "Biz"
     ],
@@ -400,7 +400,7 @@
   {
     "name": "Сергей Маевский",
     "role": "Продюсер студии YBW и онлайн-кинотеатра START, генеральный директор «Старт Продакшн»",
-    "photo_url": "https://files.vidmk.ru/speakers/maevsky.jpg",
+    "photo_url": "/files/speakers/maevsky.webp",
     "appearance": [
       "Main"
     ],
@@ -411,7 +411,7 @@
   {
     "name": "Мария Ситковская",
     "role": "Директор Московской школы кино. Управляющий партнёр, директор Университета креативных индустрий Universal University",
-    "photo_url": "https://files.vidmk.ru/speakers/sitkovskaya.jpg",
+    "photo_url": "/files/speakers/sitkovskaya.webp",
     "appearance": [
       "Main"
     ],
@@ -422,7 +422,7 @@
   {
     "name": "Сергей Корнихин",
     "role": "Основатель и генеральный продюсер кинокомпании «Друг друга», продюсер проектов «Я худею», «Верность», «Год рождения» и других",
-    "photo_url": "https://files.vidmk.ru/speakers/kornihin.jpg",
+    "photo_url": "/files/speakers/kornihin.webp",
     "appearance": [
       "Main"
     ],
@@ -433,7 +433,7 @@
   {
     "name": "Иван Столетов",
     "role": "Основатель продакшна Eclectica и ИИ-студии PromtHub",
-    "photo_url": "https://files.vidmk.ru/speakers/stoletov.jpg",
+    "photo_url": "/files/speakers/stoletov.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -445,7 +445,7 @@
   {
     "name": "Владимир Ушаков",
     "role": "Оператор-постановщик реклам для Мегафон, Точка Банк, Я. Музыка, BMW, Ford, Kia",
-    "photo_url": "https://files.vidmk.ru/speakers/yshakov.JPG",
+    "photo_url": "/files/speakers/yshakov.webp",
     "appearance": [
       "Main"
     ],
@@ -456,7 +456,7 @@
   {
     "name": "Денис Лапшинов",
     "role": "Основатель креативного агентства SLAVA",
-    "photo_url": "https://files.vidmk.ru/speakers/lapshinov.jpg",
+    "photo_url": "/files/speakers/lapshinov.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -468,7 +468,7 @@
   {
     "name": "Александра Ремизова",
     "role": "Продюсер, креативный продюсер, шоураннер. «Триггер» «Нулевой пациент», «Монастырь», «Игры», «Заложник» «Казино» и другие. ",
-    "photo_url": "https://files.vidmk.ru/speakers/remizova.jpg",
+    "photo_url": "/files/speakers/remizova.webp",
     "appearance": [
       "Main"
     ],
@@ -479,7 +479,7 @@
   {
     "name": "Анна Крутий",
     "role": "Режиссер монтажа «Алиса в стране чудес», «Псих», «Актрисы», «Балет», креативный продюсер постпродакшн НМГС",
-    "photo_url": "https://files.vidmk.ru/speakers/krutiy.jpg",
+    "photo_url": "/files/speakers/krutiy.webp",
     "appearance": [
       "Main"
     ],
@@ -490,7 +490,7 @@
   {
     "name": "Наталья Ганичева",
     "role": "Руководитель правового отдела кинодистрибуции и инвестирования «ГПМ КИТ» (Газпром-медиа)",
-    "photo_url": "https://files.vidmk.ru/speakers/ganicheva.png",
+    "photo_url": "/files/speakers/ganicheva.webp",
     "appearance": [
       "Main"
     ],
@@ -501,7 +501,7 @@
   {
     "name": "Сергей Левитан",
     "role": "Сценарист, креативный продюсер, шоураннер. Автор сценариев сериалов «Бар Один звонок», «Урок», «Бедные Абрамовичи»",
-    "photo_url": "https://files.vidmk.ru/speakers/lavitan.jpg",
+    "photo_url": "/files/speakers/lavitan.webp",
     "appearance": [
       "Main"
     ],
@@ -512,7 +512,7 @@
   {
     "name": "Роман Фирайнер ",
     "role": "Креативный директор instinct&MORE GROUP",
-    "photo_url": "https://files.vidmk.ru/speakers/firayner.jpg",
+    "photo_url": "/files/speakers/firayner.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -524,7 +524,7 @@
   {
     "name": "Алексей Якубенко",
     "role": "Head of Zagranitsa production. ",
-    "photo_url": "https://files.vidmk.ru/speakers/Алексей Якубенко.jpg",
+    "photo_url": "/files/speakers/Алексей Якубенко.webp",
     "appearance": [
       "Main",
       "Biz"
@@ -536,7 +536,7 @@
   {
     "name": "Максим Иванов",
     "role": "Креативный продюсер \"Трасса 2\", \"Лихие\", \"Нулевой пациент\", \"Хоспис\", \"Враги\", сценарист и режиссёр",
-    "photo_url": "https://files.vidmk.ru/speakers/ivanov.jpg",
+    "photo_url": "/files/speakers/ivanov-2.webp",
     "appearance": [
       "Main"
     ],
@@ -547,7 +547,7 @@
   {
     "name": "Ольга Никулина",
     "role": "Креативный продюсер проектов «Аутсорс», «Трасса», «Пищеблок» и других. Сценарист, шоураннер",
-    "photo_url": "https://files.vidmk.ru/speakers/nikulina.jpeg",
+    "photo_url": "/files/speakers/nikulina.webp",
     "appearance": [
       "Main"
     ],
@@ -558,7 +558,7 @@
   {
     "name": "Дмитрий Никонов",
     "role": "Сооснователь dt group, генпродюсер \"Тушите свет\"",
-    "photo_url": "https://files.vidmk.ru/speakers/nikonov.jpg",
+    "photo_url": "/files/speakers/nikonov.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -570,7 +570,7 @@
   {
     "name": "Анна Никич",
     "role": "Креативный директор Яндекс Еда ",
-    "photo_url": "https://files.vidmk.ru/speakers/nikich.jpg",
+    "photo_url": "/files/speakers/nikich.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -582,7 +582,7 @@
   {
     "name": "Алексей Звонцов",
     "role": "Режиссёр рекламы и кино. Один из ведущих фуд-режиссеров в странах СНГ. Дебютировал с фильмом «Бочка» с Тилем Швайгером в 2026 году.",
-    "photo_url": "https://files.vidmk.ru/speakers/zvontsov.png",
+    "photo_url": "/files/speakers/zvontsov.webp",
     "appearance": [
       "Main"
     ],
@@ -593,7 +593,7 @@
   {
     "name": "Алексей Наумов",
     "role": "CEO группы компаний TREHMER",
-    "photo_url": "https://files.vidmk.ru/speakers/naumov.jpg",
+    "photo_url": "/files/speakers/naumov.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -605,7 +605,7 @@
   {
     "name": "Юлия Сычева",
     "role": "Управляющий партнер юридической фирмы Lumieres",
-    "photo_url": "https://files.vidmk.ru/speakers/sicheva.jpg",
+    "photo_url": "/files/speakers/sicheva.webp",
     "appearance": [
       "Main"
     ],
@@ -616,7 +616,7 @@
   {
     "name": "Морад Абдель-Фаттах",
     "role": "Оператор-постановщик и режиссер фильмов «Екатерина Великая», «Александр I», кинооператор «Летучий Корабль», «Императрицы», «Однажды в пустыне», «Стрельцов» и др.",
-    "photo_url": "https://files.vidmk.ru/speakers/morad.jpg",
+    "photo_url": "/files/speakers/morad.webp",
     "appearance": [
       "Main"
     ],
@@ -627,7 +627,7 @@
   {
     "name": "Антон Розенблюм",
     "role": "Founder/СЕО PORTAL Head of AI at Bazelevs",
-    "photo_url": "https://files.vidmk.ru/speakers/rozenblum.png",
+    "photo_url": "/files/speakers/rozenblum.webp",
     "appearance": [
       "Main"
     ],
@@ -638,7 +638,7 @@
   {
     "name": "Ольга Филонова",
     "role": "Продюсер документального кино, ведущий продюсер конкурса короткометражных фильмов ФПРК, генеральный директор Продюсерского центра ФПРК",
-    "photo_url": "https://files.vidmk.ru/speakers/filonova.jpeg",
+    "photo_url": "/files/speakers/filonova.webp",
     "appearance": [
       "Main"
     ],
@@ -649,7 +649,7 @@
   {
     "name": "Дмитрий Якунин",
     "role": "Генеральный директор продюсерского центра «Movie Start», член Совета ФПРК, продюсер направления Кино Командных соревнований Art Masters",
-    "photo_url": "https://files.vidmk.ru/speakers/yakunin.jpg",
+    "photo_url": "/files/speakers/yakunin.webp",
     "appearance": [
       "Main"
     ],
@@ -660,7 +660,7 @@
   {
     "name": "Михаил Зубко",
     "role": "Сценарист и продюсер «Кентавр», «Первый на Олимпе», «Непослушник», сериалов «Жить жизнь», «Happy End», «Мосгаз»",
-    "photo_url": "https://files.vidmk.ru/speakers/zubko.jpg",
+    "photo_url": "/files/speakers/zubko.webp",
     "appearance": [
       "Main"
     ],
@@ -671,7 +671,7 @@
   {
     "name": "Андрей Никифоров",
     "role": "Директор по маркетингу, опыт 20+ лет (Sony, Samsung, ПЭК, Ural Sound и др).",
-    "photo_url": "https://files.vidmk.ru/speakers/nikiforov.jpg",
+    "photo_url": "/files/speakers/nikiforov.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -683,7 +683,7 @@
   {
     "name": "Аксинья Борисова",
     "role": "Сценарист \"Буратино\", \"Лёд 3\", \"Москва слезам не верит. Всё только начинается\", креативный продюсер и режиссёр",
-    "photo_url": "https://files.vidmk.ru/speakers/borisova.jpg",
+    "photo_url": "/files/speakers/borisova.webp",
     "appearance": [
       "Main"
     ],
@@ -694,7 +694,7 @@
   {
     "name": "Оксана Мафагел",
     "role": "Креативный продюсер кино компании «Место силы», режиссер и сценарист",
-    "photo_url": "https://files.vidmk.ru/speakers/mafagel.jpg",
+    "photo_url": "/files/speakers/mafagel.webp",
     "appearance": [
       "Main"
     ],
@@ -705,7 +705,7 @@
   {
     "name": "Максим Дворянчиков",
     "role": "Руководитель Influence Marketing в Dodo Brands",
-    "photo_url": "https://files.vidmk.ru/speakers/dvoryanchikov.png",
+    "photo_url": "/files/speakers/dvoryanchikov.webp",
     "appearance": [
       "Biz",
       "Main"
@@ -717,7 +717,7 @@
   {
     "name": "СоберСаша",
     "role": "Режиссер и креативный директор: «Майор Гром: игра против правил», INSTASAMKA, SLAVA MARLOW, OG BUDA, BUSHIDO ZHO и других",
-    "photo_url": "https://files.vidmk.ru/speakers/sober.jpg",
+    "photo_url": "/files/speakers/sober.webp",
     "appearance": [
       "Main"
     ],
@@ -728,7 +728,7 @@
   {
     "name": "Аника Галина",
     "role": "Креативный продюсер Амедиа Продакшн",
-    "photo_url": "https://files.vidmk.ru/speakers/Аника Галина .JPG",
+    "photo_url": "/files/speakers/Аника Галина .webp",
     "appearance": [
       "Main"
     ],
@@ -739,7 +739,7 @@
   {
     "name": "Сергей Романович",
     "role": "Актер, продюсер и предприниматель",
-    "photo_url": "https://files.vidmk.ru/speakers/romanovich.png",
+    "photo_url": "/files/speakers/romanovich.webp",
     "appearance": [
       "Main"
     ],
@@ -750,7 +750,7 @@
   {
     "name": "Женя Пырьев",
     "role": "Режиссер, AI-художник, продюсер «Щи» Продакшен",
-    "photo_url": "https://files.vidmk.ru/speakers/pyrev.jpg",
+    "photo_url": "/files/speakers/pyrev.webp",
     "appearance": [
       "Main"
     ],
@@ -761,7 +761,7 @@
   {
     "name": "Таир Полад-заде",
     "role": "Режиссер. Снимает истории необычных людей, их чувства и повседневные переживания. Ведущий подкаста «Незаданные вопросы в киношколе»",
-    "photo_url": "https://files.vidmk.ru/speakers/poladzade.jpg",
+    "photo_url": "/files/speakers/poladzade.webp",
     "appearance": [
       "Main"
     ],
@@ -772,7 +772,7 @@
   {
     "name": "Константин Познеков",
     "role": "Композитор, саунд-продюсер, мультиинструменталист. Автор музыки к «Как Иван в сказку попал», «Девятая планета», «Челюскин. Первые», «Моя собака – космонавт», «Горыныч» и др.",
-    "photo_url": "https://files.vidmk.ru/speakers/Poznekov.JPG",
+    "photo_url": "/files/speakers/Poznekov.webp",
     "appearance": [
       "Main"
     ],
@@ -783,7 +783,7 @@
   {
     "name": "Нина Ромадановская",
     "role": "Главный редактор портала \"ПрофиСинема\", доцент ВГИК, автор учебника «Киномаркетинг для продюсеров, режиссёров, сценаристов»",
-    "photo_url": "https://files.vidmk.ru/speakers/romodanovskaya.jpg",
+    "photo_url": "/files/speakers/romodanovskaya.webp",
     "appearance": [
       "Main"
     ],
@@ -794,7 +794,7 @@
   {
     "name": "Юра Покровский",
     "role": "Основатель и CEO Open Production, специализирующийся на создании Full AI-роликов. Кейсы для: Яндекс, ВкусВилл, Okko и др.",
-    "photo_url": "https://files.vidmk.ru/speakers/pokrovsky.jpg",
+    "photo_url": "/files/speakers/pokrovsky.webp",
     "appearance": [
       "Main"
     ],
@@ -805,7 +805,7 @@
   {
     "name": "Иван Вдовин",
     "role": "Режиссёр и сценарист, работающий на границе документального и художественного кино. Снял такие док проекты, как «Земля виноделов», «Голоса Арктики», «Закура» и др.",
-    "photo_url": "https://files.vidmk.ru/speakers/Иван Вдовин.JPG",
+    "photo_url": "/files/speakers/Иван Вдовин.webp",
     "appearance": [
       "Main"
     ],
@@ -816,7 +816,7 @@
   {
     "name": "Кир Павлюкевич",
     "role": "Креативный директор, режиссер. Обладатель полки разноцветных статуэток. Придумывает рекламные кампании для Сбера, Авито , Яндекса и других",
-    "photo_url": "https://files.vidmk.ru/speakers/pavlyukevich.jpg",
+    "photo_url": "/files/speakers/pavlyukevich.webp",
     "appearance": [
       "Main"
     ],
@@ -827,7 +827,7 @@
   {
     "name": "Денис Данилов",
     "role": "Сценарист «Руслан и Людмила. Волшебное путешествие» (2027), Автор самого большого телеграм-канала о драматургии «Самоучитель сценариста»",
-    "photo_url": "https://files.vidmk.ru/speakers/danilov.jpg",
+    "photo_url": "/files/speakers/danilov.webp",
     "appearance": [
       "Main"
     ],
@@ -838,7 +838,7 @@
   {
     "name": "Самат Юзеев",
     "role": "Head of production и соучредитель в Spot",
-    "photo_url": "https://files.vidmk.ru/speakers/uzeev.png",
+    "photo_url": "/files/speakers/uzeev.webp",
     "appearance": [
       "Main",
       "Biz"
@@ -850,7 +850,7 @@
   {
     "name": "Алексей Федоров",
     "role": "Директор по производству RUTUBE и PREMIER",
-    "photo_url": "https://files.vidmk.ru/speakers/fedorov.jpg",
+    "photo_url": "/files/speakers/fedorov.webp",
     "appearance": [
       "Pitch"
     ],
@@ -861,7 +861,7 @@
   {
     "name": "Елена Ландэ",
     "role": "блогер, кулинарный эксперт с дипломом Le Cordon Bleu, ведущая шоу",
-    "photo_url": "https://files.vidmk.ru/speakers/lande.jpg",
+    "photo_url": "/files/speakers/lande.webp",
     "appearance": [
       "Biz"
     ],
@@ -872,7 +872,7 @@
   {
     "name": "Владислав Вульфович",
     "role": "Генеральный продюсер ООО '495 Медиа'",
-    "photo_url": "https://files.vidmk.ru/speakers/vulfovich.jpg",
+    "photo_url": "/files/speakers/vulfovich.webp",
     "appearance": [
       "Pitch"
     ],
@@ -883,7 +883,7 @@
   {
     "name": "Валерия Любимова",
     "role": "Президент ассоциации АПРОДО К",
-    "photo_url": "https://files.vidmk.ru/speakers/lybimova.jpg",
+    "photo_url": "/files/speakers/lybimova.webp",
     "appearance": [
       "Pitch"
     ],
@@ -894,7 +894,7 @@
   {
     "name": "Вячеслав Попов",
     "role": "Генеральный продюсер Trigger Film",
-    "photo_url": "https://files.vidmk.ru/speakers/popov.jpg",
+    "photo_url": "/files/speakers/popov.webp",
     "appearance": [
       "Pitch"
     ],
@@ -905,7 +905,7 @@
   {
     "name": "Дарья Грацевич ",
     "role": "Сценарист, креативный продюсер проектов «Холоп», «Холоп-2», «Черное облако», «Измены»",
-    "photo_url": "https://files.vidmk.ru/speakers/gracevich.jpg",
+    "photo_url": "/files/speakers/gracevich.webp",
     "appearance": [
       "Pitch"
     ],
@@ -916,7 +916,7 @@
   {
     "name": "Дмитрий Алексеев",
     "role": "Ai-Режиссер, сценарист. Автор telegram канала Ai Filmmaker",
-    "photo_url": "https://files.vidmk.ru/speakers/alekseev.JPG",
+    "photo_url": "/files/speakers/alekseev.webp",
     "appearance": [
       "Main"
     ],
@@ -927,7 +927,7 @@
   {
     "name": "Анна Сухих",
     "role": "Редактор входящих проектов на канале ТНТ",
-    "photo_url": "https://files.vidmk.ru/speakers/suxix.jpg",
+    "photo_url": "/files/speakers/suxix.webp",
     "appearance": [
       "Pitch"
     ],
@@ -937,7 +937,7 @@
   {
     "name": "Валерия Адриашкина",
     "role": "Генеральный продюсер Люди Добрые Production",
-    "photo_url": "https://files.vidmk.ru/speakers/adriashkina.jpg",
+    "photo_url": "/files/speakers/adriashkina.webp",
     "appearance": [
       "Biz"
     ],
@@ -947,7 +947,7 @@
   {
     "name": "Ольга Баютина",
     "role": "Руководитель отдела коммуникаций и специальных коммуникационных проектов Билайн",
-    "photo_url": "https://files.vidmk.ru/speakers/baytina.jpg",
+    "photo_url": "/files/speakers/baytina.webp",
     "appearance": [
       "Biz"
     ],
@@ -957,7 +957,7 @@
   {
     "name": "Анна Смирнова",
     "role": "Менеджер по маркетингу и рекламе Capital Group",
-    "photo_url": "https://files.vidmk.ru/speakers/smirnova.jpg",
+    "photo_url": "/files/speakers/smirnova.webp",
     "appearance": [
       "Biz"
     ],
@@ -967,7 +967,7 @@
   {
     "name": "Алексей Иванов",
     "role": "Генеральный продюсер ДЗЕН",
-    "photo_url": "https://files.vidmk.ru/speakers/ivanov.jpg",
+    "photo_url": "/files/speakers/ivanov-2.webp",
     "appearance": [
       "Biz"
     ],
@@ -977,7 +977,7 @@
   {
     "name": "Рашад Гасымов",
     "role": "Рилс Продюсер. За год сделал более 700 млн. просмотров своим клиентам. ",
-    "photo_url": "https://files.vidmk.ru/speakers/gasymov.JPG",
+    "photo_url": "/files/speakers/gasymov.webp",
     "appearance": [
       "Biz"
     ],
@@ -987,7 +987,7 @@
   {
     "name": "Игорь Сайфуллин",
     "role": "Основатель и руководитель изобретательного продакшена Бюро «Рабочее название» и креативной экосистемы, выросшей вокруг компании.",
-    "photo_url": "https://files.vidmk.ru/speakers/saifullin.jpg",
+    "photo_url": "/files/speakers/saifullin.webp",
     "appearance": [
       "Biz"
     ],
@@ -997,7 +997,7 @@
   {
     "name": "Никита Букреев",
     "role": "Генеральный директор, \"Сенсорилаб\"",
-    "photo_url": "https://files.vidmk.ru/speakers/bukreev.jpg",
+    "photo_url": "/files/speakers/bukreev.webp",
     "appearance": [
       "Biz"
     ],
@@ -1007,7 +1007,7 @@
   {
     "name": "Мартин Кольхаузер ",
     "role": "Управляющий партнер фонда ЧакVC",
-    "photo_url": "https://files.vidmk.ru/speakers/Кольхаузер.jpg",
+    "photo_url": "/files/speakers/Кольхаузер.webp",
     "appearance": [
       "Inv"
     ],
@@ -1017,7 +1017,7 @@
   {
     "name": "Татьяна Мищенко",
     "role": "Основатель агентства Inside Promo: маркетинг и пиар в кино. Экс-маркетолог Universal Pictures International. Продюсер кино и фестивалей.",
-    "photo_url": "https://files.vidmk.ru/speakers/mischenko.png",
+    "photo_url": "/files/speakers/mischenko.webp",
     "appearance": [
       "Inv"
     ],
@@ -1027,7 +1027,7 @@
   {
     "name": "Артур Гюлумян  ",
     "role": "Руководитель сообщества кинобизнес и креативных индустрий \"ЛИГА КИНОДОМ\" Член Правления Гильдии продюсеров России Генеральный директор Продюсерского центра Парадиз Член Экспертного совета по игровому авторскому и экспериментальному кино Минкультуры России. Генеральный продюсер кинокомпании Ариа Филмс",
-    "photo_url": "https://files.vidmk.ru/speakers/gylymyan.jpeg",
+    "photo_url": "/files/speakers/gylymyan.webp",
     "appearance": [
       "Inv"
     ],
@@ -1037,7 +1037,7 @@
   {
     "name": "Екатерина Лебедева",
     "role": "Екатерина Лебедева соучредитель АНО «Хорошая история», продюсер, режиссёр.",
-    "photo_url": "https://files.vidmk.ru/speakers/lebedeva.PNG",
+    "photo_url": "/files/speakers/lebedeva-2.webp",
     "appearance": [
       "Inv"
     ],
@@ -1047,7 +1047,7 @@
   {
     "name": "Дарья Матюнина",
     "role": "Директор по рекламе и маркетингу, НМГ Кинопрокат. Неравнодушный зритель и маркетолог.",
-    "photo_url": "https://files.vidmk.ru/speakers/matynina.jpg",
+    "photo_url": "/files/speakers/matynina.webp",
     "appearance": [
       "Inv",
       "Biz"
@@ -1058,7 +1058,7 @@
   {
     "name": "Юлия Горбачевская",
     "role": "Режиссер, режиссер-постановщик, член СТД",
-    "photo_url": "https://files.vidmk.ru/speakers/gorbachevskaya.jpg",
+    "photo_url": "/files/speakers/gorbachevskaya.webp",
     "appearance": [
       "Inv"
     ],
@@ -1068,7 +1068,7 @@
   {
     "name": "Павел Сарычев",
     "role": "Павел Сарычев — продюсер компании \"Блэк Бокс Продакшн\", куратор административного курса в Киношколу \"Студия 24\" и практик индустриального кинопроизводства. Работает над телевизионными и онлайн-проектами, активно занимается съёмками в регионах России и организацией сложных экспедиционных проектов.",
-    "photo_url": "https://files.vidmk.ru/speakers/sarychev.jpg",
+    "photo_url": "/files/speakers/sarychev.webp",
     "appearance": [
       "Inv"
     ],
@@ -1078,7 +1078,7 @@
   {
     "name": "Шамиль Рамазанов",
     "role": "Начальник управления индустриальных проектов  проектного офиса по развитию индустрии видеоигр  Обособленного подразделения «Кластер видеоигр и анимации»",
-    "photo_url": "https://files.vidmk.ru/speakers/ramazanov.JPG",
+    "photo_url": "/files/speakers/ramazanov.webp",
     "appearance": [
       "Inv"
     ],
@@ -1088,7 +1088,7 @@
   {
     "name": "Катерина Задворнова",
     "role": "ТВ и Digital продюсер  Продюсер шоу для ТНТ, цифрового канала «Бобер», RUTUBE, YouTube и др.  Первый каналComedy Club Production, СТС, Ген Продакшн.",
-    "photo_url": "https://files.vidmk.ru/speakers/zadvornova.jpg",
+    "photo_url": "/files/speakers/zadvornova.webp",
     "appearance": [
       "Pitch"
     ],
@@ -1098,7 +1098,7 @@
   {
     "name": "Ирина Щербович-Вечер ",
     "role": "Директор по производству контента On Студии (онлайн-кинотеатр КИОН)",
-    "photo_url": "https://files.vidmk.ru/speakers/Sherbovich.png",
+    "photo_url": "/files/speakers/Sherbovich.webp",
     "appearance": [
       "Pitch"
     ],
