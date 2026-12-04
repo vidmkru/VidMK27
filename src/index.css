@@ -160,3 +160,18 @@
   opacity: 0;
   animation: border-draw 0.8s ease-out forwards;
 }
+/* Фоновое видео-iframe «как обложка»: заполняет контейнер без чёрных полос
+   (на телефоне 16:9 обрезается по бокам). Контейнер — .video-cover-box. */
+.video-cover-box {
+  container-type: size;
+}
+.video-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  height: max(100cqh, calc(100cqw * 9 / 16));
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+}

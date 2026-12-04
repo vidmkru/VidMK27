@@ -5,11 +5,10 @@ export default function Reset() {
   return (
     <div className="min-h-screen bg-black text-white font-text flex flex-col items-center justify-center relative overflow-hidden">
       {/* Video background */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 video-cover-box">
         <iframe
           src="https://kinescope.io/embed/vjxCnaYYAp8ArGTB38gGwF?autoplay=1&mute=1&loop=1&controls=0&playsinline=1"
-          className="absolute inset-0 w-full h-full"
-          style={{ border: "none", pointerEvents: "none" }}
+          className="video-cover"
           allow="autoplay; fullscreen"
           allowFullScreen
         />

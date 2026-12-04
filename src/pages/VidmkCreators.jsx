@@ -96,7 +96,7 @@ export default function VidmkCreators() {
       {/* HERO */}
       <section className="relative min-h-screen flex flex-col overflow-hidden bg-black">
         {/* Video background */}
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 video-cover-box">
           {/* Fallback/preload photo — shown for 5s until video is ready */}
           <div
             className="absolute inset-0 transition-opacity duration-700"
@@ -109,8 +109,7 @@ export default function VidmkCreators() {
             }} />
           <iframe
             src="https://kinescope.io/embed/vjxCnaYYAp8ArGTB38gGwF?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&quality=480p"
-            className="absolute inset-0 w-full h-full"
-            style={{ border: "none", pointerEvents: "none" }}
+            className="video-cover"
             allow="autoplay; fullscreen"
             allowFullScreen
             onLoad={() => {videoLoaded.current = true;tryShowVideo();}} />
